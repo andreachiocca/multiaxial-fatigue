@@ -55,10 +55,10 @@ from examples.homepage_data import (  # noqa: E402
 OUT = RANKING_CSV
 
 
-# Limit datasets left out until their data errors are resolved (issue #24, decision d110); every
+# Limit datasets left out until their data errors are resolved (issue #24, decision d110; CX18
+# corrected and included, d121); every
 # method would otherwise be judged on the data error, not on its criterion.
 UNDER_REVIEW = {
-    "CX18": "Summary holds the 30NCD16 limits (710 / 450 MPa), not those of its rows (310 / 179)",
     "GGG60": "axial amplitudes about twice the Summary limit (ranges entered as amplitudes?)",
 }
 

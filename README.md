@@ -131,7 +131,8 @@ so this is a like-for-like comparison, not an independent validation
   criteria, so they are left out; multiaxial and mean-stress limits are assessed. These datasets
   rest on 7 to 39 assessed limit states, so the block has its own mean rank. Ti6Al4V_Delahay
   keeps only two assessed limit states and is not shown.
-  CX18 and GGG60 are left out until their data errors are resolved
+  CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121);
+  GGG60 is left out until its data error is resolved
   ([issue #24](https://github.com/andreachiocca/multiaxial-fatigue/issues/24)).
 
 Data in `examples/data/load_error_ranking.csv`, rebuilt with `examples/build_load_error_ranking.py`:
