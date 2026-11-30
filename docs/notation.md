@@ -92,6 +92,8 @@ normal(s) themselves.
 | Weight-function threshold, W = 0 below sigma_1 = c sigma_af (Carpinteri & Spagnoli 2001, Eq. 23) | c | `c`, `c_CARSPA` | c_CARSPA | - |
 | Critical-plane normal of CARSPA and its angle from the mean direction 1^ (Carpinteri & Spagnoli 2001, Eq. 24) | w, delta | `w`, `delta` | - | -, rad |
 | Mean / amplitude of the normal stress and amplitude of the shear stress on a plane (Carpinteri & Spagnoli 2001) | N_m, N_a, C_a | `N_m`, `N_a`, `C_a` | - | MPa |
+| Non-proportionality factor of a strain path and maximum principal strain range (Itoh et al. 1995, Eqs. 10 and 1) | f_NP, Delta eps_I | `f_np`, `delta_eps_I` | - | -, strain |
+| Largest absolute principal strain of a history and its sample index (Itoh et al. 1995, Eq. 3) | eps_Imax, A | `eps_I_max`, `i_max` | - | strain, - |
 
 ## Rules
 

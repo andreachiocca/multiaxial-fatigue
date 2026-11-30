@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Itoh et al. (1995) non-proportionality factor as a path descriptor
+
+- `multifat.history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor f_NP
+  (Eq. 10) and the maximum principal strain range Delta eps_I (Eq. 1) of Itoh, Sakane, Ohnami &
+  Socie (1995), doi:10.1115/1.2804541, for a strain history sampled over one period.
+- `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (f_NP of the 14 strain paths), Table A1
+  and Table 2 (Delta eps_I); the printed 1.11 % of cases 3-10 at Delta eps = 0.8 % is a strict xfail
+  (the paper's Table A1 implies 1.117 %).
+- The low-cycle criterion Delta eps_NP = (1 + alpha f_NP) Delta eps_I is not implemented (alpha is
+  the additional cyclic hardening under strain control). No registered model, workbook or output
+  changes; catalogue record N52 now cites the original paper.
+
 ### Citation: authors
 
 - `CITATION.cff` and `pyproject.toml` list the authors as Andrea Chiocca, Tommaso Grossi, Michele
