@@ -17,7 +17,18 @@
   model outputs are unchanged by construction (no regression snapshot needed).
 - Waiting for the maintainer: Kanazawa, Miller & Brown 1979 (doi:10.1111/j.1460-2695.1979.tb01357.x)
   for the factor F; Borodii & Shukaev 2007 (doi:10.1016/j.ijfatigue.2006.06.014) for beta.
-- Next action: phase 2, `eval/np_sensitivity.py` on the datasets with IP and 90 deg OP tests.
+- Phase 2 done (same branch): `eval/np_sensitivity.py`, `examples/np_sensitivity.py`, CSV in
+  `examples/data/np_sensitivity/`, figure `docs/images/np_sensitivity.png`, guide
+  `docs/np-sensitivity.md`, `tests/test_np_sensitivity.py` (10 passed, includes the CSV currency
+  check). 41 pairs, 27 compared on 7 datasets. Rules added while reading the data: limits paired at
+  equal absolute mean stress and reference life (34Cr4 mixes 1.5e6 and 2e6 cycle sources),
+  lambda within 3 %, a path with limits more than 10 % apart is skipped (30NCD16 rows 12-16 hold
+  the XC18 values, issue #24). Results: QT/low-alloy steels 0.92-1.06, Al7075_T6 1.12
+  (1.08-1.18), Ti6Al4V_Delahay 1.29, 982FA 1.02-1.09, S65A 0.83-0.95.
+- Open for the maintainer: the 30NCD16 rows 12-16 and CX18 give different phases for the same XC18
+  limits (0/45/90 vs 60/90/90 deg), issue #24.
+- Next action: phase 3 (eta_NP against Rm/Rp0.2, tau_-1/sigma_-1, material class), after the
+  Borodii & Shukaev 2007 paper; phase 4 (per-test f_NP joined to the errors).
 
 ## 34CrNiMo6_Pallares dataset, decision d120 (23 November 2026)
 

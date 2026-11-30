@@ -6,6 +6,20 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Material sensitivity to non-proportional loading (eta_NP)
+
+- `multifat.eval.np_sensitivity` measures, within each dataset, the ratio
+  eta_NP = sigma_vM,a(delta) / sigma_vM,a(0) of the out-of-phase to the in-phase von Mises
+  amplitude at equal life: Basquin curves at N_ref = 1e6 cycles for S-N series (identifiability
+  rule, no extrapolation, bootstrap 95 % interval), the limits themselves for fatigue-limit
+  datasets. Pairs need the same mean state and lambda within 3 %; limits also share their
+  reference life, and a path whose limits differ by more than 10 % is not compared (mixed series).
+- `examples/np_sensitivity.py` writes `examples/data/np_sensitivity/np_sensitivity.csv` (41 pairs,
+  27 compared, every skip with its reason) and `docs/images/np_sensitivity.png`; guide
+  `docs/np-sensitivity.md`. `tests/test_np_sensitivity.py` checks the rules on synthetic series
+  and that the committed CSV is current.
+- No criterion, workbook or existing output changes.
+
 ### Itoh et al. (1995) non-proportionality factor as a path descriptor
 
 - `multifat.history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor f_NP
