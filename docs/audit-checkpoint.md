@@ -27,8 +27,14 @@
   (1.08-1.18), Ti6Al4V_Delahay 1.29, 982FA 1.02-1.09, S65A 0.83-0.95.
 - Open for the maintainer: the 30NCD16 rows 12-16 and CX18 give different phases for the same XC18
   limits (0/45/90 vs 60/90/90 deg), issue #24.
-- Next action: phase 3 (eta_NP against Rm/Rp0.2, tau_-1/sigma_-1, material class), after the
-  Borodii & Shukaev 2007 paper; phase 4 (per-test f_NP joined to the errors).
+- Phase 3 done (same branch): Kanazawa et al. 1979 rotation factor F (definition and Eq. 10,
+  `tests/methods/test_kanazawa_np_factor.py`), Borodii & Shukaev 2007 Eqs. (4)-(5)
+  (`tests/methods/test_borodii_shukaev.py`, Table 3 beta, 800H strict xfail), descriptors in the
+  eta_NP CSV, figure `docs/images/np_sensitivity_materials.png`, guide section. Result: no
+  descriptor orders the materials (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7).
+- The NP branch was cut before d121 (branch `data/xc18-lasserre1992`): after that PR is merged,
+  merge `main` here and rerun `examples/np_sensitivity.py run` (CX18 gains 0/45/90 deg pairs).
+- Next action: phase 4 (per-test f_NP and F joined to the load errors), then the PR.
 
 ## 34CrNiMo6_Pallares dataset, decision d120 (23 November 2026)
 

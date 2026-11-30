@@ -35,6 +35,17 @@ N_ref = 1e6):
     biaxial (radial) paths are not paired. The phase is folded to 0-90 deg (delta and 180 - delta
     are mirror images, tau -> -tau, for an isotropic material);
   - a path with delta > 0 and no in-phase partner is reported as skipped, with the reason.
+
+Material descriptors of the susceptibility to additional cyclic hardening, M.V. Borodii,
+S.M. Shukaev, Int. J. Fatigue 29 (2007) 1184-1191, doi:10.1016/j.ijfatigue.2006.06.014::
+
+    beta = sigma_u / sigma_y - 1                 (4)  static hardening
+    lg |alpha| = 0.705 beta - 1.22               (5)  additional cyclic hardening, 90 deg OP
+
+Eq. (5) is a fit to strain-controlled low-cycle tests (plastic strain amplitude above about
+0.02 %, strain amplitude below 1 %); the paper notes that at elastic, high-cycle amplitudes the
+additional hardening "hardly reveals itself" (p. 1187). Here beta and alpha only rank the
+materials; they are not applied to the tests.
 """
 
 from __future__ import annotations
@@ -267,3 +278,16 @@ def np_sensitivity(
                         row |= _fatigue_limit(ip[:, 2:], op[:, 2:])
                     rows.append(row)
     return rows
+
+
+BS_SLOPE, BS_INTERCEPT = 0.705, -1.22  # Borodii & Shukaev (2007) Eq. (5)
+
+
+def static_hardening(su: float, sy: float) -> float:
+    """Static hardening beta = sigma_u / sigma_y - 1, Borodii & Shukaev (2007) Eq. (4)."""
+    return float(su) / float(sy) - 1.0
+
+
+def np_hardening_borodii_shukaev(beta_s: float) -> float:
+    """|alpha| = 10^(0.705 beta - 1.22), Borodii & Shukaev (2007) Eq. (5) (low-cycle fit)."""
+    return float(10.0 ** (BS_SLOPE * float(beta_s) + BS_INTERCEPT))

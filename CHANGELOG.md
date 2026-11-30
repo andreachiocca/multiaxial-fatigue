@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Non-proportionality: material descriptors and Kanazawa rotation factor (phase 3)
+
+- `history.np_factor.kanazawa_rotation_factor` and `kanazawa_F_sinusoidal`: the rotation factor F
+  of Kanazawa, Miller & Brown (1979), doi:10.1111/j.1460-2695.1979.tb01357.x, by definition and by
+  Eq. (10); the two agree to 2e-5 on the paths of the paper's Table 1.
+- `eval.np_sensitivity.static_hardening` and `np_hardening_borodii_shukaev`: Eqs. (4)-(5) of
+  Borodii & Shukaev (2007), doi:10.1016/j.ijfatigue.2006.06.014; Table 3 beta reproduced (800H a
+  strict xfail). The eta_NP table gains beta, |alpha|, tau_-1/sigma_-1 and the material class, and
+  a second figure (`docs/images/np_sensitivity_materials.png`).
+- On the seven datasets with a 90 deg comparison no descriptor orders the materials by eta_NP
+  (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7); see `docs/np-sensitivity.md`.
+
 ### Material sensitivity to non-proportional loading (eta_NP)
 
 - `multifat.eval.np_sensitivity` measures, within each dataset, the ratio

@@ -220,6 +220,14 @@ implemented. `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (all 14 p
 Table 2 of the paper; the repository choices (sign of $\cos\xi$, three-dimensional angle, ties,
 sampling) are in the module docstring.
 
+`history.np_factor.kanazawa_rotation_factor(E_hist, surface_normal)` returns the rotation factor
+$F$ of Kanazawa, Miller and Brown (1979), Fatigue Fract. Eng. Mater. Struct. 2:217-228,
+[doi:10.1111/j.1460-2695.1979.tb01357.x](https://doi.org/10.1111/j.1460-2695.1979.tb01357.x): the
+shear strain range at 45° to the plane of maximum shear strain range, over that maximum, on the
+planes perpendicular to the free surface. `kanazawa_F_sinusoidal(lam, phi, nu)` is its closed form
+for sinusoidal axial-torsion straining (Eq. 10), which the definition reproduces
+(`tests/methods/test_kanazawa_np_factor.py`).
+
 ## Limits
 
 - Proportional histories only for an exact result; non-proportional ones are an explicit approximation.

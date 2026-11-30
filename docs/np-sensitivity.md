@@ -88,6 +88,60 @@ These are observations on seven datasets, not a law. Most limit pairs are single
 interval. The ranking of materials by $\eta_{NP}$ is studied against material properties in the
 next step (ductility, $R_m/R_{p0.2}$, $\tau_{-1}/\sigma_{-1}$).
 
+## Does a material property predict the sensitivity?
+
+The low-cycle literature ranks materials by their **additional cyclic hardening** under
+non-proportional strain control. Borodii & Shukaev (2007),
+[doi:10.1016/j.ijfatigue.2006.06.014](https://doi.org/10.1016/j.ijfatigue.2006.06.014), relate it
+to the static hardening $\beta$:
+
+$$
+\beta=\frac{\sigma_u}{\sigma_y}-1\quad(4),\qquad \lg|\alpha| = 0.705\,\beta-1.22\quad(5).
+$$
+
+Their categories are:
+
+| $\beta$ | Category | Additional hardening $\alpha$ |
+|---|---|---|
+| below 0.2 | insensitive | up to about 10 % |
+| 0.2–1 | medium | up to about 35 % |
+| above 1 | highly sensitive | more than 35 % |
+
+`eval/np_sensitivity.py` provides Eqs. (4) and (5); `tests/methods/test_borodii_shukaev.py`
+reproduces the $\beta$ column of their Table 3 (23 materials; 800H prints 1.52 against
+$530/200-1=1.65$, a strict xfail). Eq. (5) is a low-cycle fit, and the paper itself notes that at
+elastic, high-cycle amplitudes the additional hardening "hardly reveals itself" (p. 1187), so here
+$\beta$ and $\alpha$ only rank the materials.
+
+![eta_NP at 90 deg against the static hardening](images/np_sensitivity_materials.png)
+
+On the seven datasets with a 90° comparison, neither $\beta$ nor $\tau_{-1}/\sigma_{-1}$ orders the
+materials by $\eta_{NP}$:
+
+| Dataset | Class | $\beta$ | $\tau_{-1}/\sigma_{-1}$ | $\eta_{NP}(90°)$, median (range) |
+|---|---|---|---|---|
+| S65A | hard steel | 0.06 | 0.64 | 0.89 (0.83–0.95) |
+| 42CrMo4_FABEST | low-alloy steel | 0.07 | 0.71 | 1.00 |
+| Ti6Al4V_Delahay | Ti alloy | 0.11 | 0.63 | 1.29 |
+| Al7075_T6 | Al alloy | 0.12 | 0.70 | 1.08 (1.03–1.12) |
+| 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.02 (0.92–1.05) |
+| 34Cr4 | low-alloy steel | 0.24 | 0.66 | 1.01 (1.00–1.06) |
+| 982FA | steel | 0.70 | 0.63 | 1.05 (1.02–1.09) |
+
+- Spearman rank correlation of the median with $\beta$ is 0.39, and with
+  $\tau_{-1}/\sigma_{-1}$ it is −0.32. With seven materials neither is distinguishable from no
+  relation.
+- The two materials made more sensitive by the out-of-phase path (S65A, 30NCD16 at
+  $\lambda=0.25$) are among the least hardening ones.
+- The most hardening one (982FA, medium category) is the least sensitive among the steels.
+- Within one material, $\eta_{NP}$ varies with $\lambda$ as much as it varies between materials.
+
+In high-cycle fatigue, then, the susceptibility to additional cyclic hardening is not the property
+that decides whether a non-proportional path is more damaging. This is consistent with Borodii &
+Shukaev's own remark on elastic amplitudes. Austenitic steels, the materials with the largest
+additional hardening, are missing from the comparison (AISI316L has no in-phase partner), so the
+statement holds for steels with $\beta<1$, an aluminium and a titanium alloy.
+
 ## Skipped pairs and data notes
 
 - **42CrMo4_Reis:** its lives end at $6\times10^5$ cycles, so $N_{ref}=10^6$ would be an
@@ -101,8 +155,17 @@ next step (ductility, $R_m/R_{p0.2}$, $\tau_{-1}/\sigma_{-1}$).
 - **GJS600 and the multiaxial tests of Ti6Al4V_Meneghetti:** not in the plain-specimen benchmark,
   so not imported.
 
-## Path measure of a single history
+## Path measures of a single history
 
-The degree of non-proportionality of one strain history is measured by the factor $f_{NP}$ of Itoh
-et al. (1995), in `history/np_factor.py` ([load histories](load-histories.md)). It describes the
-path, not the material; $\eta_{NP}$ describes the material on a given path.
+Two measures of the degree of non-proportionality of one strain history are in
+`history/np_factor.py` ([load histories](load-histories.md)):
+
+- the factor $f_{NP}$ of Itoh et al. (1995);
+- the rotation factor $F$ of Kanazawa, Miller & Brown (1979),
+  [doi:10.1111/j.1460-2695.1979.tb01357.x](https://doi.org/10.1111/j.1460-2695.1979.tb01357.x).
+  $F$ is the shear strain range at 45° to the plane of maximum shear strain range over that
+  maximum, with the closed form of Eq. (10) for sinusoidal axial-torsion straining.
+
+Both describe the path, not the material; $\eta_{NP}$ describes the material on a given path. The
+factor of Savchuk et al. (2026), doi:10.3390/materproc2026033006, is cited but not implemented:
+its paper gives only the limiting values and figures.

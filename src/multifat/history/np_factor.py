@@ -1,4 +1,4 @@
-"""Non-proportionality factor and maximum principal strain range of Itoh et al. (1995).
+"""Non-proportionality measures of a strain path: Itoh et al. (1995) and Kanazawa et al. (1979).
 
 T. Itoh, M. Sakane, M. Ohnami, D.F. Socie, Nonproportional low cycle fatigue criterion for type 304
 stainless steel, J. Eng. Mater. Technol. 117 (1995) 285-292, doi:10.1115/1.2804541,
@@ -18,6 +18,17 @@ Delta eps_NP = (1 + alpha f_NP) Delta eps_I (Eq. 9) is a low-cycle criterion who
 constant alpha is the additional cyclic hardening under 90 deg out-of-phase strain control, and is
 not part of this module.
 
+K. Kanazawa, K.J. Miller, M.W. Brown, Cyclic deformation of 1% Cr-Mo-V steel under out-of-phase
+loads, Fatigue Fract. Eng. Mater. Struct. 2 (1979) 217-228, doi:10.1111/j.1460-2695.1979.tb01357.x,
+p. 224 and Eq. (10)::
+
+    F = (shear strain range at 45 deg to the maximum shear plane) / (maximum shear strain range)
+    F^2 = [l^2 + (1+nu)^2 - sqrt(((1+nu)^2 - l^2)^2 + (2 l (1+nu) cos phi)^2)]
+        / [l^2 + (1+nu)^2 + sqrt(((1+nu)^2 - l^2)^2 + (2 l (1+nu) cos phi)^2)]      (10)
+
+for eps = eps_a sin(wt), gamma = gamma_a sin(wt - phi), l = gamma_a / eps_a. F = 0 in phase and
+F = 1 for phi = 90 deg and l = 1 + nu (equal shear strain range on every plane).
+
 Repository choices:
   - cos xi(t) eps_I(t) is evaluated as s_A d(t) cos(2 theta(t)), with d(t) the signed dominant
     principal strain of Eq. (2), s_A the sign of d(A) and theta(t) the angle between the principal
@@ -34,6 +45,10 @@ Repository choices:
   - a dominant principal strain with a repeated eigenvalue (e.g. equal-biaxial straining) has no
     unique direction; NumPy's eigenvector is used and the result is then not defined by the paper;
   - a history with eps_Imax = 0 returns f_NP = 0 and Delta eps_I = 0.
+  - Kanazawa F: the planes are those perpendicular to the free surface (normal and shear direction
+    in the surface plane), the planes of Eq. (10); the shear strain range of a plane is the range
+    over the sampled cycle of its engineering shear strain, and the 45 deg plane is the one 45 deg
+    from the plane of maximum range. The plane angle is scanned on a 0.25 deg grid and refined.
 """
 
 from __future__ import annotations
@@ -106,3 +121,67 @@ def itoh_np_factor(E_hist: np.ndarray) -> ItohNPFactor:
     delta_eps_I, i_max, sin2 = best
     f_np = ITOH_CONSTANT / eps_I_max * float(np.mean(sin2 * eps_I))  # Eq. (10)
     return ItohNPFactor(f_np=f_np, delta_eps_I=delta_eps_I, eps_I_max=eps_I_max, i_max=i_max)
+
+
+def _plane_shear(E_hist: np.ndarray, surface_normal: np.ndarray, theta: np.ndarray) -> np.ndarray:
+    """Engineering shear strain history on surface-normal planes at angles theta, (N, len(theta))."""
+    z = np.asarray(surface_normal, dtype=float)
+    z = z / np.linalg.norm(z)
+    helper = np.array([1.0, 0.0, 0.0]) if abs(z[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    e1 = np.cross(z, helper)
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(z, e1)
+    n = np.outer(np.cos(theta), e1) + np.outer(np.sin(theta), e2)  # plane normals in the surface
+    t = np.cross(z, n)  # shear directions in the surface
+    return 2.0 * np.einsum("ki,nij,kj->nk", n, E_hist, t)
+
+
+def kanazawa_rotation_factor(
+    E_hist: np.ndarray, surface_normal: tuple[float, float, float] = (0.0, 0.0, 1.0)
+) -> float:
+    """Rotation factor F of Kanazawa et al. (1979) of a strain history at a free surface.
+
+    Parameters
+    ----------
+    E_hist : ndarray, shape (N, 3, 3)
+        Strain tensor sampled over one period of the cycle.
+    surface_normal : sequence of 3 floats
+        Normal of the free surface; the planes considered are perpendicular to it.
+
+    Returns
+    -------
+    float
+        Shear strain range at 45 deg to the plane of maximum shear strain range, over that maximum
+        range (0 for a zero history).
+    """
+    E_hist = np.asarray(E_hist, dtype=float)
+    if E_hist.ndim != 3 or E_hist.shape[1:] != (3, 3) or E_hist.shape[0] < 2:
+        raise ValueError("E_hist must have shape (N, 3, 3) with N >= 2")
+    E_hist = 0.5 * (E_hist + np.swapaxes(E_hist, 1, 2))
+
+    def ranges(theta):
+        g = _plane_shear(E_hist, surface_normal, np.atleast_1d(theta))
+        return g.max(axis=0) - g.min(axis=0)
+
+    grid = np.radians(np.arange(0.0, 180.0, 0.25))
+    r = ranges(grid)
+    if r.max() == 0.0:
+        return 0.0
+    best = grid[int(np.argmax(r))]
+    step = np.radians(0.25)
+    for _ in range(40):  # golden-free bracketing refinement of the maximum
+        cand = best + np.array([-step, 0.0, step])
+        best = cand[int(np.argmax(ranges(cand)))]
+        step *= 0.5
+    return float(ranges(best + np.pi / 4)[0] / ranges(best)[0])
+
+
+def kanazawa_F_sinusoidal(lam: float, phi: float, nu: float) -> float:
+    """Closed form of F for sinusoidal axial-torsion straining, Kanazawa et al. (1979) Eq. (10).
+
+    ``lam`` is gamma_a / eps_a, ``phi`` the phase of the shear strain (radians) and ``nu`` the
+    Poisson ratio of the transverse strain.
+    """
+    a = lam * lam + (1.0 + nu) ** 2
+    root = np.sqrt(((1.0 + nu) ** 2 - lam * lam) ** 2 + (2.0 * lam * (1.0 + nu) * np.cos(phi)) ** 2)
+    return float(np.sqrt(max(a - root, 0.0) / (a + root)))

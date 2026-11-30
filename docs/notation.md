@@ -96,6 +96,7 @@ normal(s) themselves.
 | Largest absolute principal strain of a history and its sample index (Itoh et al. 1995, Eq. 3) | eps_Imax, A | `eps_I_max`, `i_max` | - | strain, - |
 | Material sensitivity to non-proportional loading: out-of-phase over in-phase von Mises amplitude at equal life (`eval/np_sensitivity.py`) | eta_NP | `eta_NP` | - | - |
 | Reference life of the finite-life comparison of `eta_NP` / reference life of a fatigue limit | N_ref, N_lim | `N_ref`, `N_lim` | - | cycles |
+| Static hardening sigma_u / sigma_y - 1 (Borodii & Shukaev 2007, Eq. 4) | beta | `beta_s` | - | - |
 
 ## Rules
 
