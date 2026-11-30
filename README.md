@@ -129,7 +129,7 @@ so this is a like-for-like comparison, not an independent validation
   error, $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index.
   The pure R = -1 axial and torsion limits are $\sigma_{-1}$ and $\tau_{-1}$, inputs of the limit
   criteria, so they are left out; multiaxial and mean-stress limits are assessed. These datasets
-  rest on 7 to 39 assessed limit states, so the block has its own mean rank. Ti6Al4V_Delahay
+  rest on 3 to 39 assessed limit states (3 for CX18), so the block has its own mean rank. Ti6Al4V_Delahay
   keeps only two assessed limit states and is not shown.
   CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121);
   GGG60 is left out until its data error is resolved

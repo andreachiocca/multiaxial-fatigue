@@ -1,8 +1,8 @@
 {
  "csv": "load_error_ranking.csv",
- "csv_sha256": "7e680e21fdfe4e98ec9bb3dfa711aea70a2f7eef78959d3698d0df75e579e937",
- "created_utc": "2026-11-23T20:51:12+00:00",
- "git_commit": "8e718255075f4a28a8ca7197b8d49d3281f0a088",
+ "csv_sha256": "020975075a433512f4ab264f2aba3f8159dda965f276d156645265a97bf5b239",
+ "created_utc": "2026-11-30T20:07:18+00:00",
+ "git_commit": "69a39b1dc8d450f21fb6dcd8475e04ee5aa5065d",
  "implementation_revision": "2026-11-18",
  "registered_models": [
   "BOLCHOUN",
@@ -74,6 +74,7 @@
   "AISI316L",
   "Al7075_T6",
   "Al7075_T651_Wang",
+  "CX18",
   "S65A",
   "Ti6Al4V_Berto",
   "Ti6Al4V_Delahay",
@@ -81,7 +82,7 @@
  ],
  "dataset_fingerprints": {
   "25CrMo4": "90d514b34f62dfe94352f28c426c98e2c6eb38ad89fe466951e3569d4518418b",
-  "30NCD16": "4bb7654fad4039ea053848bf2835e565763cb2d011a4b5bdc80b6cb1e9f82d0f",
+  "30NCD16": "b39e2d6e93bd59962ddb13585833318deb599d3eb332f3636a3b4e33d2585c4e",
   "34Cr4": "9405b4f7cfe776841321f9b6edc056f6996299aeeb2ba4795fcd18592c47911c",
   "34CrNiMo6_Pallares": "80c44e90b1cc821043cbb408f4f83a51fcee1910ef452c8bba0855a3038bf5c9",
   "42CrMo4_FABEST": "7f9f7d14d4460376ce190ad7de2ce21528450df1fe0b6172129f6a7039c234b8",
@@ -92,6 +93,7 @@
   "AISI316L": "5e2e99b9e3456f7d96a5dde8e66e4213e241cf88592a068d679506490824445d",
   "Al7075_T6": "b5007cc636a17ef396693df62aa66cca3c293567442c36f5454045140ec89cad",
   "Al7075_T651_Wang": "a5dac85f0f32b65b5eccfce17e49ce0253e892619c94d83b0b995d8129052e3d",
+  "CX18": "a17d4910dc7c046cb9f4bad5933efb3876376950264aeb7b40cc1f68ddf1e025",
   "S65A": "aa099751638f8788cee0eda6c8e94c389ec4723336738cdffd79b1a36e2df996",
   "Ti6Al4V_Berto": "75758708c36215a60aad7e144b9a18dc8ff4304726226aa3295e557026a38f02",
   "Ti6Al4V_Delahay": "a1632ba0d20f1cf6fc71e76e77b2de1e45f7d5cad8fcda7e2be496a029b57280",

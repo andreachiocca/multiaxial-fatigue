@@ -13,7 +13,11 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   30NCD16 values; the combined limits 230/133 MPa are at 0 and 45 deg (Table 4), not 60 and 90.
 - `4_30NCD16`: the five XC18 rows (12-16) are cleared.
 - Overlays: `set_case` accepts a row number, checked against authors and specimen name, for
-  workbooks whose specimen names repeat. Only the CX18 and 30NCD16 outputs change.
+  workbooks whose specimen names repeat. Only the CX18 and 30NCD16 outputs change (regression
+  snapshot against `main`).
+- Homepage ranking: CX18 enters the fatigue-limit block (maintainer, revising d110; 3 assessed
+  limit states, RMS 0.01-0.17 instead of 0.78-0.85 with the 30NCD16 limits); the 30NCD16 column
+  loses the five XC18 rows. Every other cell is unchanged. GGG60 stays out (issue #24).
 
 ### Citation: authors
 
