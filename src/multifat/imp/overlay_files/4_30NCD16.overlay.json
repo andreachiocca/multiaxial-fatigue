@@ -43,6 +43,76 @@
    "to": 0,
    "decision": "d059",
    "source": "Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123"
+  },
+  {
+   "op": "drop_case",
+   "row": 12,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 310,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 0,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 13,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 0,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 179,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 14,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 230,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 133,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 15,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 230,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 133,
+    "Phase TORSIONAL load (°)": 45
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
+  },
+  {
+   "op": "drop_case",
+   "row": 16,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 242,
+    "Mean AXIAL stress  (MPa)": 0,
+    "Amplitute SHEAR stress  (MPa)": 140,
+    "Phase TORSIONAL load (°)": 90
+   },
+   "decision": "d121",
+   "source": "Lasserre & Froustey 1992, Int J Fatigue 14:113-120, doi:10.1016/0142-1123(92)90087-S, Table 4 p. 117 (XC18 at 1e6 cycles: 310/0, 0/179, 230/133 at 0 deg, 230/133 at 45 deg, 242/140 at 90 deg): these rows are the XC18 limits, not 30NCD16 (Table 3); they stay in the CX18 dataset"
   }
  ]
 }

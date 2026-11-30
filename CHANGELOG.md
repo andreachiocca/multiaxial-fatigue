@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### XC18 (CX18) and 30NCD16: Lasserre & Froustey 1992 data (decision d121, issue #24)
+
+- `2_CX18`: the Summary holds XC18 (Lasserre & Froustey 1992, doi:10.1016/0142-1123(92)90087-S,
+  Tables 2 and 4): sigma_-1 = 310, tau_-1 = 179, Rm 520, Re 350 MPa, E 210000 MPa, instead of the
+  30NCD16 values; the combined limits 230/133 MPa are at 0 and 45 deg (Table 4), not 60 and 90.
+- `4_30NCD16`: the five XC18 rows (12-16) are cleared.
+- Overlays: `set_case` accepts a row number, checked against authors and specimen name, for
+  workbooks whose specimen names repeat. Only the CX18 and 30NCD16 outputs change.
+
 ### Citation: authors
 
 - `CITATION.cff` and `pyproject.toml` list the authors as Andrea Chiocca, Tommaso Grossi, Michele
