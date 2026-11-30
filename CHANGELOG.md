@@ -8,8 +8,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ### Citation: authors
 
-- `CITATION.cff` and `pyproject.toml` list Michele Sgamma and A. Arda Akay as authors, with Andrea
-  Chiocca and Tommaso Grossi. The licence and its copyright line are unchanged.
+- `CITATION.cff` and `pyproject.toml` list the authors as Andrea Chiocca, Tommaso Grossi, Michele
+  Sgamma and A. Arda Akay. The licence and its copyright line are unchanged.
 
 ### 34CrNiMo6_Pallares: axial and torsional mean-stress fatigue limits (decision d120)
 
