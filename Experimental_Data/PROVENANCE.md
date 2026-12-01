@@ -88,9 +88,12 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
 - Fatigue-limit datasets: the pure R = -1 rows do not match the Summary limits used as reference, so the
   fatigue index errors mostly measure that mismatch until it is resolved:
   - CX18: rows 2-3 give 310 / 179 MPa, as FatLim's XC18 (Boehme & Papuga 2024 Table 1: 332 / 186 MPa),
-    but the Summary holds the 30NCD16 values 710 / 450 MPa.
+    but the Summary holds the 30NCD16 values 710 / 450 MPa. Resolved 2026-11-30 (d121): the overlay sets
+    the XC18 values of Lasserre & Froustey 1992 (Tables 2 and 4: Rm 520, Re 350, E 210000, 310 / 179 MPa)
+    and the phases 0 and 45 deg of Table 4 for the two 230 / 133 MPa limits (supplied: 60 and 90 deg).
   - 30NCD16: rows 2-3 give 710 / 450 MPa (Summary average 685 / 430 over the 1992 and 1989 papers); rows
-    12-13 give 310 / 179 MPa, the XC18 values again.
+    12-16 give 310 / 179 MPa and the combined XC18 limits of Table 4 again. Resolved 2026-11-30 (d121):
+    the overlay clears rows 12-16.
   - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa.
   - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
