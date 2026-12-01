@@ -50,3 +50,6 @@ default warn context names include_variants
 
 # Method output variant is an interface selector for fatigue-index evaluation.
 variant
+
+# Bootstrap controls of eval/np_sensitivity.py: number of resamples and the generator seed.
+n_boot seed

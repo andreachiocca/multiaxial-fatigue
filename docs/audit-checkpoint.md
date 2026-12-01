@@ -1,5 +1,46 @@
 # Development continuation checkpoint
 
+## Non-proportionality: Itoh et al. (1995) path measure, phase 1 (30 November 2026)
+
+- Branch `feat/itoh-np-factor` from `main` (`f18f866`, PR #131 merged).
+- Maintainer request: use the supplied NP papers to study the non-proportionality effect in the
+  different materials. Plan agreed (30 Nov): (1) NP path measures in `history/`; (2) material NP
+  sensitivity eta_NP = von Mises amplitude OP / IP at equal life, N_ref = 1e6, no extrapolation;
+  (3) relation with material indicators (beta = Rm/Rp0.2 - 1, tau_-1/sigma_-1, class);
+  (4) per-test f_NP descriptor joined to the errors; (5) docs and article. Savchuk et al. (2026)
+  only cited. Itoh's criterion (Eq. 9) and Shamsaei-Fatemi alpha not implemented (low-cycle,
+  strain-controlled; no cyclic curves in the workbooks). Sonsino 2009 (welds) and Susmel-Taylor
+  2011 (notched, uniaxial VA) out of scope.
+- Phase 1 done: `history/np_factor.py`, `tests/methods/test_itoh_np_factor.py` (40 passed, 8 strict
+  xfails: Table 2 at 0.8 %), paper CSVs, notation rows, load-histories section, audit bullet,
+  catalogue N52 (original paper and DOI), CHANGELOG. No source outside `history/` changed, so
+  model outputs are unchanged by construction (no regression snapshot needed).
+- Waiting for the maintainer: Kanazawa, Miller & Brown 1979 (doi:10.1111/j.1460-2695.1979.tb01357.x)
+  for the factor F; Borodii & Shukaev 2007 (doi:10.1016/j.ijfatigue.2006.06.014) for beta.
+- Phase 2 done (same branch): `eval/np_sensitivity.py`, `examples/np_sensitivity.py`, CSV in
+  `examples/data/np_sensitivity/`, figure `docs/images/np_sensitivity.png`, guide
+  `docs/np-sensitivity.md`, `tests/test_np_sensitivity.py` (10 passed, includes the CSV currency
+  check). 41 pairs, 27 compared on 7 datasets. Rules added while reading the data: limits paired at
+  equal absolute mean stress and reference life (34Cr4 mixes 1.5e6 and 2e6 cycle sources),
+  lambda within 3 %, a path with limits more than 10 % apart is skipped (30NCD16 rows 12-16 hold
+  the XC18 values, issue #24). Results: QT/low-alloy steels 0.92-1.06, Al7075_T6 1.12
+  (1.08-1.18), Ti6Al4V_Delahay 1.29, 982FA 1.02-1.09, S65A 0.83-0.95.
+- Open for the maintainer: the 30NCD16 rows 12-16 and CX18 give different phases for the same XC18
+  limits (0/45/90 vs 60/90/90 deg), issue #24.
+- Phase 3 done (same branch): Kanazawa et al. 1979 rotation factor F (definition and Eq. 10,
+  `tests/methods/test_kanazawa_np_factor.py`), Borodii & Shukaev 2007 Eqs. (4)-(5)
+  (`tests/methods/test_borodii_shukaev.py`, Table 3 beta, 800H strict xfail), descriptors in the
+  eta_NP CSV, figure `docs/images/np_sensitivity_materials.png`, guide section. Result: no
+  descriptor orders the materials (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7).
+- The NP branch was cut before d121 (branch `data/xc18-lasserre1992`): after that PR is merged,
+  merge `main` here and rerun `examples/np_sensitivity.py run` (CX18 gains 0/45/90 deg pairs).
+- d121 merged (PR #132) and `main` merged here; eta_NP regenerated: 40 pairs, 30 compared on 8
+  datasets (30NCD16 at zero mean and CX18 now compared).
+- Phase 4 done: `examples/np_errors.py`, CSV and manifest from the pipeline outputs of the d121
+  snapshot (models identical to `main`), figure, guide section, `tests/test_np_errors.py`. Median
+  RMS ratio strong/proportional: integral 0.93/1.32, critical plane 1.09/1.64, invariant
+  1.33/1.84 (failures/limits).
+- Next action: PR of `feat/itoh-np-factor`.
 ## XC18 / 30NCD16 data of Lasserre & Froustey 1992, decision d121 (30 November 2026)
 
 - Branch `data/xc18-lasserre1992` from `main` (`f18f866`). Paper supplied by the maintainer.

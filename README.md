@@ -250,7 +250,7 @@ source of truth.
 | `src/multifat/cli/` | `multifat-pipeline`, `-calibrate`, `-run`, `-compare` (shims `scripts/0_`-`scripts/3_*.py`) |
 | `src/multifat/imp/`, `src/multifat/planes/` | Workbook contract and import (`imp/schema.py`); candidate planes |
 | `src/multifat/models/` | Criteria, plane adapter, registry and source metadata |
-| `src/multifat/eval/` | Plane search, calibration, material fits, life curves, fatigue index error |
+| `src/multifat/eval/` | Plane search, calibration, material fits, life curves, fatigue index error, material sensitivity to non-proportional loading ([guide](docs/np-sensitivity.md)) |
 | `src/multifat/report/` | CSV export, observation identities and common subsets |
 | `src/multifat/history/` | General load histories: time-history contract, rainflow, events, damage per event and Miner accumulation into a life, and an assessment table per FE node ([spec](docs/load-histories.md)) |
 | `src/multifat/fe/` | FE histories: CSV exchange, Abaqus nodal reports, Ansys text and optional native solid RST conversion, HDF5 store and VTK importer ([CSV and solver importers](docs/fe-csv-format.md#solver-importers), [file spec](docs/fe-input-format.md); extras `fe`, `ansys`) |

@@ -6,6 +6,56 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Non-proportionality: load error of the criteria against f_NP (phase 4)
+
+- `examples/np_errors.py` joins the load-equivalent error of every base method to the factor
+  f_NP (and F) of each assessed test and summarises bias and RMS per approach, method and dataset
+  in three f_NP classes, with a within-dataset contrast strong - proportional.
+  `examples/data/np_sensitivity/np_errors.csv` (with manifest), `docs/images/np_errors.png`,
+  guide section in `docs/np-sensitivity.md`, `tests/test_np_errors.py`.
+- Median RMS ratio strong / proportional: integral 0.93 / 1.32, critical plane 1.09 / 1.64,
+  invariant 1.33 / 1.84 (failures / limit states); invariant bias shift -0.07 on failures.
+
+### Non-proportionality: material descriptors and Kanazawa rotation factor (phase 3)
+
+- `history.np_factor.kanazawa_rotation_factor` and `kanazawa_F_sinusoidal`: the rotation factor F
+  of Kanazawa, Miller & Brown (1979), doi:10.1111/j.1460-2695.1979.tb01357.x, by definition and by
+  Eq. (10); the two agree to 2e-5 on the paths of the paper's Table 1.
+- `eval.np_sensitivity.static_hardening` and `np_hardening_borodii_shukaev`: Eqs. (4)-(5) of
+  Borodii & Shukaev (2007), doi:10.1016/j.ijfatigue.2006.06.014; Table 3 beta reproduced (800H a
+  strict xfail). The eta_NP table gains beta, |alpha|, tau_-1/sigma_-1 and the material class, and
+  a second figure (`docs/images/np_sensitivity_materials.png`).
+- On the eight datasets with a 90 deg comparison no descriptor orders the materials by eta_NP
+  (Spearman 0.38 with beta, -0.26 with tau_-1/sigma_-1, n = 8); see `docs/np-sensitivity.md`.
+
+### Material sensitivity to non-proportional loading (eta_NP)
+
+- `multifat.eval.np_sensitivity` measures, within each dataset, the ratio
+  eta_NP = sigma_vM,a(delta) / sigma_vM,a(0) of the out-of-phase to the in-phase von Mises
+  amplitude at equal life: Basquin curves at N_ref = 1e6 cycles for S-N series (identifiability
+  rule, no extrapolation, bootstrap 95 % interval), the limits themselves for fatigue-limit
+  datasets. Pairs need the same mean state and lambda within 3 %; limits also share their
+  reference life, and a path whose limits differ by more than 10 % is not compared (mixed series).
+- `examples/np_sensitivity.py` writes `examples/data/np_sensitivity/np_sensitivity.csv` (40 pairs,
+  30 compared after d121, every skip with its reason) and `docs/images/np_sensitivity.png`; guide
+  `docs/np-sensitivity.md`. `tests/test_np_sensitivity.py` checks the rules on synthetic series
+  and that the committed CSV is current.
+- No criterion, workbook or existing output changes.
+- Bootstrap: a resample whose tests share one amplitude (tests run at few load levels) defines
+  no Basquin curve and is left out; its slope was rounding noise whose sign differed between
+  NumPy versions, so the committed interval depended on the platform.
+
+### Itoh et al. (1995) non-proportionality factor as a path descriptor
+
+- `multifat.history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor f_NP
+  (Eq. 10) and the maximum principal strain range Delta eps_I (Eq. 1) of Itoh, Sakane, Ohnami &
+  Socie (1995), doi:10.1115/1.2804541, for a strain history sampled over one period.
+- `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (f_NP of the 14 strain paths), Table A1
+  and Table 2 (Delta eps_I); the printed 1.11 % of cases 3-10 at Delta eps = 0.8 % is a strict xfail
+  (the paper's Table A1 implies 1.117 %).
+- The low-cycle criterion Delta eps_NP = (1 + alpha f_NP) Delta eps_I is not implemented (alpha is
+  the additional cyclic hardening under strain control). No registered model, workbook or output
+  changes; catalogue record N52 now cites the original paper.
 ### XC18 (CX18) and 30NCD16: Lasserre & Froustey 1992 data (decision d121, issue #24)
 
 - `2_CX18`: the Summary holds XC18 (Lasserre & Froustey 1992, doi:10.1016/0142-1123(92)90087-S,

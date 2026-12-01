@@ -198,6 +198,36 @@ history, native-life method, missing strain, a material without a setup) is reco
 exact (proportional node histories) and the approximations are those above; nothing here validates a
 criterion.
 
+## Non-proportionality factor of a strain path
+
+`history.np_factor.itoh_np_factor(E_hist)` returns the non-proportionality factor $f_{NP}$ and the
+maximum principal strain range $\Delta\varepsilon_I$ of Itoh, Sakane, Ohnami and Socie (1995),
+J. Eng. Mater. Technol. 117:285-292, [doi:10.1115/1.2804541](https://doi.org/10.1115/1.2804541),
+for a strain history sampled uniformly in time over one period:
+
+$$
+f_{NP}=\frac{1.57}{T\,\varepsilon_{I\max}}\int_0^T\left|\sin\xi(t)\right|\varepsilon_I(t)\,dt,\qquad
+\Delta\varepsilon_I=\max_t\left[\varepsilon_{I\max}-\cos\xi(t)\,\varepsilon_I(t)\right],
+$$
+
+with $\varepsilon_I(t)$ the largest absolute principal strain, $\varepsilon_{I\max}$ its maximum over
+the cycle and $\xi(t)$ the angle between their directions on Mohr's circle (twice the angle between
+the principal directions). $f_{NP}=0$ for a proportional path and about 1 for the circular
+(90 deg out-of-phase) path in the $\gamma/\sqrt3$-$\varepsilon$ plane. It is a **path measure**:
+the low-cycle criterion $\Delta\varepsilon_{NP}=(1+\alpha f_{NP})\Delta\varepsilon_I$ (Eq. 9),
+whose $\alpha$ is the additional cyclic hardening under 90 deg out-of-phase strain control, is not
+implemented. `tests/methods/test_itoh_np_factor.py` reproduces Table 3 (all 14 paths), Table A1 and
+Table 2 of the paper; the repository choices (sign of $\cos\xi$, three-dimensional angle, ties,
+sampling) are in the module docstring.
+
+`history.np_factor.kanazawa_rotation_factor(E_hist, surface_normal)` returns the rotation factor
+$F$ of Kanazawa, Miller and Brown (1979), Fatigue Fract. Eng. Mater. Struct. 2:217-228,
+[doi:10.1111/j.1460-2695.1979.tb01357.x](https://doi.org/10.1111/j.1460-2695.1979.tb01357.x): the
+shear strain range at 45° to the plane of maximum shear strain range, over that maximum, on the
+planes perpendicular to the free surface. `kanazawa_F_sinusoidal(lam, phi, nu)` is its closed form
+for sinusoidal axial-torsion straining (Eq. 10), which the definition reproduces
+(`tests/methods/test_kanazawa_np_factor.py`).
+
 ## Limits
 
 - Proportional histories only for an exact result; non-proportional ones are an explicit approximation.

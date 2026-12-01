@@ -1923,11 +1923,11 @@ Browse [contribution opportunities and status/loading/validation views](docs/MET
 
 ### N52
 
-**Itoh NP strain correction / criterion** — #16 Mei–Dong (2016); #31 Deng (2023)
+**Itoh NP strain correction / criterion** — Itoh, Sakane, Ohnami & Socie (1995)
 
 | Field | Evidence / task |
 | --- | --- |
-| Reference / DOI | Original not individually verified; review/comparator citation: #16 Mei–Dong (2016); #31 Deng (2023); Original DOI unverified |
+| Reference / DOI | Itoh, Sakane, Ohnami & Socie (1995), Nonproportional low cycle fatigue criterion for type 304 stainless steel, Journal of Engineering Materials and Technology 117:285-292; https://doi.org/10.1115/1.2804541 |
 | WG4.3 completeness / validation | Not implemented; not_tested |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External sources | no_accessible_source_identified; not integrated or independently validated |
