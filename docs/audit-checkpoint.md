@@ -35,6 +35,18 @@
 - The NP branch was cut before d121 (branch `data/xc18-lasserre1992`): after that PR is merged,
   merge `main` here and rerun `examples/np_sensitivity.py run` (CX18 gains 0/45/90 deg pairs).
 - Next action: phase 4 (per-test f_NP and F joined to the load errors), then the PR.
+## XC18 / 30NCD16 data of Lasserre & Froustey 1992, decision d121 (30 November 2026)
+
+- Branch `data/xc18-lasserre1992` from `main` (`f18f866`). Paper supplied by the maintainer.
+- Overlays: CX18 Summary takes the XC18 values (Tables 2 and 4), phases 0/45 deg for the two
+  230/133 MPa limits (new `set_case` by row); 30NCD16 rows 12-16 (XC18) cleared.
+- Maintainer (30 Nov): CX18 enters the homepage ranking.
+- Regression snapshot `main` vs branch: after masking worktree paths, commit and ids, only the
+  CX18 and 30NCD16 outputs differ (the branch snapshot stopped at the 2 h limit before the last
+  transfer run, which was rerun by hand with the same arguments, and before writing its manifest,
+  computed with the tool's own `stable_bytes`). Ranking rebuilt from those outputs: 607 rows
+  unchanged except 42 of 30NCD16, 46 CX18 rows added.
+- Next action: PR, then merge `main` into `feat/itoh-np-factor` and regenerate the NP outputs.
 
 ## 34CrNiMo6_Pallares dataset, decision d120 (23 November 2026)
 

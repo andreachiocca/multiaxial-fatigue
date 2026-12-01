@@ -43,6 +43,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 - The low-cycle criterion Delta eps_NP = (1 + alpha f_NP) Delta eps_I is not implemented (alpha is
   the additional cyclic hardening under strain control). No registered model, workbook or output
   changes; catalogue record N52 now cites the original paper.
+### XC18 (CX18) and 30NCD16: Lasserre & Froustey 1992 data (decision d121, issue #24)
+
+- `2_CX18`: the Summary holds XC18 (Lasserre & Froustey 1992, doi:10.1016/0142-1123(92)90087-S,
+  Tables 2 and 4): sigma_-1 = 310, tau_-1 = 179, Rm 520, Re 350 MPa, E 210000 MPa, instead of the
+  30NCD16 values; the combined limits 230/133 MPa are at 0 and 45 deg (Table 4), not 60 and 90.
+- `4_30NCD16`: the five XC18 rows (12-16) are cleared.
+- Overlays: `set_case` accepts a row number, checked against authors and specimen name, for
+  workbooks whose specimen names repeat. Only the CX18 and 30NCD16 outputs change (regression
+  snapshot against `main`).
+- Homepage ranking: CX18 enters the fatigue-limit block (maintainer, revising d110; 3 assessed
+  limit states, RMS 0.01-0.17 instead of 0.78-0.85 with the 30NCD16 limits); the 30NCD16 column
+  loses the five XC18 rows. Every other cell is unchanged. GGG60 stays out (issue #24).
 
 ### Citation: authors
 

@@ -248,8 +248,9 @@ def test_batch_workbook_counts():
         500.0,
         422.5,
     )  # Meneghetti only: the Delahay row is a different batch (d108)
-    assert data["CX18"]["material"]["Tensile_fatigue_limit_MPa"] == 710
-    assert data["CX18"]["material"]["Torsional_fatigue_limit_MPa"] == 450
+    # XC18 limits of Lasserre & Froustey 1992, Table 4 (d121); the Summary held 30NCD16's
+    assert data["CX18"]["material"]["Tensile_fatigue_limit_MPa"] == 310
+    assert data["CX18"]["material"]["Torsional_fatigue_limit_MPa"] == 179
     for m in ("CX18", "30NCD16", "25CrMo4", "982FA"):
         assert data[m]["material"]["nu"] == 0.3, m
 

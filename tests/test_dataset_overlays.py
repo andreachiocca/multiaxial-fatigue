@@ -385,3 +385,67 @@ def test_al7075_limits_at_the_pedranz_basis_and_measured_plastic_terms():
     assert not block["identity_issues"]
     off = load_material_workbook(FOLDER / "Al7075_T6.xlsx", overlay=False)["Al7075_T6"]
     assert off["material"]["Tensile_fatigue_limit_MPa"] == 150.0
+
+
+def _axial_torsion_limits(block):
+    """(sigma_a, tau_a, phase) of the limit states, phases from the harmonic tensors."""
+    import numpy as np
+
+    out = []
+    for entry in block["runouts"].values():
+        h = entry["harmonics"]
+        sa = float(np.hypot(h["S_sin"][1, 1], h["S_cos"][1, 1]))
+        ta = float(np.hypot(h["S_sin"][0, 1], h["S_cos"][0, 1]))
+        if sa and ta:
+            cos_d = (h["S_sin"][1, 1] * h["S_sin"][0, 1] + h["S_cos"][1, 1] * h["S_cos"][0, 1]) / (
+                sa * ta
+            )
+            phase = round(float(np.degrees(np.arccos(np.clip(cos_d, -1, 1)))))
+        else:
+            phase = 0
+        out.append((round(sa), round(ta), phase))
+    return sorted(out)
+
+
+def test_xc18_limits_follow_lasserre1992_table4():
+    """d121: the CX18 workbook holds XC18 (Lasserre & Froustey 1992, Tables 2 and 4)."""
+    block = load_material_workbook(FOLDER / "2_CX18.xlsx")["CX18"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (310, 179)
+    assert (mat["Tensile_strength_MPa"], mat["Yield_strength_MPa"], mat["E_MPa"]) == (
+        520,
+        350,
+        210000,
+    )
+    assert _axial_torsion_limits(block) == [
+        (0, 179, 0),
+        (230, 133, 0),
+        (230, 133, 45),
+        (242, 140, 90),
+        (310, 0, 0),
+    ]
+
+
+def test_30ncd16_no_longer_holds_the_xc18_rows():
+    """d121: the five XC18 rows (Table 4) are cleared from 30NCD16; its Table 3 rows remain."""
+    block = load_material_workbook(FOLDER / "4_30NCD16.xlsx")["30NCD16"]
+    limits = _axial_torsion_limits(block)
+    assert len(limits) == 33
+    assert not {(310, 0, 0), (0, 179, 0), (242, 140, 90)} & set(limits)
+    assert (485, 280, 0) in limits and (480, 277, 90) in limits
+
+
+def test_set_case_by_row_checks_authors_and_specimen():
+    wb = load_workbook(FOLDER / "2_CX18.xlsx", data_only=True)
+    op = {
+        "op": "set_case",
+        "row": 4,
+        "authors": "Lasserre S, Froustey C.",
+        "specimen": "SPECIMEN_2",
+        "field": "Phase TORSIONAL load (°)",
+        "from": 60,
+        "to": 0,
+    }
+    with pytest.raises(OverlayError, match="Specimen name"):
+        _apply_one(wb, op)
+    _apply_one(wb, op | {"specimen": "SPECIMEN_1"})
