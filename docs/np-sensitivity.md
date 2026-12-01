@@ -52,7 +52,7 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 
 ## Results
 
-27 comparisons on 7 datasets (`docs/images/np_sensitivity.png`):
+30 comparisons on 8 datasets (`docs/images/np_sensitivity.png`):
 
 ![eta_NP against the phase shift](images/np_sensitivity.png)
 
@@ -62,7 +62,8 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 | Al7075_T6 | S-N, 11 + 12 failures | 0.58 | 90° | 1.12 (1.08–1.18) |
 | Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.97–1.34) |
 | 34Cr4 (1.5e6 cycles) | limits | 0.25–2.0 | 60°, 90° | 1.00–1.06, rising with $\lambda$ |
-| 30NCD16 ($\sigma_m$ = 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.92–1.05, rising with $\lambda$ |
+| 30NCD16 ($\sigma_m$ = 0, 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.92–1.05, rising with $\lambda$ |
+| CX18 (XC18 carbon steel, Lasserre & Froustey 1992) | limits | 0.58 | 45°, 90° | 1.00, 1.05 |
 | 982FA (Nishihara & Kawamoto) | limits | 0.21–1.21 | 30°–90° | 1.02–1.09, rising with $\delta$ and $\lambda$ |
 | S65A (hard steel, Bomas et al. 2010) | limits | 0.5, 1.0 | 90° | 0.83, 0.95 |
 | Ti6Al4V_Delahay | limits | 0.58 | 90° | 1.29 (one pair) |
@@ -72,7 +73,7 @@ What the data show:
 - In high-cycle fatigue under load control, the 90° out-of-phase path is **not generally more
   damaging** at equal von Mises amplitude. For the low-alloy steels 42CrMo4 (quenched and
   tempered), 34Cr4 and 30NCD16, $\eta_{NP}$ lies between 0.92 and 1.06, close to von Mises.
-- The aluminium alloy, the titanium alloy and 982FA are **less** sensitive to the out-of-phase path
+- The aluminium alloy, the titanium alloy, 982FA and XC18 are **less** sensitive to the out-of-phase path
   than von Mises assumes ($\eta_{NP}$ 1.02–1.29; the Al7075_T6 interval at $R=0.1$ includes 1).
 - Only the hard steel S65A ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
   at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are clearly **more** damaged
@@ -84,9 +85,9 @@ What the data show:
   load-controlled tests here do not have.
 - The only austenitic dataset (AISI316L) has out-of-phase tests only, so it cannot be compared.
 
-These are observations on seven datasets, not a law. Most limit pairs are single tests, with no
-interval. The ranking of materials by $\eta_{NP}$ is studied against material properties in the
-next step (ductility, $R_m/R_{p0.2}$, $\tau_{-1}/\sigma_{-1}$).
+These are observations on eight datasets, not a law. Most limit pairs are single tests, with no
+interval. The next section compares the ranking of the materials by $\eta_{NP}$ with their
+properties.
 
 ## Does a material property predict the sensitivity?
 
@@ -115,7 +116,7 @@ $\beta$ and $\alpha$ only rank the materials.
 
 ![eta_NP at 90 deg against the static hardening](images/np_sensitivity_materials.png)
 
-On the seven datasets with a 90° comparison, neither $\beta$ nor $\tau_{-1}/\sigma_{-1}$ orders the
+On the eight datasets with a 90° comparison, neither $\beta$ nor $\tau_{-1}/\sigma_{-1}$ orders the
 materials by $\eta_{NP}$:
 
 | Dataset | Class | $\beta$ | $\tau_{-1}/\sigma_{-1}$ | $\eta_{NP}(90°)$, median (range) |
@@ -124,16 +125,18 @@ materials by $\eta_{NP}$:
 | 42CrMo4_FABEST | low-alloy steel | 0.07 | 0.71 | 1.00 |
 | Ti6Al4V_Delahay | Ti alloy | 0.11 | 0.63 | 1.29 |
 | Al7075_T6 | Al alloy | 0.12 | 0.70 | 1.08 (1.03–1.12) |
-| 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.02 (0.92–1.05) |
+| 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.01 (0.92–1.05) |
 | 34Cr4 | low-alloy steel | 0.24 | 0.66 | 1.01 (1.00–1.06) |
+| CX18 (XC18) | carbon steel | 0.49 | 0.58 | 1.05 |
 | 982FA | steel | 0.70 | 0.63 | 1.05 (1.02–1.09) |
 
-- Spearman rank correlation of the median with $\beta$ is 0.39, and with
-  $\tau_{-1}/\sigma_{-1}$ it is −0.32. With seven materials neither is distinguishable from no
+- Spearman rank correlation of the median with $\beta$ is 0.38, and with
+  $\tau_{-1}/\sigma_{-1}$ it is −0.26. With eight materials neither is distinguishable from no
   relation.
 - The two materials made more sensitive by the out-of-phase path (S65A, 30NCD16 at
   $\lambda=0.25$) are among the least hardening ones.
-- The most hardening one (982FA, medium category) is the least sensitive among the steels.
+- The two most hardening ones (982FA and XC18, medium category) are among the least sensitive
+  steels ($\eta_{NP}=1.05$).
 - Within one material, $\eta_{NP}$ varies with $\lambda$ as much as it varies between materials.
 
 In high-cycle fatigue, then, the susceptibility to additional cyclic hardening is not the property
@@ -142,16 +145,59 @@ Shukaev's own remark on elastic amplitudes. Austenitic steels, the materials wit
 additional hardening, are missing from the comparison (AISI316L has no in-phase partner), so the
 statement holds for steels with $\beta<1$, an aluminium and a titanium alloy.
 
+## Do the criteria handle the non-proportional tests as well as the proportional ones?
+
+`examples/np_errors.py` joins the load-equivalent error $e=\ln(1/s^*)$ of every base method (the
+assessed failures and the assessed limit states of the homepage ranking) to the factor $f_{NP}$ of
+the test, computed on its elastic strain history. Tests are grouped by $f_{NP}$:
+
+- **proportional:** $f_{NP}<0.01$ (uniaxial, torsion, in-phase combined);
+- **moderate:** $0.01\le f_{NP}<0.5$;
+- **strong:** $f_{NP}\ge0.5$ (90° out-of-phase axial-torsion near $\lambda=0.6$ gives about 0.9).
+
+The classes hold different materials, so the comparison is made **within each dataset**:
+- the ratio RMS(strong)/RMS(proportional);
+- the bias shift bias(strong) − bias(proportional);
+- then the median over the datasets that have both classes.
+
+Results: `examples/data/np_sensitivity/np_errors.csv`.
+
+![RMS ratio and bias shift of the strongly non-proportional tests](images/np_errors.png)
+
+| Approach | RMS ratio, failures (5 datasets) | RMS ratio, limits (6 datasets) | Bias shift, failures | Bias shift, limits |
+|---|---|---|---|---|
+| Integral | 0.93 | 1.32 | +0.06 | +0.01 |
+| Critical plane | 1.09 | 1.64 | +0.06 | 0.00 |
+| Invariant | 1.33 | 1.84 | −0.07 | −0.03 |
+
+- The order **integral < critical plane < invariant** of the median RMS ratio is the same for
+  failures and limit states. The invariant criteria lose most accuracy on the strongly
+  non-proportional tests, and their bias moves towards the non-conservative side. The critical-plane
+  and integral criteria move slightly towards the conservative side.
+- The ratio of a single dataset ranges from 0.5 to 4.4 (in limit datasets the classes hold few
+  states), so these medians describe the present data, not a property of the families.
+- On failures, the strongly non-proportional class contains 42CrMo4_FABEST, 42CrMo4_Reis,
+  AISI316L, Al7075_T6 and Al7075_T651_Wang. On limit states it contains 30NCD16, 34Cr4, 982FA,
+  CX18, S65A and Ti6Al4V_Delahay.
+- Repository choices:
+  - the strain is the elastic strain from the workbook E and $\nu$;
+  - in a workbook without E and $\nu$ (34CrNiMo6_Pallares) a proportional stress path is
+    proportional in strain for any elastic constants, so $f_{NP}=F=0$; non-proportional tests
+    without E and $\nu$ would be left out (none here);
+  - limit states are matched to the fatigue-index rows by order, as in the ranking, and the pure
+    R = −1 references are left out;
+  - the cross-batch transfer runs are not included.
+
 ## Skipped pairs and data notes
 
 - **42CrMo4_Reis:** its lives end at $6\times10^5$ cycles, so $N_{ref}=10^6$ would be an
   extrapolation.
 - **Al7075_T651_Wang:** under 1 decade of life per path.
 - **AISI316L, CX18 and part of 30NCD16, 34Cr4 and S65A:** no in-phase partner.
-- **30NCD16 at zero mean:** not compared. Its rows 12–16 hold the XC18 values of the CX18 dataset
-  (310/179 MPa against 710/450 MPa), so the limits of one path differ by about 100 % (issue #24,
-  `Experimental_Data/PROVENANCE.md`). The same rows also disagree with CX18 on the phase
-  (0°/45°/90° against 60°/90°/90°).
+- **30NCD16 and CX18:** until decision d121 the 30NCD16 workbook held the five XC18 limits and CX18
+  the 30NCD16 Summary, with wrong phases. The spread guard of this analysis flagged them (limits of
+  one path about 100 % apart); the overlays now follow Tables 3 and 4 of Lasserre & Froustey 1992
+  (`Experimental_Data/PROVENANCE.md`).
 - **GJS600 and the multiaxial tests of Ti6Al4V_Meneghetti:** not in the plain-specimen benchmark,
   so not imported.
 

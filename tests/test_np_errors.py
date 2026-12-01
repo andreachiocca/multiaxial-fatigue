@@ -56,3 +56,8 @@ def test_contrast_is_within_material():
     assert c.n_materials == 2
     assert c.bias == pytest.approx(0.05, abs=0.01)  # median of +0.1 and 0
     assert set(table["level"]) == {"approach", "approach_material", "method", "contrast"}
+
+
+def test_committed_table_matches_models_and_workbooks():
+    """The manifest of np_errors.csv names the current models and dataset fingerprints."""
+    assert np_errors.main(["--check"]) == 0

@@ -1,6 +1,5 @@
 material,kind,mean_ax,mean_tor,N_lim,N_ref,lam,lam_IP,delta,n_IP,n_OP,sigma_vM_a_IP,sigma_vM_a_OP,eta_NP,eta_low,eta_high,n_boot_valid,status,reason,Rm_MPa,Rp02_MPa,sigma_m1_MPa,tau_m1_MPa,beta_s,alpha_BS,tau_sigma_ratio,material_class
-30NCD16,fatigue_limit,0,0,1e+06,,0.578,0.578,45,2,1,,,,,,,skipped,IP: limits differ by 111 % (mixed series?),1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
-30NCD16,fatigue_limit,0,0,1e+06,,0.578,0.578,90,2,2,,,,,,,skipped,IP: limits differ by 111 % (mixed series?); OP: limits differ by 98 % (mixed series?),1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
+30NCD16,fatigue_limit,0,0,1e+06,,0.577,0.577,90,1,1,685.875,678.666,0.989488,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
 30NCD16,fatigue_limit,300,0,1e+06,,0.25,0.251,45,1,1,643.282,613.687,0.953994,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
 30NCD16,fatigue_limit,300,0,1e+06,,0.25,0.251,90,1,1,643.282,588.451,0.914764,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
 30NCD16,fatigue_limit,300,0,1e+06,,0.577,0.577,45,2,2,678.666,678.666,1,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
@@ -34,8 +33,8 @@ Al7075_T6,finite_life,1.22,1.22,,1e+06,1,1,90,5,6,125.557,129.204,1.02905,0.9703
 Al7075_T651_Wang,finite_life,1.13,1.13,,1e+06,0.577,0.577,30,6,6,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05,561,501,221.99,127.1,0.11976,0.0731865,0.572548,Al alloy
 Al7075_T651_Wang,finite_life,1.13,1.13,,1e+06,0.577,0.577,45,6,6,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05,561,501,221.99,127.1,0.11976,0.0731865,0.572548,Al alloy
 Al7075_T651_Wang,finite_life,1.13,1.13,,1e+06,0.577,0.577,90,6,5,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; OP: 0.46 < 1.0 decades of life; slope -0.0018 not distinct from 0 (SE 0.0442); IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 5.13e+04-1.47e+05,561,501,221.99,127.1,0.11976,0.0731865,0.572548,Al alloy
-CX18,fatigue_limit,0,0,1e+06,,0.578,,60,0,1,,,,,,,skipped,no in-phase path at the same lambda and mean state,1160,1020,710,450,0.137255,0.0752948,0.633803,carbon steel
-CX18,fatigue_limit,0,0,1e+06,,0.578,,90,0,2,,,,,,,skipped,no in-phase path at the same lambda and mean state,1160,1020,710,450,0.137255,0.0752948,0.633803,carbon steel
+CX18,fatigue_limit,0,0,1e+06,,0.578,0.578,45,1,1,325.526,325.526,1,,,,ok,,520,350,310,179,0.485714,0.132565,0.577419,carbon steel
+CX18,fatigue_limit,0,0,1e+06,,0.579,0.578,90,1,1,325.526,342.584,1.0524,,,,ok,,520,350,310,179,0.485714,0.132565,0.577419,carbon steel
 S65A,fatigue_limit,0,0,1e+07,,0.5,0.5,90,1,1,970.991,802.986,0.826975,,,,ok,,1000.8,946.7,583.8,370.7,0.0571459,0.0661131,0.634978,hard steel
 S65A,fatigue_limit,0,0,1e+07,,1,1,90,1,1,928,880,0.948276,,,,ok,,1000.8,946.7,583.8,370.7,0.0571459,0.0661131,0.634978,hard steel
 S65A,fatigue_limit,510,0,1e+07,,0.5,,90,0,1,,,,,,,skipped,no in-phase path at the same lambda and mean state,1000.8,946.7,583.8,370.7,0.0571459,0.0661131,0.634978,hard steel

@@ -34,7 +34,13 @@
   descriptor orders the materials (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7).
 - The NP branch was cut before d121 (branch `data/xc18-lasserre1992`): after that PR is merged,
   merge `main` here and rerun `examples/np_sensitivity.py run` (CX18 gains 0/45/90 deg pairs).
-- Next action: phase 4 (per-test f_NP and F joined to the load errors), then the PR.
+- d121 merged (PR #132) and `main` merged here; eta_NP regenerated: 40 pairs, 30 compared on 8
+  datasets (30NCD16 at zero mean and CX18 now compared).
+- Phase 4 done: `examples/np_errors.py`, CSV and manifest from the pipeline outputs of the d121
+  snapshot (models identical to `main`), figure, guide section, `tests/test_np_errors.py`. Median
+  RMS ratio strong/proportional: integral 0.93/1.32, critical plane 1.09/1.64, invariant
+  1.33/1.84 (failures/limits).
+- Next action: PR of `feat/itoh-np-factor`.
 ## XC18 / 30NCD16 data of Lasserre & Froustey 1992, decision d121 (30 November 2026)
 
 - Branch `data/xc18-lasserre1992` from `main` (`f18f866`). Paper supplied by the maintainer.

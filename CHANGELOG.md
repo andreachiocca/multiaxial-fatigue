@@ -6,6 +6,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Non-proportionality: load error of the criteria against f_NP (phase 4)
+
+- `examples/np_errors.py` joins the load-equivalent error of every base method to the factor
+  f_NP (and F) of each assessed test and summarises bias and RMS per approach, method and dataset
+  in three f_NP classes, with a within-dataset contrast strong - proportional.
+  `examples/data/np_sensitivity/np_errors.csv` (with manifest), `docs/images/np_errors.png`,
+  guide section in `docs/np-sensitivity.md`, `tests/test_np_errors.py`.
+- Median RMS ratio strong / proportional: integral 0.93 / 1.32, critical plane 1.09 / 1.64,
+  invariant 1.33 / 1.84 (failures / limit states); invariant bias shift -0.07 on failures.
+
 ### Non-proportionality: material descriptors and Kanazawa rotation factor (phase 3)
 
 - `history.np_factor.kanazawa_rotation_factor` and `kanazawa_F_sinusoidal`: the rotation factor F
@@ -15,8 +25,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   Borodii & Shukaev (2007), doi:10.1016/j.ijfatigue.2006.06.014; Table 3 beta reproduced (800H a
   strict xfail). The eta_NP table gains beta, |alpha|, tau_-1/sigma_-1 and the material class, and
   a second figure (`docs/images/np_sensitivity_materials.png`).
-- On the seven datasets with a 90 deg comparison no descriptor orders the materials by eta_NP
-  (Spearman 0.39 with beta, -0.32 with tau_-1/sigma_-1, n = 7); see `docs/np-sensitivity.md`.
+- On the eight datasets with a 90 deg comparison no descriptor orders the materials by eta_NP
+  (Spearman 0.38 with beta, -0.26 with tau_-1/sigma_-1, n = 8); see `docs/np-sensitivity.md`.
 
 ### Material sensitivity to non-proportional loading (eta_NP)
 
@@ -26,8 +36,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   rule, no extrapolation, bootstrap 95 % interval), the limits themselves for fatigue-limit
   datasets. Pairs need the same mean state and lambda within 3 %; limits also share their
   reference life, and a path whose limits differ by more than 10 % is not compared (mixed series).
-- `examples/np_sensitivity.py` writes `examples/data/np_sensitivity/np_sensitivity.csv` (41 pairs,
-  27 compared, every skip with its reason) and `docs/images/np_sensitivity.png`; guide
+- `examples/np_sensitivity.py` writes `examples/data/np_sensitivity/np_sensitivity.csv` (40 pairs,
+  30 compared after d121, every skip with its reason) and `docs/images/np_sensitivity.png`; guide
   `docs/np-sensitivity.md`. `tests/test_np_sensitivity.py` checks the rules on synthetic series
   and that the committed CSV is current.
 - No criterion, workbook or existing output changes.

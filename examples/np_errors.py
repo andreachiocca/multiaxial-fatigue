@@ -45,6 +45,7 @@ from examples.build_load_error_ranking import UNDER_REVIEW, is_reference  # noqa
 from examples.homepage_data import check_manifest, write_manifest  # noqa: E402
 from examples.style import DOCS_IMG_DIR, apply_academic_style  # noqa: E402
 from multifat.history.np_factor import itoh_np_factor, kanazawa_rotation_factor  # noqa: E402
+from multifat.history.proportionality import proportionality  # noqa: E402
 from multifat.models.taxonomy import approach_label  # noqa: E402
 from multifat.report.subsets import observation_index  # noqa: E402
 
@@ -55,14 +56,26 @@ CLASSES = (("proportional", 0.0, 0.01), ("moderate", 0.01, 0.5), ("strong", 0.5,
 MIN_TESTS = 3  # a cell with fewer assessed tests is not reported
 
 
-def path_measures(harmonics: dict) -> tuple[float, float]:
-    """(f_NP, F) of the elastic strain history E_mean + E_sin sin wt + E_cos cos wt."""
+def _history(harmonics: dict, prefix: str) -> np.ndarray:
+    """Tensor history X_mean + X_sin sin wt + X_cos cos wt over one period, (N_TIME, 3, 3)."""
     wt = np.linspace(0.0, 2.0 * np.pi, N_TIME, endpoint=False)
-    E = (
-        np.asarray(harmonics["E_mean"])[None]
-        + np.sin(wt)[:, None, None] * np.asarray(harmonics["E_sin"])[None]
-        + np.cos(wt)[:, None, None] * np.asarray(harmonics["E_cos"])[None]
+    return (
+        np.asarray(harmonics[f"{prefix}_mean"])[None]
+        + np.sin(wt)[:, None, None] * np.asarray(harmonics[f"{prefix}_sin"])[None]
+        + np.cos(wt)[:, None, None] * np.asarray(harmonics[f"{prefix}_cos"])[None]
     )
+
+
+def path_measures(harmonics: dict) -> tuple[float, float]:
+    """(f_NP, F) of the elastic strain history E_mean + E_sin sin wt + E_cos cos wt.
+
+    Without E and nu (strains not finite) a proportional stress path gives (0, 0), exactly for
+    any elastic constants; a non-proportional one gives NaN and the test is left out.
+    """
+    E = _history(harmonics, "E")
+    if not np.all(np.isfinite(E)):
+        S = _history(harmonics, "S")
+        return (0.0, 0.0) if proportionality(S).proportional else (np.nan, np.nan)
     return itoh_np_factor(E).f_np, kanazawa_rotation_factor(E)
 
 
@@ -130,6 +143,7 @@ def tests(results_dir: Path) -> pd.DataFrame:
             if not reference and np.isfinite(err):
                 rows.append(("fatigue_limit", material, method, float(err), f_np, F))
     df = pd.DataFrame(rows, columns=["assessment", "material", "method", "error", "f_np", "F"])
+    df = df[np.isfinite(df["f_np"])]  # non-proportional tests of a workbook without E and nu
     df["np_class"] = df["f_np"].map(np_class)
     df["approach"] = df["method"].map(approach_label)
     return df
@@ -236,6 +250,8 @@ def plot(table: pd.DataFrame, out: Path = FIGURE) -> Path:
                 ax.plot([k - 0.25, k + 0.25], [np.median(values)] * 2, color="#1B365D", lw=2.0)
         axes[0, col].axhline(1.0, color="0.4", lw=0.8)
         axes[0, col].set_yscale("log")
+        axes[0, col].set_yticks([0.5, 1.0, 2.0, 4.0], ["0.5", "1", "2", "4"])
+        axes[0, col].minorticks_off()
         axes[1, col].axhline(0.0, color="0.4", lw=0.8)
         axes[0, col].set_title("assessed failures" if col == 0 else "limit states", fontsize=9)
         axes[1, col].set_xticks(range(len(approaches)), approaches, fontsize=8)
