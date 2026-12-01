@@ -142,3 +142,23 @@ def test_committed_results_are_current():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert module.main(["check"]) == 0
+
+
+def test_bootstrap_leaves_out_single_amplitude_resamples():
+    """Tests at few load levels: a resample at one amplitude has slope 0 up to rounding noise,
+    whose sign must not decide whether it enters the interval (it differed between NumPy
+    versions). Such resamples are left out, so the interval is the same on every platform."""
+    from multifat.eval.np_sensitivity import _finite_life
+
+    lives = np.array([1e4, 3e4, 1e5, 3e5, 1e6, 3e6, 1e7])
+    amps = np.array([300.0, 300.0, 260.0, 260.0, 230.0, 230.0, 200.0])
+    ip = np.column_stack([lives, amps])
+    op = np.column_stack([lives * 1.3, amps])
+    row = _finite_life(ip, op, 1e6, 400, 0)
+    rng = np.random.default_rng(0)
+    expected = 0
+    for _ in range(400):
+        r_ip, r_op = ip[rng.integers(0, 7, 7)], op[rng.integers(0, 7, 7)]
+        if all(np.ptp(np.log(r[:, k])) > 0 for r in (r_ip, r_op) for k in (0, 1)):
+            expected += 1  # every resample with two amplitudes has a negative slope here
+    assert row["n_boot_valid"] == expected

@@ -41,6 +41,9 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   `docs/np-sensitivity.md`. `tests/test_np_sensitivity.py` checks the rules on synthetic series
   and that the committed CSV is current.
 - No criterion, workbook or existing output changes.
+- Bootstrap: a resample whose tests share one amplitude (tests run at few load levels) defines
+  no Basquin curve and is left out; its slope was rounding noise whose sign differed between
+  NumPy versions, so the committed interval depended on the platform.
 
 ### Itoh et al. (1995) non-proportionality factor as a path descriptor
 

@@ -60,7 +60,7 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 |---|---|---|---|---|
 | 42CrMo4_FABEST (QT steel) | S-N, 18 + 21 failures | 0.58 | 90° | 1.00 (0.89–1.07) |
 | Al7075_T6 | S-N, 11 + 12 failures | 0.58 | 90° | 1.12 (1.08–1.18) |
-| Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.97–1.34) |
+| Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.99–1.34) |
 | 34Cr4 (1.5e6 cycles) | limits | 0.25–2.0 | 60°, 90° | 1.00–1.06, rising with $\lambda$ |
 | 30NCD16 ($\sigma_m$ = 0, 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.92–1.05, rising with $\lambda$ |
 | CX18 (XC18 carbon steel, Lasserre & Froustey 1992) | limits | 0.58 | 45°, 90° | 1.00, 1.05 |

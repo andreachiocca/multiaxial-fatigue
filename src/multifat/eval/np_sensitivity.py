@@ -22,7 +22,8 @@ N_ref = 1e6):
     identifiability rule of the master curves (``fitting.fit_power_law_with_survival_std``:
     >= 5 tests, >= 1 decade, slope distinct from 0); eta_NP at N_ref, only when N_ref lies within
     the lives of both paths (no extrapolation). The 95 % interval is a percentile bootstrap that
-    resamples the tests of each path independently;
+    resamples the tests of each path independently; a resample with a single life or a single
+    amplitude (tests run at few load levels) defines no curve and is left out;
   - fatigue limits: the mean of the limits of each path, no interval. A path whose limits differ by
     more than ``LIMIT_SPREAD`` (10 %) is not compared: within one dataset and one load path such a
     spread points to mixed series (e.g. two materials in one workbook, issue #24);
@@ -182,7 +183,9 @@ def _finite_life(ip: np.ndarray, op: np.ndarray, N_ref: float, n_boot: int, seed
     for _ in range(n_boot):
         r_ip = ip[rng.integers(0, len(ip), len(ip))]
         r_op = op[rng.integers(0, len(op), len(op))]
-        if np.ptp(np.log(r_ip[:, 0])) == 0.0 or np.ptp(np.log(r_op[:, 0])) == 0.0:
+        # a resample with a single life or a single amplitude defines no Basquin curve; the
+        # equal-amplitude case is tested on the data, since its fitted slope is +-1e-15 noise
+        if any(np.ptp(np.log(r[:, k])) == 0.0 for r in (r_ip, r_op) for k in (0, 1)):
             continue
         eta = _basquin_at(*r_op.T, N_ref) / _basquin_at(*r_ip.T, N_ref)
         if np.isfinite(eta):
