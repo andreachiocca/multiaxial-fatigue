@@ -26,11 +26,23 @@ TAXONOMY_TAGS = [
     "application_specific",
 ]
 TAXONOMY_BASES = ["code", "source", "catalogue_principle", "partial", "undetermined"]
-STATUSES = ["fully_implemented", "partially_implemented", "not_implemented", "requires_review"]
+STATUSES = [
+    "fully_implemented",
+    "partially_implemented",
+    "not_implemented",
+    "requires_review",
+    "withdrawn",
+]
 LABEL = dict(
     zip(
         STATUSES,
-        ["Fully implemented", "Partially implemented", "Not implemented", "Requires review"],
+        [
+            "Fully implemented",
+            "Partially implemented",
+            "Not implemented",
+            "Requires review",
+            "Withdrawn",
+        ],
     )
 )
 ISSUE_IDS = [
@@ -98,8 +110,11 @@ def validate(data):
                 if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict):
                     active.update(ast.literal_eval(k) for k in n.value.keys)
     disabled = set(literal_assignment("src/multifat/models/references.py", "DISABLED_METHODS"))
+    withdrawn = set(literal_assignment("src/multifat/models/references.py", "WITHDRAWN_METHODS"))
     impl = {m["registry_name"]: m for m in entries if m["record_type"] == "implementation"}
-    assert set(impl) == active | disabled, "Catalogue/registry drift"
+    assert set(impl) == active | disabled | withdrawn, "Catalogue/registry drift"
+    for name in withdrawn:
+        assert impl[name]["implementation_status"] == "withdrawn" and not impl[name]["enabled"]
     for m in entries:
         assert m["implementation_status"] in STATUSES
         assert m["feasibility"] in "ABCD"
@@ -207,7 +222,15 @@ def overview(entries):
     c = collections.Counter(m["implementation_status"] for m in counted)
     rows.append(["**TOTAL**", *[c[s] for s in STATUSES], len(counted)])
     return table(
-        ["Primary family", "Fully implemented¹", "Partial", "Missing", "Requires review", "Total"],
+        [
+            "Primary family",
+            "Fully implemented¹",
+            "Partial",
+            "Missing",
+            "Requires review",
+            "Withdrawn",
+            "Total",
+        ],
         rows,
     )
 

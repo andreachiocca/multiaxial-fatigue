@@ -162,10 +162,6 @@ REFERENCES = {
         "Papadopoulos (2001), Long life fatigue under multiaxial loading, Eqs. (10), (25), (41)",
         "10.1016/S0142-1123(01)00059-7",
     ),
-    "PCR": (
-        "Papuga & Růžička (2008), Two new multiaxial criteria for high cycle fatigue computation, Eq. (17), Appendix B",
-        "10.1016/j.ijfatigue.2007.02.015",
-    ),
     "PI": (
         "Papuga & Růžička (2008), Two new multiaxial criteria for high cycle fatigue computation, Eq. (16), Appendix A",
         "10.1016/j.ijfatigue.2007.02.015",
@@ -230,6 +226,68 @@ REFERENCES = {
 DISABLED_METHODS = {
     "ZHU_EDP": "Eq. (23) needs the measured non-proportional factor F_NP (Eq. 22, stabilised stress amplitudes) and the uniaxial elastoplastic work dW_0 (cyclic-curve constants H_c, h_c); the workbook has elastic tensors only. The Eq. (19)-(23) kernel is implemented with explicit inputs.",
 }
+
+
+class WithdrawnMethodWarning(UserWarning):
+    """A requested or registered method has been withdrawn from the repository."""
+
+
+# Methods removed from the repository on scientific grounds. Each entry names the source equation
+# so that a re-implementation under another name is caught as well (``withdrawn_source``).
+WITHDRAWN_METHODS = {
+    "PCR": {
+        "citation": "Papuga & Růžička (2008), Two new multiaxial criteria for high cycle fatigue computation, Eq. (17), Appendix B",
+        "doi": "10.1016/j.ijfatigue.2007.02.015",
+        "equation": "Eq. (17)",
+        "reason": "withdrawn on the advice of the criterion's author (J. Papuga, personal communication, December 2026), who regards the PCr formulation as intrinsically incorrect. The integral criterion PI of the same paper (Eq. 16) is not affected.",
+    },
+}
+
+
+def withdrawn_message(name):
+    entry = WITHDRAWN_METHODS[name.removesuffix("_ext")]
+    return (
+        f"{name} ({entry['citation']}, doi:{entry['doi']}) is {entry['reason']} "
+        "It is not run. See docs/method-audit.md."
+    )
+
+
+def withdrawn_source(name):
+    """The withdrawn method whose source equation ``name``'s reference cites, or None."""
+    citation, doi = REFERENCES.get(name.removesuffix("_ext"), ("", ""))
+    for key, entry in WITHDRAWN_METHODS.items():
+        if doi.lower() == entry["doi"].lower() and entry["equation"] in citation:
+            return key
+    return None
+
+
+def warn_withdrawn(name, stacklevel=3):
+    """Warn that ``name`` is a withdrawn method; True if it is (the caller then skips it)."""
+    import warnings
+
+    if name.removesuffix("_ext") not in WITHDRAWN_METHODS:
+        return False
+    warnings.warn(withdrawn_message(name), WithdrawnMethodWarning, stacklevel=stacklevel)
+    return True
+
+
+def check_not_withdrawn(names):
+    """Warn for every registered name that is, or cites the source of, a withdrawn method."""
+    import warnings
+
+    hits = []
+    for name in names:
+        key = name.removesuffix("_ext") if name.removesuffix("_ext") in WITHDRAWN_METHODS else None
+        key = key or withdrawn_source(name)
+        if key is not None:
+            hits.append(name)
+            warnings.warn(
+                f"Registered method {name} re-implements a withdrawn method: "
+                + withdrawn_message(key),
+                WithdrawnMethodWarning,
+                stacklevel=2,
+            )
+    return hits
 
 
 def method_reference(name):

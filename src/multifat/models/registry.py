@@ -19,7 +19,7 @@ from .cp_adapter import CPModelAdapter
 from .base import FatigueModel
 from .comparison import capabilities_for_model
 from .errors import LoadingScopeError
-from .references import ensure_enabled, method_reference
+from .references import check_not_withdrawn, ensure_enabled, method_reference, warn_withdrawn
 
 # CP (critical-plane) plane-level methods
 from .cp_methods.fs import FatemiSocie
@@ -69,7 +69,7 @@ from .invariant_methods.matsubara import Matsubara
 from .invariant_methods.sines import Sines
 from .integral_methods.papadopoulos import Papadopoulos
 from .integral_methods.polar_damage_sum import PolarDamageSumFS, PolarDamageSumSWT
-from .integral_methods.papuga_ruzicka import PapugaCriticalPlane, PapugaIntegral
+from .integral_methods.papuga_ruzicka import PapugaIntegral
 from .integral_methods.robert_fogue_bahuaud import RobertFogueBahuaud
 from .integral_methods.sih import SIH
 from .invariant_methods.vu_halm_nadot import VuHalmNadot
@@ -136,7 +136,6 @@ def available_direct_models():
         "PDS_FS": PolarDamageSumFS(),
         "SINES": Sines(),
         "PAPADOPOULOS": Papadopoulos(),
-        "PCR": PapugaCriticalPlane(),
         "PI": PapugaIntegral(),
         "RFB": RobertFogueBahuaud(),
         "SIH": SIH(),
@@ -159,7 +158,9 @@ _available_direct_models = available_direct_models
 
 def base_models():
     """Instantiate every registered base model, mapping its name to its instance."""
-    return {**available_cp_methods(), **available_direct_models()}
+    models = {**available_cp_methods(), **available_direct_models()}
+    check_not_withdrawn(models)
+    return models
 
 
 def model_names(*, include_variants: bool = False) -> list[str]:
@@ -221,6 +222,8 @@ def get_models(names: Iterable[str]):
 
     out: list[FatigueModel] = []
     for n in names:
+        if warn_withdrawn(n):
+            continue
         ensure_enabled(n)
         if n in direct:
             out.append(direct[n])
