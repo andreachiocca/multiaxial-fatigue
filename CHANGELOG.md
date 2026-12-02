@@ -18,8 +18,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
     `tests/methods/test_papuga_ruzicka.py`.
 - The catalogue gains the implementation status `withdrawn` (G01). The PCR guide and LaTeX sheet
   are removed, and the generated docs are regenerated.
-- Pending: the homepage ranking, `np_errors` and the batch-comparison results still hold PCR
-  rows and are to be regenerated from a full pipeline run.
+- Results regenerated without PCR from a full `multifat-pipeline Experimental_Data/*.xlsx
+  --models all` run of this branch:
+  - `load_error_ranking.csv`: the 638 rows of the other methods are identical to the committed
+    ones;
+  - `np_errors.csv`: all 281 method-level rows are identical. Only the critical-plane aggregates
+    change; the median RMS ratio strong/proportional on limit states goes from 1.64 to 1.67, and
+    the ratio on failures stays 1.09;
+  - the batch-comparison results are regenerated as well.
 
 ### Non-proportionality: load error of the criteria against f_NP (phase 4)
 
