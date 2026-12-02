@@ -25,7 +25,10 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   - `np_errors.csv`: all 281 method-level rows are identical. Only the critical-plane aggregates
     change; the median RMS ratio strong/proportional on limit states goes from 1.64 to 1.67, and
     the ratio on failures stays 1.09;
-  - the batch-comparison results are regenerated as well.
+  - batch comparison (`examples/batch_comparison.py all`): the per-method rows are unchanged, and
+    the cross-method quantities (two-way offsets, residuals, median transfer) shift by a few
+    thousandths. The README quotes Reis -> Santus as -10 % (was -8 %) and Santus -> stronger
+    batches as +26-28 % (was +27-28 %); the homepage ranking and transfer figures are redrawn.
 
 ### Non-proportionality: load error of the criteria against f_NP (phase 4)
 

@@ -1,5 +1,29 @@
 # Development continuation checkpoint
 
+## PCR withdrawal (2 December 2026)
+
+- Branch `withdraw/pcr` from `main` (`074af50`).
+- Maintainer request: J. Papuga regards PCr (Papuga & Růžička 2008, Eq. 17) as intrinsically
+  incorrect, so it is removed, with a warning if anyone implements it again.
+- Done:
+  - `references.WITHDRAWN_METHODS` and `WithdrawnMethodWarning`; requests are skipped, and a
+    registration by name or by source equation warns and fails a test;
+  - catalogue status `withdrawn` (G01); guide and sheet removed; docs regenerated;
+  - ranking, `np_errors` and batch comparison regenerated from full runs. The per-method rows are
+    identical; only cross-method aggregates move (README numbers updated).
+- Full suite: before regeneration only the stale-data checks failed. The focused suites pass after
+  regeneration.
+- Not done:
+  - a full `regression_snapshot` (removal only, other model code unchanged);
+  - `docs/batch-comparison.md` offsets table (already from an earlier run; within 0.004 of the
+    current CSV);
+  - the article.
+- Next:
+  - PR when the maintainer asks;
+  - then the tube-only NP study (FABEST, Wang, 34Cr4, 25CrMo4; Reis as small solid), agreed on
+    2 December.
+- The F0 branch `feat/papuga2021-path-verification` is pushed, with no PR yet.
+
 ## Non-proportionality: Itoh et al. (1995) path measure, phase 1 (30 November 2026)
 
 - Branch `feat/itoh-np-factor` from `main` (`f18f866`, PR #131 merged).
