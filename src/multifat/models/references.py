@@ -261,13 +261,13 @@ def withdrawn_source(name):
     return None
 
 
-def warn_withdrawn(name, stacklevel=3):
+def warn_withdrawn(name):
     """Warn that ``name`` is a withdrawn method; True if it is (the caller then skips it)."""
     import warnings
 
     if name.removesuffix("_ext") not in WITHDRAWN_METHODS:
         return False
-    warnings.warn(withdrawn_message(name), WithdrawnMethodWarning, stacklevel=stacklevel)
+    warnings.warn(withdrawn_message(name), WithdrawnMethodWarning, stacklevel=3)
     return True
 
 
