@@ -1,5 +1,38 @@
 # Development continuation checkpoint
 
+## Stress-path processing, Cízová (2021) and Papuga et al. (2021): F0 (2 December 2026)
+
+- NP work (PRs #131-#133) is merged in `main`; branch `feat/papuga2021-path-verification` from
+  `main` (`074af50`).
+- Maintainer request: review the Cízová thesis, Papuga, Cízová & Karolczuk (2021),
+  doi:10.3390/ma14010206, and the MATLAB appendix for what the repository can use. The plan was
+  agreed on 2 December:
+  - F0: page-level verification of the harmonic MCC/MCE identities;
+  - F1: `np_j2_rule` for sqrt(J2,a) in CROSSLAND/SINES, with MCC as the default (Papadopoulos
+    1997), MCE opt-in (`CROSSLAND_mce`, `--j2-amplitude`) and the rule stored in the calibration
+    record;
+  - F2: benchmarks:
+    - the 455 synthetic sensitivity cases;
+    - FatLim ΔFI row by row against `FatLimResults*.mat`, whose means equal thesis Tab. 6.1-6.3
+      and article Tab. 2-3;
+  - F4: cross-checks of KHALIJ, WANG2018, MDC and CROSSLAND on the 163 TenTor cases with IDs;
+  - F7: the article.
+- Deferred:
+  - MOI, until Meggiolaro & Castro 2015 and Meggiolaro et al. 2016 arrive;
+  - QCP, PCN and PIN 2019, after F2, each from its original paper.
+- FatLim data: the maintainer reports that Papuga authorises them in the repository. The email
+  asking for the written confirmation is drafted; cite it in the CSV headers.
+- F0 done:
+  - `tests/methods/test_papuga2021_path.py` (47 passed);
+  - `docs/shear-amplitude.md` verification section;
+  - bibliography line and CHANGELOG.
+  No source changed, so outputs are unchanged by construction.
+- The thesis inputs and results are outside the repository, in the session scratchpad
+  (`papuga_phd/priloha`). They are read with `python -I`.
+- Next action: F1. It adds `rule` to `sqrt_j2_amplitude`, the `np_j2_rule` attribute, the
+  `CROSSLAND_mce`/`SINES_mce` variants and the option mirroring `eval/shear_amplitude_option`,
+  followed by the full regression snapshot (default unchanged).
+
 ## Non-proportionality: Itoh et al. (1995) path measure, phase 1 (30 November 2026)
 
 - Branch `feat/itoh-np-factor` from `main` (`f18f866`, PR #131 merged).
