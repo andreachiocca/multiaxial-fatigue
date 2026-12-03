@@ -87,6 +87,42 @@ it. Out of phase the MCE value is the larger. In tension–torsion, $\sqrt{J_{2,
 selection and the CLI output. The default path was compared with `main` on every workbook
 (`multifat-pipeline --models CROSSLAND,SINES`): all 52 result CSVs are identical.
 
+### MCC against MCE on the benchmark
+
+`multifat-pipeline --j2-amplitude mce` applies the rule to the life and the fatigue-limit
+datasets. The outputs are labelled `<MODEL>.j2_mce` and the calibration record stores the setting.
+Use a separate `--results-dir` for such a run. `examples/j2_amplitude_comparison.py` compares two
+pipeline runs of CROSSLAND and SINES, one per rule, test by test. The error is the load-equivalent
+error $e = \ln(1/s^*)$ (negative: non-conservative), and the tests are classed by the factor
+$f_{NP}$ of Itoh et al. as in [the non-proportionality guide](np-sensitivity.md). Results are in
+`examples/data/j2_amplitude/j2_amplitude.csv`, with a manifest.
+
+![MCC against MCE sqrt(J2,a) on the strongly non-proportional tests](images/j2_amplitude.png)
+
+| Criterion | Tests ($f_{NP}\ge0.5$) | Bias MCC → MCE | RMS MCC → MCE |
+|---|---|---|---|
+| Crossland | 48 failures | −0.21 → +0.07 | 0.23 → 0.14 |
+| Crossland | 33 limit states | −0.13 → +0.01 | 0.18 → 0.13 |
+| Sines | 48 failures | −0.20 → +0.12 | 0.22 → 0.16 |
+| Sines | 33 limit states | +0.04 → +0.17 | 0.27 → 0.29 |
+
+- **Crossland.** With MCC, Crossland is non-conservative on the out-of-phase tests. MCE removes
+  most of that bias and lowers the RMS error, on both kinds of dataset. Per dataset, the RMS error
+  falls on five of the eight (FABEST, Al7075-T6, 30NCD16, 34Cr4, 982FA) and rises on Reis (small
+  solid specimens), AISI316L and 25CrMo4. This agrees with Papuga, Cízová & Karolczuk (2021),
+  Table 2, where on FatLim the mean Crossland error goes from −12.3 % (MCC) to +2.2 % (MCE).
+- **Sines.** MCE also helps Sines on the failures, but on the limit states it adds to a bias that
+  is already conservative (25CrMo4, 30NCD16). Sines carries the mean stress through
+  $\sigma_{H,m}$ only, so its out-of-phase error is not driven by the amplitude rule alone.
+- **Proportional tests.** Both rules give the same values on proportional tests, which is the
+  check of the comparison. There is one exception: the axial–pressure tests of 34Cr4 out of phase.
+  Their principal axes do not rotate, so $f_{NP} = 0$, but their deviatoric path is an ellipse,
+  so the two rules differ there. $f_{NP}$ measures the rotation of the principal axes, not the
+  shape of the deviatoric path.
+- **Scope.** These are the benchmark datasets with their calibration on fully reversed tension and
+  torsion. The values are an assessment of the two rules on these data, not a property of the
+  criteria. The default stays MCC (maintainer decision of 2 December 2026).
+
 ## Relation to the critical-plane shear rules
 
 On every plane, the critical-plane evaluator already applies an ellipse-aware shear range, chosen per method through `np_shear_rule` (`multifat.eval.evaluator.SHEAR_RULES`). The `longest_chord` rule is twice the `mcc_harmonic` amplitude, whereas `rss` (the default) is twice `mce_harmonic`. `tests/test_shear_amplitude.py::test_longest_chord_rule_is_twice_mcc` verifies both on a single plane, and `tests/test_np_shear_rule.py` records which method uses which rule, and why. As in the upstream design, this utility remains independent of that code path.

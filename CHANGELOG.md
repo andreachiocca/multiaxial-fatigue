@@ -6,6 +6,19 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### sqrt(J2,a) rule in the pipeline and MCC/MCE comparison on the benchmark
+
+- `multifat-pipeline --j2-amplitude {method_default,mcc,mce}` covers the life and the fatigue-limit
+  paths:
+  - outputs are labelled `<MODEL>.j2_<rule>`;
+  - the setting is recorded in `<MATERIAL>_calibration.json` only when selected, so default runs
+    are byte-identical: the 52 CROSSLAND and SINES result CSVs equal those of `main`.
+- `examples/j2_amplitude_comparison.py` writes `examples/data/j2_amplitude/j2_amplitude.csv`
+  (manifest) and `docs/images/j2_amplitude.png`, with a guide section in
+  `docs/shear-amplitude.md`. On the strongly non-proportional tests, MCE moves the Crossland bias
+  from -0.21 to +0.07 (failures) and from -0.13 to +0.01 (limit states), and its RMS from 0.23 to
+  0.14 and from 0.18 to 0.13. Sines improves on failures and worsens on limit states.
+
 ### sqrt(J2,a) rule of CROSSLAND and SINES: MCC (default) or MCE (F1)
 
 - `sqrt_j2_amplitude(S_sin, S_cos, rule="mcc" | "mce")`. `mce` is the minimum circumscribed
