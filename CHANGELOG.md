@@ -18,6 +18,23 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 - The default is unchanged: the CROSSLAND and SINES pipeline outputs of every workbook are
   identical to `main` (52 result CSVs).
 
+### Non-proportionality on thin-walled tubes only
+
+- An idea of J. Papuga: read the out-of-phase effect on nucleation from specimens without a
+  stress gradient. `examples/np_tubes.py` covers:
+  - thin tubes: 42CrMo4_FABEST, Al7075_T651_Wang, 34Cr4;
+  - small solid, kept apart: 42CrMo4_Reis.
+- Specimen geometry and evidence are in `examples/data/np_sensitivity/specimens.json`. Results
+  are in `np_tubes.csv` and `docs/images/np_tubes.png`, with a guide section in
+  `docs/np-sensitivity.md` and tests in `tests/test_np_tubes.py`.
+- `eval.np_sensitivity.np_sensitivity` gains two keyword-only options; the defaults leave every
+  existing result unchanged:
+  - `method="common_slope"`: parallel Basquin lines, $\eta_{NP} = e^d$, an F test of equal
+    slopes and a bootstrap interval, plus `eta_overlap` from separate lines at the middle of the
+    common lives;
+  - `tau_scale`: the shear radius sensitivity.
+- Result: on thin tubes $\eta_{NP}$ = 0.996-1.063 (FABEST 1.021 [0.989, 1.052]). The shear
+  reference radius moves $\lambda$ by 3-8 % and $\eta_{NP}$ by less than 1e-4.
 ### Stress-path processing: page-level verification (Cízová 2021, Papuga et al. 2021)
 
 - `tests/methods/test_papuga2021_path.py` reproduces the harmonic shear-path ellipse (Eqs. 11-24)

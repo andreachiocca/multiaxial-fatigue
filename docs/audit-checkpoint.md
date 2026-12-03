@@ -16,6 +16,31 @@
   MCE comes in F2 or with the article material.
 - Next action: full suite (running), then commit, PR and CI.
 
+## Non-proportionality on thin-walled tubes (3 December 2026)
+
+- Branch `feat/np-thin-tubes` from `main`. PRs #134 (PCR) and #135 (F0) are open and watched.
+- Maintainer decisions:
+  - Jan Papuga's idea of a tube-only study, with small solid specimens apart and attributed to him;
+  - common Basquin slope for short series;
+  - tau read at the outer surface, with the mean-radius effect quantified.
+- Done:
+  - `np_sensitivity(method="common_slope", tau_scale=...)`; defaults unchanged
+    (`np_sensitivity.py check` passes);
+  - `examples/np_tubes.py`, `specimens.json`, `np_tubes.csv`, `np_tubes.png`;
+  - guide section, tests, CHANGELOG.
+- Results:
+  - FABEST 1.021 (0.989-1.052);
+  - Wang 1.033 / 1.036 / 1.063 at 30 / 45 / 90 deg;
+  - 34Cr4 limits 0.996-1.057;
+  - Reis: slopes differ (p = 0.003), overlap value 1.062;
+  - the radius moves lambda by 3-8 % and eta by < 1e-4.
+- Excluded:
+  - 25CrMo4: pressure copied into the radial columns; Troost 1987 to check;
+  - AISI316L: no in-phase reference.
+- Open:
+  - an overlay for the 30NCD16 / CX18 "AXIAL" label (bending-torsion per Lasserre 1992);
+  - checks of the 34Cr4 geometry (FKM-Heft 105) and of S65A (Bomas 2010).
+- Next action: the article material for the maintainer's zip (sections not touched by Koen).
 ## Stress-path processing, Cízová (2021) and Papuga et al. (2021): F0 (2 December 2026)
 
 - NP work (PRs #131-#133) is merged in `main`; branch `feat/papuga2021-path-verification` from
