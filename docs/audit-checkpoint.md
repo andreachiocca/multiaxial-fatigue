@@ -16,6 +16,26 @@
 - Next action: PR; then merge `main` into `data/cizova2021-tentor` (#140) and re-check the WANG
   cross-check tests on both platforms.
 
+## F4: KHALIJ, WANG2018, MDC, SIH on the 163 FatLim TenTor cases (3 December 2026)
+
+- Branch `data/cizova2021-tentor` from `main` (`7de8fd5`). F2 is PR #139, approved for merge
+  when CI is green.
+- Done:
+  - `tests/data/papers/cizova2021_tentor.csv` (xlsx = Results_TenTor.mat to 5e-12);
+  - `tests/methods/test_cizova2021_tentor.py`: 11 tests;
+  - audit notes, CHANGELOG.
+- Findings:
+  - KHALIJ exact;
+  - WANG2018 within sampling, plus 13 undefined-plane cases; on these the repository's sign was
+    platform-dependent (Windows CI), fixed by PR #141 (`SIGN_RTOL`), merged into this branch;
+  - MDC exact with the thesis tie rule and ill-conditioned out of phase. This is relevant for the
+    article: the thesis reports Margetin as worst on brittle out-of-phase cases, and that is
+    partly this effect.
+- Not compared:
+  - Böhme: the thesis form is from a 2020 submitted paper; the repository's BP is Böhme &
+    Papuga 2024, another formulation;
+  - PCN: not implemented;
+  - LZ is compared after all: SIH equals the thesis LZ on 42 zero-mean rows (1e-8 / 2.1e-5).
 ## F2: FatLim cross-check (3 December 2026)
 
 - Papuga authorised the FatLim data (maintainer, 3 Dec). Branch `data/cizova2021-fatlim` from
