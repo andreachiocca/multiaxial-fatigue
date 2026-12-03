@@ -15,7 +15,7 @@
     article: the thesis reports Margetin as worst on brittle out-of-phase cases, and that is
     partly this effect.
 - Not compared:
-  - Boehme: the thesis form is from a 2020 submitted paper; the repository's BP is Boehme &
+  - Böhme: the thesis form is from a 2020 submitted paper; the repository's BP is Böhme &
     Papuga 2024, another formulation;
   - PCN: not implemented;
   - LZ is compared after all: SIH equals the thesis LZ on 42 zero-mean rows (1e-8 / 2.1e-5).
