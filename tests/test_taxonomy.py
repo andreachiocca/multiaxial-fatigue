@@ -42,7 +42,6 @@ def test_reduction_rule_cases():
     assert taxonomy("DANGVAN").approach == "critical_plane"
     assert taxonomy("MOREL").approach == "critical_plane"  # max over planes of T_s
     assert taxonomy("PAPADOPOULOS").approach == "critical_plane"  # 2001 form: max_n T_a
-    assert taxonomy("PCR").approach == "critical_plane"
     assert taxonomy("PI").approach == "integral"
     assert taxonomy("TVEIT2025").approach == "incremental"
     assert taxonomy("BOLCHOUN").np_sensitivity == "explicit"

@@ -8,7 +8,7 @@
 ## Overview
 
 - **Type and family:** stress-based integral fatigue-limit criterion.
-- **Idea:** the companion of [PCR](PCR.md): the same kind of per-plane quantity, averaged over all
+- **Idea:** the companion of the critical-plane criterion PCr of the same paper (withdrawn from the repository, see [the audit](../method-audit.md)): the same kind of per-plane quantity, averaged over all
   plane orientations instead of maximised.
 - **Proposed for:** the high-cycle fatigue limit of metals under multiaxial loading.
 - **Status:** fully implemented as printed; the axial calibration of Appendix A holds, the torsional

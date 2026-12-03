@@ -167,7 +167,7 @@ Results: `examples/data/np_sensitivity/np_errors.csv`.
 | Approach | RMS ratio, failures (5 datasets) | RMS ratio, limits (6 datasets) | Bias shift, failures | Bias shift, limits |
 |---|---|---|---|---|
 | Integral | 0.93 | 1.32 | +0.06 | +0.01 |
-| Critical plane | 1.09 | 1.64 | +0.06 | 0.00 |
+| Critical plane | 1.09 | 1.67 | +0.06 | 0.00 |
 | Invariant | 1.33 | 1.84 | −0.07 | −0.03 |
 
 - The order **integral < critical plane < invariant** of the median RMS ratio is the same for
