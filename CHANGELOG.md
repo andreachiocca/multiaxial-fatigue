@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### FatLim cross-check of sqrt(J2,a) against Cízová (2021) (F2)
+
+- With the permission of J. Papuga, `tests/data/papers/cizova2021_fatlim.csv` holds the 286 FatLim
+  load cases of the thesis appendix with the thesis Delta FI of 12 criteria under MCC, MCE and
+  MOI. `cizova2021_dummy.csv` holds the 453 synthetic sensitivity cases (Crossland, Sines).
+- `tests/methods/test_cizova2021_fatlim.py`:
+  - MCE matches row by row to 1e-9, and MCC matches the synthetic cases to 5e-10;
+  - the printed statistics of article Tables 2-3 and thesis Tables 6.1-6.3 are reproduced
+    (population SD);
+  - two strict xfails: the FatLim MCC column of the thesis comes from another run (28 rows, at
+    most 3.3e-4), and thesis Table 6.2 prints 17.7 % where the data and the article give 17.9 %.
+
 ### sqrt(J2,a) rule in the pipeline and MCC/MCE comparison on the benchmark
 
 - `multifat-pipeline --j2-amplitude {method_default,mcc,mce}` covers the life and the fatigue-limit

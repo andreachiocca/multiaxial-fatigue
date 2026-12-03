@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## F2: FatLim cross-check (3 December 2026)
+
+- Papuga authorised the FatLim data (maintainer, 3 Dec). Branch `data/cizova2021-fatlim` from
+  `main` (`7de8fd5`, #138 merged).
+- Done:
+  - `tests/data/papers/cizova2021_fatlim.csv` and `cizova2021_dummy.csv`, built from the appendix
+    .mat files with the scratch script `f2/extract.py`;
+  - `tests/methods/test_cizova2021_fatlim.py`: 19 passed, 2 strict xfails;
+  - docs/shear-amplitude.md section, CHANGELOG.
+- Article: the v7 zip has been uploaded by the maintainer (verified 3 Dec). The co-authors removed
+  the PCR row of table3_models.tex. Next is the v8 delta: the MCC/MCE paragraph and table in
+  ResultsDiscussion.
+- Open:
+  - F4 (163 TenTor cases with IDs: KHALIJ, WANG2018, MDC);
+  - MOI and the new criteria wait for their papers.
+
 ## F1b: sqrt(J2,a) rule in the pipeline and MCC/MCE comparison (3 December 2026)
 
 - Branch `feat/j2-amplitude-pipeline` from `main` (`879323b`, #137 merged).

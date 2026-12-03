@@ -61,7 +61,7 @@ The moment-of-inertia (MOI) amplitude of Meggiolaro and Castro (thesis Section 2
 
 The MATLAB appendix was inspected directly. The algebraic `Ca.m` files it contains, both under `Programy_DP/Nová kritéria` and in the circle/ellipse directory, are byte-identical (SHA-256 `e96f70827fc0ce5c158ab56ade21af3a9eb8e4b72e47f205c5f3c93ab08092e5`). They define `Cl=f*sin(t)+g*cos(t)` and `Cr=p*sin(t)+q*cos(t)`; consequently the Python inputs map as `a=(f,p)` and `b=(g,q)`. The expression actually used returns the major semiaxis (MCC), and the commented `sqrt(a1^2+a2^2)` alternative corresponds to MCE. `MOI/Ca.m` works differently, using temporal quadrature weighted by path speed.
 
-Two reconstructions of the source equations take `phi=0`, `theta=pi/4`, torsional phase `pi/2`, zero radial and hoop amplitudes, an axial amplitude of 20, and a torsional amplitude of \(10\sqrt2\) or \(5\sqrt2\). The corresponding coefficients are `a=(0,-10), b=(-10,0)` and `a=(0,-10), b=(-5,0)`. The expected MCC/MCE amplitudes are 10 / \(\sqrt{200}\) and 10 / \(\sqrt{125}\). Automated tests re-implement the MATLAB algebra in Python and match it to 13 decimal places. No MATLAB or Octave runtime was available, so the comparison is made directly at equation level instead of executing MATLAB. The appendix result file `FatLimResultsAll.mat` holds a 286 by 60 comparison array, whose criterion-level results were not treated as isolated amplitude benchmarks. None of the thesis experimental data are redistributed.
+Two reconstructions of the source equations take `phi=0`, `theta=pi/4`, torsional phase `pi/2`, zero radial and hoop amplitudes, an axial amplitude of 20, and a torsional amplitude of \(10\sqrt2\) or \(5\sqrt2\). The corresponding coefficients are `a=(0,-10), b=(-10,0)` and `a=(0,-10), b=(-5,0)`. The expected MCC/MCE amplitudes are 10 / \(\sqrt{200}\) and 10 / \(\sqrt{125}\). Automated tests re-implement the MATLAB algebra in Python and match it to 13 decimal places. No MATLAB or Octave runtime was available, so the comparison is made directly at equation level instead of executing MATLAB. The appendix result file `FatLimResultsAll.mat` holds a 286 by 60 comparison array, whose criterion-level results were not treated as isolated amplitude benchmarks. The FatLim load cases of that file and the thesis results are redistributed in `tests/data/papers/cizova2021_fatlim.csv` with the permission of J. Papuga (3 December 2026); see the next paragraph.
 
 The PragTic `solve.cpp` file was inspected with respect to `MCCM_IM` and `MCEM_IM`. Those routines take sampled polygons and determine centres and amplitudes iteratively, with `MCEM_IM` combining the fitted axes through their quadratic norm. This phase neither ports nor validates their tolerances, convergence behaviour or general-path algorithms. Jan Papuga supplied the files for WG4.3 study and adaptation. The new implementation follows the harmonic identities stated above, and no external solver implementation or source archive has been copied into the package.
 
@@ -122,6 +122,29 @@ $f_{NP}$ of Itoh et al. as in [the non-proportionality guide](np-sensitivity.md)
 - **Scope.** These are the benchmark datasets with their calibration on fully reversed tension and
   torsion. The values are an assessment of the two rules on these data, not a property of the
   criteria. The default stays MCC (maintainer decision of 2 December 2026).
+
+### Cross-check against the thesis on FatLim
+
+`tests/methods/test_cizova2021_fatlim.py` compares the repository's $\sqrt{J_{2,a}}$ and hydrostatic
+stress with the thesis MATLAB results, through Crossland and Sines. It uses two data sets:
+- the 286 FatLim load cases of the thesis (Papuga et al. 2018, doi:10.1111/ffe.12822), with their
+  $\Delta FI$, in `tests/data/papers/cizova2021_fatlim.csv`;
+- the 453 synthetic sensitivity cases of Section 6.1, in `tests/data/papers/cizova2021_dummy.csv`.
+
+This is a check against another implementation, not a reproduction of the original Crossland or
+Sines papers. Sines is evaluated with the thesis calibration ($f_0$, negative mean clipped), not
+with the repository's printed Eq. (64).
+
+- **MCE, all 286 rows:** the repository and the thesis agree to $10^{-9}$.
+- **MCC, the 453 synthetic cases:** they agree to $5\times10^{-10}$, so the two codes use the same
+  formula.
+- **MCC, FatLim:** the stored column differs from that formula on 28 rows, by up to
+  $3.3\times10^{-4}$ in $\Delta FI$. It comes from another run, and the exact comparison is a strict
+  xfail.
+- **Printed statistics:** the repository values give the statistics of the article Tables 2–3 and of
+  the thesis Tables 6.1–6.3. Those tables use the population standard deviation. The out-of-phase
+  Crossland MCC maximum, printed as 17.7 % in thesis Table 6.2, is 17.9 % in the data and in the
+  article (strict xfail).
 
 ## Relation to the critical-plane shear rules
 
