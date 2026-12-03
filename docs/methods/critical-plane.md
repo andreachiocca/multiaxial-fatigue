@@ -14,20 +14,20 @@ CA = constant amplitude; P/NP = proportional/non-proportional. Repeating arbitra
 
 ## Progress
 
-| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Total |
-| --- | --- | --- | --- | --- | --- |
-| Critical plane | 13 | 0 | 7 | 0 | 20 |
-| Energy based | 7 | 1 | 12 | 3 | 23 |
-| Integral and hybrid | 8 | 0 | 1 | 0 | 9 |
-| Invariant based | 8 | 0 | 5 | 0 | 13 |
-| Mesoscopic and damage | 2 | 0 | 6 | 0 | 8 |
-| Nonlocal and gradient | 0 | 0 | 7 | 0 | 7 |
-| Probabilistic | 0 | 0 | 5 | 0 | 5 |
-| Specialized | 0 | 0 | 3 | 0 | 3 |
-| Strain based | 4 | 0 | 9 | 2 | 15 |
-| Stress based | 5 | 0 | 8 | 0 | 13 |
-| Tensor and path based | 1 | 0 | 2 | 0 | 3 |
-| **TOTAL** | 48 | 1 | 65 | 5 | 119 |
+| Primary family | Fully implemented¹ | Partial | Missing | Requires review | Withdrawn | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Critical plane | 12 | 0 | 7 | 0 | 1 | 20 |
+| Energy based | 7 | 1 | 12 | 3 | 0 | 23 |
+| Integral and hybrid | 8 | 0 | 1 | 0 | 0 | 9 |
+| Invariant based | 8 | 0 | 5 | 0 | 0 | 13 |
+| Mesoscopic and damage | 2 | 0 | 6 | 0 | 0 | 8 |
+| Nonlocal and gradient | 0 | 0 | 7 | 0 | 0 | 7 |
+| Probabilistic | 0 | 0 | 5 | 0 | 0 | 5 |
+| Specialized | 0 | 0 | 3 | 0 | 0 | 3 |
+| Strain based | 4 | 0 | 9 | 2 | 0 | 15 |
+| Stress based | 5 | 0 | 8 | 0 | 0 | 13 |
+| Tensor and path based | 1 | 0 | 2 | 0 | 0 | 3 |
+| **TOTAL** | 47 | 1 | 65 | 5 | 1 | 119 |
 
 ¹Complete only for the explicitly declared scope. Primary families are counted once; secondary tags do not change totals. Counts refer to identifiable method/scoped-candidate records, not a proof of independent theoretical novelty.
 
@@ -61,7 +61,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | [R01](../../METHODS.md#r01) | Original Carpinteri–Spagnoli | Not implemented | not_tested | High | related_publication |
 | [R02](../../METHODS.md#r02) | Dang Van elastic-shakedown CA formulation | Not implemented | not_tested | High | related_publication |
 | [R04](../../METHODS.md#r04) | Modified Carpinteri–Spagnoli (reviewed comparison) | Not implemented | not_tested | High | related_scope |
-| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; later PCRN) | Fully implemented | reference_examples_reproduced | High | Yes |
+| [G01](../../METHODS.md#g01) | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | not_tested | High | Yes |
 | [G03](../../METHODS.md#g03) | Papuga QCP mean-stress development | Not implemented | not_tested | Medium | Yes |
 | [G06](../../METHODS.md#g06) | Margetin–Ďurka–Chmelko (MDC) | Fully implemented | reference_examples_reproduced | High | Yes |
 | [G10](../../METHODS.md#g10) | Abasolo–Pallares-Santasmartas–Eizmendi exponent criterion | Not implemented | not_tested | Medium | Yes |
@@ -600,7 +600,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 ### G01
 
-**Papuga–Růžička critical-plane criterion (PCR; later PCRN)** — J PAPUGA, M RUZICKA (2008)
+**Papuga–Růžička critical-plane criterion (PCR; withdrawn)** — J PAPUGA, M RUZICKA (2008)
 
 | Field | Evidence / task |
 | --- | --- |
@@ -614,22 +614,22 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Loading scope | Single-frequency harmonic CA, proportional and phase-shifted NP. |
 | Inputs / material parameters | Sigm1, Taum1; Sig0 (R = 0 fatigue limit as maximum stress) or Su for the Böhme et al. (2026) Eq. (1) estimate. |
 | Output | Fatigue index LHS / f_-1; fitted life where valid |
-| Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | reference_examples_reproduced; tests/methods/test_papuga_ruzicka.py: Appendix B calibrations (reversed axial and torsion = f_-1) in both kappa branches, branch continuity, rotation invariance, out-of-phase maximum against a dense sweep. The paper prints group statistics only (Table 2). |
-| Python implementation | [src/multifat/models/integral_methods/papuga_ruzicka.py](../../src/multifat/models/integral_methods/papuga_ruzicka.py); PapugaCriticalPlane |
+| Implementation / evidence | Withdrawn; withdrawn |
+| Validation / evidence | not_tested; Withdrawn in December 2026 on the advice of the criterion's author (J. Papuga, personal communication), who regards the PCr formulation as intrinsically incorrect. tests/methods/test_papuga_ruzicka.py checks that a request for PCR, or a model citing Eq. (17) of the paper, raises WithdrawnMethodWarning and is not run. |
+| Python implementation | [src/multifat/models/integral_methods/papuga_ruzicka.py](../../src/multifat/models/integral_methods/papuga_ruzicka.py); none (PapugaCriticalPlane removed in December 2026) |
 | Automated tests | [tests/methods/test_papuga_ruzicka.py](../../tests/methods/test_papuga_ruzicka.py) |
-| Limitations | Per-test values of the 119-test set are in Papuga's thesis, not in the paper. f_0 defaults to the Böhme 2026 estimate when Sig0 is missing (the paper used Morrow or SWT estimates). Negative radicands (compressive mean) are clipped to 0. |
+| Limitations | Withdrawn: not to be implemented again (references.WITHDRAWN_METHODS). The later PCN criterion (Papuga & Halama 2019) is a separate method. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | No known essential coding gap within the declared repository scope. |
+| Missing tasks | None: withdrawn. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | available_validate; Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| Development disposition | withdrawn; Withdrawn on the advice of the criterion's author; not a candidate for implementation. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | B / Medium (preliminary; exact scope and data determine effort) / High |
-| Provenance / prior status | G01; Already implemented, active |
+| Provenance / prior status | G01; Withdrawn (December 2026) |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/G01.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG01%5D+Papuga%E2%80%93R%C5%AF%C5%BEi%C4%8Dka+critical-plane+criterion+%28PCR%3B+later+PCRN%29) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Prepared brief](../../docs/contribution-issues/G01.md) · [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=G01+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BG01%5D+Papuga%E2%80%93R%C5%AF%C5%BEi%C4%8Dka+critical-plane+criterion+%28PCR%3B+withdrawn%29) (no live Issue linked) |
 
 ### G03
 

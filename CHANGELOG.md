@@ -23,6 +23,37 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   - `tau_scale`: the shear radius sensitivity.
 - Result: on thin tubes $\eta_{NP}$ = 0.996-1.063 (FABEST 1.021 [0.989, 1.052]). The shear
   reference radius moves $\lambda$ by 3-8 % and $\eta_{NP}$ by less than 1e-4.
+### Stress-path processing: page-level verification (Cízová 2021, Papuga et al. 2021)
+
+- `tests/methods/test_papuga2021_path.py` reproduces the harmonic shear-path ellipse (Eqs. 11-24)
+  and deviatoric-path ellipse (Eqs. 39-57, 81) of Papuga, Cízová & Karolczuk (2021),
+  doi:10.3390/ma14010206, against sampled tensor histories, `mcc_harmonic` / `mce_harmonic` and
+  `sqrt_j2_amplitude`. `docs/shear-amplitude.md` now cites the equations of the thesis and of the
+  article checked on the PDFs, which replaces the earlier summary-only provenance. No model
+  output changes.
+### Withdrawn: PCR (Papuga & Růžička 2008, Eq. 17)
+
+- `PCR` is removed from the registry on the advice of the criterion's author (J. Papuga, personal
+  communication, December 2026), who regards the PCr formulation as intrinsically incorrect. PI
+  (Eq. 16 of the same paper) is unchanged.
+- New `references.WITHDRAWN_METHODS` with `WithdrawnMethodWarning`:
+  - a request for `PCR` (`get_models`, `--models PCR`) warns and is skipped;
+  - a registered model named `PCR`, or citing Eq. (17) of doi:10.1016/j.ijfatigue.2007.02.015
+    under another name, warns at registry build and fails
+    `tests/methods/test_papuga_ruzicka.py`.
+- The catalogue gains the implementation status `withdrawn` (G01). The PCR guide and LaTeX sheet
+  are removed, and the generated docs are regenerated.
+- Results regenerated without PCR from a full `multifat-pipeline Experimental_Data/*.xlsx
+  --models all` run of this branch:
+  - `load_error_ranking.csv`: the 638 rows of the other methods are identical to the committed
+    ones;
+  - `np_errors.csv`: all 281 method-level rows are identical. Only the critical-plane aggregates
+    change; the median RMS ratio strong/proportional on limit states goes from 1.64 to 1.67, and
+    the ratio on failures stays 1.09;
+  - batch comparison (`examples/batch_comparison.py all`): the per-method rows are unchanged, and
+    the cross-method quantities (two-way offsets, residuals, median transfer) shift by a few
+    thousandths. The README quotes Reis -> Santus as -10 % (was -8 %) and Santus -> stronger
+    batches as +26-28 % (was +27-28 %); the homepage ranking and transfer figures are redrawn.
 
 ### Non-proportionality: load error of the criteria against f_NP (phase 4)
 

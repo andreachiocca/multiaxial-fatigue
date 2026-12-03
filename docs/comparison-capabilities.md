@@ -77,7 +77,7 @@ usable dataset-level DP master curve exists. This includes every registered
 method without a native-life implementation. They are listed below to make
 the scope explicit and to support regression checks when new methods are added.
 
-`BP`, `CAIM`, `COIN`, `CROSSLAND`, `DANGVAN`, `EK`, `FIN`, `FS`, `GSA`, `GSE`, `LI`, `LIU2021`, `MATAKE`, `MCD`, `MGSE_YU`, `MGSE_ZHU`, `MKBM`, `MMMH`, `MSWT`, `MWCM`, `OTT`, `PAPADOPOULOS`, `PBP`, `PCR`, `PI`, `RFB`, `SINES`, `SWT`, `SWTD`, `VHN`, `VSE`.
+`BP`, `CAIM`, `COIN`, `CROSSLAND`, `DANGVAN`, `EK`, `FIN`, `FS`, `GSA`, `GSE`, `LI`, `LIU2021`, `MATAKE`, `MCD`, `MGSE_YU`, `MGSE_ZHU`, `MKBM`, `MMMH`, `MSWT`, `MWCM`, `OTT`, `PAPADOPOULOS`, `PBP`, `PI`, `RFB`, `SINES`, `SWT`, `SWTD`, `VHN`, `VSE`.
 
 In total, the registry currently contains **35** methods (17 critical-plane
 and 18 non-critical-plane). These are **implementation/comparison capabilities**,

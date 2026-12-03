@@ -18,7 +18,7 @@ These versioned briefs are ready for maintainer review and posting. **No live Is
 | N02 | Sines | Fully implemented | [N02](N02.md) |
 | N03 | Papadopoulos, specified 2001 formulation | Fully implemented | [N03](N03.md) |
 | N04 | Modified Wöhler Curve Method / Susmel–Lazzarin | Fully implemented | [N04](N04.md) |
-| G01 | Papuga–Růžička critical-plane criterion (PCR; later PCRN) | Fully implemented | [G01](G01.md) |
+| G01 | Papuga–Růžička critical-plane criterion (PCR; withdrawn) | Withdrawn | [G01](G01.md) |
 | G02 | Papuga–Růžička integral criterion (PI; later PIN) | Fully implemented | [G02](G02.md) |
 
 Use the repository Issue template for additional methods after checking reference identity and scope. Broad unresolved bundles should be specified before a numerical implementation Issue is opened. Suggested families/labels are advisory; no simple numerical task is automatically a `good-first-issue`.
