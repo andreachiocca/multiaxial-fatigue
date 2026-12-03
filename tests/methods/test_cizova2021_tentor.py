@@ -20,7 +20,8 @@ Findings:
   - 11 cases with a symmetric weighting (alternating axial stress, constant or in-phase shear with
     sigma_m = 0): the sign of the weighted mean angle, Eqs. (5)-(6), is a sum that vanishes, so the
     thesis sign comes from rounding (it flips with the number of samples); the repository takes
-    phi_hat >= 0, documented in its Repository choices;
+    phi_hat >= 0, documented in its Repository choices (a sum within SIGN_RTOL counts as zero,
+    so the choice does not depend on the platform: PR #141);
   - 2 cases with sigma_a = 2 tau_a at 90 deg: tau_max is constant, W of Eq. (7) is 0/0; the
     repository uses the fallback of the source's Section 3.2 (plane of the largest normal stress).
 - MDC: the thesis picks, among the planes whose shear amplitude rounded to 1e-3 MPa equals the

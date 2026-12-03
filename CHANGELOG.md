@@ -6,6 +6,17 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### WANG2018: deterministic sign of a zero weighted angle sum
+
+- `weighted_plane_angle` took the sign of the signed sum of Eq. (7) even when the sum vanishes by
+  symmetry (pure tension, symmetric out-of-phase paths); its rounding noise (~1e-17) chose
+  phi_hat = -45 or +45 deg depending on amplitude, phase and platform. A sum within
+  `SIGN_RTOL = 1e-9` of the magnitude sum now counts as zero, giving phi_hat >= 0 as documented.
+  Found by the FatLim TenTor cross-check (Windows CI of PR #140).
+- Numbers: WANG2018 pipeline on every workbook, main against this branch: only two fatigue-limit
+  `FI_load` values of GGG60 change (2.38784 -> 2.38945 and 3.01662 -> 3.01694, now equal to the
+  FI at the tested load); every other output equal to 3e-15.
+
 ### KHALIJ, WANG2018, MDC and SIH cross-checked on 163 FatLim tension-torsion cases (F4)
 
 - `tests/data/papers/cizova2021_tentor.csv`: the 163 tension-torsion cases of the Cízová (2021)
