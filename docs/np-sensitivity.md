@@ -188,6 +188,83 @@ Results: `examples/data/np_sensitivity/np_errors.csv`.
     R = −1 references are left out;
   - the cross-batch transfer runs are not included.
 
+## Thin-walled tubes only: the effect on nucleation
+
+The comparison and its grouping follow an idea of J. Papuga (personal communication, December
+2026):
+- **Thin-walled tubes.** The whole wall is near the peak stress, so the out-of-phase effect on
+  crack nucleation is not masked by a stress gradient, unlike in a solid bar under torsion or
+  bending.
+- **Very small solid specimens.** These may also be dominated by nucleation, but in torsion they
+  keep the relative surface gradient $\chi = 2/d$, which grows as $d$ shrinks. They are therefore
+  reported as a separate group, not pooled with the tubes.
+
+The datasets, their geometry and the evidence for it are in
+`examples/data/np_sensitivity/specimens.json`. `examples/np_tubes.py` writes
+`examples/data/np_sensitivity/np_tubes.csv` and the figure below, and `tests/test_np_tubes.py`
+checks that both are current.
+
+**Common-slope comparison.** The finite-life series of the tubes span less than the decade the
+rule above needs: Wang 7075-T651 covers 0.5–0.7 decades. Their main value therefore comes from
+parallel Basquin lines (maintainer decision, 3 December 2026):
+
+$$\ln\sigma_{vM,a} = a + d\,[\mathrm{OP}] + b\ln N_f,\qquad \eta_{NP} = e^{d},$$
+
+The rules:
+- one slope $b$ is shared by the in-phase and out-of-phase paths, so $\eta_{NP}$ is the same at
+  every life, with no $N_\mathrm{ref}$ and no extrapolation;
+- each path needs at least 3 failures at two or more amplitudes;
+- equal slopes are checked with the F test of the interaction term. A pair with $p < 0.05$ is not
+  given a common-slope value. It is reported with $\eta_\mathrm{overlap}$ instead: the ratio of
+  the two separate Basquin lines at the geometric mean of the common lives;
+- the 95 % interval is a percentile bootstrap.
+
+**Shear stress radius.** The sources give the shear stress of the tubes without saying whether it
+refers to the outer surface or to the mean radius. The study reads it as the outer-surface value,
+as the maintainer expects. Every value is repeated with
+$\tau \times r_m/r_o = \tau\,(D_o+D_i)/(2D_o)$ to measure the possible error.
+
+![Out-of-phase sensitivity on thin-walled tubes and on the small solid specimens](images/np_tubes.png)
+
+| Dataset | Specimen | $t/r_m$ | Mean state | $\lambda$ | $\delta$ | $\eta_{NP}$ (95 % CI) |
+|---|---|---|---|---|---|---|
+| 42CrMo4_FABEST | tube 8.1/7 mm | 0.15 | $R=-1$ | 0.577 | 90° | 1.021 (0.989–1.052), $p_{slope}=0.51$ |
+| Al7075_T651_Wang | tube 12.5/10.5 mm | 0.17 | $\sigma_m/\sigma_a = \tau_m/\tau_a = 1.13$ | 0.577 | 30° | 1.033 (1.006–1.060) |
+| | | | | | 45° | 1.036 (0.992–1.085) |
+| | | | | | 90° | 1.063 (1.019–1.107) |
+| 34Cr4 (limits) | tube 34/32 mm | 0.06 | $R=-1$ | 0.25 / 0.5 / 1 / 2 | 90° | 0.996 / 1.006 / 1.028 / 1.057 |
+| | | | | 0.5 | 60° | 1.003 |
+| | | | $\tau_m = 158$ MPa | 0.5 | 90° | 0.997 |
+| 42CrMo4_Reis (small solid) | solid 6.3 mm | — | $R=-1$ | 0.577 | 90° | slopes differ ($p = 0.003$); 1.062 with separate lines at $N = 1.8\times10^5$ |
+
+- **Out of phase is never more damaging beyond the scatter on the thin-walled tubes.**
+  - The values lie between 0.996 and 1.063.
+  - FABEST is compatible with 1. With separate lines at $N_\mathrm{ref} = 10^6$ it gives
+    1.000 (0.88–1.07).
+  - Wang at 30° and 90° and 34Cr4 at $\lambda \ge 1$ are slightly above 1, i.e. slightly less
+    damaging out of phase.
+- **This is a smaller effect than the full table above.** That table ranges from 0.83 (S65A) to
+  1.29 (Ti6Al4V_Delahay), on solid, bending-torsion or uncertain data. The materials differ as
+  well, so the contrast does not by itself prove a geometry effect.
+- **The shear radius moves $\lambda$, not $\eta_{NP}$.**
+  - At the mean radius, $\lambda$ falls by 7 % (FABEST 0.577 → 0.538), 8 % (Wang → 0.531) and
+    3 % (34Cr4).
+  - $\eta_{NP}$ changes by less than $10^{-4}$, because the same factor acts on both paths of a
+    pair.
+  - The unknown radius therefore matters for the position of a test in the $(\sigma, \tau)$
+    plane and for the criteria, not for this comparison.
+- **Limits of the data:**
+  - Wang's 90° series has 5 tests over 0.46 decades, and its own slope is not distinct from 0, so
+    its value rests on the common slope;
+  - the Wang tests carry a mean stress;
+  - the 34Cr4 geometry comes from the workbook only. The original report (Heidenreich, FKM-Heft
+    105) is to be checked.
+- **Datasets left out** (reasons in `specimens.json`):
+  - 25CrMo4 (tube, but the meaning of the pressure and radial channels has to be checked on Troost
+    et al. 1987);
+  - AISI316L (no in-phase reference);
+  - the solid and bending-torsion datasets.
+
 ## Skipped pairs and data notes
 
 - **42CrMo4_Reis:** its lives end at $6\times10^5$ cycles, so $N_{ref}=10^6$ would be an

@@ -53,3 +53,6 @@ variant
 
 # Bootstrap controls of eval/np_sensitivity.py: number of resamples and the generator seed.
 n_boot seed
+# Factor on the shear stress of every test in eval/np_sensitivity.py (tube radius sensitivity:
+# tau at the mean radius = outer-surface tau x r_m / r_o).
+tau_scale

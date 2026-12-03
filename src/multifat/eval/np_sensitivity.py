@@ -37,6 +37,24 @@ N_ref = 1e6):
     are mirror images, tau -> -tau, for an isotropic material);
   - a path with delta > 0 and no in-phase partner is reported as skipped, with the reason.
 
+Common-slope comparison (``method="common_slope"``, maintainer decision of 3 December 2026, for
+series whose lives span less than the decade the default rule needs)::
+
+    ln sigma_vM,a = a + d [OP] + b ln N_f,      eta_NP = exp(d)
+
+one Basquin slope b shared by the two paths (parallel lines in log-log axes), so eta_NP is the
+same at every life and needs no N_ref and no extrapolation. Repository choices: each path needs
+``MIN_TESTS_CS`` (3) failures at two or more amplitudes; the assumption of equal slopes is tested
+with the F test of the interaction term (separate slopes), and a pair whose slopes differ at the
+``ALPHA_SLOPE`` (5 %) level is reported as skipped with the p value; the 95 % interval is a
+percentile bootstrap resampling the tests of each path. With separate slopes, ``eta_overlap`` is
+the ratio of the two Basquin lines at the geometric mean of the overlap of the two life ranges,
+``N_overlap``, reported alongside as a check.
+
+``tau_scale`` multiplies the shear amplitude and mean of every test before the pairing. It
+measures the effect of the radius the shear stress of a tube refers to: tau at the mean radius
+is the outer-surface value times r_m / r_o = (D_o + D_i) / (2 D_o).
+
 Material descriptors of the susceptibility to additional cyclic hardening, M.V. Borodii,
 S.M. Shukaev, Int. J. Fatigue 29 (2007) 1184-1191, doi:10.1016/j.ijfatigue.2006.06.014::
 
@@ -63,6 +81,8 @@ N_BOOT = 2000  # bootstrap resamples of the finite-life interval
 AMP_TOL = 1e-6  # MPa, an amplitude below this is zero
 LAM_TOL = 0.03  # relative tolerance on lambda when pairing paths
 LIMIT_SPREAD = 0.10  # largest relative spread of the limits of one path
+MIN_TESTS_CS = 3  # failures per path of the common-slope comparison
+ALPHA_SLOPE = 0.05  # level of the test of equal IP and OP slopes
 AXIAL, TORSION = (1, 1), (0, 1)  # stress slots of the importer (radial is (0, 0))
 KINDS = (("finite_life", "cases", "failure"), ("fatigue_limit", "runouts", "fatigue limit"))
 
@@ -127,7 +147,9 @@ def _mean_key(path: AxialTorsionPath, kind: str, Nf: float) -> tuple[float, ...]
     return (float(round(path.sigma_m)), float(round(abs(path.tau_m))), N_lim)
 
 
-def _records(entries: Mapping[Any, dict], kind: str, observation: str) -> dict:
+def _records(
+    entries: Mapping[Any, dict], kind: str, observation: str, tau_scale: float = 1.0
+) -> dict:
     """{mean key: [(lambda, delta, Nf, sigma_vM_a), ...]} for one observation type."""
     out: dict = {}
     for entry in entries.values():
@@ -137,6 +159,14 @@ def _records(entries: Mapping[Any, dict], kind: str, observation: str) -> dict:
         path = axial_torsion_path(entry["harmonics"])
         if path is None:
             continue
+        if tau_scale != 1.0:
+            path = AxialTorsionPath(
+                sigma_a=path.sigma_a,
+                tau_a=tau_scale * path.tau_a,
+                sigma_m=path.sigma_m,
+                tau_m=tau_scale * path.tau_m,
+                delta=path.delta,
+            )
         Nf = float(meta.get("Nf_cycles", np.nan))
         out.setdefault(_mean_key(path, kind, Nf), []).append(
             (path.lam, round(path.delta), Nf, path.sigma_vM_a)
@@ -203,6 +233,79 @@ def _finite_life(ip: np.ndarray, op: np.ndarray, N_ref: float, n_boot: int, seed
     }
 
 
+def _common_slope_fit(ip: np.ndarray, op: np.ndarray) -> tuple[float, float, float]:
+    """(d, b, p) of ln S = a + d [OP] + b ln N: offset, common slope, p of equal slopes."""
+    from scipy import stats
+
+    x = np.log(np.r_[ip[:, 0], op[:, 0]])
+    y = np.log(np.r_[ip[:, 1], op[:, 1]])
+    g = np.r_[np.zeros(len(ip)), np.ones(len(op))]
+    X = np.column_stack([np.ones_like(x), g, x])
+    coef = np.linalg.lstsq(X, y, rcond=None)[0]
+    X_sep = np.column_stack([X, g * x])
+    coef_sep = np.linalg.lstsq(X_sep, y, rcond=None)[0]
+    rss, rss_sep = (float(np.sum((y - M @ c) ** 2)) for M, c in ((X, coef), (X_sep, coef_sep)))
+    dof = len(y) - X_sep.shape[1]
+    if dof <= 0 or rss_sep <= 0.0:
+        return float(coef[1]), float(coef[2]), np.nan
+    F = (rss - rss_sep) / (rss_sep / dof)
+    return float(coef[1]), float(coef[2]), float(stats.f.sf(F, 1, dof))
+
+
+def _overlap(ip: np.ndarray, op: np.ndarray) -> dict:
+    """Separate Basquin lines compared at the geometric mean of the overlap of the lives."""
+    lo = max(ip[:, 0].min(), op[:, 0].min())
+    hi = min(ip[:, 0].max(), op[:, 0].max())
+    if lo >= hi:
+        return {"eta_overlap": np.nan, "N_overlap": np.nan}
+    N_mid = float(np.sqrt(lo * hi))
+    eta = _basquin_at(*op.T, N_mid) / _basquin_at(*ip.T, N_mid)
+    return {"eta_overlap": float(eta), "N_overlap": N_mid}
+
+
+def _finite_life_common_slope(ip: np.ndarray, op: np.ndarray, n_boot: int, seed: int) -> dict:
+    """eta_NP of two finite-life paths with a common Basquin slope, or the reason of a skip."""
+    reasons = []
+    for name, p in (("IP", ip), ("OP", op)):
+        if len(p) < MIN_TESTS_CS:
+            reasons.append(f"{name}: {len(p)} < {MIN_TESTS_CS} failures")
+        elif np.ptp(np.log(p[:, 1])) == 0.0:
+            reasons.append(f"{name}: one amplitude level")
+    if reasons:
+        return {"status": "skipped", "reason": "; ".join(reasons)}
+    overlap = _overlap(ip, op)
+    d, b, p_slope = _common_slope_fit(ip, op)
+    out = {"b_common": b, "p_slope": p_slope} | overlap
+    if not b < 0:
+        return out | {"status": "skipped", "reason": f"common slope {b:.3g} not negative"}
+    if np.isfinite(p_slope) and p_slope < ALPHA_SLOPE:
+        return out | {
+            "status": "skipped",
+            "reason": f"IP and OP slopes differ (p = {p_slope:.3f} < {ALPHA_SLOPE})",
+        }
+    rng = np.random.default_rng(seed)
+    boot = []
+    for _ in range(n_boot):
+        r_ip = ip[rng.integers(0, len(ip), len(ip))]
+        r_op = op[rng.integers(0, len(op), len(op))]
+        # one life or one amplitude over the pooled resample defines no slope
+        pooled = np.r_[r_ip, r_op]
+        if np.ptp(np.log(pooled[:, 0])) == 0.0 or np.ptp(np.log(pooled[:, 1])) == 0.0:
+            continue
+        d_r, b_r, _ = _common_slope_fit(r_ip, r_op)
+        if b_r < 0:
+            boot.append(np.exp(d_r))
+    lo, hi = np.percentile(boot, [2.5, 97.5]) if boot else (np.nan, np.nan)
+    return out | {
+        "eta_NP": float(np.exp(d)),
+        "eta_low": float(lo),
+        "eta_high": float(hi),
+        "n_boot_valid": len(boot),
+        "status": "ok",
+        "reason": "",
+    }
+
+
 def _fatigue_limit(ip: np.ndarray, op: np.ndarray) -> dict:
     """eta_NP of two fatigue-limit paths (columns Nf, sigma_vM_a), or the reason of a skip."""
     reasons = []
@@ -223,7 +326,13 @@ def _fatigue_limit(ip: np.ndarray, op: np.ndarray) -> dict:
 
 
 def np_sensitivity(
-    block: Mapping[str, Any], N_ref: float = N_REF, n_boot: int = N_BOOT, seed: int = 0
+    block: Mapping[str, Any],
+    N_ref: float = N_REF,
+    n_boot: int = N_BOOT,
+    seed: int = 0,
+    *,
+    method: str = "n_ref",
+    tau_scale: float = 1.0,
 ) -> list[dict]:
     """eta_NP of every out-of-phase axial-torsion path of one imported dataset.
 
@@ -237,6 +346,10 @@ def np_sensitivity(
         Bootstrap resamples of the finite-life interval.
     seed : int
         Seed of the bootstrap.
+    method : {"n_ref", "common_slope"}
+        Finite-life comparison: Basquin lines at ``N_ref`` (default) or parallel lines.
+    tau_scale : float
+        Factor on the shear amplitude and mean of every test (tube radius sensitivity).
 
     Returns
     -------
@@ -246,9 +359,12 @@ def np_sensitivity(
         MPa for limits), ``N_lim`` (reference life of the limits), ``lam``, ``lam_IP``, ``delta``, the counts, ``eta_NP`` with its interval
         when defined, ``status`` (``ok`` or ``skipped``) and ``reason``.
     """
+    if method not in ("n_ref", "common_slope"):
+        raise ValueError(f"unknown method {method!r}")
     rows = []
     for kind, field, observation in KINDS:
-        for mean_key, recs in sorted(_records(block.get(field) or {}, kind, observation).items()):
+        records = _records(block.get(field) or {}, kind, observation, tau_scale)
+        for mean_key, recs in sorted(records.items()):
             data = np.array(recs, dtype=float)  # lambda, delta, Nf, sigma_vM_a
             in_phase = data[data[:, 1] == 0]
             for delta in sorted(set(data[:, 1]) - {0.0}):
@@ -273,6 +389,8 @@ def np_sensitivity(
                             "status": "skipped",
                             "reason": "no in-phase path at the same " "lambda and mean state",
                         }
+                    elif kind == "finite_life" and method == "common_slope":
+                        row |= _finite_life_common_slope(ip[:, 2:], op[:, 2:], n_boot, seed)
                     elif kind == "finite_life":
                         row |= {"N_ref": N_ref} | _finite_life(
                             ip[:, 2:], op[:, 2:], N_ref, n_boot, seed
