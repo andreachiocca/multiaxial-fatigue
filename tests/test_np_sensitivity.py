@@ -162,3 +162,46 @@ def test_bootstrap_leaves_out_single_amplitude_resamples():
         if all(np.ptp(np.log(r[:, k])) > 0 for r in (r_ip, r_op) for k in (0, 1)):
             expected += 1  # every resample with two amplitudes has a negative slope here
     assert row["n_boot_valid"] == expected
+
+
+def test_common_slope_ratio_of_parallel_series_and_slope_test():
+    """Parallel exact Basquin series: eta = 0.9 at every life, with lives that do not reach 1e6."""
+    lives = np.geomspace(4e4, 3e5, 6)  # 0.9 decades: the N_ref rule skips this pair
+    cases = basquin_series(900.0, -0.06, 0.577, 0, lives, "ip")
+    cases |= basquin_series(810.0, -0.06, 0.577, 90, lives * 1.7, "op")
+    (row,) = np_sensitivity({"cases": cases}, n_boot=200)
+    assert row["status"] == "skipped"
+    (row,) = np_sensitivity({"cases": cases}, n_boot=200, method="common_slope")
+    assert row["status"] == "ok" and row["eta_NP"] == pytest.approx(0.9, rel=1e-9)
+    assert row["b_common"] == pytest.approx(-0.06, rel=1e-9)
+    assert row["eta_low"] == pytest.approx(0.9, rel=1e-9)
+    assert row["eta_high"] == pytest.approx(0.9, rel=1e-9)
+    # separate lines at the middle of the common lives agree for parallel series
+    assert row["eta_overlap"] == pytest.approx(0.9, rel=1e-9)
+
+
+def test_common_slope_refuses_different_slopes():
+    rng = np.random.default_rng(1)
+    lives = np.geomspace(1e4, 1e6, 10)
+    cases = basquin_series(900.0, -0.05, 0.5, 0, lives, "ip")
+    cases |= basquin_series(1400.0, -0.12, 0.5, 90, lives, "op")
+    for entry in cases.values():  # small scatter, so the F test has a residual
+        entry["meta"]["Nf_cycles"] *= float(np.exp(rng.normal(0.0, 0.05)))
+    (row,) = np_sensitivity({"cases": cases}, n_boot=50, method="common_slope")
+    assert row["status"] == "skipped" and "slopes differ" in row["reason"]
+    assert row["p_slope"] < 0.05 and np.isfinite(row["eta_overlap"])
+
+
+def test_tau_scale_moves_lambda_not_eta():
+    """A common factor on tau (outer -> mean radius of a tube) scales lambda of both paths alike."""
+    lim = "fatigue limit"
+    runouts = {
+        "ip": entry(lim, 1e6, sigma_a=400.0, tau_a=231.0, delta_deg=0),
+        "op": entry(lim, 1e6, sigma_a=420.0, tau_a=242.55, delta_deg=90),
+    }
+    (base,) = np_sensitivity({"runouts": runouts})
+    (scaled,) = np_sensitivity({"runouts": runouts}, tau_scale=0.93)
+    assert scaled["lam"] == pytest.approx(0.93 * base["lam"], abs=1e-3)
+    assert scaled["eta_NP"] == pytest.approx(base["eta_NP"], rel=1e-9)  # equal lambda: exact
+    with pytest.raises(ValueError):
+        np_sensitivity({"runouts": runouts}, method="unknown")
