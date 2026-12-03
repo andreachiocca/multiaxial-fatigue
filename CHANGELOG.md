@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Stress-path processing: page-level verification (Cízová 2021, Papuga et al. 2021)
+
+- `tests/methods/test_papuga2021_path.py` reproduces the harmonic shear-path ellipse (Eqs. 11-24)
+  and deviatoric-path ellipse (Eqs. 39-57, 81) of Papuga, Cízová & Karolczuk (2021),
+  doi:10.3390/ma14010206, against sampled tensor histories, `mcc_harmonic` / `mce_harmonic` and
+  `sqrt_j2_amplitude`. `docs/shear-amplitude.md` now cites the equations of the thesis and of the
+  article checked on the PDFs, which replaces the earlier summary-only provenance. No model
+  output changes.
 ### Withdrawn: PCR (Papuga & Růžička 2008, Eq. 17)
 
 - `PCR` is removed from the registry on the advice of the criterion's author (J. Papuga, personal
