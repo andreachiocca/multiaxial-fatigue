@@ -217,7 +217,8 @@ The rules:
 - equal slopes are checked with the F test of the interaction term. A pair with $p < 0.05$ is not
   given a common-slope value. It is reported with $\eta_\mathrm{overlap}$ instead: the ratio of
   the two separate Basquin lines at the geometric mean of the common lives;
-- the 95 % interval is a percentile bootstrap.
+- the 95 % interval is a percentile bootstrap. A resample in which a path keeps a single life or
+  amplitude level gives no slope information and is left out.
 
 **Shear stress radius.** The sources give the shear stress of the tubes without saying whether it
 refers to the outer surface or to the mean radius. The study reads it as the outer-surface value,
@@ -230,8 +231,8 @@ $\tau \times r_m/r_o = \tau\,(D_o+D_i)/(2D_o)$ to measure the possible error.
 |---|---|---|---|---|---|---|
 | 42CrMo4_FABEST | tube 8.1/7 mm | 0.15 | $R=-1$ | 0.577 | 90° | 1.021 (0.989–1.052), $p_{slope}=0.51$ |
 | Al7075_T651_Wang | tube 12.5/10.5 mm | 0.17 | $\sigma_m/\sigma_a = \tau_m/\tau_a = 1.13$ | 0.577 | 30° | 1.033 (1.006–1.060) |
-| | | | | | 45° | 1.036 (0.992–1.085) |
-| | | | | | 90° | 1.063 (1.019–1.107) |
+| | | | | | 45° | 1.036 (0.993–1.085) |
+| | | | | | 90° | 1.063 (1.019–1.103) |
 | 34Cr4 (limits) | tube 34/32 mm | 0.06 | $R=-1$ | 0.25 / 0.5 / 1 / 2 | 90° | 0.996 / 1.006 / 1.028 / 1.057 |
 | | | | | 0.5 | 60° | 1.003 |
 | | | | $\tau_m = 158$ MPa | 0.5 | 90° | 0.997 |

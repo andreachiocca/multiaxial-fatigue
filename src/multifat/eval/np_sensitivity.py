@@ -44,8 +44,9 @@ series whose lives span less than the decade the default rule needs)::
 
 one Basquin slope b shared by the two paths (parallel lines in log-log axes), so eta_NP is the
 same at every life and needs no N_ref and no extrapolation. Repository choices: each path needs
-``MIN_TESTS_CS`` (3) failures at two or more amplitudes; the assumption of equal slopes is tested
-with the F test of the interaction term (separate slopes), and a pair whose slopes differ at the
+``MIN_TESTS_CS`` (3) failures at two or more amplitudes (also in every bootstrap resample); the
+assumption of equal slopes is tested with the F test of the interaction term (separate slopes),
+and a pair whose slopes differ at the
 ``ALPHA_SLOPE`` (5 %) level is reported as skipped with the p value; the 95 % interval is a
 percentile bootstrap resampling the tests of each path. With separate slopes, ``eta_overlap`` is
 the ratio of the two Basquin lines at the geometric mean of the overlap of the two life ranges,
@@ -83,6 +84,7 @@ LAM_TOL = 0.03  # relative tolerance on lambda when pairing paths
 LIMIT_SPREAD = 0.10  # largest relative spread of the limits of one path
 MIN_TESTS_CS = 3  # failures per path of the common-slope comparison
 ALPHA_SLOPE = 0.05  # level of the test of equal IP and OP slopes
+LOG_SPREAD_TOL = 1e-9  # ln-spread below which lives or amplitudes count as one level
 AXIAL, TORSION = (1, 1), (0, 1)  # stress slots of the importer (radial is (0, 0))
 KINDS = (("finite_life", "cases", "failure"), ("fatigue_limit", "runouts", "fatigue limit"))
 
@@ -269,7 +271,7 @@ def _finite_life_common_slope(ip: np.ndarray, op: np.ndarray, n_boot: int, seed:
     for name, p in (("IP", ip), ("OP", op)):
         if len(p) < MIN_TESTS_CS:
             reasons.append(f"{name}: {len(p)} < {MIN_TESTS_CS} failures")
-        elif np.ptp(np.log(p[:, 1])) == 0.0:
+        elif np.ptp(np.log(p[:, 1])) <= LOG_SPREAD_TOL:
             reasons.append(f"{name}: one amplitude level")
     if reasons:
         return {"status": "skipped", "reason": "; ".join(reasons)}
@@ -288,9 +290,12 @@ def _finite_life_common_slope(ip: np.ndarray, op: np.ndarray, n_boot: int, seed:
     for _ in range(n_boot):
         r_ip = ip[rng.integers(0, len(ip), len(ip))]
         r_op = op[rng.integers(0, len(op), len(op))]
-        # one life or one amplitude over the pooled resample defines no slope
-        pooled = np.r_[r_ip, r_op]
-        if np.ptp(np.log(pooled[:, 0])) == 0.0 or np.ptp(np.log(pooled[:, 1])) == 0.0:
+        # the common slope is estimated within the paths: a resampled path with one life or one
+        # amplitude level adds no slope information, and when both lack it the slope is 0 up to
+        # rounding, whose sign differed across platforms. Each path must keep two levels of both
+        # (the rule applied to the data); the spread is compared with a tolerance because the
+        # same nominal amplitude computed from different harmonics can differ in the last bit
+        if any(np.ptp(np.log(r[:, k])) <= LOG_SPREAD_TOL for r in (r_ip, r_op) for k in (0, 1)):
             continue
         d_r, b_r, _ = _common_slope_fit(r_ip, r_op)
         if b_r < 0:

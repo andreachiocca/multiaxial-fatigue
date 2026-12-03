@@ -23,15 +23,15 @@ material,group,D_o_mm,D_i_mm,t_over_rm,shear_radius,tau_scale,method,kind,mean_a
 42CrMo4_FABEST,thin_tube,8.1,7,0.145695,mean,0.932099,n_ref,finite_life,0,0,,1e+06,0.538,0.538,90,18,21,584.919,584.847,0.999877,0.883549,1.07268,2000,,,,,ok,
 42CrMo4_FABEST,thin_tube,8.1,7,0.145695,outer,1,common_slope,finite_life,0,0,,,0.577,0.577,90,18,21,,,1.02064,0.988812,1.05207,2000,-0.0638979,0.510866,1.01722,137834,ok,
 42CrMo4_FABEST,thin_tube,8.1,7,0.145695,outer,1,n_ref,finite_life,0,0,,1e+06,0.577,0.577,90,18,21,605.089,605.014,0.999877,0.884662,1.073,2000,,,,,ok,
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,30,6,6,,,1.03314,1.00567,1.05977,2000,-0.0587558,0.219461,1.03817,119822,ok,
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,45,6,6,,,1.03568,0.991669,1.08518,1998,-0.0430699,0.131912,1.03992,123948,ok,
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,90,6,5,,,1.06302,1.01921,1.10718,1955,-0.0579768,0.142375,1.0658,88369,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,30,6,6,,,1.03314,1.00575,1.05957,1963,-0.0587558,0.219461,1.03817,119822,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,45,6,6,,,1.03568,0.99296,1.08474,1957,-0.0430699,0.131912,1.03992,123948,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,common_slope,finite_life,1.13,1.13,,,0.531,0.531,90,6,5,,,1.06302,1.01921,1.10285,1742,-0.0579768,0.142375,1.0658,88369,ok,
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,30,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,45,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,mean,0.92,n_ref,finite_life,1.13,1.13,,1e+06,0.531,0.531,90,6,5,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; OP: 0.46 < 1.0 decades of life; slope -0.0018 not distinct from 0 (SE 0.0442); IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 5.13e+04-1.47e+05
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,30,6,6,,,1.03314,1.00567,1.05977,2000,-0.0587563,0.219444,1.03817,119822,ok,
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,45,6,6,,,1.03568,0.99167,1.08518,1998,-0.0430707,0.131912,1.03992,123948,ok,
-Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,90,6,5,,,1.06302,1.01921,1.10719,1954,-0.0579777,0.142367,1.0658,88369,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,30,6,6,,,1.03314,1.00575,1.05957,1963,-0.0587563,0.219444,1.03817,119822,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,45,6,6,,,1.03568,0.992961,1.08474,1957,-0.0430707,0.131912,1.03992,123948,ok,
+Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,common_slope,finite_life,1.13,1.13,,,0.577,0.577,90,6,5,,,1.06302,1.01921,1.10285,1742,-0.0579777,0.142367,1.0658,88369,ok,
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,30,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 3.63e+04-7.47e+05
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,45,6,6,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; IP: N_ref outside the lives 5.31e+04-2.71e+05
 Al7075_T651_Wang,thin_tube,12.5,10.5,0.173913,outer,1,n_ref,finite_life,1.13,1.13,,1e+06,0.577,0.577,90,6,5,,,,,,,,,,,skipped,IP: 0.71 < 1.0 decades of life; OP: 0.46 < 1.0 decades of life; slope -0.0018 not distinct from 0 (SE 0.0442); IP: N_ref outside the lives 5.31e+04-2.71e+05; OP: N_ref outside the lives 5.13e+04-1.47e+05
