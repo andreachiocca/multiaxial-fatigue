@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## WANG2018 zero-sum sign (3 December 2026)
+
+- Branch `fix/wang2018-zero-sum` (from `main`). The Windows CI of PR #140 (F4, TenTor) showed
+  that `weighted_plane_angle` took the sign of a signed sum that vanishes by symmetry (Bai004,
+  SiB016 differed between Linux and Windows). Over the workbooks, 353 of 623 tension-torsion paths
+  have |signed| <= 1e-9 x magnitude.
+- Fix: `SIGN_RTOL = 1e-9`; such a sum counts as zero, phi_hat >= 0 (the documented rule). Test
+  `test_zero_signed_sum_gives_positive_angle` (15 pure-tension cases gave -45 or +45 deg before).
+- Regression: `multifat-pipeline --models WANG2018` on every workbook, `main` against the branch:
+  only GGG60 rows 4-5 `FI_load` change (2.38784 -> 2.38945, 3.01662 -> 3.01694); all other
+  outputs equal to 3e-15.
+- Modified: `wang2018.py`, `tests/methods/test_wang2018.py`, `docs/method-guides/WANG2018.md`,
+  `docs/method-sheets/sheets/WANG2018.tex`, `docs/method-audit.md`, CHANGELOG.
+- Next action: PR; then merge `main` into `data/cizova2021-tentor` (#140) and re-check the WANG
+  cross-check tests on both platforms.
+
 ## F2: FatLim cross-check (3 December 2026)
 
 - Papuga authorised the FatLim data (maintainer, 3 Dec). Branch `data/cizova2021-fatlim` from
