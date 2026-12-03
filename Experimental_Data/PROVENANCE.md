@@ -94,6 +94,10 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - 30NCD16: rows 2-3 give 710 / 450 MPa (Summary average 685 / 430 over the 1992 and 1989 papers); rows
     12-16 give 310 / 179 MPa and the combined XC18 limits of Table 4 again. Resolved 2026-11-30 (d121):
     the overlay clears rows 12-16.
+  - CX18, 30NCD16: the 1992 rows are labelled `AXIAL` in `derived from (AXIAL/BENDING) load`, but
+    Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion. Resolved 2026-12-03 (d122): the
+    overlays record `BENDING` on those rows and `bending` in a new Summary column `Axial fatigue limit
+    loading`; the 1989 rows of 30NCD16 stay as supplied until doi:10.1016/0142-1123(89)90436-2 is checked.
   - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa.
   - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
