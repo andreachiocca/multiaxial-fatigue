@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## F1: sqrt(J2,a) rule of CROSSLAND and SINES (3 December 2026)
+
+- Branch `feat/j2-amplitude-option` from `main` (`b412e6a`, PRs #134 and #135 merged). #136 (tubes)
+  is approved for merge once CI is green.
+- Done:
+  - `sqrt_j2_amplitude(rule=)`, `np_j2_rule` on CROSSLAND and SINES (default "mcc");
+  - `eval/j2_amplitude_option.py` and `multifat-run --j2-amplitude`, which writes the label
+    `<MODEL>.j2_mce` and a sidecar;
+  - tests (Eq. 81, proportional coincidence, CLI);
+  - docs: guides, audit, shear-amplitude.md, CHANGELOG; `rule` allow-listed.
+- Regression: `multifat-pipeline --models CROSSLAND,SINES` on every workbook, `main` against the
+  branch; the 52 result CSVs are identical, and only timestamps and paths differ.
+- Not in F1: a `multifat-pipeline` option (fatigue-limit path). The article comparison of MCC and
+  MCE comes in F2 or with the article material.
+- Next action: full suite (running), then commit, PR and CI.
+
 ## Non-proportionality on thin-walled tubes (3 December 2026)
 
 - Branch `feat/np-thin-tubes` from `main`. PRs #134 (PCR) and #135 (F0) are open and watched.

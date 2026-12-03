@@ -7,7 +7,12 @@ where sigma_H,max = sigma_H,a + sigma_H,m (Eq. 45). The returned fatigue index i
 (equal to 1 on the fatigue limit; Papadopoulos' error index is I = 100 (index - 1), Eq. 85).
 
 Repository choices:
-  - sqrt(J2,a) is the exact enclosing radius of the single-harmonic deviatoric ellipse;
+  - sqrt(J2,a) is the exact enclosing radius of the single-harmonic deviatoric ellipse (MCC, the
+    hypersphere of Papadopoulos et al. 1997), the default ``np_j2_rule = "mcc"``. The minimum
+    circumscribed ellipsoid sqrt(a^2 + b^2) of Papuga, Cízová & Karolczuk (2021), Eq. (57), is
+    available as ``np_j2_rule = "mce"`` (option ``--j2-amplitude mce``); it makes the criterion
+    independent of the phase shift in tension-torsion (their Eq. 81). The calibration on fully
+    reversed tension and torsion is the same for both rules (proportional paths, b = 0);
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons (not part of Crossland's criterion).
 
@@ -28,14 +33,15 @@ from .stress_invariants import (
 )
 
 
-def crossland_index(S_mean, S_sin, S_cos, f_m1: float, t_m1: float) -> float:
+def crossland_index(S_mean, S_sin, S_cos, f_m1: float, t_m1: float, rule: str = "mcc") -> float:
     kappa = 3.0 * t_m1 / f_m1 - np.sqrt(3.0)
     sigma_H_a, sigma_H_m = hydrostatic_amplitude_mean(S_mean, S_sin, S_cos)
-    return (sqrt_j2_amplitude(S_sin, S_cos) + kappa * (sigma_H_a + sigma_H_m)) / t_m1
+    return (sqrt_j2_amplitude(S_sin, S_cos, rule) + kappa * (sigma_H_a + sigma_H_m)) / t_m1
 
 
 class Crossland:
     name = "CROSSLAND"
+    np_j2_rule = "mcc"  # sqrt(J2,a) rule; see multifat.eval.j2_amplitude_option
 
     def required_params(self) -> set[str]:
         return {"Sigm1", "Taum1"}
@@ -60,6 +66,7 @@ class Crossland:
                     S_cos,
                     float(params["Sigm1"]),
                     float(params["Taum1"]),
+                    self.np_j2_rule,
                 )
             }
         )

@@ -67,6 +67,26 @@ The PragTic `solve.cpp` file was inspected with respect to `MCCM_IM` and `MCEM_I
 
 Focused checks are run with `uv run pytest tests/test_shear_amplitude.py`. They cover exact zero, proportional and degenerate paths, circles and ellipses, rotations and reflections, phase shifts, translated means, direct time sampling, longest chords, extreme scales, invalid inputs, batch evaluation, reconstructions of the source equations, and agreement with the existing RSS and BP helpers. The full suite is invoked by `uv run pytest`.
 
+## Deviatoric amplitude of the invariant criteria
+
+CROSSLAND and SINES use $\sqrt{J_{2,a}}$, whose path for one harmonic is an ellipse in the
+deviatoric space (article Eqs. 45–57). They expose the rule as `np_j2_rule`
+(`multifat.eval.j2_amplitude_option`, option `multifat-run --j2-amplitude`):
+
+| Selection | $\sqrt{J_{2,a}}$ | Source |
+|---|---|---|
+| `method_default`, `mcc` | semi-major axis $a$, the radius of the minimum circumscribed hypersphere | Papadopoulos et al. (1997), Eqs. 38–39, 44; article Eq. 56 |
+| `mce` | $\sqrt{a^2+b^2}=\sqrt{\lVert\mathrm{dev}\,A\rVert^2/2+\lVert\mathrm{dev}\,B\rVert^2/2}$ | article Eq. 57 |
+
+The rules coincide on proportional paths ($b=0$), so the calibration of both criteria on fully
+reversed tension and torsion does not depend on the rule, and no calibration record has to carry
+it. Out of phase the MCE value is the larger. In tension–torsion, $\sqrt{J_{2,a}} =
+\sqrt{\sigma_a^2/3+\tau_a^2}$ whatever the phase shift (Eq. 81). A run with `mce` writes
+`<MODEL>.j2_mce_<material>.csv` and a `.meta.json` sidecar with `j2_selected_option` and
+`j2_rule`. `tests/test_j2_amplitude_option.py` checks Eq. (81), the proportional coincidence, the
+selection and the CLI output. The default path was compared with `main` on every workbook
+(`multifat-pipeline --models CROSSLAND,SINES`): all 52 result CSVs are identical.
+
 ## Relation to the critical-plane shear rules
 
 On every plane, the critical-plane evaluator already applies an ellipse-aware shear range, chosen per method through `np_shear_rule` (`multifat.eval.evaluator.SHEAR_RULES`). The `longest_chord` rule is twice the `mcc_harmonic` amplitude, whereas `rss` (the default) is twice `mce_harmonic`. `tests/test_shear_amplitude.py::test_longest_chord_rule_is_twice_mcc` verifies both on a single plane, and `tests/test_np_shear_rule.py` records which method uses which rule, and why. As in the upstream design, this utility remains independent of that code path.
