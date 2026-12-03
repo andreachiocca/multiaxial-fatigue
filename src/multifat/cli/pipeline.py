@@ -33,6 +33,8 @@ import numpy as np
 
 import multifat.imp.experimental_data as exp
 from multifat.eval.fitting import stdnum_for_survival
+from multifat.eval.j2_amplitude_option import SELECTIONS as J2_SELECTIONS
+from multifat.eval.j2_amplitude_option import apply_j2_amplitude
 from multifat.eval.shear_amplitude_option import resolved_algorithm
 from multifat.imp.schema import WorkbookError, material_id, workbook_files
 from multifat.models.errors import (
@@ -96,6 +98,8 @@ class Job:
     # Master-curve model (--sn-model); an attribute only, so the legacy 11-item tuple form of a
     # Job is unchanged
     sn_model: str = "basquin"
+    # sqrt(J2,a) rule (--j2-amplitude, multifat.eval.j2_amplitude_option); an attribute only
+    j2_amplitude: str = "method_default"
 
     def __getitem__(self, index: int | slice) -> Any:
         return self._as_tuple()[index]
@@ -256,6 +260,7 @@ def _evaluate_base_core(job: Job | tuple) -> list[Outcome]:
             survival_probability=survival_probability,
             sn_model=sn_model,
             design_data=design_data,
+            j2_amplitude=job.j2_amplitude,
         )
     except MissingParamsError as exc:
         explanations = sorted({why[key] for key in exc.missing if key in why})
@@ -640,8 +645,12 @@ def run_workbook(
     sn_model: str = "basquin",
     calibration_archive: Path | None = None,
     design_workbook: Path | None = None,
+    j2_amplitude: str = "method_default",
 ) -> list[Outcome]:
     """Run the selected models on one workbook.
+
+    `j2_amplitude` (multifat.eval.j2_amplitude_option) sets the sqrt(J2,a) rule of the models
+    exposing one (CROSSLAND, SINES); their outputs are then labelled ``<MODEL>.j2_<rule>``.
 
     With `design_workbook` (cross-batch transfer, issue #71) the failures of `workbook` are
     predicted from another batch: the Summary properties, the calibrated constants, the design
@@ -691,8 +700,12 @@ def run_workbook(
     if classification["workflow"] == "fatigue_limit" and design_workbook is not None:
         raise WorkbookError(workbook.name, "", "", "a transfer needs fatigue-life datasets")
     if classification["workflow"] == "fatigue_limit":
-        results, sidecar = _evaluate_fatigue_limit(workbook, material, requested, results_dir, jobs)
+        results, sidecar = _evaluate_fatigue_limit(
+            workbook, material, requested, results_dir, jobs, j2_amplitude
+        )
         sidecar["provenance"] = provenance(workbook, data, survival_probability, sn_model)
+        if j2_amplitude != "method_default":  # recorded only when selected: default runs unchanged
+            sidecar["provenance"]["settings"]["j2_amplitude"] = j2_amplitude
         sidecar["status"] = "not_applicable"
         sidecar["reason"] = "fatigue-limit dataset: constants from the R = -1 limits"
         if constants:
@@ -776,6 +789,10 @@ def run_workbook(
         # A persistent, never-overwritten copy; the results refer to it by calibration_id
         archive = calibration_archive or results_dir / "calibrations"
         sidecar["calibration_id"], _, _ = archive_record(sidecar, archive, material)
+    if j2_amplitude != "method_default":  # recorded only when selected: default runs unchanged
+        sidecar.setdefault("provenance", {}).setdefault("settings", {})[
+            "j2_amplitude"
+        ] = j2_amplitude
     (results_dir / f"{material}_calibration.json").write_text(
         json.dumps(sidecar, indent=1, default=float), encoding="utf-8"
     )
@@ -801,6 +818,7 @@ def run_workbook(
             survival_probability=survival_probability,
             design_workbook=None if design_workbook is None else str(design_workbook),
             sn_model=sn_model,
+            j2_amplitude=j2_amplitude,
         )
         for base_name, suffixes in suffixes_by_base.items()
     ]
@@ -813,17 +831,26 @@ def run_workbook(
     _dump_run_report(results_dir, material, results, sidecar.get("calibration_id", ""))
     _dump_master_curves(results_dir, material, results)
     if classification["roles"]["limit_state"] and design_workbook is None:
-        _evaluate_declared_limits(workbook, material, requested, results_dir, jobs)
+        _evaluate_declared_limits(workbook, material, requested, results_dir, jobs, j2_amplitude)
     return results
 
 
-def _evaluate_declared_limits(workbook: Path, material: str, requests, dest: Path, jobs: int):
+def _evaluate_declared_limits(
+    workbook: Path,
+    material: str,
+    requests,
+    dest: Path,
+    jobs: int,
+    j2_amplitude: str = "method_default",
+):
     """Fatigue index of the declared fatigue limits of a mixed life workbook (d113, issue #18).
 
     The life outcomes stay the workbook's result (run report, eligibility); the limit states are
     reported apart, in ``FatigueLimit/`` with their own run report and endurance constants.
     """
-    results, sidecar = _evaluate_fatigue_limit(workbook, material, requests, dest, jobs)
+    results, sidecar = _evaluate_fatigue_limit(
+        workbook, material, requests, dest, jobs, j2_amplitude
+    )
     _dump_run_report(dest / "FatigueLimit", material, results)
     (dest / "FatigueLimit" / f"{material}_fatigue_limit.json").write_text(
         json.dumps(sidecar, indent=1, default=float), encoding="utf-8"
@@ -906,7 +933,8 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
     from multifat.models.references import IMPLEMENTATION_REVISION, method_reference
     from multifat.models.registry import get_models, stress_only_models
 
-    workbook, base_name, suffix, dest = job
+    workbook, base_name, suffix, dest, *rest = job
+    j2_amplitude = rest[0] if rest else "method_default"
     model_tag = base_name + suffix
     start = time.perf_counter()
     adopted: dict = {}
@@ -914,6 +942,9 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
         warnings.simplefilter("always")
         try:
             (model,) = get_models([base_name])
+            if j2_amplitude != "method_default" and apply_j2_amplitude(model, j2_amplitude):
+                # labelled as the life outputs of multifat-run: <MODEL>.j2_<rule><variant>
+                model_tag = f"{base_name}.j2_{model.np_j2_rule}{suffix}"
             data, material = runmod.load_material(workbook)
             block = data[material]
             params = runmod.build_params(runmod.exp.get_material_properties(data, material))
@@ -1016,11 +1047,21 @@ def _fatigue_limit_model(job: tuple) -> tuple[Outcome, dict]:
     return outcome, adopted
 
 
-def _evaluate_fatigue_limit(workbook: Path, material: str, requests, dest: Path, jobs: int):
+def _evaluate_fatigue_limit(
+    workbook: Path,
+    material: str,
+    requests,
+    dest: Path,
+    jobs: int,
+    j2_amplitude: str = "method_default",
+):
     """Every model on a fatigue-limit dataset; returns the outcomes and the sidecar payload."""
     import pandas as pd
 
-    queue = [(str(workbook), request.base_name, request.suffix, str(dest)) for request in requests]
+    queue = [
+        (str(workbook), request.base_name, request.suffix, str(dest), j2_amplitude)
+        for request in requests
+    ]
     if jobs > 1:
         with ProcessPoolExecutor(jobs) as pool:
             pairs = list(pool.map(_fatigue_limit_model, queue))
@@ -1194,6 +1235,14 @@ def main(cli_args=None) -> None:
         "calibration of plane constants are not affected",
     )
     parser.add_argument(
+        "--j2-amplitude",
+        default="method_default",
+        choices=J2_SELECTIONS,
+        help="sqrt(J2,a) of every model exposing a rule (CROSSLAND, SINES): mcc (hypersphere) or "
+        "mce (Papuga et al. 2021, Eq. 57); outputs labelled <MODEL>.j2_<rule>. Use a separate "
+        "--results-dir: the comparison of a folder assumes one rule per model",
+    )
+    parser.add_argument(
         "--calibration-archive",
         type=Path,
         default=None,
@@ -1308,6 +1357,7 @@ def main(cli_args=None) -> None:
                 sn_model=args.sn_model,
                 calibration_archive=args.calibration_archive,
                 design_workbook=design_workbook,
+                j2_amplitude=args.j2_amplitude,
             )
         except WorkbookError as exc:
             print(f"   workbook rejected: {exc}")

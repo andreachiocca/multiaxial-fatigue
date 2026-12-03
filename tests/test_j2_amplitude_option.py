@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -123,3 +124,35 @@ def test_run_cli_labels_the_output_and_writes_the_sidecar(tmp_path, monkeypatch)
     meta = json.loads(csv.with_suffix(".meta.json").read_text(encoding="utf-8"))
     assert meta["j2_selected_option"] == "mce" and meta["j2_rule"] == "mce"
     assert "resolved_algorithm" not in meta  # no shear amplitude was selected
+
+
+def test_pipeline_labels_life_and_limit_outputs(tmp_path):
+    """multifat-pipeline --j2-amplitude mce: life and fatigue-limit outputs carry the rule."""
+    import pandas as pd
+
+    from multifat.cli.pipeline import run_workbook
+
+    for workbook in ("Experimental_Data/5_34Cr4.xlsx", "Experimental_Data/16_42CrMo4_FABEST.xlsx"):
+        outcomes = run_workbook(
+            Path(workbook), models=["CROSSLAND"], results_dir=tmp_path, j2_amplitude="mce"
+        )
+        assert all(o.status == "ok" for o in outcomes), outcomes
+    fi = pd.read_csv(tmp_path / "FatigueLimit" / "CROSSLAND.j2_mce_34Cr4_FI.csv")
+    assert set(fi["Model"] if "Model" in fi else fi.iloc[:, 1]) == {"CROSSLAND.j2_mce"}
+    life = pd.read_csv(tmp_path / "CROSSLAND.j2_mce_42CrMo4_FABEST.csv")
+    assert set(life["Method"]) == {"CROSSLAND.j2_mce"}
+    for material in ("34Cr4", "42CrMo4_FABEST"):
+        record = json.loads((tmp_path / f"{material}_calibration.json").read_text("utf-8"))
+        assert record["provenance"]["settings"]["j2_amplitude"] == "mce"
+
+
+def test_committed_comparison_is_current():
+    """examples/data/j2_amplitude/j2_amplitude.csv matches the models, revision and workbooks."""
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[1]
+    path = root / "examples" / "j2_amplitude_comparison.py"
+    spec = importlib.util.spec_from_file_location("j2_amplitude_comparison", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.main(["--check"]) == 0

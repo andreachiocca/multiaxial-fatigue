@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## F1b: sqrt(J2,a) rule in the pipeline and MCC/MCE comparison (3 December 2026)
+
+- Branch `feat/j2-amplitude-pipeline` from `main` (`879323b`, #137 merged).
+- Done:
+  - `multifat-pipeline --j2-amplitude` on the life and fatigue-limit paths, with labelled outputs
+    and the setting recorded only when selected;
+  - default identical to `main` (52 CSVs);
+  - `examples/j2_amplitude_comparison.py`, CSV, manifest, figure, guide section, tests.
+- Result (strong NP tests):
+  - Crossland bias -0.21 -> +0.07 (failures) and -0.13 -> +0.01 (limits); RMS 0.23 -> 0.14 and
+    0.18 -> 0.13;
+  - Sines better on failures, worse on limits.
+- Pipeline runs used: scratchpad `j2p_def` (MCC) and `j2p_mce` (MCE).
+- Next action: full suite (running), commit, PR. Then the article material (MCC/MCE paragraph),
+  then F2 when Papuga answers.
+
 ## F1: sqrt(J2,a) rule of CROSSLAND and SINES (3 December 2026)
 
 - Branch `feat/j2-amplitude-option` from `main` (`b412e6a`, PRs #134 and #135 merged). #136 (tubes)
