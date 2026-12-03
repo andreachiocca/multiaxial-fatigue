@@ -37,7 +37,6 @@ def test_model_complexity_definitions():
         "TVEIT2025": (0, 4),
         # Integral
         "CAIM": (2, 2),
-        "PCR": (2, 2),
         "BP": (2, 2),
         "MOREL": (2, 3),
         # Energy

@@ -46,7 +46,7 @@ Broader workstreams are excluded from the narrow method-progress denominator bec
 | --- | --- |
 | application_comparison | 1 |
 | available_not_scheduled | 48 |
-| available_validate | 49 |
+| available_validate | 48 |
 | broader_workstream | 10 |
 | deferred_major_extension | 9 |
 | identity_or_relationship_review | 30 |
@@ -54,6 +54,7 @@ Broader workstreams are excluded from the narrow method-progress denominator bec
 | repair | 2 |
 | scope_deferred | 2 |
 | source_review | 7 |
+| withdrawn | 1 |
 
 ## Every record accounted for
 
@@ -156,7 +157,7 @@ Use the catalogue link for full references, loading/data scope and scientific li
 | [C12](../METHODS.md#c12) — Sheen non-proportional crack path/growth | workstream | No | Not implemented | broader_workstream | Retained wider formulation/application package; its independent-method boundary and scope are not reconciled, so excluded from the method progress denominator rather than rejected for difficulty. Crack geometry and mixed-mode stress intensity history |
 | [C13](../METHODS.md#c13) — Nguyen manufacturing-process fatigue comparison | workstream | No | Not implemented | application_comparison | Manufacturing-process comparison does not establish an independent general fatigue law; retain process/residual-stress context and existing-criterion links. |
 | [C14](../METHODS.md#c14) — Garcia generalized local weld CSEM thesis | workstream | No | Not implemented | broader_workstream | Retained wider formulation/application package; its independent-method boundary and scope are not reconciled, so excluded from the method progress denominator rather than rejected for difficulty. FE local response and welded-joint metadata |
-| [G01](../METHODS.md#g01) — Papuga–Růžička critical-plane criterion (PCR; later PCRN) | implementation | Yes | Fully implemented | available_validate | Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
+| [G01](../METHODS.md#g01) — Papuga–Růžička critical-plane criterion (PCR; withdrawn) | implementation | Yes | Withdrawn | withdrawn | Withdrawn on the advice of the criterion's author; not a candidate for implementation. |
 | [G02](../METHODS.md#g02) — Papuga–Růžička integral criterion (PI; later PIN) | implementation | Yes | Fully implemented | available_validate | Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |
 | [G03](../METHODS.md#g03) — Papuga QCP mean-stress development | method_candidate | Yes | Not implemented | available_not_scheduled | Retained contribution candidate outside the initial dependency-aware, cross-family sequence; priority is advisory and contributors may propose it. Exact corrected equations and material-domain guards |
 | [G04](../METHODS.md#g04) — Kakuno–Kawada | implementation | Yes | Fully implemented | available_validate | Already complete within the named repository scope; contributions should improve independent validation or explicitly extend the scope. |

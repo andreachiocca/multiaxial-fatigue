@@ -76,7 +76,6 @@ TAXONOMY: dict[str, Taxonomy] = {
     "OTT": Taxonomy("invariant", "stress", "emergent", ()),
     "PAPADOPOULOS": Taxonomy("critical_plane", "stress", "emergent", ('mesoscopic',)),
     "PBP": Taxonomy("invariant", "stress", "emergent", ()),
-    "PCR": Taxonomy("critical_plane", "stress", "emergent", ()),
     "PDS_FS": Taxonomy("integral", "strain", "emergent", ()),
     "PDS_SWT": Taxonomy("integral", "energy", "emergent", ()),
     "PI": Taxonomy("integral", "stress", "emergent", ()),

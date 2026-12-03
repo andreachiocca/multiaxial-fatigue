@@ -166,7 +166,6 @@ Matrix of the enabled registered methods (`python -m multifat.history.eligibilit
 | `PDS_FS` | yes | no | yes | yes |  |
 | `SINES` | no | no | no | yes |  |
 | `PAPADOPOULOS` | no | no | no | yes |  |
-| `PCR` | no | no | no | yes |  |
 | `PI` | no | no | no | yes |  |
 | `RFB` | no | no | no | yes |  |
 | `VHN` | no | no | no | yes |  |

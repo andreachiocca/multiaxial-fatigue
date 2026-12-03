@@ -21,7 +21,7 @@ tension (beta_P = 1, Eq. 21) and repeated torsion (beta_P = 1/2, Eq. 25) are met
 Repository choices:
   - DP = D_p / f_-1, the fatigue index (1 on the fatigue limit, Delta FI = 100 (DP - 1));
   - maintainer decision: missing f_0 (Sig0) is estimated from Su and f_-1 by Boehme et al. (2026)
-    Eq. (1), as for PCR and MMMH; missing t_0 (Tau0) from 4 t_-1/t_0 - 2 f_-1/f_0 = 1 (Zenner,
+    Eq. (1), as for MMMH; missing t_0 (Tau0) from 4 t_-1/t_0 - 2 f_-1/f_0 = 1 (Zenner,
     quoted as the paper's Eq. 23);
   - maintainer decision: with harmonics, each component amplitude is sqrt(sin^2 + cos^2) with the
     sign of its in-phase (sin) part, so proportional loading is exact and the criterion stays
