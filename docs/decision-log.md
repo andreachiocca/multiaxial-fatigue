@@ -677,3 +677,15 @@ ledgers.
   - `4_30NCD16`: rows 12-16, the five XC18 limits of Table 4, are cleared (`drop_case`); the 30NCD16 limits of Table 3 (rows 2-11) and of the 1989 paper are unchanged.
 * **Rationale:** Table 4 of the paper is the only source of these five limits. The material values must belong to the tests they are used with: with the 30NCD16 limits every criterion assessed XC18 at about twice its strength, and the XC18 rows in 30NCD16 were assessed with the 30NCD16 constants.
 * **Effect:** Only CX18 and 30NCD16 fatigue-limit outputs change (regression snapshot). CX18 enters the homepage ranking (maintainer, 2026-11-30, revising the exclusion of d110; GGG60 stays out). Not changed: the file name (CX18) and the duplicated 30NCD16 rows of the 1989 and 1992 papers (same four limits in both, kept as published).
+
+### d122
+* **Date:** 2026-12-03
+* **Topic:** Loading of the Lasserre & Froustey 1992 limits (CX18, 30NCD16)
+* **Status:** Active
+* **Decision:** By overlay, the rows of Lasserre & Froustey, Int J Fatigue 14 (1992) 113-120, doi:10.1016/0142-1123(92)90087-S, are recorded as bending, not axial:
+  - Dataset column `derived from (AXIAL/BENDING) load`: `AXIAL` -> `BENDING` on CX18 rows 2-6 and 30NCD16 rows 2-11 (rows 12-16 are cleared by d121);
+  - Summary column `Axial fatigue limit loading` added, `bending` on row 2 of both workbooks.
+  The 30NCD16 rows of the 1989 paper (Summary row 3, Dataset rows 17-39, doi:10.1016/0142-1123(89)90436-2) are left as supplied until that paper is checked.
+* **Rationale:** p. 114 describes the bending-torsion machine (fixed specimen, moments from servohydraulic jacks) and p. 115 states that the multiaxial stress state "was obtained by combining bending and torsion loadings", with S = Sm + Sa sin wt "for the bending mode". The paper does not say whether these tests used plane or rotating bending, so the generic `bending` is recorded. A bending limit carries a stress gradient and is usually higher than the push-pull one (FatPy separates fat_lim_ten_m1 and fat_lim_ben_m1).
+* **Effect:** No number changes: the dataset fingerprints are unchanged (the label is not a stress), and the loading is reported in the validation report only. Criteria still treat the bending stress as the axial slot; the gradient is not modelled.
+

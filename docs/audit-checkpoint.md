@@ -1,5 +1,15 @@
 # Development continuation checkpoint
 
+## CX18 / 30NCD16 bending label, decision d122 (3 December 2026)
+
+- Branch `data/lasserre-bending` from `main` (`74913a0`).
+- Overlays `2_CX18` and `4_30NCD16`: `BENDING` on the 1992 rows, Summary `Axial fatigue limit
+  loading` = `bending`. 1989 rows of 30NCD16 left as supplied (paper not checked).
+- Test `test_lasserre1992_limits_are_bending`; dataset fingerprints unchanged (no number moves).
+- Modified: the two overlays, `tests/test_dataset_overlays.py`, decision log, PROVENANCE, CHANGELOG.
+- Next action: PR. Open: the 1989 paper (doi:10.1016/0142-1123(89)90436-2), 34Cr4 (FKM-Heft 105),
+  S65A (Bomas 2010), 25CrMo4 (Troost 1987).
+
 ## WANG2018 zero-sum sign (3 December 2026)
 
 - Branch `fix/wang2018-zero-sum` (from `main`). The Windows CI of PR #140 (F4, TenTor) showed
@@ -106,7 +116,8 @@
   - 25CrMo4: pressure copied into the radial columns; Troost 1987 to check;
   - AISI316L: no in-phase reference.
 - Open:
-  - an overlay for the 30NCD16 / CX18 "AXIAL" label (bending-torsion per Lasserre 1992);
+  - an overlay for the 30NCD16 / CX18 "AXIAL" label (bending-torsion per Lasserre 1992): done,
+    d122 (branch `data/lasserre-bending`);
   - checks of the 34Cr4 geometry (FKM-Heft 105) and of S65A (Bomas 2010).
 - Next action: the article material for the maintainer's zip (sections not touched by Koen).
 ## Stress-path processing, Cízová (2021) and Papuga et al. (2021): F0 (2 December 2026)

@@ -21,6 +21,7 @@ from multifat.imp import overlays as overlays_mod
 from multifat.imp.overlays import (
     OverlayError,
     _apply_one,
+    _column_index,
     apply_overlay_to_workbook,
     load_overlay,
     overlay_path,
@@ -433,6 +434,28 @@ def test_30ncd16_no_longer_holds_the_xc18_rows():
     assert len(limits) == 33
     assert not {(310, 0, 0), (0, 179, 0), (242, 140, 90)} & set(limits)
     assert (485, 280, 0) in limits and (480, 277, 90) in limits
+
+
+@pytest.mark.parametrize(
+    "stem, material, rows, loadings",
+    [
+        ("2_CX18", "CX18", range(2, 7), ["bending"]),
+        # row 3 of the Summary is the 1989 paper, not checked: its loading stays unrecorded
+        ("4_30NCD16", "30NCD16", range(2, 12), ["bending", None]),
+    ],
+)
+def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
+    """d122: Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion, not tension."""
+    path = FOLDER / f"{stem}.xlsx"
+    block = load_material_workbook(path)[material]
+    assert [s.get("loading") for s in block["fatigue_limit_sources"]["Sigm1"]] == loadings
+    wb = load_workbook(path, data_only=True)
+    apply_overlay_to_workbook(wb, path)
+    ws = wb["Dataset"]
+    column = _column_index(ws, "derived from (AXIAL/BENDING) load")
+    labels = {r: ws.cell(r, column).value for r in range(2, ws.max_row + 1)}
+    assert {labels[r] for r in rows} == {"BENDING"}
+    assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # 1989 rows as given
 
 
 def test_set_case_by_row_checks_authors_and_specimen():
