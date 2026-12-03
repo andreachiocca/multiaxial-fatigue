@@ -1,5 +1,25 @@
 # Development continuation checkpoint
 
+## F4: KHALIJ, WANG2018, MDC, SIH on the 163 FatLim TenTor cases (3 December 2026)
+
+- Branch `data/cizova2021-tentor` from `main` (`7de8fd5`). F2 is PR #139, approved for merge
+  when CI is green.
+- Done:
+  - `tests/data/papers/cizova2021_tentor.csv` (xlsx = Results_TenTor.mat to 5e-12);
+  - `tests/methods/test_cizova2021_tentor.py`: 11 tests;
+  - audit notes, CHANGELOG.
+- Findings:
+  - KHALIJ exact;
+  - WANG2018 within sampling, plus 13 undefined-plane cases;
+  - MDC exact with the thesis tie rule and ill-conditioned out of phase. This is relevant for the
+    article: the thesis reports Margetin as worst on brittle out-of-phase cases, and that is
+    partly this effect.
+- Not compared:
+  - Boehme: the thesis form is from a 2020 submitted paper; the repository's BP is Boehme &
+    Papuga 2024, another formulation;
+  - PCN: not implemented;
+  - LZ is compared after all: SIH equals the thesis LZ on 42 zero-mean rows (1e-8 / 2.1e-5).
+
 ## F1b: sqrt(J2,a) rule in the pipeline and MCC/MCE comparison (3 December 2026)
 
 - Branch `feat/j2-amplitude-pipeline` from `main` (`879323b`, #137 merged).

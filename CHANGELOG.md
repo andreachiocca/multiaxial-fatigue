@@ -6,6 +6,20 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### KHALIJ, WANG2018, MDC and SIH cross-checked on 163 FatLim tension-torsion cases (F4)
+
+- `tests/data/papers/cizova2021_tentor.csv`: the 163 tension-torsion cases of the Cízová (2021)
+  appendix, with FatLim IDs, materials, limits, Basquin constants and the thesis Delta FI. It is
+  redistributed with the permission of J. Papuga.
+- `tests/methods/test_cizova2021_tentor.py`:
+  - KHALIJ (OP) equals the thesis to 1e-9 on the 56 cases without mean stress;
+  - WANG2018 equals it within the thesis sampling (3.3e-3) on 150 cases. On 13 cases the source
+    leaves the plane undefined and the repository's documented choice gives the larger tau_eq;
+  - MDC's damage equals the thesis with the thesis plane rule. The repository's own plane search
+    differs by up to 0.49 on 90 deg out-of-phase cases, where the maximum-shear-amplitude plane of
+    the criterion is ill-conditioned (reported in the audit);
+  - SIH equals the thesis Liu-Zenner without means (1e-8 in phase, 2.1e-5 out of phase).
+
 ### sqrt(J2,a) rule in the pipeline and MCC/MCE comparison on the benchmark
 
 - `multifat-pipeline --j2-amplitude {method_default,mcc,mce}` covers the life and the fatigue-limit
