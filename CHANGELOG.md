@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### sqrt(J2,a) rule of CROSSLAND and SINES: MCC (default) or MCE (F1)
+
+- `sqrt_j2_amplitude(S_sin, S_cos, rule="mcc" | "mce")`. `mce` is the minimum circumscribed
+  ellipsoid sqrt(a^2 + b^2) of Papuga, Cízová & Karolczuk (2021), doi:10.3390/ma14010206, Eq. (57).
+- CROSSLAND and SINES expose `np_j2_rule` (default `"mcc"`, the hypersphere of Papadopoulos et al.
+  1997). `multifat.eval.j2_amplitude_option` and `multifat-run --j2-amplitude` select the rule.
+  Output `<MODEL>.j2_mce_<material>.csv` with a `.meta.json` sidecar.
+- The rules coincide on proportional paths, so the calibration is shared. Eq. (81) is reproduced:
+  with MCE the Crossland index of tension-torsion does not depend on the phase.
+- The default is unchanged: the CROSSLAND and SINES pipeline outputs of every workbook are
+  identical to `main` (52 result CSVs).
+
 ### Stress-path processing: page-level verification (Cízová 2021, Papuga et al. 2021)
 
 - `tests/methods/test_papuga2021_path.py` reproduces the harmonic shear-path ellipse (Eqs. 11-24)

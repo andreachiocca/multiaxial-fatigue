@@ -53,3 +53,6 @@ variant
 
 # Bootstrap controls of eval/np_sensitivity.py: number of resamples and the generator seed.
 n_boot seed
+# sqrt(J2,a) rule selector of the invariant criteria ("mcc" or "mce"), like shear_rule for the
+# plane shear amplitude (multifat.eval.j2_amplitude_option).
+rule
