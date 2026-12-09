@@ -21,6 +21,8 @@ Repository choices:
 - Negative radicands under compressive mean stress clamp to ``0`` before taking the root,
   and the normalized index ``f_max / t_-1`` is returned (Eq. 21 error index is
   ``100 * (index - 1)``).
+- ``t_-1/f_-1 < 1/sqrt(3)`` raises ``MaterialScopeError`` (decision d125): ``gamma3 < 0`` would
+  make a tensile first invariant lower the damage.
 """
 
 from __future__ import annotations

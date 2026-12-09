@@ -24,8 +24,9 @@ Repository choices:
     Tables 1-4 of the paper were instead computed with the in-phase peak
     (s/2 + sqrt(s^2/4 + x^2), s = sigma_a + sigma_m, x = tau_a + tau_m) for every phase angle;
     their out-of-phase rows are therefore not reproduced (strict xfails in the paper test);
-  - f_-1 <= t_-1 is rejected (kappa, lambda undefined); outside the hard-metal range the criterion
-    is evaluated with a warning (f_-1/t_-1 >= sqrt(3) makes kappa <= 0);
+  - f_-1 <= t_-1 (kappa, lambda undefined) and f_-1/t_-1 > sqrt(3) (kappa < 0, a tensile stress
+    lowering the damage) raise MaterialScopeError (decision d125); between 1 and 1.3, outside the
+    hard-metal range of the source, the criterion is evaluated with a warning;
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons (not part of the criterion).
 

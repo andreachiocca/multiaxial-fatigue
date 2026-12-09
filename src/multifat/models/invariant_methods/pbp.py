@@ -18,8 +18,12 @@ Repository choices:
 - ``rho_ref`` retains the ``sqrt(3)`` factor of Eq. (6) (omitted in Eq. B.5) so reversed
   axial loading yields ``rho_ref = 1``.
 - The method returns the endurance-limit index ``Gamma / sqrt(J_{2A,rho})`` (``0.0`` when
-  ``Gamma == 0``; ``inf`` when ``sqrt(J_{2A,rho}) <= 0``) for master-curve life prediction;
-  Eqs. (9)-(11) life estimation with ``k_rho`` is not implemented.
+  ``Gamma == 0``) for master-curve life prediction; Eqs. (9)-(11) life estimation with
+  ``k_rho`` is not implemented.
+- Decision d125: ``t_-1/f_-1 < 1/sqrt(3)`` raises ``MaterialScopeError`` (the reference line
+  would rise with ``rho``, a tensile mean lowering the damage), and a load with
+  ``sqrt(J_{2A,rho}) <= 0`` (beyond the zero of the reference line, reached when
+  ``t_-1 > f_-1/sqrt(3)``) raises ``LoadingScopeError`` instead of returning ``inf``.
 """
 
 from __future__ import annotations

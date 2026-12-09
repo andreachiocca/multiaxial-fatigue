@@ -229,13 +229,13 @@ def _refine_metric(evaluate_normals, starts):
 
 def explore_conjugates(evaluate_normals, pooled, selection_normals):
     """Add the refined conjugates of the best planes to the pooled and selectable planes."""
-    all_damage, all_metric, sel_damage, sel_metric = pooled
-    if not np.all(np.isfinite(sel_metric)):
+    all_damage, all_metric, selection_damage, selection_metric = pooled
+    if not np.all(np.isfinite(selection_metric)):
         return pooled, selection_normals
     unit = selection_normals / np.linalg.norm(selection_normals, axis=1, keepdims=True)
-    peak = float(np.max(sel_metric))
-    best = _best_per_basin(unit, sel_metric, _N_RING_PLANES, [])
-    best = [i for i in best if sel_metric[i] >= peak - _RING_RTOL * abs(peak)]
+    peak = float(np.max(selection_metric))
+    best = _best_per_basin(unit, selection_metric, _N_RING_PLANES, [])
+    best = [i for i in best if selection_metric[i] >= peak - _RING_RTOL * abs(peak)]
     ring = np.concatenate([_ring(unit[i]) for i in best])
     ring_damage, ring_metric = evaluate_normals(ring)
     near = ring_metric >= peak - _RING_RTOL * abs(peak)
@@ -253,7 +253,7 @@ def explore_conjugates(evaluate_normals, pooled, selection_normals):
         _, _, fd, fm, fn = _refine_metric(evaluate_normals, np.asarray(starts))
         # keep only conjugates in a new basin: a refined point that fell back onto a plane the
         # search already has would only add a slightly offset copy of it to the tie set
-        tied = sel_metric >= peak - TIE_RTOL * abs(peak) - 1e-14
+        tied = selection_metric >= peak - TIE_RTOL * abs(peak) - 1e-14
         known = unit[tied]
         fu = fn / np.linalg.norm(fn, axis=1, keepdims=True)
         cos_sep = np.cos(np.radians(_BASIN_SEP_DEG))
@@ -266,8 +266,8 @@ def explore_conjugates(evaluate_normals, pooled, selection_normals):
     pooled = (
         np.concatenate([all_damage] + add_all_d),
         np.concatenate([all_metric] + add_all_m),
-        np.concatenate([sel_damage] + add_sel_d),
-        np.concatenate([sel_metric] + add_sel_m),
+        np.concatenate([selection_damage] + add_sel_d),
+        np.concatenate([selection_metric] + add_sel_m),
     )
     return pooled, np.concatenate([selection_normals] + add_sel_n)
 

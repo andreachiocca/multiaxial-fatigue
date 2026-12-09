@@ -29,7 +29,9 @@ Repository choices:
     LoadingScopeError, while cases without it are evaluated (maintainer decision). The paper's
     average k_1 = 0.83 for structural carbon and alloy steels is not used as a default;
   - the index is used as the damage parameter of the shared master curve DP = A N^b for
-    finite-life comparisons (not part of the criterion).
+    finite-life comparisons (not part of the criterion);
+  - t_w/s_wb < 1/sqrt(3) raises MaterialScopeError (decision d125): B < 0 in Eq. (8) would make a
+    tensile first invariant lower the damage.
 
 User guide: docs/method-guides/KAKUNO.md.
 """

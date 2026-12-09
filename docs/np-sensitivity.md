@@ -76,8 +76,8 @@ What the data show:
 - The aluminium alloy, the titanium alloy, 982FA and XC18 are **less** sensitive to the out-of-phase path
   than von Mises assumes ($\eta_{NP}$ 1.02–1.29; the Al7075_T6 interval at $R=0.1$ includes 1).
 - Only the hard bearing steel SAE 52100 of the S65A workbook ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
-  at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are clearly **more** damaged
-  ($\eta_{NP}\le0.95$).
+  at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are **more** damaged
+  ($\eta_{NP}\le0.95$). Each of these values is a single pair of fatigue limits, without an interval.
 - In 34Cr4, 30NCD16 and 982FA $\eta_{NP}$ increases with the share of torsion $\lambda$.
 - The low-cycle literature reports the opposite. Itoh et al. (1995) found lives reduced up to ten
   times under strain-controlled out-of-phase loading of 304 stainless steel, and attributed it to
@@ -140,8 +140,9 @@ materials by $\eta_{NP}$:
   steels ($\eta_{NP}=1.05$).
 - Within one material, $\eta_{NP}$ varies with $\lambda$ as much as it varies between materials.
 
-In high-cycle fatigue, then, the susceptibility to additional cyclic hardening is not the property
-that decides whether a non-proportional path is more damaging. This is consistent with Borodii &
+In these high-cycle data, then, the susceptibility to additional cyclic hardening does not visibly
+order the materials by their sensitivity. With eight materials, mostly single limit pairs, and $\beta$
+between 0.07 and 0.70, this is an absence of evidence for a relation, not evidence against one. This is consistent with Borodii &
 Shukaev's own remark on elastic amplitudes. Austenitic steels, the materials with the largest
 additional hardening, are missing from the comparison (AISI316L has no in-phase partner), so the
 statement holds for steels with $\beta<1$, an aluminium and a titanium alloy.

@@ -89,7 +89,7 @@ an equivalent stress in MPa for stress models such as Findley and Crossland, an 
 MJ/m³ for SWT, a dimensionless fatigue index for endurance criteria such as BP and CAIM. Fatigue
 life $N_f$ comes from mapping $DP$ through the material's calibrated uniaxial Basquin curve
 ($DP = A \cdot N_f^b$), or from the method's native life law where the source gives one (MDC,
-MMCCM, MOREL). See [BP/CAIM usage](docs/bp-caim-usage.md) and
+MMCCM, MOREL, TVEIT2025, LIUMAHADEVAN, BOLCHOUN). See [BP/CAIM usage](docs/bp-caim-usage.md) and
 [architecture](docs/architecture.md).
 
 ## Results at a glance
@@ -131,8 +131,11 @@ so this is a like-for-like comparison, not an independent validation
   criteria, so they are left out; multiaxial and mean-stress limits are assessed. These datasets
   rest on 3 to 39 assessed limit states (3 for CX18), so the block has its own mean rank. Ti6Al4V_Delahay
   keeps only two assessed limit states and is not shown.
-  CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121);
-  GGG60 is left out until its data error is resolved
+  CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121).
+  Two blocks rest on data still to be checked against their sources: 34Cr4, whose Summary limits
+  average three sources and differ from its own R = -1 rows, and 25CrMo4, whose limit states are
+  finite-cycle survivals and whose pressure channels are unverified. GGG60 is left out until its
+  data error is resolved
   ([issue #24](https://github.com/andreachiocca/multiaxial-fatigue/issues/24)).
 
 Data in `examples/data/load_error_ranking.csv`, rebuilt with `examples/build_load_error_ranking.py`:
@@ -151,7 +154,9 @@ was calibrated on one batch and used to predict the tests of another:
   (−10 % from Reis, −15 % from FABEST);
 - the two high-strength batches transfer well into each other (−2 % and +11 %).
 
-Without tests on the batch, a margin of about 15–25 % on the load is needed. The same analysis
+For this one steel, predicting the Santus tests from another batch needed a further margin of
+about 15–25 % on the load (two transfers, 18 tests); it is an example of the size of the effect,
+not a general design margin. The same analysis
 covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparison.md)
 ([issue #71](https://github.com/andreachiocca/multiaxial-fatigue/issues/71)).
 
@@ -169,8 +174,10 @@ Browse contribution opportunities by family: [Critical plane](docs/METHOD_INDEX.
 
 <!-- METHOD_NAVIGATION_END -->
 
-Each registered method has a paper-reproduction test in `tests/methods/` and is checked against its
-original publication (transcribed tables in `tests/data/papers/`, each citing DOI, table and page).
+Most registered methods have a paper-reproduction test in `tests/methods/` that checks them against
+their original publication (transcribed tables in `tests/data/papers/`, each citing DOI, table and
+page). MGSE_YU, MGSE_ZHU, MSWT and LI have none: their guides and the method audit state what their
+formulation rests on.
 Departures from the source (shear-amplitude rule, elastic strains, repository adaptations) are
 listed per method in the [method audit](docs/method-audit.md) and the
 [complete catalogue](METHODS.md).
@@ -265,12 +272,13 @@ and [notation](docs/notation.md) for the symbols.
 ## Scope and maturity
 
 Single-frequency harmonic cycles, elastic strains, damage-parameter assessment, a fitted life curve
-per method and native life laws where the source gives one (MDC, MMCCM, MOREL). General periodic
+per method and native life laws where the source gives one (MDC, MMCCM, MOREL, TVEIT2025,
+LIUMAHADEVAN, BOLCHOUN). General periodic
 paths, variable amplitude, plasticity, notches and gradients, and probabilistic methods are future
 work, and the corresponding catalogue entries stay listed. Out-of-phase shear ranges follow each
-source where it prescribes one (longest chord for FS, MKBM, LI, LIU2021), and the circumscribed
-circle for MATAKE and MCD, as restated by Papadopoulos et al. (1997). The other critical-plane
-methods keep the RSS convention; `--shear-amplitude-algorithm` selects another amplitude.
+source where it prescribes one (longest chord for FS, MKBM, LI, LIU2021, MWCM, MMCCM, VSE, MWHS,
+LIU2025 and ZHANGYAO; the circumscribed circle, equal to it for one harmonic, for MATAKE and MCD, as
+restated by Papadopoulos et al. (1997)). The other critical-plane methods keep the RSS convention; `--shear-amplitude-algorithm` selects another amplitude.
 
 The CSVs in `Results/archive/pre-audit/` predate the numerical audit and are kept as history only
 (see [Results/README.md](Results/README.md)). The experimental collection is the revised

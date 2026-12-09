@@ -710,3 +710,28 @@ ledgers.
 * **Rationale:** the 11 Dataset rows are exactly the 11 smooth variants of Bomas Table 3 (1, 4-8, 11, 14, 17-19; checked value by value), but the Summary held 1000.8 / 946.7 / 583.8 / 370.7 MPa, the S65A Ni-Cr-Mo steel of Gough (37.8 / 24.0 tsi), another material: every criterion assessed the 52100 limits with the constants of a steel about half as strong. Specimens: solid, d = 6 mm, ground, surface residual stresses -479 MPa (axial) and -384 MPa (tangential) within 10 um (p. 127), which no repository criterion models.
 * **Effect:** S65A fatigue-limit outputs change (all models); LIU2025 and ZHANGYAO now run on S65A. The homepage ranking, the NP outputs and the MCC/MCE comparison are regenerated. The notched variants (Kt 2.06, 4.09) stay outside the plain-specimen scope.
 
+### d125
+* **Date:** 2026-12-09
+* **Topic:** Scientific review of the repository (six independent reviews): scope, plane search, ranking
+* **Status:** Active
+* **Decision (maintainer, 9 Dec 2026, where a choice was needed):**
+  - *Material scope.* A criterion whose calibration on the fully reversed limits makes it physically inverted or singular on a material is skipped (`MaterialScopeError`, eligibility `out_of_scope`), not run: CROSSLAND, VHN, PI, PBP, GAM and KAKUNO for t_-1/f_-1 < 1/sqrt(3) (hydrostatic or I1 weight < 0, a tensile stress lowering the damage; AISI316L 0.53, Al7075_T651_Wang 0.573); CAIM for f_-1 < t_-1 (torsion limit not met, GJS600). PBP raises `LoadingScopeError` beyond the zero of its reference line instead of an infinite index. LIUMAHADEVAN, MMP, MMMH and GAM material checks become `MaterialScopeError` (they were reported as failed). OTT keeps the source's exponent cap; its consequence for torsion is documented.
+  - *Plane search.* The conjugates of the best planes are explored (a ring of normals in each best plane, refined on the metric). Before, which of two conjugate planes the search found depended on the frame of the stress tensor, and with it the tie rule (MDC up to 12 % in tau_r on a 45 deg case).
+  - *Ranking.* A method is scored on a dataset only if every assessed test has a finite load error; before, the non-finite tests were dropped for that method only (LIUMAHADEVAN 17 of 31 tests on Ti6Al4V_Berto, MMCCM 14 of 21 on AISI316L), comparing it on an easier subset.
+  - *Smaller fixes.* S-N identifiability (#74) for every S-N model and the Basquin reason kept; EK restricted to x-y plane stress; relative test for the harmonic shear direction.
+* **Open (need the source or a decision):** MDC mean stress (sigma_max read as the plane amplitude), MGSE_ZHU Eq. (12) k_MGSE (tension and torsion not equalised), MSWT history of the a_MSWT conversion, CARSPA frame dependence out of phase, LIU2025 3-D tie rule, the k > 15 life-suppression threshold (depends on the degree of DP), the direction of the master-curve regression, a paired bootstrap for the SE of Z, 34Cr4 Summary row 2, the AISI316L Table-4 points, FABEST_bar sigma_-1, the pressure columns of 25CrMo4 and 34Cr4.
+* **Effect:** numbers change for the models and datasets concerned; ranking, NP outputs and the article regenerated.
+
+### d126
+* **Date:** 2026-12-09
+* **Topic:** 42CrMo4_Santus fatigue limits
+* **Status:** Active
+* **Decision (maintainer):** the Summary limits are those of Benedetti et al. 2022, Table 12 (doi:10.1016/j.ijfatigue.2022.106787): 412 MPa axial and 328 MPa torsion at 5x10^6 cycles, instead of the unsourced 433 / 344 MPa at 2x10^6 (overlay `6_42CrMo4_Santus`).
+* **Rationale:** 433 / 344 MPa lie above 12 of the 17 Santus axial failures (361-421 MPa) and above two torsion failures (330, 340 MPa); PROVENANCE issue 3 had recorded the mismatch with Table 12. Some Santus failures remain below 412 MPa: the Santus and Benedetti axial strengths differ by about 50 MPa, which bears on d101 (one batch).
+
+### d127
+* **Date:** 2026-12-09
+* **Topic:** Duplicated 30NCD16 limit states
+* **Status:** Active
+* **Decision (maintainer):** each limit state counts once. Dataset row 20 (a copy of row 7, in neither the 1989 paper nor its Table 1) and rows 29, 36-39 (Froustey & Lasserre 1989 Table 1 tests 1, 8-11, the same tests as Lasserre & Froustey 1992 Table 3, rows 6, 8-11) are cleared; the 1992 copies are kept. 30NCD16 goes from 33 to 27 limit states. This revises the "kept as published" of d121.
+

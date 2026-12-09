@@ -15,7 +15,8 @@ Eq. (5) follows as 100 (index - 1)).
 
 Repository choices: the PI sphere integral is evaluated with BP quadrature over a 48 x 192 grid
 (weights summing to 1 = 1/(4 pi) int int sin psi); a negative radicand (compressive mean normal
-stress) is clipped to 0.
+stress) is clipped to 0; t_-1/f_-1 < 1/sqrt(3) raises MaterialScopeError (decision d125), since
+b_I = f_-1 (3 - kappa^2) < 0 would make a tensile normal stress lower the damage.
 """
 
 from __future__ import annotations

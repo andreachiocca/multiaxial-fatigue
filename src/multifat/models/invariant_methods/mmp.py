@@ -5,7 +5,7 @@ Eqs. (19)-(25), variant MMP_WP (Walker mean-stress correction with the factor of
 
     sigma_a = sqrt(1/2 [(s_x,a - s_y,a)^2 + (s_y,a - s_z,a)^2 + (s_z,a - s_x,a)^2
                         + 2 kappa^2 (t_xy,a^2 + t_yz,a^2 + t_zx,a^2)])                     (19)
-    sigma_m = sqrt(1/2 [(same with mean values)] + 2 X_m^2 (t_xy,m^2 + t_yz,m^2 + t_zx,m^2))  (24)
+    sigma_m = sqrt(1/2 [(same with mean values) + 2 X_m^2 (t_xy,m^2 + t_yz,m^2 + t_zx,m^2)])  (24)
     sigma_a^w (sigma_a + beta_P sigma_m)^(1-w) <= f_-1                                    (20)
     beta_P = s_1,max / (s_1,max - s_3,min)  if |s_1,max| >= |s_3,min|, else
              s_3,min / (s_1,max - s_3,min)                                                 (22)

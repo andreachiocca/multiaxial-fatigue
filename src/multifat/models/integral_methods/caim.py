@@ -11,7 +11,9 @@ damage_criteria_CAIM.m. Restricted to single-harmonic stress histories.
 Repository choices:
   - sphere quadrature replaces the uniform angular summation of the MATLAB code, and the
     amplitude peak is sharpened with a numerical plane search (searched, not proven, maximum);
-  - the index sigma_eq / s_-1 is used as the damage parameter of the shared master curve.
+  - the index sigma_eq / s_-1 is used as the damage parameter of the shared master curve;
+  - f_-1 < t_-1 (kappa^2 < 1) raises MaterialScopeError (decision d125): with b = 1 > a the
+    45 deg planes of reversed torsion give a t^2 + b t^2 > f^2, so the torsion limit is not met.
 
 User guide: docs/method-guides/CAIM.md.
 """

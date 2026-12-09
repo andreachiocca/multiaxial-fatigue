@@ -11,8 +11,9 @@ non-integer, and this holds for every row in such a group.
 
 Open decisions are listed at the end of each section; every changed cell carries an Excel comment.
 
-**Overlay layer.** Five workbooks carry corrections that are not in their supplied files: `2_CX18`,
-`3_25CrMo4`, `4_30NCD16`, `7_982FA` and `8_AISI316L`. Those files are kept byte-identical to the
+**Overlay layer.** Ten workbooks carry corrections that are not in their supplied files: `1_Ti6Al4V_Meneghetti`,
+`2_CX18`, `3_25CrMo4`, `4_30NCD16`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `13_S65A`,
+`14_42CrMo4_Reis` and `Al7075_T6` (the list is `src/multifat/imp/overlay_files/`). Those files are kept byte-identical to the
 version their source supplied (`upstream` 71eaac3 and later). Each correction is a machine-readable
 operation in `src/multifat/imp/overlay_files/<stem>.overlay.json`, with its decision and source, the value it replaces
 (checked on every application) and the SHA-256 of the file it applies to. The importer applies it in
@@ -99,7 +100,8 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
     overlays record `BENDING` on those rows and `bending` in a new Summary column `Axial fatigue limit
     loading`. Resolved 2026-12-09 (d123) for the 1989 paper (doi:10.1016/0142-1123(89)90436-2): Summary row 3
     is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper: source
-    open (possibly Froustey's 1987 thesis).
+    open (possibly Froustey's 1987 thesis). Resolved 2026-12-09 (d127): row 20 (a copy of row 7) and rows 29,
+    36-39 (the 1992 tests of rows 6, 8-11 published again in 1989) are cleared; 27 limit states remain.
   - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa. Resolved 2026-12-09 (d124):
     the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
     Table 3), while the Summary held Gough's S65A steel; the overlay sets the Bomas values (Rm 2467, Rp0.2 2115,
@@ -388,7 +390,7 @@ Known issues:
    appears in it. ν = 0.33 is not printed there either.
 2. The Summary average mixes two heat treatments: Su 987.5 = (875 + 1100)/2 and Sy 853.5 = (727 + 980)/2
    (Santus QT vs Anes/Reis). The E standard deviation (5900 MPa) is Santus' printed st. dev.
-3. The Benedetti 2022 fatigue limits in the Summary (433 / 344 MPa) differ from Table 12 (412 / 328 MPa).
+3. The Benedetti 2022 fatigue limits in the Summary (433 / 344 MPa) differ from Table 12 (412 / 328 MPa). Resolved 2026-12-09 (d126): the overlay sets 412 / 328 MPa at 5x10^6 cycles.
 4. The 9 plain torsion R = 0.1 failures and 2 run-outs credited to Benedetti 2022 are not in that paper. The
    points at 600 MPa / 3620 cycles (axial) and 480 MPa / 2113 cycles (torsion) lie outside Fig. 11 (its axis
    starts at 10^4 cycles). The paper's supplementary files are MATLAB scripts for the control-radius

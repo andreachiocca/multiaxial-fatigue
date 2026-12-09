@@ -135,8 +135,8 @@ This is a check against another implementation, not a reproduction of the origin
 Sines papers. Sines is evaluated with the thesis calibration ($f_0$, negative mean clipped), not
 with the repository's printed Eq. (64).
 
-- **MCE, all 286 rows:** the repository and the thesis agree to $10^{-9}$.
-- **MCC, the 453 synthetic cases:** they agree to $5\times10^{-10}$, so the two codes use the same
+- **MCE, all 286 rows:** the repository and the thesis agree to $10^{-9}$ (observed; the test asserts $10^{-8}$).
+- **MCC, the 453 synthetic cases:** they agree to $5\times10^{-10}$ (observed; asserted $10^{-8}$), so the two codes use the same
   formula.
 - **MCC, FatLim:** the stored column differs from that formula on 28 rows, by up to
   $3.3\times10^{-4}$ in $\Delta FI$. It comes from another run, and the exact comparison is a strict
