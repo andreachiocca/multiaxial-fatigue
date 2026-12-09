@@ -374,6 +374,90 @@
    "to": "BENDING",
    "decision": "d123",
    "source": "Froustey & Lasserre 1989, Int J Fatigue 11:169-175, doi:10.1016/0142-1123(89)90436-2, p. 171: 'The fatigue limits utilized at 1e6 cycles for 30NCD16 steel are respectively 660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion'; 'The results presented are relative to the plane bending and torsion tests with the same frequency and 300 MPa for the bending mean value'; Table 1 p. 172 (tests 1-11 = Dataset rows 29-39)"
+  },
+  {
+   "op": "drop_case",
+   "row": 20,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 0,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 395,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Dataset row 20 repeats row 7 exactly (S_m = 300, tau_a = 395 MPa, Lasserre & Froustey 1992 Table 3) and is printed in neither the 1989 paper nor its Table 1 (which gives 370 MPa for this condition, row 30): duplicate removed (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "drop_case",
+   "row": 29,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 630,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 0,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 36,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 480,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 277,
+    "Phase TORSIONAL load (°)": 0
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 37,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 480,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 277,
+    "Phase TORSIONAL load (°)": 45
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 38,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 470,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 271,
+    "Phase TORSIONAL load (°)": 60
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
+  },
+  {
+   "op": "drop_case",
+   "row": 39,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "check": {
+    "Amplitute AXIAL stress  (MPa)": 473,
+    "Mean AXIAL stress  (MPa)": 300,
+    "Amplitute SHEAR stress  (MPa)": 273,
+    "Phase TORSIONAL load (°)": 90
+   },
+   "decision": "d127",
+   "source": "Duplicate limit states (scientific review, maintainer decision 9 Dec 2026): Froustey & Lasserre 1989, Table 1 tests 1, 8-11 (doi:10.1016/0142-1123(89)90436-2) are the same tests as Lasserre & Froustey 1992, Table 3 (Dataset rows 6, 8-11, doi:10.1016/0142-1123(92)90087-S); one copy (1992) is kept so that each limit state counts once"
   }
  ]
 }

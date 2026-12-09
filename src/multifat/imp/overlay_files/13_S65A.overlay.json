@@ -164,6 +164,17 @@
    "to": 1251,
    "decision": "d124",
    "source": "Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130, variant 6: R_S = 0.5, S_D = 417 MPa, so S_m = S_D (1 + R)/(1 - R) = 1251 MPa; the supplied 1668 MPa is 417 x 1.6/0.4, the R = 0.6 of variant 7"
+  },
+  {
+   "op": "set_case",
+   "row": 5,
+   "authors": "Bomas H",
+   "specimen": "SPECIMEN_6",
+   "field": "Load ratio (AXIAL)",
+   "from": 0.6,
+   "to": 0.5,
+   "decision": "d124",
+   "source": "Bomas et al. 2010, doi:10.1111/j.1460-2695.2009.01423.x, Table 3 p. 130, variant 6: R_S = 0.5 (the cached ratio still read 0.6 after the mean-stress correction; scientific review)"
   }
  ]
 }

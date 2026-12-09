@@ -1,0 +1,78 @@
+{
+ "schema_version": 1,
+ "workbook": "6_42CrMo4_Santus.xlsx",
+ "base_sha256": "1327f64f68305d4e4453e784803a5bccce7596dc17db0ab032125598a1fd93d6",
+ "expected_fingerprint": "393ed7cd9287a380c0660bdd4554512be4aebe443bae629203a0b1d1f8cd12f6",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 433,
+   "to": 412,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 344,
+   "to": 328,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "M",
+   "field": "K",
+   "from": 1.2587209302325582,
+   "to": 1.2560975609756098,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "I",
+   "field": "Tensile fatigue limit (MPa)",
+   "from": 433,
+   "to": 412,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "J",
+   "field": "Torsional fatigue limit (MPa)",
+   "from": 344,
+   "to": 328,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 6,
+   "column": "M",
+   "field": "K",
+   "from": 1.2587209302325582,
+   "to": 1.2560975609756098,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "K",
+   "field": "Number of Cycles (cycles)",
+   "from": 2000000,
+   "to": 5000000,
+   "decision": "d126",
+   "source": "Benedetti, Santus, Berto et al., Int J Fatigue 159 (2022) 106787, doi:10.1016/j.ijfatigue.2022.106787, Table 12 p. 12: plain R = -1 strengths at 5x10^6 cycles, 412 MPa (axial, sigma_a = 103 + 859.9 N^-0.066) and 328 MPa (torsion, tau_a = 681.6 N^-0.048); the supplied 433 / 344 MPa are printed in no source and lie above 12 of the 17 Santus axial failures and above two torsion failures (scientific review, maintainer decision 9 Dec 2026)"
+  }
+ ]
+}
