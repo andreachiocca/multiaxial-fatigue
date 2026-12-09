@@ -699,4 +699,14 @@ ledgers.
   Dataset rows 17-28 (bending means 450-600 MPa, a shear mean of 200 MPa on rows 21-22) are not printed in the 1989 paper; they stay as supplied, with their source open (possibly Froustey's 1987 thesis, ref. 5 of the paper).
 * **Rationale:** p. 171: "660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion"; "The results presented are relative to the plane bending and torsion tests". The 1992 rows (d122) keep the generic `bending`: that paper does not say plane or rotating.
 * **Effect:** No number changes (dataset fingerprints unchanged); the validation report states the loading.
+### d124
+* **Date:** 2026-12-09
+* **Topic:** The S65A workbook holds Bomas et al. 2010 (SAE 52100 bainitic)
+* **Status:** Active
+* **Decision:** From the paper supplied by the maintainer (Bomas, Bacher-Hoechst, Kienzler, Kunow, Loewisch, Muehleder, Schroeder, Fatigue Fract Eng Mater Struct 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x), by a new overlay `13_S65A`:
+  - Summary rows 2 and 6 take the values of the cited paper: material SAE 52100 (100Cr6, bainitic), E 202000, Rm 2467, Rp0.2 2115 MPa (p. 127), sigma_-1 866 and tau_-1 541 MPa at 1e7 cycles (Table 3, variants 1 and 8, smooth specimens), K = 866/541; `Axial fatigue limit loading` = `push-pull` (longitudinal force, p. 128);
+  - Dataset row 5 (variant 6, R_S = 0.5, S_D = 417 MPa): mean stress 1668 -> 1251 MPa, S_m = S_D (1 + R)/(1 - R); the supplied value used R = 0.6 (variant 7).
+  The file name and material id stay `S65A`, as `CX18` (d121).
+* **Rationale:** the 11 Dataset rows are exactly the 11 smooth variants of Bomas Table 3 (1, 4-8, 11, 14, 17-19; checked value by value), but the Summary held 1000.8 / 946.7 / 583.8 / 370.7 MPa, the S65A Ni-Cr-Mo steel of Gough (37.8 / 24.0 tsi), another material: every criterion assessed the 52100 limits with the constants of a steel about half as strong. Specimens: solid, d = 6 mm, ground, surface residual stresses -479 MPa (axial) and -384 MPa (tangential) within 10 um (p. 127), which no repository criterion models.
+* **Effect:** S65A fatigue-limit outputs change (all models); LIU2025 and ZHANGYAO now run on S65A. The homepage ranking, the NP outputs and the MCC/MCE comparison are regenerated. The notched variants (Kt 2.06, 4.09) stay outside the plain-specimen scope.
 

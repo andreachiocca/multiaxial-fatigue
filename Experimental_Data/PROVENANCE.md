@@ -100,7 +100,10 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
     loading`. Resolved 2026-12-09 (d123) for the 1989 paper (doi:10.1016/0142-1123(89)90436-2): Summary row 3
     is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper: source
     open (possibly Froustey's 1987 thesis).
-  - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa.
+  - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa. Resolved 2026-12-09 (d124):
+    the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
+    Table 3), while the Summary held Gough's S65A steel; the overlay sets the Bomas values (Rm 2467, Rp0.2 2115,
+    E 202000, 866 / 541 MPa at 1e7) and corrects the mean stress of row 5 (R = 0.5: 1251, not 1668 MPa).
   - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?

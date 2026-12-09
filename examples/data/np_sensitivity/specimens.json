@@ -29,6 +29,13 @@
    "D_i_mm": 0.0,
    "evidence": "Anes et al., Int. J. Fatigue 62 (2014) 21-33, doi:10.1016/j.ijfatigue.2013.05.004, Fig. 2 (solid hourglass, minimum diameter 6.3 mm); workbook Diameter 6.3 for the multiaxial rows",
    "shear_radius": "outer surface (solid section)"
+  },
+  "S65A": {
+   "group": "small_solid",
+   "D_o_mm": 6.0,
+   "D_i_mm": 0.0,
+   "evidence": "Bomas et al., Fatigue Fract. Eng. Mater. Struct. 33 (2010) 126-139, doi:10.1111/j.1460-2695.2009.01423.x, p. 127 and Fig. 1 (smooth solid specimens, net diameter 6 mm, ground, axial force + torsional moment); SAE 52100 bainitic (decision d124); workbook Diameter 6",
+   "shear_radius": "outer surface (solid section)"
   }
  },
  "excluded": {
@@ -38,7 +45,6 @@
   "30NCD16": "solid specimens in bending-torsion (Lasserre & Froustey 1992), stress gradient",
   "CX18": "solid specimens in bending-torsion (Lasserre & Froustey 1992), stress gradient",
   "982FA": "solid specimens in bending-torsion (Nishihara & Kawamoto 1945), stress gradient",
-  "Ti6Al4V_Delahay": "plane bending-torsion, stress gradient",
-  "S65A": "geometry, loading and material attribution not confirmed (Bomas et al. 2010 to check)"
+  "Ti6Al4V_Delahay": "plane bending-torsion, stress gradient"
  }
 }
