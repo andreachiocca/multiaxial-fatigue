@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### S65A: the workbook holds Bomas et al. (2010) SAE 52100 (d124)
+
+- New overlay `13_S65A`: the Summary takes the values of the cited paper (SAE 52100 bainitic: Rm 2467,
+  Rp0.2 2115, E 202000, sigma_-1 866, tau_-1 541 MPa at 1e7) instead of Gough's S65A steel; the
+  mean stress of variant 6 (R = 0.5) is 1251 MPa, not 1668 (R = 0.6).
+- Numbers: every S65A fatigue-limit output changes; LIU2025 and ZHANGYAO now run on it. Homepage
+  ranking, NP outputs and the MCC/MCE comparison regenerated.
+
 ### CX18 and 30NCD16: the Lasserre & Froustey 1992 limits are bending limits (d122)
 
 - Overlays: `derived from (AXIAL/BENDING) load` set to `BENDING` on the 1992 rows (CX18 2-6, 30NCD16

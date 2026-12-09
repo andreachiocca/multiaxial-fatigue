@@ -39,6 +39,6 @@
   "CX18": "solid specimens in bending-torsion (Lasserre & Froustey 1992), stress gradient",
   "982FA": "solid specimens in bending-torsion (Nishihara & Kawamoto 1945), stress gradient",
   "Ti6Al4V_Delahay": "plane bending-torsion, stress gradient",
-  "S65A": "geometry, loading and material attribution not confirmed (Bomas et al. 2010 to check)"
+  "S65A": "Bomas et al. 2010 (d124): SAE 52100 bainitic, solid d = 6 mm, axial + torsion, fatigue limits only, ground surface with -479 MPa residual stress; a small solid candidate, not added pending the maintainer"
  }
 }

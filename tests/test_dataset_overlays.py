@@ -38,6 +38,7 @@ OVERLAID = [
     "4_30NCD16",
     "7_982FA",
     "8_AISI316L",
+    "13_S65A",
     "14_42CrMo4_Reis",
     "1_Ti6Al4V_Meneghetti",
 ]
@@ -456,6 +457,31 @@ def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
     labels = {r: ws.cell(r, column).value for r in range(2, ws.max_row + 1)}
     assert {labels[r] for r in rows} == {"BENDING"}
     assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # 1989 rows as given
+
+
+def test_s65a_workbook_holds_bomas2010_sae52100():
+    """d124: every row is a smooth variant of Bomas et al. 2010 Table 3 (SAE 52100, 1e7 cycles)."""
+    block = load_material_workbook(FOLDER / "13_S65A.xlsx")["S65A"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (866, 541)
+    assert (mat["Tensile_strength_MPa"], mat["Yield_strength_MPa"], mat["E_MPa"]) == (
+        2467,
+        2115,
+        202000,
+    )
+    assert [s.get("loading") for s in block["fatigue_limit_sources"]["Sigm1"]] == ["push-pull"]
+    wb = load_workbook(FOLDER / "13_S65A.xlsx", data_only=True)
+    apply_overlay_to_workbook(wb, FOLDER / "13_S65A.xlsx")
+    ws = wb["Dataset"]
+    col = {
+        h: _column_index(ws, h)
+        for h in ("Mean AXIAL stress  (MPa)", "Amplitute AXIAL stress  (MPa)")
+    }
+    # S_m = S_a (1 + R) / (1 - R) for the R = 0.1, 0.4, 0.5, 0.6 variants 4-7 (rows 3-6)
+    for row, ratio in ((3, 0.1), (4, 0.4), (5, 0.5), (6, 0.6)):
+        s_a = ws.cell(row, col["Amplitute AXIAL stress  (MPa)"]).value
+        s_m = ws.cell(row, col["Mean AXIAL stress  (MPa)"]).value
+        assert s_m == pytest.approx(s_a * (1 + ratio) / (1 - ratio), abs=0.1)
 
 
 def test_set_case_by_row_checks_authors_and_specimen():
