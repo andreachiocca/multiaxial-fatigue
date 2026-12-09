@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### 30NCD16: the Froustey & Lasserre 1989 limits are plane-bending limits (d123)
+
+- Overlay: Summary row 3 `Axial fatigue limit loading` = `plane bending`, Dataset rows 29-39 (Table 1
+  of the paper, checked value by value) `BENDING`. Rows 17-28 are not printed in the 1989 paper and
+  stay as supplied (source open).
+- No number changes (dataset fingerprints unchanged).
+
 ### CX18 and 30NCD16: the Lasserre & Froustey 1992 limits are bending limits (d122)
 
 - Overlays: `derived from (AXIAL/BENDING) load` set to `BENDING` on the 1992 rows (CX18 2-6, 30NCD16

@@ -1,5 +1,22 @@
 # Development continuation checkpoint
 
+## 30NCD16 1989 rows, decision d123 (9 December 2026)
+
+- Branch `data/froustey1989-bending` from `main` (`c31714a`). Papers supplied by the maintainer on
+  9 Dec: Froustey 1989, Bomas 2010, Troost 1988 (Mat.-wiss. 19:406-407), Liu & Zenner 1993 Teil 1.
+- Done: overlay on `4_30NCD16` (Summary row 3 `plane bending`, Dataset rows 29-39 `BENDING`); test
+  updated; dataset fingerprints unchanged.
+- Found: 30NCD16 rows 17-28 are not in the 1989 paper (source open).
+- Other papers:
+  - Bomas 2010: the S65A workbook is SAE 52100 bainitic (Rm 2467, Rp0.2 2115, E 202 GPa, S_D 866,
+    T_D 541 MPa, 1e7, solid d = 6 mm, axial + torsion); its Summary holds other values, and row 5 has
+    the mean of R = 0.6 for variant 6 (R = 0.5): next branch;
+  - Troost 1988 is a two-page summary without the 25CrMo4 channels: Konstruktion 39 (1987) 479-488
+    still needed;
+  - Liu & Zenner 1993 gives the 34Cr4 data only normalised in figures: FKM-Heft 105 still needed for
+    the geometry.
+- Next action: PR; then the S65A branch (Bomas 2010).
+
 ## CX18 / 30NCD16 bending label, decision d122 (3 December 2026)
 
 - Branch `data/lasserre-bending` from `main` (`74913a0`).
