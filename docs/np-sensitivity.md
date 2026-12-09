@@ -58,7 +58,7 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 
 | Dataset | Kind | $\lambda$ | $\delta$ | $\eta_{NP}$ |
 |---|---|---|---|---|
-| 42CrMo4_FABEST (QT steel) | S-N, 18 + 21 failures | 0.58 | 90° | 1.00 (0.89–1.07) |
+| 42CrMo4_FABEST (QT steel) | S-N, 18 + 21 failures | 0.58 | 90° | 1.00 (0.88–1.07) |
 | Al7075_T6 | S-N, 11 + 12 failures | 0.58 | 90° | 1.12 (1.08–1.18) |
 | Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.99–1.34) |
 | 34Cr4 (1.5e6 cycles) | limits | 0.25–2.0 | 60°, 90° | 1.00–1.06, rising with $\lambda$ |
@@ -168,15 +168,16 @@ Results: `examples/data/np_sensitivity/np_errors.csv`.
 
 | Approach | RMS ratio, failures (5 datasets) | RMS ratio, limits (6 datasets) | Bias shift, failures | Bias shift, limits |
 |---|---|---|---|---|
-| Integral | 0.93 | 1.32 | +0.06 | +0.01 |
+| Integral | 0.93 | 1.34 | +0.06 | +0.03 |
 | Critical plane | 1.09 | 1.67 | +0.06 | 0.00 |
-| Invariant | 1.33 | 1.84 | −0.07 | −0.03 |
+| Invariant | 1.33 | 1.83 | −0.07 | +0.01 |
 
 - The order **integral < critical plane < invariant** of the median RMS ratio is the same for
   failures and limit states. The invariant criteria lose most accuracy on the strongly
-  non-proportional tests, and their bias moves towards the non-conservative side. The critical-plane
-  and integral criteria move slightly towards the conservative side.
-- The ratio of a single dataset ranges from 0.5 to 4.4 (in limit datasets the classes hold few
+  non-proportional tests. On failures their bias moves towards the non-conservative side (−0.07),
+  while the critical-plane and integral criteria move slightly towards the conservative side; on
+  limit states no family shifts by more than 0.03.
+- The ratio of a single dataset ranges from 0.34 to 4.4 (in limit datasets the classes hold few
   states), so these medians describe the present data, not a property of the families.
 - On failures, the strongly non-proportional class contains 42CrMo4_FABEST, 42CrMo4_Reis,
   AISI316L, Al7075_T6 and Al7075_T651_Wang. On limit states it contains 30NCD16, 34Cr4, 982FA,
