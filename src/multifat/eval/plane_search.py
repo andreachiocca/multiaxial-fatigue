@@ -18,6 +18,12 @@ metric is stationary at its peak while the damage is not (finding F2). The searc
 The damage on the critical plane is the largest damage among planes whose metric matches the
 maximum within the relative tolerance ``TIE_RTOL``: the conjugate critical planes of Chiocca
 et al. (2023), Eq. (12), share the same metric but have different normal stress.
+
+4. explores the conjugates of the best planes (scientific review, December 2026): the planes
+   whose normal lies in a best plane (a ring of ``_N_RING`` normals orthogonal to it, rotated
+   90 deg) are evaluated and the near-peak ones refined on the metric. In a tube test a plane
+   and its conjugate carry the same shear amplitude; without this pass which of the two the
+   search found depended on the orientation of the stress tensor, and so did the tie rule.
 """
 
 from __future__ import annotations
@@ -35,6 +41,22 @@ _STEP0, _SHRINK = 0.06, 0.55
 _PHI = np.linspace(0.0, np.pi, 24, endpoint=False)
 _OMEGA = np.linspace(0.0, np.pi, 36, endpoint=False)
 _OFFSETS = np.concatenate([np.eye(3), -np.eye(3)])
+_N_RING = 36  # normals orthogonal to a best plane, over 180 deg
+_RING_RTOL = 1e-3  # ring planes within this fraction of the peak metric are refined
+_N_RING_PLANES = 4  # best planes (distinct basins) whose conjugate ring is explored
+# richer pattern for the conjugate refinement: the metric ridge of a conjugate plane need not be
+# aligned with the coordinate axes, where the 6 axis offsets stall short of the peak
+_OFFSETS_RING = np.array(
+    [d for d in np.vstack([np.eye(3), -np.eye(3)])]
+    + [
+        s1 * np.eye(3)[i] + s2 * np.eye(3)[j]
+        for i in range(3)
+        for j in range(i + 1, 3)
+        for s1 in (1.0, -1.0)
+        for s2 in (1.0, -1.0)
+    ]
+)
+_N_ITER_RING = 40
 
 
 def frames_from_normals(normals: np.ndarray) -> np.ndarray:
@@ -169,6 +191,87 @@ def search(evaluate_normals, grid_normals, grid_damage, grid_metric, seed_normal
     )
 
 
+def _ring(normal: np.ndarray) -> np.ndarray:
+    """``_N_RING`` unit normals orthogonal to ``normal`` (the planes containing it)."""
+    n = normal / np.linalg.norm(normal)
+    helper = np.eye(3)[int(np.argmin(np.abs(n)))]
+    u = np.cross(n, helper)
+    u /= np.linalg.norm(u)
+    v = np.cross(n, u)
+    theta = np.linspace(0.0, np.pi, _N_RING, endpoint=False)
+    return np.cos(theta)[:, None] * u + np.sin(theta)[:, None] * v
+
+
+def _refine_metric(evaluate_normals, starts):
+    """Pattern search maximising the metric from ``starts``; returns pooled and final values."""
+    cur = starts / np.linalg.norm(starts, axis=1, keepdims=True)
+    cur_damage, cur_metric = evaluate_normals(cur)
+    best = cur_metric
+    pool_damage, pool_metric = [cur_damage], [cur_metric]
+    step = _STEP0
+    for _ in range(_N_ITER_RING):
+        trial = (cur[:, None, :] + step * _OFFSETS_RING[None]).reshape(-1, 3)
+        trial /= np.linalg.norm(trial, axis=1, keepdims=True)
+        trial_damage, trial_metric = evaluate_normals(trial)
+        pool_damage.append(trial_damage)
+        pool_metric.append(trial_metric)
+        values = trial_metric.reshape(len(cur), -1)
+        pick = np.argmax(values, axis=1)
+        improved = values[np.arange(len(cur)), pick] > best
+        trial = trial.reshape(len(cur), -1, 3)
+        cur = np.where(improved[:, None], trial[np.arange(len(cur)), pick], cur)
+        best = np.where(improved, values[np.arange(len(cur)), pick], best)
+        if not improved.any():
+            step *= _SHRINK
+    fin_damage, fin_metric = evaluate_normals(cur)
+    return pool_damage + [fin_damage], pool_metric + [fin_metric], fin_damage, fin_metric, cur
+
+
+def explore_conjugates(evaluate_normals, pooled, selection_normals):
+    """Add the refined conjugates of the best planes to the pooled and selectable planes."""
+    all_damage, all_metric, sel_damage, sel_metric = pooled
+    if not np.all(np.isfinite(sel_metric)):
+        return pooled, selection_normals
+    unit = selection_normals / np.linalg.norm(selection_normals, axis=1, keepdims=True)
+    peak = float(np.max(sel_metric))
+    best = _best_per_basin(unit, sel_metric, _N_RING_PLANES, [])
+    best = [i for i in best if sel_metric[i] >= peak - _RING_RTOL * abs(peak)]
+    ring = np.concatenate([_ring(unit[i]) for i in best])
+    ring_damage, ring_metric = evaluate_normals(ring)
+    near = ring_metric >= peak - _RING_RTOL * abs(peak)
+    # Only converged conjugates in a new basin are added, to both pools: raw ring points and
+    # pattern-search trials near an already known plane would add offset copies of it (to the
+    # tie set, or to the overall maximum of a metric = damage criterion).
+    add_all_d, add_all_m = [], []
+    # raw ring planes are not converged: like mid-search planes they stay out of the selection
+    add_sel_d, add_sel_m, add_sel_n = [], [], []
+    if near.any():
+        ring_unit = ring[near]
+        starts = [
+            ring_unit[j] for j in _best_per_basin(ring_unit, ring_metric[near], _N_RING_PLANES, [])
+        ]
+        _, _, fd, fm, fn = _refine_metric(evaluate_normals, np.asarray(starts))
+        # keep only conjugates in a new basin: a refined point that fell back onto a plane the
+        # search already has would only add a slightly offset copy of it to the tie set
+        tied = sel_metric >= peak - TIE_RTOL * abs(peak) - 1e-14
+        known = unit[tied]
+        fu = fn / np.linalg.norm(fn, axis=1, keepdims=True)
+        cos_sep = np.cos(np.radians(_BASIN_SEP_DEG))
+        new = np.all(np.abs(fu @ known.T) < cos_sep, axis=1)
+        add_sel_d.append(fd[new])
+        add_sel_m.append(fm[new])
+        add_sel_n.append(fn[new])
+        add_all_d.append(fd[new])
+        add_all_m.append(fm[new])
+    pooled = (
+        np.concatenate([all_damage] + add_all_d),
+        np.concatenate([all_metric] + add_all_m),
+        np.concatenate([sel_damage] + add_sel_d),
+        np.concatenate([sel_metric] + add_sel_m),
+    )
+    return pooled, np.concatenate([selection_normals] + add_sel_n)
+
+
 def critical_only(method) -> bool:
     """True for methods whose damage is defined only on the critical plane (no ``_ext``)."""
     return not getattr(method, "ext_variant", True)
@@ -231,6 +334,9 @@ def refined_best(
     grid_normals = np.asarray(R_list, dtype=float)[:, :, 2]
     *pooled, selection_normals = search(
         evaluate_normals, grid_normals, grid_damage, grid_metric, seeds
+    )
+    pooled, selection_normals = explore_conjugates(
+        evaluate_normals, tuple(pooled), selection_normals
     )
     best = select_with_ties(method.name, *pooled, BestCP, critical_only=critical_only(method))
     if return_normals:
