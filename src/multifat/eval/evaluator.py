@@ -295,7 +295,10 @@ def _apply_harmonic_overrides(
     zero = np.abs(span) <= eps
     len_sin = np.sqrt(_rowwise_dot(sin_vec, sin_vec))
     len_cos = np.sqrt(_rowwise_dot(cos_vec, cos_vec))
-    pick_sin = len_sin > eps
+    # relative test: stress (MPa) and elastic strain on the same plane must take the same
+    # direction; an absolute eps picked the sine direction for one and the cosine for the other
+    # on near-degenerate planes (VSE -29 %, scientific review)
+    pick_sin = len_sin > 1e-10 * np.maximum(len_sin, len_cos)
     direction = np.where(pick_sin[:, None], sin_vec, cos_vec)
     dir_norm = np.where(pick_sin, len_sin, len_cos)
     active = ~zero & (dir_norm > eps)
