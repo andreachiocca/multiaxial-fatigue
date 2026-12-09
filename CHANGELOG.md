@@ -13,6 +13,10 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   mean stress of variant 6 (R = 0.5) is 1251 MPa, not 1668 (R = 0.6).
 - Numbers: every S65A fatigue-limit output changes; LIU2025 and ZHANGYAO now run on it. Homepage
   ranking, NP outputs and the MCC/MCE comparison regenerated.
+- Thin-tube study: S65A joins the small solid group (solid 6 mm, maintainer decision of 9 Dec 2026):
+  eta_NP = 0.827 (lambda 0.5) and 0.948 (lambda 1) at 90 deg, against 1.06 for 42CrMo4_Reis. The
+  material table of `docs/np-sensitivity.md` takes the Bomas beta (0.17): the Spearman correlations
+  with beta and tau_-1/sigma_-1 become 0.00 and 0.05.
 ### 30NCD16: the Froustey & Lasserre 1989 limits are plane-bending limits (d123)
 
 - Overlay: Summary row 3 `Axial fatigue limit loading` = `plane bending`, Dataset rows 29-39 (Table 1

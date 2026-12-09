@@ -65,7 +65,7 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 | 30NCD16 ($\sigma_m$ = 0, 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.92–1.05, rising with $\lambda$ |
 | CX18 (XC18 carbon steel, Lasserre & Froustey 1992) | limits | 0.58 | 45°, 90° | 1.00, 1.05 |
 | 982FA (Nishihara & Kawamoto) | limits | 0.21–1.21 | 30°–90° | 1.02–1.09, rising with $\delta$ and $\lambda$ |
-| S65A (hard steel, Bomas et al. 2010) | limits | 0.5, 1.0 | 90° | 0.83, 0.95 |
+| S65A (SAE 52100 bainitic, Bomas et al. 2010, d124) | limits | 0.5, 1.0 | 90° | 0.83, 0.95 |
 | Ti6Al4V_Delahay | limits | 0.58 | 90° | 1.29 (one pair) |
 
 What the data show:
@@ -75,7 +75,7 @@ What the data show:
   tempered), 34Cr4 and 30NCD16, $\eta_{NP}$ lies between 0.92 and 1.06, close to von Mises.
 - The aluminium alloy, the titanium alloy, 982FA and XC18 are **less** sensitive to the out-of-phase path
   than von Mises assumes ($\eta_{NP}$ 1.02–1.29; the Al7075_T6 interval at $R=0.1$ includes 1).
-- Only the hard steel S65A ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
+- Only the hard bearing steel SAE 52100 of the S65A workbook ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
   at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are clearly **more** damaged
   ($\eta_{NP}\le0.95$).
 - In 34Cr4, 30NCD16 and 982FA $\eta_{NP}$ increases with the share of torsion $\lambda$.
@@ -121,20 +121,21 @@ materials by $\eta_{NP}$:
 
 | Dataset | Class | $\beta$ | $\tau_{-1}/\sigma_{-1}$ | $\eta_{NP}(90°)$, median (range) |
 |---|---|---|---|---|
-| S65A | hard steel | 0.06 | 0.64 | 0.89 (0.83–0.95) |
 | 42CrMo4_FABEST | low-alloy steel | 0.07 | 0.71 | 1.00 |
 | Ti6Al4V_Delahay | Ti alloy | 0.11 | 0.63 | 1.29 |
 | Al7075_T6 | Al alloy | 0.12 | 0.70 | 1.08 (1.03–1.12) |
 | 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.01 (0.92–1.05) |
+| S65A (SAE 52100) | hard steel | 0.17 | 0.62 | 0.89 (0.83–0.95) |
 | 34Cr4 | low-alloy steel | 0.24 | 0.66 | 1.01 (1.00–1.06) |
 | CX18 (XC18) | carbon steel | 0.49 | 0.58 | 1.05 |
 | 982FA | steel | 0.70 | 0.63 | 1.05 (1.02–1.09) |
 
-- Spearman rank correlation of the median with $\beta$ is 0.38, and with
-  $\tau_{-1}/\sigma_{-1}$ it is −0.26. With eight materials neither is distinguishable from no
+- Spearman rank correlation of the median with $\beta$ is 0.00, and with
+  $\tau_{-1}/\sigma_{-1}$ it is 0.05. With eight materials neither is distinguishable from no
   relation.
-- The two materials made more sensitive by the out-of-phase path (S65A, 30NCD16 at
-  $\lambda=0.25$) are among the least hardening ones.
+- The two materials made more sensitive by the out-of-phase path (SAE 52100 of the S65A workbook,
+  30NCD16 at $\lambda=0.25$) lie in the middle of the $\beta$ range (0.17 and 0.14), since the S65A
+  Summary now holds the Bomas values (d124; it held Gough's S65A steel, $\beta = 0.06$).
 - The two most hardening ones (982FA and XC18, medium category) are among the least sensitive
   steels ($\eta_{NP}=1.05$).
 - Within one material, $\eta_{NP}$ varies with $\lambda$ as much as it varies between materials.
@@ -237,6 +238,7 @@ $\tau \times r_m/r_o = \tau\,(D_o+D_i)/(2D_o)$ to measure the possible error.
 | | | | | 0.5 | 60° | 1.003 |
 | | | | $\tau_m = 158$ MPa | 0.5 | 90° | 0.997 |
 | 42CrMo4_Reis (small solid) | solid 6.3 mm | — | $R=-1$ | 0.577 | 90° | slopes differ ($p = 0.003$); 1.062 with separate lines at $N = 1.8\times10^5$ |
+| S65A, SAE 52100 (small solid, limits) | solid 6 mm | — | $R=-1$ | 0.5 / 1 | 90° | 0.827 / 0.948 |
 
 - **Out of phase is never more damaging beyond the scatter on the thin-walled tubes.**
   - The values lie between 0.996 and 1.063.
@@ -244,6 +246,11 @@ $\tau \times r_m/r_o = \tau\,(D_o+D_i)/(2D_o)$ to measure the possible error.
     1.000 (0.88–1.07).
   - Wang at 30° and 90° and 34Cr4 at $\lambda \ge 1$ are slightly above 1, i.e. slightly less
     damaging out of phase.
+- **The two small solid specimens disagree.** 42CrMo4_Reis is slightly less damaged out of phase
+  (1.06), the bainitic SAE 52100 of Bomas et al. (2010, S65A workbook, added on the maintainer's
+  decision of 9 December 2026) clearly more (0.83 at $\lambda = 0.5$, 0.95 at $\lambda = 1$). The two
+  differ in material (hardness 715 HV against a quenched and tempered steel) and in surface state
+  (ground, with -479 MPa residual stress), so the small diameter alone does not explain either value.
 - **This is a smaller effect than the full table above.** That table ranges from 0.83 (S65A) to
   1.29 (Ti6Al4V_Delahay), on solid, bending-torsion or uncertain data. The materials differ as
   well, so the contrast does not by itself prove a geometry effect.

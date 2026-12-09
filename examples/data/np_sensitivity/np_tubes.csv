@@ -1,6 +1,9 @@
 material,group,D_o_mm,D_i_mm,t_over_rm,shear_radius,tau_scale,method,kind,mean_ax,mean_tor,N_lim,N_ref,lam,lam_IP,delta,n_IP,n_OP,sigma_vM_a_IP,sigma_vM_a_OP,eta_NP,eta_low,eta_high,n_boot_valid,b_common,p_slope,eta_overlap,N_overlap,status,reason
 42CrMo4_Reis,small_solid,6.3,0,,outer,1,common_slope,finite_life,0,0,,,0.577,0.577,90,8,6,,,,,,,-0.0647761,0.00261198,1.06224,178384,skipped,IP and OP slopes differ (p = 0.003 < 0.05)
 42CrMo4_Reis,small_solid,6.3,0,,outer,1,n_ref,finite_life,0,0,,1e+06,0.577,0.577,90,8,6,,,,,,,,,,,skipped,IP: N_ref outside the lives 4.11e+03-5.64e+05; OP: N_ref outside the lives 5.64e+04-6.18e+05
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,0,0,1e+07,,0.5,0.5,90,1,1,970.991,802.986,0.826975,,,,,,,,ok,
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,0,0,1e+07,,1,1,90,1,1,928,880,0.948276,,,,,,,,ok,
+S65A,small_solid,6,0,,outer,1,limits,fatigue_limit,510,0,1e+07,,0.5,,90,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
 34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.243,0.241,90,1,1,414.041,412.196,0.995545,,,,,,,,ok,
 34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,0,1.5e+06,,0.485,0.485,60,1,2,410.192,411.498,1.00318,,,,,,,,ok,
 34Cr4,thin_tube,34,32,0.0606061,mean,0.970588,limits,fatigue_limit,0,152,1.5e+06,,0.485,,60,0,1,,,,,,,,,,,skipped,no in-phase path at the same lambda and mean state
