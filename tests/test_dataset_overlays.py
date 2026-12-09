@@ -441,12 +441,13 @@ def test_30ncd16_no_longer_holds_the_xc18_rows():
     "stem, material, rows, loadings",
     [
         ("2_CX18", "CX18", range(2, 7), ["bending"]),
-        # row 3 of the Summary is the 1989 paper, not checked: its loading stays unrecorded
-        ("4_30NCD16", "30NCD16", range(2, 12), ["bending", None]),
+        # d123: Summary row 3 and Dataset rows 29-39 are Froustey & Lasserre 1989 (plane bending);
+        # rows 17-28 are not printed in that paper and stay as supplied
+        ("4_30NCD16", "30NCD16", [*range(2, 12), *range(29, 40)], ["bending", "plane bending"]),
     ],
 )
 def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
-    """d122: Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion, not tension."""
+    """d122/d123: Lasserre & Froustey 1992 and 1989 combine bending and torsion, not tension."""
     path = FOLDER / f"{stem}.xlsx"
     block = load_material_workbook(path)[material]
     assert [s.get("loading") for s in block["fatigue_limit_sources"]["Sigm1"]] == loadings
@@ -456,7 +457,7 @@ def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
     column = _column_index(ws, "derived from (AXIAL/BENDING) load")
     labels = {r: ws.cell(r, column).value for r in range(2, ws.max_row + 1)}
     assert {labels[r] for r in rows} == {"BENDING"}
-    assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # 1989 rows as given
+    assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # unchecked rows
 
 
 def test_s65a_workbook_holds_bomas2010_sae52100():

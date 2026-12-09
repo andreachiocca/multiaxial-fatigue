@@ -13,6 +13,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   mean stress of variant 6 (R = 0.5) is 1251 MPa, not 1668 (R = 0.6).
 - Numbers: every S65A fatigue-limit output changes; LIU2025 and ZHANGYAO now run on it. Homepage
   ranking, NP outputs and the MCC/MCE comparison regenerated.
+### 30NCD16: the Froustey & Lasserre 1989 limits are plane-bending limits (d123)
+
+- Overlay: Summary row 3 `Axial fatigue limit loading` = `plane bending`, Dataset rows 29-39 (Table 1
+  of the paper, checked value by value) `BENDING`. Rows 17-28 are not printed in the 1989 paper and
+  stay as supplied (source open).
+- No number changes (dataset fingerprints unchanged).
 
 ### CX18 and 30NCD16: the Lasserre & Froustey 1992 limits are bending limits (d122)
 

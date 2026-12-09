@@ -689,6 +689,16 @@ ledgers.
 * **Rationale:** p. 114 describes the bending-torsion machine (fixed specimen, moments from servohydraulic jacks) and p. 115 states that the multiaxial stress state "was obtained by combining bending and torsion loadings", with S = Sm + Sa sin wt "for the bending mode". The paper does not say whether these tests used plane or rotating bending, so the generic `bending` is recorded. A bending limit carries a stress gradient and is usually higher than the push-pull one (FatPy separates fat_lim_ten_m1 and fat_lim_ben_m1).
 * **Effect:** No number changes: the dataset fingerprints are unchanged (the label is not a stress), and the loading is reported in the validation report only. Criteria still treat the bending stress as the axial slot; the gradient is not modelled.
 
+### d123
+* **Date:** 2026-12-09
+* **Topic:** Loading of the Froustey & Lasserre 1989 limits (30NCD16)
+* **Status:** Active
+* **Decision:** From the paper supplied by the maintainer (Froustey & Lasserre, Int J Fatigue 11 (1989) 169-175, doi:10.1016/0142-1123(89)90436-2), by overlay on `4_30NCD16`:
+  - Summary row 3 (660 / 410 MPa): `Axial fatigue limit loading` = `plane bending`;
+  - Dataset rows 29-39, which are tests 1-11 of Table 1 (p. 172, S_m = 300 MPa, values and phases checked one by one): `AXIAL` -> `BENDING`.
+  Dataset rows 17-28 (bending means 450-600 MPa, a shear mean of 200 MPa on rows 21-22) are not printed in the 1989 paper; they stay as supplied, with their source open (possibly Froustey's 1987 thesis, ref. 5 of the paper).
+* **Rationale:** p. 171: "660 MPa for symmetrical alternate plane bending and 410 MPa for symmetrical alternate torsion"; "The results presented are relative to the plane bending and torsion tests". The 1992 rows (d122) keep the generic `bending`: that paper does not say plane or rotating.
+* **Effect:** No number changes (dataset fingerprints unchanged); the validation report states the loading.
 ### d124
 * **Date:** 2026-12-09
 * **Topic:** The S65A workbook holds Bomas et al. 2010 (SAE 52100 bainitic)

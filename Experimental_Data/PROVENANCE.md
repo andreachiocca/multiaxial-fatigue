@@ -97,7 +97,9 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
   - CX18, 30NCD16: the 1992 rows are labelled `AXIAL` in `derived from (AXIAL/BENDING) load`, but
     Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion. Resolved 2026-12-03 (d122): the
     overlays record `BENDING` on those rows and `bending` in a new Summary column `Axial fatigue limit
-    loading`; the 1989 rows of 30NCD16 stay as supplied until doi:10.1016/0142-1123(89)90436-2 is checked.
+    loading`. Resolved 2026-12-09 (d123) for the 1989 paper (doi:10.1016/0142-1123(89)90436-2): Summary row 3
+    is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper: source
+    open (possibly Froustey's 1987 thesis).
   - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa. Resolved 2026-12-09 (d124):
     the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
     Table 3), while the Summary held Gough's S65A steel; the overlay sets the Bomas values (Rm 2467, Rp0.2 2115,
