@@ -1,5 +1,18 @@
 # Development continuation checkpoint
 
+## S65A = Bomas et al. 2010 SAE 52100, decision d124 (9 December 2026)
+
+- Branch `data/bomas2010-s65a` from `main` (`c31714a`), `main` with #143 merged in.
+- New overlay `13_S65A` (Summary = Bomas values, row 5 mean 1251 MPa), MANIFEST fingerprint,
+  test `test_s65a_workbook_holds_bomas2010_sae52100`.
+- Numbers: S65A fatigue-limit outputs change for every model (pipeline main vs branch on S65A;
+  e.g. GSE RMS 0.36 -> 0.09, CROSSLAND 0.28 -> 0.39); LIU2025 and ZHANGYAO now run on S65A.
+- Regenerated from a full ranking run (life + limit workbooks, `--models all`): load_error_ranking
+  (only the S65A rows change, 39 -> 41), np_errors, np_sensitivity, np_tubes (S65A in the small
+  solid group, maintainer 9 Dec), homepage ranking figure; MCC/MCE comparison from an extra
+  `--j2-amplitude mce` run.
+- Next action: j2_amplitude regeneration, full suite, PR; then the Overleaf update (zip of 9 Dec).
+
 ## 30NCD16 1989 rows, decision d123 (9 December 2026)
 
 - Branch `data/froustey1989-bending` from `main` (`c31714a`). Papers supplied by the maintainer on
