@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### CX18 and 30NCD16: the Lasserre & Froustey 1992 limits are bending limits (d122)
+
+- Overlays: `derived from (AXIAL/BENDING) load` set to `BENDING` on the 1992 rows (CX18 2-6, 30NCD16
+  2-11) and a Summary column `Axial fatigue limit loading` = `bending` (paper pp. 114-115: combined
+  bending and torsion on a fixed specimen). The 1989 rows of 30NCD16 are unchanged until that paper
+  is checked.
+- No number changes (dataset fingerprints unchanged); the validation report now states the loading.
+
 ### WANG2018: deterministic sign of a zero weighted angle sum
 
 - `weighted_plane_angle` took the sign of the signed sum of Eq. (7) even when the sum vanishes by
