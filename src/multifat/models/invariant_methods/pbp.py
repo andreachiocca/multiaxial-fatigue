@@ -29,7 +29,13 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
-from .stress_invariants import _deviatoric, harmonic_parts, hydrostatic_amplitude_mean
+from ..errors import LoadingScopeError
+from .stress_invariants import (
+    _deviatoric,
+    harmonic_parts,
+    hydrostatic_amplitude_mean,
+    require_positive_hydrostatic_weight,
+)
 
 
 def deviatoric_vector(sigma: np.ndarray) -> np.ndarray:
@@ -73,7 +79,14 @@ def pbp_index(S_mean, S_sin, S_cos, f_m1: float, t_m1: float) -> float:
         return 0.0
     rho_ref = np.sqrt(3.0) * (sigma_H_a + sigma_H_m) / Gamma
     sqrt_J2A_rho = t_m1 + rho_ref * (f_m1 / np.sqrt(3.0) - t_m1)
-    return float(Gamma / sqrt_J2A_rho) if sqrt_J2A_rho > 0.0 else float("inf")
+    if sqrt_J2A_rho <= 0.0:
+        # The linear reference line of Eq. (B.5) reaches zero at rho_ref = t/(t - f/sqrt(3)) when
+        # t_-1 > f_-1/sqrt(3): beyond it the criterion has no finite allowable amplitude.
+        raise LoadingScopeError(
+            f"PBP: rho_ref = {rho_ref:.3g} lies beyond the zero of the reference line "
+            "sqrt(J2A,rho) = t_-1 + rho (f_-1/sqrt(3) - t_-1)"
+        )
+    return float(Gamma / sqrt_J2A_rho)
 
 
 class ProjectionByProjection:
@@ -98,5 +111,6 @@ class ProjectionByProjection:
         f_m1, t_m1 = float(params["Sigm1"]), float(params["Taum1"])
         if not (np.isfinite(f_m1) and np.isfinite(t_m1) and f_m1 > 0 and t_m1 > 0):
             raise ValueError("PBP needs Sigm1 and Taum1 to be positive and finite")
+        require_positive_hydrostatic_weight(self.name, f_m1, t_m1)
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(values={"": pbp_index(S_mean, S_sin, S_cos, f_m1, t_m1)})

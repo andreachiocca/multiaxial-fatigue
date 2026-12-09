@@ -18,6 +18,7 @@ User guide: docs/method-guides/CAIM.md.
 
 import numpy as np
 
+from ..errors import MaterialScopeError
 from .bohme_papuga import BohmePapuga, _plane_amplitudes, refine_plane_max
 
 
@@ -27,6 +28,13 @@ class CAIM(BohmePapuga):
     name = "CAIM"
 
     def _amplitude_coefficients(self, kappa_sq):
+        if kappa_sq < 1.0:
+            # b = 1 > a = kappa^2: under reversed torsion the 45 deg planes (sigma_a = tau_a = t_-1)
+            # give a t^2 + b t^2 > f^2, so the torsion limit is not reproduced.
+            raise MaterialScopeError(
+                f"CAIM: f_-1/t_-1 = {np.sqrt(kappa_sq):.3f} < 1; the amplitude term does not "
+                "reproduce the torsion limit (b = 1 > a = kappa^2)"
+            )
         return kappa_sq, 1.0 if kappa_sq < 2.0 else kappa_sq - kappa_sq**2 / 4.0
 
     def _combine(

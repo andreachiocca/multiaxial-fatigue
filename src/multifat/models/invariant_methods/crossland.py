@@ -30,6 +30,7 @@ from .stress_invariants import (
     harmonic_parts,
     hydrostatic_amplitude_mean,
     sqrt_j2_amplitude,
+    require_positive_hydrostatic_weight,
 )
 
 
@@ -57,6 +58,9 @@ class Crossland:
         R_list=None,
         harmonics=None,
     ) -> CaseResult:
+        require_positive_hydrostatic_weight(
+            self.name, float(params["Sigm1"]), float(params["Taum1"])
+        )
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(
             values={

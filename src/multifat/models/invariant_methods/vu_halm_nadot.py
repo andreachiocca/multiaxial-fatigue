@@ -30,7 +30,7 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
-from .stress_invariants import _deviatoric, harmonic_parts
+from .stress_invariants import _deviatoric, harmonic_parts, require_positive_hydrostatic_weight
 
 R_M_SPLIT = 750.0
 
@@ -103,5 +103,6 @@ class VuHalmNadot:
         if any(val is None or not np.isfinite(float(val)) or float(val) <= 0 for val in supplied):
             raise ValueError("VHN needs finite, strictly positive Sigm1, Taum1 and Su (R_m branch)")
         f_m1, t_m1, r_m = (float(val) for val in supplied)
+        require_positive_hydrostatic_weight(self.name, f_m1, t_m1)
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(values={"": vhn_index(S_mean, S_sin, S_cos, f_m1, t_m1, r_m)})

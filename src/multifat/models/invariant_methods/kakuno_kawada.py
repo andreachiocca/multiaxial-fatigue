@@ -42,7 +42,7 @@ import numpy as np
 
 from ..base import CaseResult
 from ..errors import LoadingScopeError
-from .stress_invariants import harmonic_parts
+from .stress_invariants import harmonic_parts, require_positive_hydrostatic_weight
 
 SQRT2, SQRT3 = np.sqrt(2.0), np.sqrt(3.0)
 SCOPE_TOL = 1e-9  # relative tolerance of the proportionality and mean-stress checks
@@ -122,6 +122,9 @@ class KakunoKawada:
         R_list=None,
         harmonics=None,
     ) -> CaseResult:
+        require_positive_hydrostatic_weight(
+            self.name, float(params["Sigm1"]), float(params["Taum1"])
+        )
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         f_0 = params.get("Sig0")
         index = kakuno_index(

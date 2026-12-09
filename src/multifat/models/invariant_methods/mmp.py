@@ -39,6 +39,7 @@ from typing import Mapping
 import numpy as np
 
 from ..base import CaseResult
+from ..errors import MaterialScopeError
 from .stress_invariants import harmonic_parts, peak_principal_stress
 
 _SHEAR = ((0, 1), (1, 2), (2, 0))
@@ -49,7 +50,7 @@ def mmp_constants(f_m1: float, t_m1: float, f_0: float, t_0: float) -> tuple[flo
     kappa = f_m1 / t_m1
     w = np.log(f_0 / f_m1) / np.log(2.0)
     if not 0.0 < w < 1.0:
-        raise ValueError(
+        raise MaterialScopeError(
             f"MMP: Walker exponent w = {w:.4g} outside (0, 1) needs f_-1 < f_0 < 2 f_-1"
         )
     X_m = 2.0 * kappa * ((2.0 * t_m1 / t_0) ** (1.0 / (1.0 - w)) - 1.0)

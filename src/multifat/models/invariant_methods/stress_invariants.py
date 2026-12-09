@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from ..errors import MaterialScopeError
+
 
 def _deviatoric(T: np.ndarray) -> np.ndarray:
     T = np.asarray(T, dtype=float)
@@ -86,3 +88,24 @@ def harmonic_parts(S0, S1, harmonics):
         start, end = np.asarray(S0, dtype=float), np.asarray(S1, dtype=float)
         return 0.5 * (start + end), 0.5 * (start - end), np.zeros((3, 3))
     return tuple(np.asarray(harmonics[key], dtype=float) for key in ("S_mean", "S_sin", "S_cos"))
+
+
+HYDROSTATIC_RATIO_MIN = 1.0 / np.sqrt(3.0)  # t_-1/f_-1 below which the I1 weight turns negative
+
+
+def require_positive_hydrostatic_weight(model: str, f_m1: float, t_m1: float) -> None:
+    """Raise MaterialScopeError when t_-1/f_-1 < 1/sqrt(3).
+
+    Criteria calibrated on the fully reversed tension and torsion limits as
+    sqrt(J2,a) + kappa * sigma_H <= t_-1 (Crossland and its relatives) get
+    kappa = 3 t_-1/f_-1 - sqrt(3) < 0 below this ratio: a tensile hydrostatic stress, mean or
+    amplitude, would then lower the damage, which is physically inverted. The model is skipped
+    on such a material (eligibility out_of_scope), not run on an inverted formula.
+    """
+    ratio = float(t_m1) / float(f_m1)
+    if ratio < HYDROSTATIC_RATIO_MIN:
+        raise MaterialScopeError(
+            f"{model}: t_-1/f_-1 = {ratio:.4f} < 1/sqrt(3) = {HYDROSTATIC_RATIO_MIN:.4f}; the "
+            "hydrostatic weight of the criterion would be negative (tensile stress lowering "
+            "the damage)"
+        )
