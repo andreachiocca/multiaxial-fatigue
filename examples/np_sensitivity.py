@@ -51,6 +51,8 @@ FIGURE_MATERIALS = DOCS_IMG_DIR / "np_sensitivity_materials.png"
 MATERIAL_CLASS = {
     "30NCD16": "low-alloy steel",
     "34Cr4": "low-alloy steel",
+    "34Cr4_Zenner1983": "low-alloy steel",
+    "34Cr4_FKM105": "low-alloy steel",
     "42CrMo4_FABEST": "low-alloy steel",
     "42CrMo4_Reis": "low-alloy steel",
     "CX18": "carbon steel",

@@ -11,8 +11,8 @@ non-integer, and this holds for every row in such a group.
 
 Open decisions are listed at the end of each section; every changed cell carries an Excel comment.
 
-**Overlay layer.** Ten workbooks carry corrections that are not in their supplied files: `1_Ti6Al4V_Meneghetti`,
-`2_CX18`, `3_25CrMo4`, `4_30NCD16`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `13_S65A`,
+**Overlay layer.** Eleven workbooks carry corrections that are not in their supplied files: `1_Ti6Al4V_Meneghetti`,
+`2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `13_S65A`,
 `14_42CrMo4_Reis` and `Al7075_T6` (the list is `src/multifat/imp/overlay_files/`). Those files are kept byte-identical to the
 version their source supplied (`upstream` 71eaac3 and later). Each correction is a machine-readable
 operation in `src/multifat/imp/overlay_files/<stem>.overlay.json`, with its decision and source, the value it replaces
@@ -44,7 +44,7 @@ What the revised files contain compared with the previous workbooks (`tools/audi
 |---|---|---|---|
 | `14_42CrMo4_Reis.xlsx` (new) | the 29 Anes/Reis rows of the previous 42CrMo4_Santus.xlsx (25 failures, 4 run-outs, including N1), in the revised layout; Summary rows Anes IJF 58 and FFEMS 37 with E 206000, nu 0.3, Su 1100, Sy 980 and the strain-life constants sigma_f 1154 MPa, b -0.061, epsilon_f 0.180, c -0.53 (new Summary columns) | Anes et al., IJF 58 (2014) Table 1 p. 2 | d055 |
 | `15_Ti6Al4V_Berto.xlsx` (new) | the 48 Berto rows of the previous Ti6Al4V_andrea_(AXIAL).xlsx; Summary E 110000, nu 0.3, Su 978, Sy 894, fatigue limits 475.74 / 388.25 MPa at 2e6 cycles, R = -1 | Berto et al., FFEMS 38 (2015): Table 1 p. 3, text p. 9, Table 3 p. 5 | d055 |
-| `8_AISI316L.xlsx` | N6: torsional phase 90 on Non_prop_1-11; N8: the 8 Janssens Table 4 rows (Uniaxial_10-14, Torsional_8-9, Non_prop_12) | Janssens 2018 Table 4 p. 4 | d056 |
+| `8_AISI316L.xlsx` | N6: torsional phase 90 on Non_prop_1-11; N8: the 8 Janssens Table 4 rows (Uniaxial_10-14, Torsional_8-9, Non_prop_12), removed again on 2026-12-10 (d128: not in the author's corrected workbook) | Janssens 2018 Table 4 p. 4 | d056, d128 |
 | `8_AISI316L.xlsx` | Summary: Janssens E 193000, nu 0.3; Braun E, nu set to Null (were 219000 / 0.29) | Zhu et al. 2019 p. 8; Braun 2024 p. 8 gives 219 GPa / 0.29 as the X-ray elastic constants of the (220) planes for residual stresses, not bulk values | d056 |
 | `8_AISI316L.xlsx` | Braun plain rows: Mean AXIAL stress Null -> sigma_a (17 rows) | R = 0 tests, Braun 2024 Fig. 13(i); values of the previous workbook (load ratio 0) | ruling, see below |
 | `2_CX18`, `4_30NCD16`, `3_25CrMo4`, `7_982FA` | nu Null -> 0.3 on every Summary source row | Dubbel, 21st ed. (2004), Part C, Hooke's law, PDF p. 123 ("nu_Stahl = 0,30"); not given in the FatLim tables (Boehme & Papuga 2024 Table 1) | d059 |
@@ -106,7 +106,9 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
     the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
     Table 3), while the Summary held Gough's S65A steel; the overlay sets the Bomas values (Rm 2467, Rp0.2 2115,
     E 202000, 866 / 541 MPa at 1e7) and corrects the mean stress of row 5 (R = 0.5: 1251, not 1668 MPa).
-  - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa).
+  - 34Cr4: rows 2-3 give 410 / 256 MPa; the Summary averages three sources (439.3 / 290 MPa). Resolved 2026-12-10 (d129): the three batches
+    are separate datasets (`5_34Cr4` = Heidenreich et al. 1984 with 410 / 256 MPa from its rows 2-3, as in
+    Papadopoulos et al. 1997 Table 2; `21_34Cr4_Zenner1983`; `22_34Cr4_FKM105`, written by `tools/split_34cr4.py`).
   - GGG60: the axial amplitudes (e.g. 549.8 MPa with a static shear) are about twice the Summary 275 MPa;
     are they ranges?
 

@@ -735,3 +735,18 @@ ledgers.
 * **Status:** Active
 * **Decision (maintainer):** each limit state counts once. Dataset row 20 (a copy of row 7, in neither the 1989 paper nor its Table 1) and rows 29, 36-39 (Froustey & Lasserre 1989 Table 1 tests 1, 8-11, the same tests as Lasserre & Froustey 1992 Table 3, rows 6, 8-11) are cleared; the 1992 copies are kept. 30NCD16 goes from 33 to 27 limit states. This revises the "kept as published" of d121.
 
+### d128
+* **Date:** 2026-12-10
+* **Topic:** AISI316L: the eight Janssens Table-4 points added by d056 are removed
+* **Status:** Active (revises d056, N8)
+* **Decision (maintainer):** the overlay no longer adds Uniaxial_10-14, Torsional_8-9 and Non_prop_12. The dataset is the author's corrected workbook (Janssens, 28 October 2026), which does not contain them.
+* **Rationale:** d056 took these points from the paper (Janssens et al. 2018, Table 4) and applied to their axial stresses a factor 1.1558 inferred by the repository, not given by the author. They were five of the eleven points that fixed the master curve, at 1 Hz, with lives that do not fall with stress (300.5 MPa: 1.4e4, 335.2: 1.6e4, 346.7: 2.1e4 cycles) and up to 1.44 Rp0.2; at 277.4 MPa their life (3.7e4) was a third of the corrected tests at the same stress.
+* **Effect:** AISI316L keeps 31 failures and 13 run-outs. Its six R = -1 axial failures lie between 271.6 and 289 MPa: the master curve is not identifiable (slope -0.0006 +- 0.011, #74), so the master-curve criteria are skipped on AISI316L and only native-life models are scored there.
+
+### d129
+* **Date:** 2026-12-10
+* **Topic:** 34Cr4 split into its three batches
+* **Status:** Active
+* **Decision (maintainer):** as for 42CrMo4_Reis (d055), one dataset per batch: `5_34Cr4` keeps Heidenreich, Richter & Zenner 1984 (Dataset rows 2-21, Rm 795 MPa; overlay); `21_34Cr4_Zenner1983` (rows 22-27, Rm 858) and `22_34Cr4_FKM105` (Heidenreich, FKM-Heft 105, rows 28-42, Rm 710) are derived workbooks written by `tools/split_34cr4.py` from the supplied file. The 1984 batch takes sigma_-1 = 410 and tau_-1 = 256 MPa from its own pure R = -1 limit states (Dataset rows 2-3); its Summary row gave 560 / 410 MPa, inconsistent with them. Papadopoulos et al. (1997), Table 2, list 34Cr4 with the same 410 / 256 MPa.
+* **Rationale:** every criterion was calibrated on the average of the three batches (439 / 290 MPa), which belongs to none of them. The original sources are not available to the repository; the values of the two other batches are those of the compiled workbook. The FKM-105 lives 1500000...1500014 (autofill) are set to 1.5e6; ν = 0.3 where the batch gives none (d059). Open: FKM row 33 (radial mean 131.8 against axial 231.8 MPa) and the pressure columns (see PROVENANCE).
+

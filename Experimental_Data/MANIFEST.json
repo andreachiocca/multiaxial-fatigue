@@ -49,7 +49,7 @@
   },
   "5_34Cr4.xlsx": {
     "sha256": "7f3e60c008e6449beb3f13ce0306f004c0e413ae2c8211f14ca895b648987edf",
-    "dataset_fingerprint": "3f5853afa48f1b4c7117d7c1e9fd90036f5727eb243fea5076286e9b353c9e34"
+    "dataset_fingerprint": "41d24d86f11237cb7b0705cf137a6f045b17e4ba75a4267b1812f493777136f3"
   },
   "6_42CrMo4_Santus.xlsx": {
     "sha256": "1327f64f68305d4e4453e784803a5bccce7596dc17db0ab032125598a1fd93d6",
@@ -61,7 +61,7 @@
   },
   "8_AISI316L.xlsx": {
     "sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
-    "dataset_fingerprint": "5e2e99b9e3456f7d96a5dde8e66e4213e241cf88592a068d679506490824445d"
+    "dataset_fingerprint": "1f276bec85e54f5db880765a7ab09c0eb0f573afc4e02b49d1595ee3527f5fca"
   },
   "Al7075_T6.xlsx": {
     "sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
@@ -78,5 +78,13 @@
   "20_34CrNiMo6_Pallares.xlsx": {
     "sha256": "4df253e5b24696970bfaa53e06334d382a9c70fde50bf090eaf14dc3207cfb68",
     "dataset_fingerprint": "5b3919d1930a2b075fcd9111bc150a6b054cb2d8cb818ee934391f1e3ff20385"
+  },
+  "21_34Cr4_Zenner1983.xlsx": {
+    "sha256": "643da48c056e7a9abdd48c6237996dbcc0793c84690e5d7c5a8b32010c982d31",
+    "dataset_fingerprint": "4f35a503919fa9af24338a5b1c1a64f43b07bc858638eb8d0e34892f5f52f96e"
+  },
+  "22_34Cr4_FKM105.xlsx": {
+    "sha256": "6bbd5911d8ec47fcbcc1e4a430f63dcb6deb7d7e8ffa9f9bf3cd0fce1bde7281",
+    "dataset_fingerprint": "28a0dac83146a2e2c1378f28ed5e90f7aec2944b9a74134f2075617e8097e0f5"
   }
 }

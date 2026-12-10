@@ -6,6 +6,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### AISI316L without the added Table-4 points (d128); 34Cr4 split by batch (d129)
+
+- AISI316L: the eight Janssens Table-4 points that d056 added from the paper (with a repository
+  correction factor on their axial stresses) are removed; the dataset is the author's corrected
+  workbook. Its six R = -1 axial failures (271.6-289 MPa) do not determine a master curve, so the
+  master-curve criteria are skipped on AISI316L.
+- 34Cr4: one dataset per batch, as for 42CrMo4_Reis: `34Cr4` (Heidenreich et al. 1984, 410 / 256 MPa
+  from its own R = -1 limits, as Papadopoulos et al. 1997), `34Cr4_Zenner1983` and `34Cr4_FKM105`
+  (derived workbooks, `tools/split_34cr4.py`). Before, every criterion used the average of the three.
+
 ### Scientific review of the repository (d125-d127)
 
 Six independent reviews (critical-plane methods in two groups; invariant, integral and energy
