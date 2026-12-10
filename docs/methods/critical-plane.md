@@ -677,14 +677,14 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Reference evidence | Verified exact-title Crossref work record; saved metadata in docs/research/doi-records.json |
 | Formulation evidence | Checked against Margetin, Durka & Chmelko (2016) Eqs. (4)-(10) and Tables 2-4 on the PDF (2026-10-17) |
 | Principle | tau_r = sqrt(k sigma_a,cr^2 + tau_a,cr^2) on the maximum shear amplitude plane, k from the axial and torsional Basquin curves (stress-level dependent), equated to the torsional Basquin curve (Eq. 8). |
-| Loading scope | CA, fully reversed (no mean-stress term in the source); proportional in the source, NP via the repository shear rule. |
+| Loading scope | CA, fully reversed normal stress on the critical plane (out of scope otherwise, d130); proportional in the source, NP via the repository shear rule. |
 | Inputs / material parameters | sigma_f, b_fat, tau_f, b0 (axial and torsional Basquin constants); not in the current workbooks. |
 | Output | Equivalent shear amplitude tau_r (MPa) and native life from the torsional Basquin curve |
 | Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
 | Validation / evidence | reference_examples_reproduced; tests/methods/test_mdc.py: boundary conditions (Eqs. 5, 6) and Table 4 Nf_com for all 14 tests within 0.3 % in tau_r (sigma_max read as the critical-plane normal stress amplitude); repository MCD reproduces the Nf_mcd column within 4 % in life. |
 | Python implementation | [src/multifat/models/cp_methods/mdc.py](../../src/multifat/models/cp_methods/mdc.py); MDC |
 | Automated tests | [tests/methods/test_mdc.py](../../tests/methods/test_mdc.py) |
-| Limitations | Eqs. (7)-(8) write sigma_max for the sigma_a,cr of Eq. (4) (no mean-stress effect). Requires Basquin constants that the current workbooks do not contain; the Uniform Material Law fallback (b0 = b) would make k constant and is not used. |
+| Limitations | Fully reversed normal stress only: a mean normal stress on the critical plane raises LoadingScopeError (d130; the source gives no mean-stress rule, Eqs. (7)-(8) write sigma_max for the sigma_a,cr of Eq. (4)). Requires Basquin constants that the current workbooks do not contain; the Uniform Material Law fallback (b0 = b) would make k constant and is not used. |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. |
