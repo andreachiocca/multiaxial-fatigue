@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### MDC limited to fully reversed normal stress (d130)
+
+- MDC (Margetin et al. 2016) is derived and validated for fully reversed loading; Eqs. (7)-(8) give
+  no rule for a mean stress. A test with a mean normal stress on the critical plane is now out of
+  scope (`LoadingScopeError`, reported as skipped) instead of being assessed with the mean ignored.
+- New adapter hook for scope checks on the critical plane: a plane method may declare
+  `scope_probe` (same plane rule, scope quantity as damage) and `check_scope`.
+
 ### AISI316L without the added Table-4 points (d128); 34Cr4 split by batch (d129)
 
 - AISI316L: the eight Janssens Table-4 points that d056 added from the paper (with a repository
