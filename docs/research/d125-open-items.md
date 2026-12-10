@@ -177,6 +177,31 @@ models do not.
   everything.
 - (c) Keep (a) and report the life-direction fit as a sensitivity.
 
-**Recommendation.** Option (c). The ranking metric is a load error, for which regressing DP on
-life is the natural direction. A sensitivity run would show whether the ranking depends on the
-choice, and that run needs no decision.
+**Sensitivity run (done).** The nine life datasets of the ranking were rerun with the ASTM
+direction (`--models all`, fatigue-limit datasets unchanged) and the article ranking rebuilt.
+
+- *Flat design sets.* With the ASTM direction, AISI316L, whose six axial failures give a DP-N
+  slope of -0.0006 ± 0.011, gets a steep inverted slope ($b = -2.9$ for MGSE_ZHU) and passes the
+  identifiability test. That test is made in DP space, so 34 cells enter the ranking on a
+  meaningless curve. Regressing $\ln N$ on $\ln \mathrm{DP}$ is unstable when DP barely varies;
+  the identifiability test would have to be made in the same direction.
+- *Direction alone.* AISI316L is kept on its current (non-identifiable) fit. One FABEST_bar cell
+  drops out, leaving 12 055 assessed failures.
+
+| | current | ASTM |
+|---|---|---|
+| Böhme–Papuga Z / R | −0.49 / 0.08 | −0.45 / 0.10 |
+| CAIM Z / R | −0.47 / 0.08 | −0.43 / 0.10 |
+| Matsubara Z / R | −0.46 / 0.12 | −0.45 / 0.12 |
+| λ | 0.046 | 0.046 |
+| leader by A | Böhme–Papuga for λ < 0.026, Matsubara above | Matsubara for every λ |
+| same three leaders | λ < 0.31 | λ < 0.29 |
+| leave-one-out, integral | Böhme–Papuga 8, SIH 8 | Böhme–Papuga 7, SIH 9 |
+
+  The median RMS per dataset moves by at most 0.009 (42CrMo4_Santus 0.170 → 0.179). The three
+  leaders and the family conclusions do not depend on the direction. The two best criteria lose
+  about 0.04 in Z, and the order within the top three changes.
+
+**Recommendation.** Option (c): keep $\ln \mathrm{DP}$ on $\ln N$. The ranking metric is a load
+error, for which regressing DP on life is the natural direction. The ASTM direction needs its own
+identifiability test before it could be used. Report the sensitivity above if a reviewer asks.
