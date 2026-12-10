@@ -8,6 +8,7 @@ depending on the orientation of the tensor (MDC up to 12 %).
 import numpy as np
 import pytest
 
+from multifat.models.errors import LoadingScopeError
 from multifat.models.registry import get_models
 from multifat.planes.sampling import build_R_list
 
@@ -48,7 +49,7 @@ def _rotation(rng):
     return q * np.sign(np.linalg.det(q))
 
 
-@pytest.mark.parametrize("name", ["MDC", "MKBM", "ZHANGYAO", "MCD", "MWCM"])
+@pytest.mark.parametrize("name", ["MKBM", "ZHANGYAO", "MCD", "MWCM"])
 def test_45_deg_out_of_phase_with_mean_shear_is_frame_invariant(name):
     (model,) = get_models([name])
     parts = (_t(sh=60.0), _t(ax=180.0, sh=80.0), _t(sh=80.0))
@@ -58,3 +59,18 @@ def test_45_deg_out_of_phase_with_mean_shear_is_frame_invariant(name):
         q = _rotation(rng)
         value = _evaluate(model, *(q @ p @ q.T for p in parts))
         assert value == pytest.approx(ref, rel=1e-4)
+
+
+def test_mdc_45_deg_out_of_phase_is_frame_invariant_and_its_scope_too():
+    """MDC is fully reversed only: without the mean shear the value is frame invariant, and
+    with it the critical plane carries a mean normal stress in every frame (out of scope)."""
+    (model,) = get_models(["MDC"])
+    parts = (np.zeros((3, 3)), _t(ax=180.0, sh=80.0), _t(sh=80.0))
+    ref = _evaluate(model, *parts)
+    rng = np.random.default_rng(11)
+    with_mean = (_t(sh=60.0),) + parts[1:]
+    for _ in range(4):
+        q = _rotation(rng)
+        assert _evaluate(model, *(q @ p @ q.T for p in parts)) == pytest.approx(ref, rel=1e-4)
+        with pytest.raises(LoadingScopeError):
+            _evaluate(model, *(q @ p @ q.T for p in with_mean))
