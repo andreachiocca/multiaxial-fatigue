@@ -9,8 +9,8 @@
  "constants": {
   "42CrMo4_Reis": "Calibrations/42CrMo4_Reis/SSF_published.json"
  },
- "created_utc": "2026-12-02T12:42:59+00:00",
- "git_commit": "944b3d09d1a7bf1e131b0fbdf9fa5a5df035ccda",
+ "created_utc": "2026-12-10T08:50:17+00:00",
+ "git_commit": "7e472bb3a8e644d6875e6ff45594ed467e3f9965",
  "registered_models": [
   "BOLCHOUN",
   "BP",
@@ -69,7 +69,7 @@
  ],
  "implementation_revision": "2026-11-18",
  "dataset_fingerprints": {
-  "42CrMo4_Santus": "50fcebd49c4006212a50d303f4549cf0351c59047b2f0e9bcdebf3323aec15a3",
+  "42CrMo4_Santus": "393ed7cd9287a380c0660bdd4554512be4aebe443bae629203a0b1d1f8cd12f6",
   "42CrMo4_Reis": "45f0fd6adcb6f8c86a5cd51c45193ca7ae53eb68993ea7b60de7ebca877c4f7e",
   "42CrMo4_FABEST": "7f9f7d14d4460376ce190ad7de2ce21528450df1fe0b6172129f6a7039c234b8"
  },

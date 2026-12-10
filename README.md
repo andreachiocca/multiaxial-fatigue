@@ -155,7 +155,7 @@ was calibrated on one batch and used to predict the tests of another:
 - the two high-strength batches transfer well into each other (−2 % and +11 %).
 
 For this one steel, predicting the Santus tests from another batch needed a further margin of
-about 15–25 % on the load (two transfers, 18 tests); it is an example of the size of the effect,
+about 13–23 % on the load (two transfers, 18 tests); it is an example of the size of the effect,
 not a general design margin. The same analysis
 covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparison.md)
 ([issue #71](https://github.com/andreachiocca/multiaxial-fatigue/issues/71)).

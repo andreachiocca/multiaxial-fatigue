@@ -1,5 +1,19 @@
 # Development continuation checkpoint
 
+## Scientific review, decisions d125-d127 (9-10 December 2026)
+
+- Six reviews by independent agents (critical-plane A and B, invariant/integral/energy, eval and
+  statistics, data, docs); each acted-on finding re-checked. Branch
+  `review/scope-ties-ranking-data`, PR #145.
+- Done: material scope (MaterialScopeError for inverted / singular criteria), conjugate planes in
+  the plane search (frame invariance), complete-cell rule in the ranking, Santus limits (d126),
+  30NCD16 duplicates (d127), smaller fixes, docs; ranking, NP, MCC/MCE and batch comparison
+  regenerated; article v10 prepared from a full pipeline run.
+- Open: the list in d125 (MDC mean stress, MGSE_ZHU Eq. 12, MSWT history, CARSPA frame, LIU2025
+  tie, k > 15 threshold, regression direction, paired bootstrap, 34Cr4 row 2, AISI316L Table 4,
+  FABEST_bar, pressure columns).
+- Next action: merge #145 when green; deliver article v10.
+
 ## S65A = Bomas et al. 2010 SAE 52100, decision d124 (9 December 2026)
 
 - Branch `data/bomas2010-s65a` from `main` (`c31714a`), `main` with #143 merged in.
