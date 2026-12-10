@@ -36,6 +36,7 @@ OVERLAID = [
     "2_CX18",
     "3_25CrMo4",
     "4_30NCD16",
+    "6_42CrMo4_Santus",
     "7_982FA",
     "8_AISI316L",
     "13_S65A",
@@ -432,7 +433,7 @@ def test_30ncd16_no_longer_holds_the_xc18_rows():
     """d121: the five XC18 rows (Table 4) are cleared from 30NCD16; its Table 3 rows remain."""
     block = load_material_workbook(FOLDER / "4_30NCD16.xlsx")["30NCD16"]
     limits = _axial_torsion_limits(block)
-    assert len(limits) == 33
+    assert len(limits) == 27  # d127: six duplicated limit states (rows 20, 29, 36-39) removed
     assert not {(310, 0, 0), (0, 179, 0), (242, 140, 90)} & set(limits)
     assert (485, 280, 0) in limits and (480, 277, 90) in limits
 
@@ -443,7 +444,8 @@ def test_30ncd16_no_longer_holds_the_xc18_rows():
         ("2_CX18", "CX18", range(2, 7), ["bending"]),
         # d123: Summary row 3 and Dataset rows 29-39 are Froustey & Lasserre 1989 (plane bending);
         # rows 17-28 are not printed in that paper and stay as supplied
-        ("4_30NCD16", "30NCD16", [*range(2, 12), *range(29, 40)], ["bending", "plane bending"]),
+        # (d127 cleared rows 29 and 36-39, duplicates of rows 6 and 8-11)
+        ("4_30NCD16", "30NCD16", [*range(2, 12), *range(30, 36)], ["bending", "plane bending"]),
     ],
 )
 def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
@@ -458,6 +460,7 @@ def test_lasserre1992_limits_are_bending(stem, material, rows, loadings):
     labels = {r: ws.cell(r, column).value for r in range(2, ws.max_row + 1)}
     assert {labels[r] for r in rows} == {"BENDING"}
     assert {v for r, v in labels.items() if r not in rows and v} <= {"AXIAL"}  # unchecked rows
+    assert all(labels[r] is None for r in (20, 29, 36, 37, 38, 39)) or stem != "4_30NCD16"
 
 
 def test_s65a_workbook_holds_bomas2010_sae52100():
@@ -483,6 +486,13 @@ def test_s65a_workbook_holds_bomas2010_sae52100():
         s_a = ws.cell(row, col["Amplitute AXIAL stress  (MPa)"]).value
         s_m = ws.cell(row, col["Mean AXIAL stress  (MPa)"]).value
         assert s_m == pytest.approx(s_a * (1 + ratio) / (1 - ratio), abs=0.1)
+
+
+def test_santus_limits_follow_benedetti2022_table12():
+    """d126: 412 / 328 MPa at 5e6 cycles (Table 12); the supplied 433 / 344 MPa have no source."""
+    block = load_material_workbook(FOLDER / "6_42CrMo4_Santus.xlsx")["42CrMo4_Santus"]
+    mat = block["material"]
+    assert (mat["Tensile_fatigue_limit_MPa"], mat["Torsional_fatigue_limit_MPa"]) == (412, 328)
 
 
 def test_set_case_by_row_checks_authors_and_specimen():

@@ -101,15 +101,16 @@ $f_{NP}$ of Itoh et al. as in [the non-proportionality guide](np-sensitivity.md)
 
 | Criterion | Tests ($f_{NP}\ge0.5$) | Bias MCC → MCE | RMS MCC → MCE |
 |---|---|---|---|
-| Crossland | 48 failures | −0.21 → +0.07 | 0.23 → 0.14 |
-| Crossland | 33 limit states | −0.15 → −0.01 | 0.19 → 0.10 |
-| Sines | 48 failures | −0.20 → +0.12 | 0.22 → 0.16 |
-| Sines | 33 limit states | +0.01 → +0.15 | 0.27 → 0.28 |
+| Crossland | 39 failures | −0.22 → +0.07 | 0.24 → 0.12 |
+| Crossland | 31 limit states | −0.15 → −0.01 | 0.19 → 0.11 |
+| Sines | 48 failures | −0.20 → +0.13 | 0.22 → 0.16 |
+| Sines | 31 limit states | +0.01 → +0.15 | 0.27 → 0.28 |
 
 - **Crossland.** With MCC, Crossland is non-conservative on the out-of-phase tests. MCE removes
-  most of that bias and lowers the RMS error, on both kinds of dataset. Per dataset, the RMS error
-  falls on five of the eight (FABEST, Al7075-T6, 30NCD16, 34Cr4, 982FA) and rises on Reis (small
-  solid specimens), AISI316L and 25CrMo4. This agrees with Papuga, Cízová & Karolczuk (2021),
+  most of that bias and lowers the RMS error, on both kinds of dataset. Among the datasets with at
+  least three strongly non-proportional tests, the RMS error falls on five of the seven (FABEST,
+  Al7075-T6, 30NCD16, 34Cr4, 982FA) and rises on Reis (small solid specimens) and 25CrMo4. Crossland
+  is out of scope on AISI316L and Al7075-T651 ($t_{-1}/f_{-1} < 1/\sqrt3$, decision d125). This agrees with Papuga, Cízová & Karolczuk (2021),
   Table 2, where on FatLim the mean Crossland error goes from −12.3 % (MCC) to +2.2 % (MCE).
 - **Sines.** MCE also helps Sines on the failures, but on the limit states it adds to a bias that
   is already conservative (25CrMo4, 30NCD16). Sines carries the mean stress through
@@ -135,8 +136,8 @@ This is a check against another implementation, not a reproduction of the origin
 Sines papers. Sines is evaluated with the thesis calibration ($f_0$, negative mean clipped), not
 with the repository's printed Eq. (64).
 
-- **MCE, all 286 rows:** the repository and the thesis agree to $10^{-9}$.
-- **MCC, the 453 synthetic cases:** they agree to $5\times10^{-10}$, so the two codes use the same
+- **MCE, all 286 rows:** the repository and the thesis agree to $10^{-9}$ (observed; the test asserts $10^{-8}$).
+- **MCC, the 453 synthetic cases:** they agree to $5\times10^{-10}$ (observed; asserted $10^{-8}$), so the two codes use the same
   formula.
 - **MCC, FatLim:** the stored column differs from that formula on 28 rows, by up to
   $3.3\times10^{-4}$ in $\Delta FI$. It comes from another run, and the exact comparison is a strict

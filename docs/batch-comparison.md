@@ -27,7 +27,7 @@ tests on the same material from different sources. This page asks:
   the S-N curves. A transfer therefore tests the data of the two batches, not the methods.
 - **Direction matters for safety.** Calibrating on the softer Santus batch is conservative for the
   other two. Calibrating on Reis or FABEST is non-conservative for Santus: the load must be reduced
-  by a further 15–25 % to cover 95 % of the Santus tests.
+  by a further 13–23 % to cover 95 % of the Santus tests.
 
 These are descriptive results for one steel and three sources. They do not rank the methods in
 general.
@@ -225,7 +225,7 @@ every assessed failure of the batches compared.
 
 ## Results: 42CrMo4
 
-Run of 10 November 2026. 43 methods ran on every batch. TVEIT2025 was skipped (constants not
+Run of 10 December 2026. 45 methods ran on every batch. TVEIT2025 was skipped (constants not
 supplied), GOLOS is out of scope, and SSF runs only where its published surface applies.
 
 ### The batches without any method
@@ -350,9 +350,9 @@ method-free prediction $q(B|A) - q(A|A)$ (`transfer_prediction.csv`):
   other. It does not discriminate between methods; their ranking in a transfer is inherited
   from their own-batch bias.
 - **Nearly all of the shift is on the axial path**, in line with the method-free comparison.
-- **Direction.** From Santus to the stronger batches the median bias is +0.24 to +0.25
-  (conservative). From Reis or FABEST to Santus it is −0.09 and −0.17 (non-conservative). Between
-  Reis and FABEST it is +0.13 and −0.01.
+- **Direction.** From Santus to the stronger batches the median bias is +0.23 to +0.25
+  (conservative). From Reis or FABEST to Santus it is −0.11 and −0.17 (non-conservative). Between
+  Reis and FABEST it is +0.11 (Reis to FABEST) and −0.02 (FABEST to Reis).
 
 ![Load factor covering 95 % of the tests](images/batch_comparison_42CrMo4_designer.png)
 
@@ -362,23 +362,24 @@ normal model of $e_L$ (`transfer_designer.csv`, median over the methods, same te
 
 | Target | Own batch | From Santus | From Reis | From FABEST |
 | --- | --- | --- | --- | --- |
-| Santus | 1.10 | — | 1.26 | 1.35 |
+| Santus | 1.11 | — | 1.26 | 1.37 |
 | Reis | 1.08 | 0.92 | — | 1.14 |
-| FABEST | 1.17 | 0.96 | 1.09 | — |
+| FABEST | 1.17 | 0.96 | 1.11 | — |
 
-Without tests on the batch, a designer who takes the constants from a stronger lot of the same
-steel needs 15–25 % more margin on the load.
+In this steel, a designer who takes the constants from a stronger lot needed 13–23 % more margin on
+the load to cover the Santus tests (two transfers, 18 target tests, normal model of $e_L$); this is
+the size of the effect here, not a general design margin.
 
 ### SSF on a batch it was not fitted on
 
 The SSF surface is published for the Reis batch (decision [d103](decision-log.md#d103)). Applied
 to FABEST with Reis's torsion curve (`transfer_cells.csv`):
 
-| Path ($n$) | SSF bias | SSF RMS | Median RMS, other 43 methods |
+| Path ($n$) | SSF bias | SSF RMS | Median RMS, other methods (47-48) |
 | --- | --- | --- | --- |
 | T (20) | −0.003 | 0.040 | 0.089 |
 | AT-IP (18) | +0.002 | 0.040 | 0.192 |
-| AT-NP (21) | −0.028 | 0.075 | 0.167 |
+| AT-NP (21) | −0.028 | 0.075 | 0.161 |
 | A (20) | +0.168 | 0.172 | 0.193 |
 
 The explanation is in the method-free comparison: the torsion and multiaxial curves of Reis and
@@ -395,7 +396,7 @@ skipped on Santus, whose torsion tests with a mean shear are outside its R = −
   ($b = -0.002 \pm 0.027$), and 4 torsion failures for MWHS. Since decision
   [d106](decision-log.md#d106) the master-curve methods are skipped there, and only the native
   MOREL runs. FS, FIN, MDC, MMCCM and LIUMAHADEVAN cannot be calibrated on it either.
-- **Transfer from Berto.** `Ti6Al4V_Meneghetti` can still be predicted from `Ti6Al4V_Berto` (42 methods,
+- **Transfer from Berto.** `Ti6Al4V_Meneghetti` can still be predicted from `Ti6Al4V_Berto` (50 methods,
   Berto's curves and Summary). The shift equals its method-free prediction: −0.227 on the axial
   path and +0.147 in torsion (`transfer_prediction.csv`). The reverse transfer is skipped for the
   same reason as the own batch.

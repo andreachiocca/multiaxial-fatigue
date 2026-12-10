@@ -53,9 +53,18 @@ def compute_cell_stats(
 
     valid = df.copy()
     valid["Error_load_num"] = pd.to_numeric(valid["Error_load"], errors="coerce")
+    valid["Flag_num"] = pd.to_numeric(valid["Flag"], errors="coerce")
+    # A cell scores a method on all the assessed tests of the material or not at all: a test
+    # whose load error is not finite (out of the criterion's scope at a trial load, failed
+    # bracketing) would otherwise be dropped for that method only, and the method would be
+    # compared with the others on an easier subset (scientific review, decision d125).
+    nonfinite = (
+        valid[(valid["Flag_num"] == 1) & ~np.isfinite(valid["Error_load_num"])]
+        .groupby(["Method", "Material"])
+        .size()
+    )
     valid = valid[np.isfinite(valid["Error_load_num"])].copy()
     valid["e"] = valid["Error_load_num"].astype(float)
-    valid["Flag_num"] = pd.to_numeric(valid["Flag"], errors="coerce")
 
     if exclude_ext:
         valid = valid[~valid["Method"].astype(str).str.endswith("_ext")].copy()
@@ -65,7 +74,7 @@ def compute_cell_stats(
         a = g[g["Flag_num"] == 1]["e"].to_numpy(dtype=float)
         d = g[g["Flag_num"] == 0]["e"].to_numpy(dtype=float)
 
-        if a.size < min_tests:
+        if a.size < min_tests or nonfinite.get((meth, material), 0) > 0:
             continue
 
         bias = float(np.mean(a))

@@ -59,3 +59,6 @@ rule
 # Factor on the shear stress of every test in eval/np_sensitivity.py (tube radius sensitivity:
 # tau at the mean radius = outer-surface tau x r_m / r_o).
 tau_scale
+# Plane search (eval/plane_search.py, explore_conjugates): the pooled (damage, metric) arrays of the
+# search, extended with the conjugate planes.
+pooled

@@ -58,7 +58,7 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 
 | Dataset | Kind | $\lambda$ | $\delta$ | $\eta_{NP}$ |
 |---|---|---|---|---|
-| 42CrMo4_FABEST (QT steel) | S-N, 18 + 21 failures | 0.58 | 90° | 1.00 (0.89–1.07) |
+| 42CrMo4_FABEST (QT steel) | S-N, 18 + 21 failures | 0.58 | 90° | 1.00 (0.88–1.07) |
 | Al7075_T6 | S-N, 11 + 12 failures | 0.58 | 90° | 1.12 (1.08–1.18) |
 | Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.99–1.34) |
 | 34Cr4 (1.5e6 cycles) | limits | 0.25–2.0 | 60°, 90° | 1.00–1.06, rising with $\lambda$ |
@@ -76,8 +76,8 @@ What the data show:
 - The aluminium alloy, the titanium alloy, 982FA and XC18 are **less** sensitive to the out-of-phase path
   than von Mises assumes ($\eta_{NP}$ 1.02–1.29; the Al7075_T6 interval at $R=0.1$ includes 1).
 - Only the hard bearing steel SAE 52100 of the S65A workbook ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
-  at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are clearly **more** damaged
-  ($\eta_{NP}\le0.95$).
+  at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are **more** damaged
+  ($\eta_{NP}\le0.95$). Each of these values is a single pair of fatigue limits, without an interval.
 - In 34Cr4, 30NCD16 and 982FA $\eta_{NP}$ increases with the share of torsion $\lambda$.
 - The low-cycle literature reports the opposite. Itoh et al. (1995) found lives reduced up to ten
   times under strain-controlled out-of-phase loading of 304 stainless steel, and attributed it to
@@ -140,8 +140,9 @@ materials by $\eta_{NP}$:
   steels ($\eta_{NP}=1.05$).
 - Within one material, $\eta_{NP}$ varies with $\lambda$ as much as it varies between materials.
 
-In high-cycle fatigue, then, the susceptibility to additional cyclic hardening is not the property
-that decides whether a non-proportional path is more damaging. This is consistent with Borodii &
+In these high-cycle data, then, the susceptibility to additional cyclic hardening does not visibly
+order the materials by their sensitivity. With eight materials, mostly single limit pairs, and $\beta$
+between 0.07 and 0.70, this is an absence of evidence for a relation, not evidence against one. This is consistent with Borodii &
 Shukaev's own remark on elastic amplitudes. Austenitic steels, the materials with the largest
 additional hardening, are missing from the comparison (AISI316L has no in-phase partner), so the
 statement holds for steels with $\beta<1$, an aluminium and a titanium alloy.
@@ -167,15 +168,16 @@ Results: `examples/data/np_sensitivity/np_errors.csv`.
 
 | Approach | RMS ratio, failures (5 datasets) | RMS ratio, limits (6 datasets) | Bias shift, failures | Bias shift, limits |
 |---|---|---|---|---|
-| Integral | 0.93 | 1.32 | +0.06 | +0.01 |
+| Integral | 0.93 | 1.34 | +0.06 | +0.03 |
 | Critical plane | 1.09 | 1.67 | +0.06 | 0.00 |
-| Invariant | 1.33 | 1.84 | −0.07 | −0.03 |
+| Invariant | 1.33 | 1.83 | −0.07 | +0.01 |
 
 - The order **integral < critical plane < invariant** of the median RMS ratio is the same for
   failures and limit states. The invariant criteria lose most accuracy on the strongly
-  non-proportional tests, and their bias moves towards the non-conservative side. The critical-plane
-  and integral criteria move slightly towards the conservative side.
-- The ratio of a single dataset ranges from 0.5 to 4.4 (in limit datasets the classes hold few
+  non-proportional tests. On failures their bias moves towards the non-conservative side (−0.07),
+  while the critical-plane and integral criteria move slightly towards the conservative side; on
+  limit states no family shifts by more than 0.03.
+- The ratio of a single dataset ranges from 0.34 to 4.4 (in limit datasets the classes hold few
   states), so these medians describe the present data, not a property of the families.
 - On failures, the strongly non-proportional class contains 42CrMo4_FABEST, 42CrMo4_Reis,
   AISI316L, Al7075_T6 and Al7075_T651_Wang. On limit states it contains 30NCD16, 34Cr4, 982FA,

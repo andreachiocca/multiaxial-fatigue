@@ -6,6 +6,30 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Scientific review of the repository (d125-d127)
+
+Six independent reviews (critical-plane methods in two groups; invariant, integral and energy
+methods; calibration and statistics; data and import; documentation). Changes:
+- **Material scope.** CROSSLAND, VHN, PI, PBP, GAM and KAKUNO are out of scope for
+  t_-1/f_-1 < 1/sqrt(3), where their hydrostatic weight turns negative (AISI316L,
+  Al7075_T651_Wang); CAIM for f_-1 < t_-1; PBP beyond the zero of its reference line. Material
+  checks of LIUMAHADEVAN, MMP, MMMH and GAM report "skipped", not "failed".
+- **Plane search.** The conjugates of the best planes are explored, so the tie rule no longer
+  depends on the frame of the stress tensor (MDC up to 12 % before); outputs of the workbooks,
+  given in the specimen frame, are unchanged within 1e-6 except a few 34Cr4 values (<= 0.002 in RMS).
+- **Ranking.** A method is scored on a dataset only if every assessed test has a finite error
+  (LIUMAHADEVAN on Ti6Al4V_Berto and MMCCM on AISI316L were scored on easier subsets).
+- **Data.** 42CrMo4_Santus limits 412 / 328 MPa at 5e6 (Benedetti 2022 Table 12, d126); six
+  duplicated 30NCD16 limit states removed (d127); S65A row 5 load ratio.
+- **Smaller fixes.** S-N identifiability for every S-N model; EK limited to x-y plane stress;
+  relative test for the harmonic shear direction; MMP docstring of Eq. (24); documentation claims
+  (paper-reproduction coverage, native-life and longest-chord lists, caveats on 34Cr4, 25CrMo4 and
+  the batch margin, single limit pairs in the NP study).
+- **Numbers.** Homepage ranking 640 -> 620 cells (20 cells now out of scope or incomplete; Santus
+  and 30NCD16 cells change). MCC/MCE on the strongly non-proportional tests: Crossland failures
+  bias -0.22 -> +0.07, RMS 0.24 -> 0.12 (39 tests), limit states -0.15 -> -0.01, 0.19 -> 0.11.
+- **Open** (source or decision needed): listed in d125.
+
 ### S65A: the workbook holds Bomas et al. (2010) SAE 52100 (d124)
 
 - New overlay `13_S65A`: the Summary takes the values of the cited paper (SAE 52100 bainitic: Rm 2467,

@@ -14,7 +14,9 @@ Repository choices:
     independent of the phase shift in tension-torsion (their Eq. 81). The calibration on fully
     reversed tension and torsion is the same for both rules (proportional paths, b = 0);
   - the fatigue-limit index is used as the damage parameter of the shared master curve
-    DP = A N^b for finite-life comparisons (not part of Crossland's criterion).
+    DP = A N^b for finite-life comparisons (not part of Crossland's criterion);
+  - t_-1/f_-1 < 1/sqrt(3) raises MaterialScopeError (decision d125): kappa < 0 would make a
+    tensile hydrostatic stress lower the damage.
 
 User guide: docs/method-guides/CROSSLAND.md.
 """
@@ -30,6 +32,7 @@ from .stress_invariants import (
     harmonic_parts,
     hydrostatic_amplitude_mean,
     sqrt_j2_amplitude,
+    require_positive_hydrostatic_weight,
 )
 
 
@@ -57,6 +60,9 @@ class Crossland:
         R_list=None,
         harmonics=None,
     ) -> CaseResult:
+        require_positive_hydrostatic_weight(
+            self.name, float(params["Sigm1"]), float(params["Taum1"])
+        )
         S_mean, S_sin, S_cos = harmonic_parts(S0, S1, harmonics)
         return CaseResult(
             values={

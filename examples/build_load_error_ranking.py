@@ -28,8 +28,9 @@ out: they are sigma_-1 and tau_-1, inputs of most limit criteria, which would re
 exactly (decision d118, revising d110). The column Assessment tells the two
 kinds apart (fatigue_life, fatigue_limit), since a limit dataset rests on 3-48 limit states.
 
-Only base methods are kept (no _ext variants). Methods with fewer than 3 finite errors on a
-material are left out for that material.
+Only base methods are kept (no _ext variants). Methods with fewer than 3 errors on a material,
+or with a non-finite error on any assessed test of it (decision d125), are left out for that
+material.
 """
 
 from __future__ import annotations
@@ -137,7 +138,9 @@ def build(results_dir: Path) -> pd.DataFrame:
         if method.endswith("_ext"):
             continue
         errors = pd.to_numeric(frame.loc[frame["Flag"] == 1, "Error_load"], errors="coerce")
-        errors = errors[np.isfinite(errors)].to_numpy()
+        if not np.isfinite(errors).all():
+            continue  # incomplete cell: not every assessed test has a finite error (d125)
+        errors = errors.to_numpy()
         if errors.size < 3:
             continue
         rows.append(_row(str(frame["Material"].iloc[0]), method, errors, "fatigue_life"))
@@ -152,6 +155,8 @@ def build(results_dir: Path) -> pd.DataFrame:
         if material not in states:
             states[material] = _limit_states(material)
         errors = limit_errors(path, *states[material])
+        if errors.size < sum(not r for r in states[material][0]):
+            continue  # incomplete cell (d125)
         if errors.size >= 3:
             rows.append(_row(material, method, errors, "fatigue_limit"))
     return pd.DataFrame(rows).sort_values(["Material", "Method"])

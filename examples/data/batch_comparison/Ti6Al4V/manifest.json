@@ -6,8 +6,8 @@
  ],
  "notes": "Ti6Al4V_Meneghetti: Meneghetti 2018 failures (10); the Summary keeps the Meneghetti properties only (overlay, d108) and the 4 Delahay 2006 rows are removed (d109). Ti6Al4V_Berto: Berto 2015 (48 failures). All assessed tests are torsional. Batch names follow the author or project (d112).",
  "constants": {},
- "created_utc": "2026-12-02T12:46:44+00:00",
- "git_commit": "944b3d09d1a7bf1e131b0fbdf9fa5a5df035ccda",
+ "created_utc": "2026-12-10T08:55:09+00:00",
+ "git_commit": "7e472bb3a8e644d6875e6ff45594ed467e3f9965",
  "registered_models": [
   "BOLCHOUN",
   "BP",
