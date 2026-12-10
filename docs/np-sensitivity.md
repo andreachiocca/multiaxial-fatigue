@@ -126,12 +126,12 @@ materials by $\eta_{NP}$:
 | Al7075_T6 | Al alloy | 0.12 | 0.70 | 1.08 (1.03–1.12) |
 | 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.01 (0.92–1.05) |
 | S65A (SAE 52100) | hard steel | 0.17 | 0.62 | 0.89 (0.83–0.95) |
-| 34Cr4 | low-alloy steel | 0.24 | 0.66 | 1.01 (1.00–1.06) |
+| 34Cr4 | low-alloy steel | 0.21 | 0.62 | 1.01 (1.00–1.06) |
 | CX18 (XC18) | carbon steel | 0.49 | 0.58 | 1.05 |
 | 982FA | steel | 0.70 | 0.63 | 1.05 (1.02–1.09) |
 
 - Spearman rank correlation of the median with $\beta$ is 0.00, and with
-  $\tau_{-1}/\sigma_{-1}$ it is 0.05. With eight materials neither is distinguishable from no
+  $\tau_{-1}/\sigma_{-1}$ it is 0.07. With eight materials neither is distinguishable from no
   relation.
 - The two materials made more sensitive by the out-of-phase path (SAE 52100 of the S65A workbook,
   30NCD16 at $\lambda=0.25$) lie in the middle of the $\beta$ range (0.17 and 0.14), since the S65A
@@ -166,18 +166,18 @@ Results: `examples/data/np_sensitivity/np_errors.csv`.
 
 ![RMS ratio and bias shift of the strongly non-proportional tests](images/np_errors.png)
 
-| Approach | RMS ratio, failures (5 datasets) | RMS ratio, limits (6 datasets) | Bias shift, failures | Bias shift, limits |
+| Approach | RMS ratio, failures (4-5 datasets) | RMS ratio, limits (8 datasets) | Bias shift, failures | Bias shift, limits |
 |---|---|---|---|---|
-| Integral | 0.93 | 1.34 | +0.06 | +0.03 |
-| Critical plane | 1.09 | 1.67 | +0.06 | 0.00 |
-| Invariant | 1.33 | 1.83 | −0.07 | +0.01 |
+| Integral | 1.06 | 1.34 | +0.05 | +0.03 |
+| Critical plane | 1.09 | 1.67 | +0.07 | 0.00 |
+| Invariant | 1.48 | 1.83 | −0.08 | +0.01 |
 
 - The order **integral < critical plane < invariant** of the median RMS ratio is the same for
   failures and limit states. The invariant criteria lose most accuracy on the strongly
-  non-proportional tests. On failures their bias moves towards the non-conservative side (−0.07),
+  non-proportional tests. On failures their bias moves towards the non-conservative side (−0.08),
   while the critical-plane and integral criteria move slightly towards the conservative side; on
   limit states no family shifts by more than 0.03.
-- The ratio of a single dataset ranges from 0.34 to 4.4 (in limit datasets the classes hold few
+- The ratio of a single dataset ranges from 0.34 to 5.9 (in limit datasets the classes hold few
   states), so these medians describe the present data, not a property of the families.
 - On failures, the strongly non-proportional class contains 42CrMo4_FABEST, 42CrMo4_Reis,
   AISI316L, Al7075_T6 and Al7075_T651_Wang. On limit states it contains 30NCD16, 34Cr4, 982FA,

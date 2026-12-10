@@ -23,11 +23,12 @@ the values of the kept source row (standard deviation 0); a Poisson ratio given 
 0.3, the steel value of decision d059 (the supplied average already used 0.3). The original sources are not
 available to the repository; the values are those of the compiled workbook.
 
-Usage: uv run python tools/split_34cr4.py
+Usage: uv run python tools/split_34cr4.py [--source FILE] [--out-dir DIR]
 """
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import openpyxl
@@ -73,9 +74,17 @@ def build(name: str, spec: dict, source: Path = SOURCE, out_dir: Path | None = N
     return path
 
 
-def main() -> None:
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--source", type=Path, default=SOURCE, help="supplied 34Cr4 workbook")
+    parser.add_argument("--out-dir", type=Path, default=None, help="default: next to the source")
+    return parser
+
+
+def main(argv=None) -> None:
+    args = build_parser().parse_args(argv)
     for name, spec in BATCHES.items():
-        print(build(name, spec).relative_to(ROOT))
+        print(build(name, spec, source=args.source, out_dir=args.out_dir))
 
 
 if __name__ == "__main__":

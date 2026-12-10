@@ -34,7 +34,7 @@ Python 3.10+ and [uv](https://docs.astral.sh/uv/), from the repository root:
 
 ```bash
 uv sync
-uv run multifat-pipeline --material AISI316L --jobs 4
+uv run multifat-pipeline --material Al7075_T6 --jobs 4
 ```
 
 `multifat-pipeline` takes a workbook path, `--material NAME` (the file name without its ordering
@@ -61,7 +61,7 @@ Outputs go to `Results/current/`. A model that cannot run on a material (missing
 unidentifiable fit) is listed as skipped in `<MATERIAL>_run_report.tsv` with its reason. The others
 still run.
 
-Run single steps with `multifat-run --model BP --material AISI316L` (workbook constants only),
+Run single steps with `multifat-run --model BP --material Al7075_T6` (workbook constants only),
 `multifat-calibrate` or `multifat-compare`. Without uv, `python -m pip install -e .` installs the
 same console scripts. The numbered scripts in `scripts/` (from
 `scripts/0_calibrate_material_params.py` to `scripts/3_pipeline.py`) are thin shims for them.
@@ -129,12 +129,11 @@ so this is a like-for-like comparison, not an independent validation
   error, $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index.
   The pure R = -1 axial and torsion limits are $\sigma_{-1}$ and $\tau_{-1}$, inputs of the limit
   criteria, so they are left out; multiaxial and mean-stress limits are assessed. These datasets
-  rest on 3 to 39 assessed limit states (3 for CX18), so the block has its own mean rank. Ti6Al4V_Delahay
+  rest on 3 to 25 assessed limit states (3 for CX18), so the block has its own mean rank. Ti6Al4V_Delahay
   keeps only two assessed limit states and is not shown.
   CX18 (the XC18 steel of Lasserre & Froustey 1992) enters with its corrected data (d121).
-  Two blocks rest on data still to be checked against their sources: 34Cr4, whose Summary limits
-  average three sources and differ from its own R = -1 rows, and 25CrMo4, whose limit states are
-  finite-cycle survivals and whose pressure channels are unverified. GGG60 is left out until its
+  34Cr4 is split into its three batches (d129). 25CrMo4 rests on data still to be checked against
+  its source: its limit states are finite-cycle survivals and its pressure channels are unverified. GGG60 is left out until its
   data error is resolved
   ([issue #24](https://github.com/andreachiocca/multiaxial-fatigue/issues/24)).
 
