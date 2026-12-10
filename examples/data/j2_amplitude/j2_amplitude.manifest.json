@@ -1,9 +1,9 @@
 {
  "csv": "j2_amplitude.csv",
  "csv_sha256": "aa0378d5cb627f7508ebf606cc897c1de6b6a08e4ccb8522ec017d69e933451e",
- "created_utc": "2026-12-10T13:11:50+00:00",
- "git_commit": "ab48e6b47f9f18c27ae7d75f8cf72cf38a3ee6c1",
- "implementation_revision": "2026-11-18",
+ "created_utc": "2026-12-10T17:08:11+00:00",
+ "git_commit": "6da633d59446c68e263cb987093a4bc835974c36",
+ "implementation_revision": "2026-12-10",
  "registered_models": [
   "BOLCHOUN",
   "BP",

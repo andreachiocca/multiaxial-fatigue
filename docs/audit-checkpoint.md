@@ -1,5 +1,20 @@
 # Development continuation checkpoint
 
+## MDC mean-stress scope (d130), MGSE_ZHU plane rule (d131) (10 December 2026)
+
+- Branches: `methods/mdc-mean-scope` (from `main` 326bfd9) and `methods/mgse-zhu-plane` (stacked).
+- d130: MDC raises `LoadingScopeError` when the critical plane carries a mean normal stress
+  (generic `scope_probe`/`check_scope` hook in `CPModelAdapter`); mean shear alone stays in scope.
+- d131: MGSE_ZHU critical plane = maximum shear strain amplitude (Zhu 2018, p. 281), ties to the
+  larger MGSE; `_ext` keeps the maximum MGSE. `k_MGSE` from Eq. (12) as printed; Table 3 is a
+  strict xfail (not the 5e3-5e4 mean of Eq. 12). Citation fixed to IJF 112 (2018) 279-288.
+- Checks: focused tests, lint, generators, check_docs, scientific reviews; regression snapshot
+  main -> MDC -> MGSE (result in the PRs).
+- Open from d125: MSWT history, CARSPA frame, LIU2025 tie, k > 15 threshold, regression direction,
+  paired bootstrap, 34Cr4 row 2, AISI316L Table 4, FABEST_bar, pressure columns. Ranking, homepage
+  and article data are not regenerated for d130/d131 yet.
+- Next action: merge the two PRs in order when green; then regenerate the ranking if numbers moved.
+
 ## Scientific review, decisions d125-d127 (9-10 December 2026)
 
 - Six reviews by independent agents (critical-plane A and B, invariant/integral/energy, eval and
