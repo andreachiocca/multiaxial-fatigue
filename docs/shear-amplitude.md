@@ -102,9 +102,9 @@ $f_{NP}$ of Itoh et al. as in [the non-proportionality guide](np-sensitivity.md)
 | Criterion | Tests ($f_{NP}\ge0.5$) | Bias MCC → MCE | RMS MCC → MCE |
 |---|---|---|---|
 | Crossland | 39 failures | −0.22 → +0.07 | 0.24 → 0.12 |
-| Crossland | 31 limit states | −0.15 → −0.01 | 0.19 → 0.11 |
-| Sines | 48 failures | −0.20 → +0.13 | 0.22 → 0.16 |
-| Sines | 31 limit states | +0.01 → +0.15 | 0.27 → 0.28 |
+| Crossland | 31 limit states | −0.12 → +0.02 | 0.16 → 0.09 |
+| Sines | 41 failures | −0.21 → +0.12 | 0.23 → 0.16 |
+| Sines | 31 limit states | +0.04 → +0.17 | 0.26 → 0.28 |
 
 - **Crossland.** With MCC, Crossland is non-conservative on the out-of-phase tests. MCE removes
   most of that bias and lowers the RMS error, on both kinds of dataset. Among the datasets with at

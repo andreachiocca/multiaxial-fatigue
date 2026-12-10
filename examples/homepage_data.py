@@ -32,7 +32,9 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "25CrMo4",
     "CX18",  # XC18 data of Lasserre & Froustey 1992 (d121)
     "30NCD16",
-    "34Cr4",
+    "34Cr4",  # Heidenreich et al. 1984 batch (d129)
+    "34Cr4_Zenner1983",  # d129
+    "34Cr4_FKM105",  # d129
     "982FA",
     "S65A",
     "Ti6Al4V_Delahay",

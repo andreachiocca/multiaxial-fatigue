@@ -70,7 +70,7 @@ def test_overlay_reproduces_expected_fingerprint(stem):
 
 def test_aisi316l_counts_match_provenance():
     block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    assert len(block["cases"]) == 39
+    assert len(block["cases"]) == 31  # d128: the author's corrected workbook, no added rows
     assert len(block["runouts"]) == 13
 
 
@@ -178,7 +178,7 @@ def test_renamed_copy_keeps_its_overlay(tmp_path):
     copy.write_bytes((FOLDER / "8_AISI316L.xlsx").read_bytes())
     (block,) = load_material_workbook(copy).values()
     assert block["overlay"]["name"] == "8_AISI316L.overlay.json"
-    assert len(block["cases"]) == 39
+    assert len(block["cases"]) == 31
 
 
 def test_modified_workbook_is_not_overlaid(tmp_path):
@@ -225,92 +225,17 @@ def test_experimental_data_manifest_is_current():
         ), f"{path.name}: dataset_fingerprint differs from MANIFEST.json"
 
 
-# The five uniaxial and one non-proportional PSI rows were added from the
-# publication using nominal (uncorrected) stresses. The 2026-10-29 correction
-# applies only to their axial amplitudes, never to torsional amplitudes.
-@pytest.mark.parametrize(
-    ("specimen", "original", "corrected"),
-    [
-        ("Uniaxial_10", 240, 277.4),
-        ("Uniaxial_11", 260, 300.5),
-        ("Uniaxial_12", 290, 335.2),
-        ("Uniaxial_13", 300, 346.7),
-        ("Uniaxial_14", 330, 381.4),
-        ("Non_prop_12", 233, 269.7),
-    ],
-)
-def test_aisi316l_psi_axial_corrections_are_loaded(specimen, original, corrected):
+def test_aisi316l_has_only_the_authors_corrected_tests():
+    """d128: the eight Janssens Table-4 points that d056 added from the paper are not in the
+    author's corrected workbook (28 Oct 2026) and are no longer added."""
     raw = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    op = next(
-        item
-        for item in raw["operations"]
-        if item["op"] == "add_case" and item["values"]["Specimen name"] == specimen
-    )
-    metadata = op["psi_axial_stress_correction"]
-    assert (
-        metadata.get("uncorrected_amplitude_MPa", metadata.get("published_rounded_amplitude_MPa"))
-        == original
-    )
-    assert metadata["multiplier"] == pytest.approx(1.1558)
-    assert op["values"]["Amplitute AXIAL stress  (MPa)"] == pytest.approx(corrected)
-    source_amplitude = metadata.get("original_record_amplitude_MPa", original)
-    assert corrected == pytest.approx(round(source_amplitude * 1.1558, 1))
-
+    assert not [op for op in raw["operations"] if op["op"] == "add_case"]
     block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    cases = [case for case in block["cases"].values() if case["meta"]["specimen_id"] == specimen]
-    assert len(cases) == 1
-    case = cases[0]
-    assert case["harmonics"]["S_sin"][1, 1] == pytest.approx(corrected)
-    assert case["harmonics"]["S_cos"][1, 1] == pytest.approx(0.0)
-    assert case[1][1]["stress"][1, 1] == pytest.approx(corrected)
-    assert len(block["cases"]) == 39
-    assert len(block["runouts"]) == 13
-
-
-@pytest.mark.parametrize(
-    ("specimen", "shear"),
-    [
-        ("Torsional_8", 150.1),
-        ("Torsional_9", 155.9),
-        ("Non_prop_12", 134.7),
-    ],
-)
-def test_aisi316l_psi_torsional_amplitudes_are_unchanged(specimen, shear):
-    raw = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    op = next(
-        item
-        for item in raw["operations"]
-        if item["op"] == "add_case" and item["values"]["Specimen name"] == specimen
-    )
-    assert op["values"]["Amplitute SHEAR stress  (MPa)"] == pytest.approx(shear)
-    block = load_material_workbook(FOLDER / "8_AISI316L.xlsx")["AISI316L"]
-    case = next(case for case in block["cases"].values() if case["meta"]["specimen_id"] == specimen)
-    sin_shear = case["harmonics"]["S_sin"][0, 1]
-    cos_shear = case["harmonics"]["S_cos"][0, 1]
-    assert (sin_shear**2 + cos_shear**2) ** 0.5 == pytest.approx(shear)
-    if specimen == "Non_prop_12":
-        assert case["meta"]["phase_tor_deg"] == pytest.approx(90.0)
-
-
-def test_aisi316l_psi_correction_scope_is_six_of_eight_added_cases():
-    overlay = json.loads(overlay_path(FOLDER / "8_AISI316L.xlsx").read_text(encoding="utf-8"))
-    added = [op for op in overlay["operations"] if op["op"] == "add_case"]
-    corrected = [op for op in added if "psi_axial_stress_correction" in op]
-    assert len(added) == 8
-    assert len(corrected) == 6
-    assert {op["values"]["Specimen name"] for op in added} - {
-        op["values"]["Specimen name"] for op in corrected
-    } == {"Torsional_8", "Torsional_9"}
-    nonprop = next(op for op in corrected if op["values"]["Specimen name"] == "Non_prop_12")
-    assert nonprop["psi_axial_stress_correction"]["original_record_amplitude_MPa"] == 233.35
-    assert nonprop["psi_axial_stress_correction"]["applied_amplitude_MPa"] == 269.7
-    assert nonprop["psi_shear_source_precision"]["original_record_amplitude_MPa"] == 134.7
-    for spec in ("Torsional_8", "Torsional_9"):
-        op = next(item for item in added if item["values"]["Specimen name"] == spec)
-        assert "psi_axial_stress_correction" not in op
-        assert op["psi_shear_source_precision"]["correction_type"].startswith(
-            "published figure rounding"
-        )
+    names = {
+        c["meta"]["specimen_id"] for c in [*block["cases"].values(), *block["runouts"].values()]
+    }
+    added = {"Uniaxial_10", "Uniaxial_14", "Torsional_8", "Torsional_9", "Non_prop_12"}
+    assert not names & added
 
 
 def test_reis_fatigue_limits_are_the_authors_trend_lines_at_1e6():
