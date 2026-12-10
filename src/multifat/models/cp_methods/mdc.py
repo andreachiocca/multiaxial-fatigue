@@ -113,14 +113,14 @@ class MDC:
     input_classes = ("S-N curves",)
     scope_probe = _CriticalMean()
 
-    def check_scope(self, sigma_m_abs: float, *, S0, S1, harmonics=None) -> None:
+    def check_scope(self, sigma_m: float, *, S0, S1, harmonics=None) -> None:
         """Raise LoadingScopeError for a mean normal stress on the critical plane."""
         arrays = [np.asarray(S0, float), np.asarray(S1, float)]
         if harmonics is not None:
             arrays += [np.asarray(harmonics[k], float) for k in ("S_mean", "S_sin", "S_cos")
                        if harmonics.get(k) is not None]  # fmt: skip
         scale = max(max(float(np.max(np.abs(a))) for a in arrays), 1e-300)
-        if sigma_m_abs > MEAN_TOL * scale:
+        if abs(sigma_m) > MEAN_TOL * scale:
             raise LoadingScopeError(
                 "MDC: mean normal stress on the critical plane; Eqs. (7)-(8) are derived and "
                 "validated for fully reversed loading only"
