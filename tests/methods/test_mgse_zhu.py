@@ -31,7 +31,9 @@ def eq12(N, r, *, elastic_only=False):
     axial = (1 + r.nu_e) * r.sigma_f**2 / E * n ** (2 * r.b) + plastic * (
         1 + NU_P
     ) * r.sigma_f * r.epsilon_f * n ** (r.b + r.c)
-    normal = r.sigma_f**2 / E * n ** (2 * r.b) + plastic * r.sigma_f * r.epsilon_f * n ** (r.b + r.c)
+    normal = r.sigma_f**2 / E * n ** (2 * r.b) + plastic * r.sigma_f * r.epsilon_f * n ** (
+        r.b + r.c
+    )
     return (shear - 0.5 * axial) / (0.5 * normal)
 
 
@@ -43,7 +45,9 @@ def test_repository_k_is_the_elastic_part_of_eq12(r):
     N = np.logspace(4, np.log10(2e6), 200)
     r_iso = r._replace(G_GPa=E / (2 * (1 + r.nu_e)) / 1e3)
     expected = float(np.mean(eq12(N, r_iso, elastic_only=True)))
-    assert zhu_k_mgse(r.sigma_f, r.b, r.tau_f, r.b0, E, r.nu_e) == pytest.approx(expected, rel=1e-12)
+    assert zhu_k_mgse(r.sigma_f, r.b, r.tau_f, r.b0, E, r.nu_e) == pytest.approx(
+        expected, rel=1e-12
+    )
 
 
 @pytest.mark.xfail(
