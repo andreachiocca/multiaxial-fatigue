@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### MGSE_ZHU checked on the original article (d131)
+
+- Critical plane: the plane of maximum shear strain amplitude, as in Zhu et al. (2018), instead
+  of the plane of maximum MGSE (now the `_ext` value). MGSE_ZHU numbers change.
+- `k_MGSE` stays as Eq. (12) prints it. Finding recorded: Eq. (8) takes the plane normal strain
+  equal to the axial one, so tension and torsion do not collapse exactly; Table 3 is not
+  reproducible from Eq. (12) (strict xfail). Citation corrected to IJF 112 (2018) 279-288.
+
 ### MDC limited to fully reversed normal stress (d130)
 
 - MDC (Margetin et al. 2016) is derived and validated for fully reversed loading; Eqs. (7)-(8) give

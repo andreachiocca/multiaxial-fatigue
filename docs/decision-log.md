@@ -757,3 +757,11 @@ ledgers.
 * **Decision (maintainer):** MDC raises `LoadingScopeError` when the critical plane (largest shear amplitude, ties towards the larger |sigma_n,m|) carries a mean normal stress above 1e-9 of the largest stress component; such tests are reported as skipped. Mean shear alone stays in scope.
 * **Rationale:** Margetin, Ďurka & Chmelko (2016) derive k (Eq. 7) from the fully reversed axial curve, where the 45 deg plane normal stress has amplitude = maximum = sigma_a/2, and test only fully reversed proportional tension-torsion (Table 4). Eq. (4) writes the amplitude, Eqs. (7)-(8) the maximum: with a mean they differ and the paper does not choose. Ignoring the mean (previous behaviour) or reading sigma_max = sigma_m + sigma_a would both extend the method beyond its source.
 * **Effect:** MDC is no longer assessed on tests with a mean normal stress on its critical plane; fully reversed results are unchanged. Implemented through a general adapter hook (`scope_probe`, `check_scope`).
+
+### d131
+* **Date:** 2026-12-10
+* **Topic:** MGSE_ZHU: critical plane and k_MGSE after reading the original article
+* **Status:** Active
+* **Decision (maintainer):** (1) the critical plane is the plane of maximum shear strain amplitude, as in Zhu et al. (2018) (Eq. 8 text, after Yu et al. 2017), ties towards the larger MGSE; `MGSE_ZHU_ext` keeps the maximum MGSE. (2) `k_MGSE` is kept as Eq. (12) prints it.
+* **Rationale:** the repository maximised MGSE itself, which is not the paper's rule. Eq. (12) follows from Eqs. (7)-(11) with the normal strain amplitude on the maximum shear strain plane set equal to the axial strain amplitude (Eq. 8), whereas the plane carries (1 - nu)/2 of it; the repository evaluates the real plane strain and does not correct the published constant. Consequence: under fully reversed tension MGSE is [(1 + nu) + k (1 - nu)/2]/[(1 + nu) + k] of its torsional value at the same life (elastic). Table 3 values are not the mean of Eq. (12) over 5e3-5e4 cycles (TC4 0.35 against 0.84); the paper says they were found "through some trials and errors" (strict xfail).
+* **Effect:** MGSE_ZHU values change wherever the maximum-MGSE plane differed from the maximum shear strain plane (e.g. R = -1 tension: 45 deg plane); `_ext` values are unchanged.

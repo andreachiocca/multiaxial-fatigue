@@ -155,21 +155,21 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Reference | Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials, International Journal of Fatigue |
 | DOI | https://doi.org/10.1016/j.ijfatigue.2018.03.028 |
 | Reference evidence | Exact-title Crossref work record; implementation attribution subject to audit caveats; saved metadata in docs/research/doi-records.json |
-| Formulation evidence | Inherited repository audit, not repeated |
-| Principle | tau_max*gamma_a+k_MGSE*sigma_max*epsilon_a |
+| Formulation evidence | Checked against Zhu, Yu, Correia, De Jesus & Berto (2018) Eqs. (7)-(12) and Tables 1 and 3 on the publisher PDF supplied by the maintainer (2026-12-10) |
+| Principle | tau_max*gamma_a+k_MGSE*sigma_n,max*epsilon_n,a on the maximum shear strain plane |
 | Loading scope | Single-frequency harmonic CA; proportional / phase-shifted NP; mean stresses within declared conventions. Arbitrary periodic waveforms are not imported. |
 | Inputs / material parameters | k_MGSE optional (default 1) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_zhu.py: zhu_k_mgse equals the elastic part of Eq. (12) with the Table 1 constants; critical plane (maximum shear strain) under tension and torsion; Table 3 k_MGSE is not the mean of Eq. (12) over 5e3-5e4 cycles (strict xfail, the paper chose the values by trial and error). tests/test_method_audit.py: closed-form plane value. |
 | Python implementation | [src/multifat/models/cp_methods/mgse_zhu.py](../../src/multifat/models/cp_methods/mgse_zhu.py); MGSE_Zhu |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Weighting and original plane rule require full-source verification. |
+| Automated tests | [tests/methods/test_mgse_zhu.py](../../tests/methods/test_mgse_zhu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Eq. (12) assumes the normal strain amplitude on the maximum shear strain plane equals the axial one (Eq. 8); the model evaluates the real plane strain, so under fully reversed tension MGSE is 0.8-0.9 of its torsional value at the same life (kept as printed, d131). k_MGSE from the elastic part of Eq. (12) over 1e4-2e6 cycles (repository convention). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Weighting and original plane rule require full-source verification. Add an independently calculated original-paper case before declaring complete. |
+| Missing tasks | Life benchmarks of Figs. 5-9 (strain-life curves, not the elastic master curve) are not reproduced. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
-| Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Weighting and original plane rule require full-source verification. Add an independently calculated original-paper case before declaring complete. |
+| Development disposition | source_review; Original source checked (d131); remaining gap: life benchmarks of the paper. |
 | Roadmap rank | — |
 | Reuse | Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits. |
 | Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
