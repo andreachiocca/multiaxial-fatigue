@@ -136,9 +136,9 @@ Findings:
   for HRZ (12 against the 20 rows of `5_34Cr4`, which include its two pure R = -1 limits). The
   difference may be duplicates or tests FatLim excludes; it cannot be resolved without the FatLim
   data or the original papers.
-- FatLim gives repeated-load limits s_0 and t_0 (TAK 600; HRZ 640; Hei 530 / 350 MPa) that the
-  workbooks do not carry. Adding them would change the criteria that read them (Sig0, Tau0): a
-  maintainer decision, not done here.
+- FatLim gives repeated-load limits s_0 and t_0 (TAK 600; HRZ 640; Hei 530 / 350 MPa, maximum
+  stress of the R = 0 cycle). Added by the overlays as `Sig0`/`Tau0` (decision d133, 11 December
+  2026); `22_34Cr4_FKM105` gets its own overlay.
 - FatLim also holds a second 25CrMo4 batch (Mie, Mielke 1980: Rm 780, Re 660, 361 / 228 MPa,
   2/15 items) that is not in the repository.
 

@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Repeated-load limits of 25CrMo4 and 34Cr4 from FatLim (d133)
+
+- Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4
+  1984 640, 34Cr4 FKM-105 530 / 350 MPa. The criteria that read `Sig0`/`Tau0` use them instead
+  of their estimates; dataset fingerprints of the three workbooks change.
+
 ### MGSE_YU on the maximum shear strain plane (d132)
 
 - Critical plane: the plane of maximum shear strain amplitude, as in Yu et al. (2017, p. 4), ties
