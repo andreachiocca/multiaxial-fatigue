@@ -11,6 +11,11 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 - Overlays add s_0 (and t_0 for FKM-105) of Böhme & Papuga (2024), Table 2: 25CrMo4 600, 34Cr4
   1984 640, 34Cr4 FKM-105 530 / 350 MPa. The criteria that read `Sig0`/`Tau0` use them instead
   of their estimates; dataset fingerprints of the three workbooks change.
+- Regression snapshot against d132: on these three workbooks BP, CAIM, MMMH, MMP, OTT, RFB (and
+  WANG2018 on 34Cr4) change, and SIH now runs on them (its mean-stress cases need `Sig0`); every
+  other output is unchanged. KAKUNO stays out of scope (non-proportional paths).
+- Implementation revision 2026-12-11 (d132 and d133); load-error ranking, NP errors, batch
+  comparison and J2 manifests regenerated.
 
 ### MGSE_YU on the maximum shear strain plane (d132)
 
