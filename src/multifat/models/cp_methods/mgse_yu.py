@@ -1,18 +1,22 @@
-"""MGSE (Yu et al.) critical-plane damage parameter.
+"""MGSE_YU: Yu, Zhu, Liu & Liu (2017) modified generalized strain energy critical-plane parameter.
 
-From Yu et al. (Materials 2017) a modified generalized strain energy (MGSE)
-parameter on a plane close to the maximum shear strain plane:
+Z.-Y. Yu, S.-P. Zhu, Q. Liu, Y. Liu, Materials 10 (2017) 923, doi:10.3390/ma10080923, Eq. (11),
+p. 4, on a critical plane "close to the maximum shear strain plane"::
 
-    MGSE = τ_max * (Δγ/2) + σ_{n,max} * (Δε/2)
+    MGSE = tau_max dgamma/2 + sigma_n,max deps/2
+         = tau_f'^2/G (2 N_f)^(2 b0) + tau_f' gamma_f' (2 N_f)^(b0 + c0)
 
-where Δγ is the shear strain range on the candidate plane, Δε is the normal
-strain range on that plane, τ_max is the maximum shear stress magnitude on
-that plane, and σ_{n,max} is the maximum normal stress on that plane.
+dgamma and deps are the shear and normal strain ranges on the plane, tau_max and sigma_n,max the
+maximum shear and normal stresses on it (in fully reversed torsion tau_max = dtau/2, Eq. 9).
 
 Repository choices:
-  - Candidate plane normal = local z
-  - Normal stress/strain uses zz component
-  - Shear components use (xz, yz)
+  - candidate plane normal = local z; normal stress/strain zz, shear (xz, yz);
+  - the critical plane maximises MGSE itself; the paper gives no explicit search rule beyond
+    "close to the maximum shear strain plane". With this choice MGSE_YU equals GSE (Ince &
+    Glinka 2014, maximum-damage plane) on every case;
+  - sigma_n,max is clipped at zero (a compressive peak adds no damage); the paper does not say;
+  - elastic workbook strains; life from the shared master curve DP = A N^b instead of the
+    torsional strain-life relation of Eq. (11).
 """
 
 from __future__ import annotations
