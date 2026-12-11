@@ -164,9 +164,13 @@ uv run multifat-pipeline --material Al7075_T6 --models MGSE_YU --results-dir Res
 
 ## Verification and limitations
 
+- [`tests/methods/test_mgse_yu.py`](../../tests/methods/test_mgse_yu.py) checks Eq. (11) of Yu et
+  al. (2017): in fully reversed torsion the repository value equals the elastic part of its life
+  relation with the Table 1 constants of TC4.
 - [`tests/test_method_audit.py`](../../tests/test_method_audit.py) verifies the plane expression.
-- Maximum-damage selection is an explicit repository adaptation; Yu et al.'s restricted search near
-  the maximum shear plane and their experimental datasets are not reproduced in `tests/methods/`.
+- Maximum-damage selection is an explicit repository adaptation: the paper places the critical
+  plane only "close to the maximum shear strain plane" (p. 4). With it MGSE_YU equals GSE on every
+  case. The experimental lives of the paper are given only in figures.
 
 ## References
 

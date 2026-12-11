@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### MGSE_YU, LI and MKBM checked on their original articles
+
+- New paper tests: `tests/methods/test_mgse_yu.py` (Yu et al. 2017, Eq. 11 torsion life relation,
+  Table 1 of TC4), `tests/methods/test_li.py` (Li, Wang, Li & Qiu 2021, uniaxial Eq. 31 and torsion
+  Eq. 24 with the Table 1 constants of eight materials) and the elastic life relation Eqs. (33)-(38)
+  of Li et al. (2011) in `tests/methods/test_mkbm.py`. Numbers unchanged.
+- Findings: the LI weights L of Table 1 need uniaxial tests the paper does not print; MGSE_YU's
+  maximum-damage plane (repository choice) makes it equal to GSE, whereas the paper places the
+  plane close to the maximum shear strain plane.
+- Documentation: LI authors corrected (J. Li, X. Wang, R.-T. Li, Y.-Y. Qiu), module docstrings with
+  equations and repository choices, audit rows and catalogue evidence.
+
 ### Optional statistics on lives above a cut (issue #14)
 
 - `multifat-compare --min-measured-life CYCLES` also writes `summary_error_stats_min_life.csv`

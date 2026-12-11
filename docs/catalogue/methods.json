@@ -665,13 +665,14 @@
             "enabled": true,
             "registry_name": "MGSE_YU",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures.",
             "module": "src/multifat/models/cp_methods/mgse_yu.py",
             "symbol": "MGSE_Yu",
             "test_files": [
+                "tests/methods/test_mgse_yu.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Maximum-damage scan is an explicit adaptation of the near-maximum-shear plane description; RSS ellipse convention. Original restricted search is outside the declared scope.",
+            "limitations": "Maximum-damage plane instead of the paper's plane close to the maximum shear strain plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11).",
             "missing_tasks": "No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",
@@ -841,10 +842,11 @@
             "enabled": true,
             "registry_name": "MKBM",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mkbm.py: thin-walled tube plane strains, Eqs. (13), (15)-(16), (19), (27) and the elastic life relation Eqs. (33)-(38) of Li et al. (2011). Experimental lives only in figures.",
             "module": "src/multifat/models/cp_methods/mkbm.py",
             "symbol": "MKBM",
             "test_files": [
+                "tests/methods/test_mkbm.py",
                 "tests/test_method_audit.py"
             ],
             "limitations": "Source reproduction and plane rule not fully established; no cyclic plasticity input from importer.",
@@ -957,13 +959,14 @@
             "enabled": true,
             "registry_name": "LI",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear.",
             "module": "src/multifat/models/cp_methods/li.py",
             "symbol": "LI",
             "test_files": [
+                "tests/methods/test_li.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Exact coefficient formulation remains provisional pending original full text.",
+            "limitations": "Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25).",
             "missing_tasks": "Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",

@@ -128,10 +128,10 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | No additional material constants; physical stress/strain tensors |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Fully implemented; complete_for_declared_repository_scope |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures. |
 | Python implementation | [src/multifat/models/cp_methods/mgse_yu.py](../../src/multifat/models/cp_methods/mgse_yu.py); MGSE_Yu |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Maximum-damage scan is an explicit adaptation of the near-maximum-shear plane description; RSS ellipse convention. Original restricted search is outside the declared scope. |
+| Automated tests | [tests/methods/test_mgse_yu.py](../../tests/methods/test_mgse_yu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Maximum-damage plane instead of the paper's plane close to the maximum shear strain plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
@@ -227,10 +227,10 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | L_LI optional (default 1) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_li.py: uniaxial Eq. (31) and torsion Eq. (24) of Li et al. (2021) with the Table 1 constants of eight materials. Table 1 L not reproducible without the unpublished uniaxial tests. tests/test_method_audit.py: closed-form plane value and mean shear. |
 | Python implementation | [src/multifat/models/cp_methods/li.py](../../src/multifat/models/cp_methods/li.py); LI |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Exact coefficient formulation remains provisional pending original full text. |
+| Automated tests | [tests/methods/test_li.py](../../tests/methods/test_li.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Elastic Poisson ratio instead of the effective ratio of Eq. (6); L calibrated by life scatter (data form of Eq. 32); shared master curve instead of Eq. (25). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | Exact coefficient formulation remains provisional pending original full text. Add an independently calculated original-paper case before declaring complete. |
