@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Optional statistics on lives above a cut (issue #14)
+
+- `multifat-compare --min-measured-life CYCLES` also writes `summary_error_stats_min_life.csv`
+  (and `_by_role`) on the failures with a measured life of at least CYCLES, with
+  `min_life_definition.txt`. Off by default; every existing output is unchanged.
+
 ### MSWT checked on the original article
 
 - Zhu et al. (2018) Eq. (13) and its maximum-damage plane are implemented as published; numbers
