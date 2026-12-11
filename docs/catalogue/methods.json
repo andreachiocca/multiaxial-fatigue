@@ -641,7 +641,7 @@
         },
         {
             "id": "I_MGSE_YU",
-            "name": "Yu generalized strain energy (repository damage-plane adaptation)",
+            "name": "Yu generalized strain energy (maximum shear strain plane)",
             "authors_year": "Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)",
             "primary_family": "Energy based",
             "secondary_classifications": [
@@ -672,7 +672,7 @@
                 "tests/methods/test_mgse_yu.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Maximum-damage plane instead of the paper's plane close to the maximum shear strain plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11).",
+            "limitations": "Maximum shear strain plane (d132), ties to the larger MGSE; _ext keeps the maximum-damage plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11).",
             "missing_tasks": "No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",

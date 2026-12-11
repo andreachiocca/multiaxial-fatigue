@@ -46,7 +46,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | ID | Method / scope | Implementation | Validation | Priority | Counted |
 | --- | --- | --- | --- | --- | --- |
 | [I_SWT](../../METHODS.md#i_swt) | Smith–Watson–Topper (repository plane extension) | Fully implemented | basic_numerical_tests | Existing | Yes |
-| [I_MGSE_YU](../../METHODS.md#i_mgse_yu) | Yu generalized strain energy (repository damage-plane adaptation) | Fully implemented | basic_numerical_tests | Existing | Yes |
+| [I_MGSE_YU](../../METHODS.md#i_mgse_yu) | Yu generalized strain energy (maximum shear strain plane) | Fully implemented | basic_numerical_tests | Existing | Yes |
 | [I_MGSE_ZHU](../../METHODS.md#i_mgse_zhu) | Zhu weighted generalized strain energy | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_MSWT](../../METHODS.md#i_mswt) | Scalar modified SWT reported by Zhu (2018) | Requires review | basic_numerical_tests | Existing | Yes |
 | [I_LI](../../METHODS.md#i_li) | Li et al. (2021) improved strain energy density | Requires review | basic_numerical_tests | Existing | Yes |
@@ -113,7 +113,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 
 ### I_MGSE_YU
 
-**Yu generalized strain energy (repository damage-plane adaptation)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
+**Yu generalized strain energy (maximum shear strain plane)** — Zheng-Yong Yu, Shun-Peng Zhu, Qiang Liu, Yunhan Liu (2017)
 
 | Field | Evidence / task |
 | --- | --- |
@@ -131,7 +131,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Validation / evidence | basic_numerical_tests; tests/methods/test_mgse_yu.py: Eq. (11) of Yu et al. (2017) in fully reversed torsion equals the elastic part of its life relation with the Table 1 constants of TC4. tests/test_method_audit.py: closed-form plane value. Experimental lives only in figures. |
 | Python implementation | [src/multifat/models/cp_methods/mgse_yu.py](../../src/multifat/models/cp_methods/mgse_yu.py); MGSE_Yu |
 | Automated tests | [tests/methods/test_mgse_yu.py](../../tests/methods/test_mgse_yu.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Maximum-damage plane instead of the paper's plane close to the maximum shear strain plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11). |
+| Limitations | Maximum shear strain plane (d132), ties to the larger MGSE; _ext keeps the maximum-damage plane (equal to GSE); elastic strains; shared master curve instead of Eq. (11). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
 | Missing tasks | No known essential coding gap within the declared repository scope. Add independent publication/experimental validation; do not broaden scope without evidence. |
@@ -142,7 +142,7 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Feasibility / effort / priority | A / Low (preliminary; source-specific amplitude/calibration may increase effort) / Existing |
 | Provenance / prior status | I_MGSE_YU; Already implemented, active |
 | Related catalogue ID | None recorded |
-| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_YU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_YU%5D+Yu+generalized+strain+energy+%28repository+damage-plane+adaptation%29) (no live Issue linked) |
+| GitHub Issue / prepared brief | [Search Issues](https://github.com/andreachiocca/multiaxial-fatigue/issues?q=I_MGSE_YU+in%3Atitle%2Cbody) · [Propose task](https://github.com/andreachiocca/multiaxial-fatigue/issues/new?template=method.md&title=%5BI_MGSE_YU%5D+Yu+generalized+strain+energy+%28maximum+shear+strain+plane%29) (no live Issue linked) |
 
 ### I_MGSE_ZHU
 
