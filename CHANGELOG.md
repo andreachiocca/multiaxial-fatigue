@@ -12,6 +12,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   (and `_by_role`) on the failures with a measured life of at least CYCLES, with
   `min_life_definition.txt`. Off by default; every existing output is unchanged.
 
+### MSWT checked on the original article
+
+- Zhu et al. (2018) Eq. (13) and its maximum-damage plane are implemented as published; numbers
+  unchanged. New `tests/methods/test_mswt.py`: Eq. (13) on the axial plane equals the life law
+  Eq. (15) with the Table 1 constants, and Table 3 `a` is reproduced from the Table 1 curves for
+  wrought Ti-6Al-4V (TC4 and GH4169 not: strict xfail).
+- Documentation: citation corrected to IJF 112 (2018) 279-288, Eq. (13) p. 281; the U2 history
+  stated correctly (the pre-2026-10-18 form gave the shear term twice its weight relative to the
+  normal term; a' = a/(2 - a)); the master curve replacing Eq. (15) listed as a repository choice.
+
 ### MGSE_ZHU checked on the original article (d131)
 
 - Critical plane: the plane of maximum shear strain amplitude, as in Zhu et al. (2018), instead

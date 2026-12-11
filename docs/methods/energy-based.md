@@ -194,13 +194,13 @@ Browse [contribution opportunities and status/loading/validation views](../../do
 | Inputs / material parameters | a_MSWT optional (default 0.5) |
 | Output | Damage parameter; empirical fitted life only where curve inversion is valid |
 | Implementation / evidence | Requires review; source_completeness_unestablished |
-| Validation / evidence | basic_numerical_tests; docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed. |
+| Validation / evidence | basic_numerical_tests; tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures). |
 | Python implementation | [src/multifat/models/cp_methods/mswt.py](../../src/multifat/models/cp_methods/mswt.py); MSWT |
-| Automated tests | [tests/test_method_audit.py](../../tests/test_method_audit.py) |
-| Limitations | Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. |
+| Automated tests | [tests/methods/test_mswt.py](../../tests/methods/test_mswt.py), [tests/test_method_audit.py](../../tests/test_method_audit.py) |
+| Limitations | Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15). |
 | Current FABER phase | Plain/smooth CA candidate or scoped point formulation; original loading, material and response requirements still apply. |
 | External source discovery | no_accessible_source_identified; not integrated or independently validated |
-| Missing tasks | Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete. |
+| Missing tasks | Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves. |
 | Reference retrieval action | DOI/publication identity is recorded; obtain the original full text, applicable version/errata and numerical examples. Metadata identity does not establish complete equations or independence from related criteria. |
 | Development disposition | source_review; Active formulation needs original-source verification before completeness can be established. Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete. |
 | Roadmap rank | — |

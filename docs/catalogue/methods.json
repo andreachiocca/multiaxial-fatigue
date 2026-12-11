@@ -782,14 +782,15 @@
             "enabled": true,
             "registry_name": "MSWT",
             "validation_status": "basic_numerical_tests",
-            "validation_evidence": "docs/method-audit.md and tests/test_method_audit.py. Analytical/regression evidence only; no independent published/experimental dataset reproduction claimed.",
+            "validation_evidence": "tests/methods/test_mswt.py: Eq. (13) on the axial plane equals the life law Eq. (15) with the Table 1 constants of Zhu et al. (2018); a = 1 gives four times the SWT product; the Section 4.1 rule on the Table 1 curves reproduces Table 3 a for wrought Ti-6Al-4V, not for TC4 and GH4169 (strict xfail, data and life range not given). tests/test_method_audit.py: closed-form plane value. No experimental life reproduced (data only in figures).",
             "module": "src/multifat/models/cp_methods/mswt.py",
             "symbol": "MSWT",
             "test_files": [
+                "tests/methods/test_mswt.py",
                 "tests/test_method_audit.py"
             ],
-            "limitations": "Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity.",
-            "missing_tasks": "Scalar reported form only; attribution/scope review pending; not Jiang incremental plasticity. Add an independently calculated original-paper case before declaring complete.",
+            "limitations": "Scalar reported form of Zhu et al. (2018) Eq. (13) on elastic strains, not Jiang incremental plasticity; shared master curve instead of the strain-life law Eq. (15).",
+            "missing_tasks": "Experimental lives of Zhu et al. (2018) are given only in figures; Table 3 a for TC4 and GH4169 not reproduced from the published curves.",
             "reuse": "Physical harmonic tensors; direct FatigueModel interface; original-law-specific postprocessing. Tensor rotations and candidate plane search where the source plane rule permits.",
             "feasibility": "A",
             "priority": "Existing",
