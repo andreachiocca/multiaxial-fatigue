@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### MGSE_YU on the maximum shear strain plane (d132)
+
+- Critical plane: the plane of maximum shear strain amplitude, as in Yu et al. (2017, p. 4), ties
+  towards the larger MGSE; `MGSE_YU_ext` keeps the maximum MGSE (equal to GSE, the former rule).
+  MGSE_YU numbers change; `_ext` values do not.
+
 ### MGSE_YU, LI and MKBM checked on their original articles
 
 - New paper tests: `tests/methods/test_mgse_yu.py` (Yu et al. 2017, Eq. 11 torsion life relation,

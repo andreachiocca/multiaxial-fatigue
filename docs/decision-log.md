@@ -765,3 +765,12 @@ ledgers.
 * **Decision (maintainer):** (1) the critical plane is the plane of maximum shear strain amplitude, as in Zhu et al. (2018) (Eq. 8 text, after Yu et al. 2017), ties towards the larger MGSE; `MGSE_ZHU_ext` keeps the maximum MGSE. (2) `k_MGSE` is kept as Eq. (12) prints it.
 * **Rationale:** the repository maximised MGSE itself, which is not the paper's rule. Eq. (12) follows from Eqs. (7)-(11) with the normal strain amplitude on the maximum shear strain plane set equal to the axial strain amplitude (Eq. 8), whereas the plane carries (1 - nu)/2 of it; the repository evaluates the real plane strain and does not correct the published constant. Consequence: under fully reversed tension MGSE is [(1 + nu) + k (1 - nu)/2]/[(1 + nu) + k] of its torsional value at the same life (elastic). Table 3 values are not the mean of Eq. (12) over 5e3-5e4 cycles (TC4 0.35 against 0.84); the paper says they were found "through some trials and errors" (strict xfail).
 * **Effect:** MGSE_ZHU values change wherever the maximum-MGSE plane differed from the maximum shear strain plane (e.g. R = -1 tension: 45 deg plane); `_ext` values are unchanged.
+
+### d132
+* **Date:** 2026-12-11
+* **Topic:** MGSE_YU: critical plane of Yu et al. (2017)
+* **Status:** Active
+* **Decision (maintainer, "come d131"):** the critical plane is the plane of maximum shear strain amplitude, ties towards the larger MGSE; `MGSE_YU_ext` keeps the maximum MGSE over all planes.
+* **Rationale:** Yu, Zhu, Liu & Liu (2017), Materials 10:923, p. 4: the critical planes of MGSA and MGSE "are close to the maximum shear strain plane". The repository maximised MGSE itself, which made MGSE_YU identical to GSE (Ince & Glinka 2014) on every case. Same rule as MGSE_ZHU (d131), whose source takes it from Yu et al.
+* **Effect:** MGSE_YU values change wherever the maximum-MGSE plane differs from the maximum shear strain plane (R = -1 tension: 45 deg plane, DP = (3 + nu) sigma_a^2/(4E) instead of (2 + nu)^2 sigma_a^2/(4(1 + nu)E)); `_ext` values are unchanged and equal GSE.
+
