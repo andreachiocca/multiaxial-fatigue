@@ -12,7 +12,7 @@ Findings:
 
 import numpy as np
 import pytest
-from _paper import bending_torsion, load_table
+from _paper import bending_torsion, frame_with_normal, load_table, rotate
 
 from multifat.eval.evaluator import best_cp_for_case
 from multifat.models.cp_methods.li import LI
@@ -33,12 +33,27 @@ def _best(method, params, sigma, tau, E, nu):
 
 @pytest.mark.parametrize("r", list(LI21.itertuples()), ids=lambda r: r.material)
 def test_li_uniaxial_is_the_left_side_of_eq31(r):
-    """R = -1 tension: (Delta sigma Delta eps / 8) [(1 + nu) + L (1 - nu)/2] (Eqs. 26-31)."""
+    """R = -1 tension: (Delta sigma Delta eps / 8) [(1 + nu) + L (1 - nu)/2] (Eqs. 26-31).
+
+    The equation is checked on the exact 45 deg plane; the plane search must find that value
+    to within its angular refinement (a second-order error in the angle)."""
     E, nu, s_a = r.E_GPa * 1e3, r.nu_e, 0.5 * r.sigma_f
     eps_a = s_a / E
-    best = _best(LI(), {"E": E, "nu": nu, "L_LI": r.L}, s_a, 0.0, E, nu)
+    params = {"E": E, "nu": nu, "L_LI": r.L}
     expected = (2 * s_a) * (2 * eps_a) / 8 * ((1 + nu) + r.L * (1 - nu) / 2)
-    assert best.by_metric == pytest.approx(expected, rel=1e-9)
+    S = bending_torsion(s_a, 0.0)
+    strain = ((1 + nu) * S - nu * np.trace(S) * np.eye(3)) / E
+    R = frame_with_normal(np.array([1.0, 1.0, 0.0]))
+    on_plane = LI().evaluate_on_plane(
+        S0r=rotate(S, R),
+        E0r=rotate(strain, R),
+        S1r=rotate(-S, R),
+        E1r=rotate(-strain, R),
+        params=params,
+    )
+    assert on_plane.damage == pytest.approx(expected, rel=1e-12)
+    best = _best(LI(), params, s_a, 0.0, E, nu)
+    assert best.by_metric == pytest.approx(expected, rel=1e-6)
 
 
 @pytest.mark.parametrize("r", list(LI21.itertuples()), ids=lambda r: r.material)
