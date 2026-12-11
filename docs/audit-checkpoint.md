@@ -1,5 +1,20 @@
 # Development continuation checkpoint
 
+## MGSE_YU plane rule (d132), FatLim s0/t0 (d133) (11 December 2026)
+
+- d132 merged (#154): MGSE_YU critical plane = maximum shear strain amplitude. Snapshot
+  `snap_mgse -> snap_d132`: only MGSE_YU (not `_ext`) changes.
+- d133 on `data/fatlim-s0-t0`: overlays add s0 (and t0 for FKM-105) of Böhme & Papuga (2024),
+  Table 2. Snapshot `snap_d132 -> snap_d133`: on 25CrMo4, 34Cr4, 34Cr4_FKM105 only BP, CAIM, MMMH,
+  MMP, OTT, RFB (and WANG2018 on 34Cr4) change; SIH now runs there (mean-stress cases need Sig0).
+- Revision 2026-12-11; load-error ranking, NP errors, J2 manifest regenerated (e308658); batch
+  comparison and gallery being regenerated.
+- Article v13: with SIH on six datasets (K = 6 >= 4) it becomes the best integral criterion
+  (Z = -0.77) and first for lambda < 0.30; on its six datasets BP scores -0.72. Text states the
+  coverage caveat; the user decides how to present it.
+- Next action: commit batch comparison and gallery, full suite, open the d133 PR, merge when
+  green; deliver zip v13.
+
 ## MDC mean-stress scope (d130), MGSE_ZHU plane rule (d131) (10 December 2026)
 
 - Branches: `methods/mdc-mean-scope` (from `main` 326bfd9) and `methods/mgse-zhu-plane` (stacked).

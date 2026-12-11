@@ -774,3 +774,11 @@ ledgers.
 * **Rationale:** Yu, Zhu, Liu & Liu (2017), Materials 10:923, p. 4: the critical planes of MGSA and MGSE "are close to the maximum shear strain plane". The repository maximised MGSE itself, which made MGSE_YU identical to GSE (Ince & Glinka 2014) on every case. Same rule as MGSE_ZHU (d131), whose source takes it from Yu et al.
 * **Effect:** MGSE_YU values change wherever the maximum-MGSE plane differs from the maximum shear strain plane (R = -1 tension: 45 deg plane, DP = (3 + nu) sigma_a^2/(4E) instead of (2 + nu)^2 sigma_a^2/(4(1 + nu)E)); `_ext` values are unchanged and equal GSE.
 
+### d133
+* **Date:** 2026-12-11
+* **Topic:** Repeated-load fatigue limits of 25CrMo4 and 34Cr4 from FatLim
+* **Status:** Active
+* **Decision (maintainer):** the overlays add the R = 0 limits of Böhme & Papuga (2024), Table 2 (doi:10.1111/ffe.14281), as `Sig0`/`Tau0` (Summary columns `Tensile/Torsional fatigue limit R=0 (MPa)`): `3_25CrMo4` (TAK) s_0 = 600 MPa; `5_34Cr4` (HRZ) s_0 = 640 MPa; `22_34Cr4_FKM105` (Hei) s_0 = 530, t_0 = 350 MPa. `21_34Cr4_Zenner1983` is not in FatLim and keeps none.
+* **Rationale:** these limits are measured values of the same subsets whose s_-1, t_-1, Rm and Re agree with the workbooks; without them the criteria that read Sig0/Tau0 (BP, CAIM, RFB, SIH, WANG2018, KAKUNO, MMMH, MMP, OTT) estimate them from Su or Sigm1. FatLim gives the maximum stress of the R = 0 cycle (s_0 > s_-1 rules out an amplitude), the repository convention for Sig0.
+* **Effect:** outputs of those criteria change on the three datasets; dataset fingerprints of the three workbooks change.
+
