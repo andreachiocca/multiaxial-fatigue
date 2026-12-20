@@ -63,6 +63,7 @@ The name under which the registry exposes the method is "TVEIT2025".
 from __future__ import annotations
 
 import math
+import os
 import warnings
 from dataclasses import dataclass
 from typing import Mapping
@@ -153,6 +154,31 @@ def _effective_stress(hxx, hyy, hzz, hxy, hyz, hzx, lam):
 
 
 def _block_life(
+    comps, f_m1, A, C, K, L, lam, min_blocks, max_blocks, tol_alpha, tol_damage
+) -> TveitLife:
+    """Integration of Eqs. (6)-(12): the compiled loop when numba is installed, else Python.
+
+    Both run the same operations in the same order (``_tveit2025_loop``); setting the
+    environment variable ``MULTIFAT_TVEIT_PYTHON=1`` forces the pure-Python loop.
+    """
+    from ._tveit2025_loop import BLOCK_LIFE, TERMINATIONS
+
+    if BLOCK_LIFE is None or os.environ.get("MULTIFAT_TVEIT_PYTHON"):
+        return _block_life_python(
+            comps, f_m1, A, C, K, L, lam, min_blocks, max_blocks, tol_alpha, tol_damage
+        )
+    I1 = comps[0] + comps[1] + comps[2]
+    tr3 = I1 / 3.0
+    dev = np.stack([comps[k] - tr3 for k in range(3)] + [comps[k] for k in range(3, 6)])
+    Nf, code, blocks = BLOCK_LIFE(
+        np.ascontiguousarray(dev, dtype=float), np.ascontiguousarray(I1, dtype=float),
+        np.asarray(_NORM_WEIGHTS, dtype=float), f_m1, A, C, K, L, lam, min_blocks, max_blocks,
+        tol_alpha, tol_damage, WINDOW, _SQRT3,
+    )  # fmt: skip
+    return TveitLife(float(Nf), TERMINATIONS[int(code)], int(blocks))
+
+
+def _block_life_python(
     comps, f_m1, A, C, K, L, lam, min_blocks, max_blocks, tol_alpha, tol_damage
 ) -> TveitLife:
     """Integration of Eqs. (6)-(12) over repeated blocks of the sampled cycle.

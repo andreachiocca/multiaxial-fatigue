@@ -32,6 +32,8 @@ dependencies = [
 [project.optional-dependencies]
 fe = ["h5py>=3.10"]
 ansys = ["ansys-mapdl-reader>=0.56,<0.57"]
+# compiled TVEIT2025 time integration (same results, about 40x faster)
+fast = ["numba>=0.60"]
 
 [project.scripts]
 multifat-calibrate = "multifat.cli.calibrate:main"
