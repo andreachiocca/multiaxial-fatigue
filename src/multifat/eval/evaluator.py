@@ -62,6 +62,8 @@ def best_cp_for_case(
     E_sin: np.ndarray | None = None,
     E_cos: np.ndarray | None = None,
     refine: bool = True,
+    S_path: np.ndarray | None = None,
+    E_path: np.ndarray | None = None,
 ) -> BestCP:
     """Critical-plane values for a single load case.
 
@@ -89,6 +91,8 @@ def best_cp_for_case(
         shear_rule=rule,
         E=params.get("E"),
         nu=params.get("nu"),
+        S_path=S_path,
+        E_path=E_path,
     )
     if not refine:
         damage, metric = evaluate_planes(method, plane_data, params)
@@ -116,6 +120,8 @@ def best_cp_for_case(
         E_cos=E_cos,
         shear_rule=rule,
     )
+    if S_path is not None:
+        case_data.update(S_path=S_path, E_path=E_path)
     return refined_best(method, params, case_data, plane_data, R_list)
 
 
@@ -143,6 +149,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
     from multifat.eval import plane_search
 
     damage, metric = evaluate_planes(method, pool, params)
+    key_fn = getattr(method, "tie_key_on_planes", None)
     return plane_search.select_with_ties(
         method.name,
         damage,
@@ -151,6 +158,7 @@ def best_from_pool(method, params, pool: "PlaneSet") -> BestCP:
         metric,
         BestCP,
         critical_only=plane_search.critical_only(method),
+        selection_tie_key=None if key_fn is None else key_fn(S0r=pool.S0r, S1r=pool.S1r),
     )
 
 
@@ -203,6 +211,8 @@ def prepare_planes(
     nu: float | None = None,
     shear_rule: str = "rss",
     atol: float = 1e-8,
+    S_path: np.ndarray | None = None,
+    E_path: np.ndarray | None = None,
 ) -> PlaneSet:
     """Rotate a case onto every candidate plane and apply the harmonic overrides.
 
@@ -222,6 +232,10 @@ def prepare_planes(
     if not np.all(np.abs(rots_t @ rots - ident) <= atol + 1e-5 * ident):
         raise ValueError("R is not orthonormal within tolerance (R.T @ R != I).")
 
+    if S_path is not None:
+        return _prepare_polygon_planes(
+            S_path, E_path, rots, rots_t, shear_rule, tau_max=tau_max, strain_ranges=strain_ranges
+        )
     S0r, S1r = _rotate_each(S0, rots, rots_t), _rotate_each(S1, rots, rots_t)
     E0r, E1r = _rotate_each(E0, rots, rots_t), _rotate_each(E1, rots, rots_t)
 
@@ -254,6 +268,21 @@ def prepare_planes(
     return PlaneSet(S0r, E0r, S1r, E1r, shear_peak, strain_span)
 
 
+def _prepare_polygon_planes(S_path, E_path, rots, rots_t, shear_rule, *, tau_max, strain_ranges):
+    """Plane load steps of a closed polygonal path (d151): see ``eval.polygon_planes``."""
+    from multifat.eval.polygon_planes import polygon_plane_steps, rotate_path
+    from multifat.models.errors import LoadingScopeError
+
+    if tau_max or strain_ranges:  # full-path shear peaks and strain spans are not defined here
+        raise LoadingScopeError("path peak or strain-span data on a polygonal path (d151)")
+    S0r, S1r = polygon_plane_steps(rotate_path(S_path, rots, rots_t), shear_rule)
+    if E_path is not None and np.isfinite(E_path).all():
+        E0r, E1r = polygon_plane_steps(rotate_path(E_path, rots, rots_t), shear_rule)
+    else:  # strains undefined (no E or nu): NaN, as for harmonic cases
+        E0r, E1r = np.full_like(S0r, np.nan), np.full_like(S1r, np.nan)
+    return PlaneSet(S0r, E0r, S1r, E1r, None, None)
+
+
 SHEAR_RULES = {
     # Legacy convention of this repository: root-sum-square of the shear-ellipse semi-axes.
     "rss": "2 sqrt(a^2 + b^2)",
@@ -262,7 +291,16 @@ SHEAR_RULES = {
     # Eq. (19), and the max-minus-min plane ranges of FS (1988), Li et al. (2021), Liu et
     # al. (2021), whose maximum over in-plane directions is the path diameter.
     "longest_chord": "2 a",
+    # Twice the radius of the minimum circumscribed circle (MCC) of the shear path, the amplitude
+    # definition of Papadopoulos (1998). For one harmonic the path is an ellipse, a centrally
+    # symmetric path, so MCC and the longest chord coincide (2 a) and the two rules give identical
+    # numbers; they differ on general paths (by up to 2/sqrt(3) on a triangle), which is why each
+    # method declares the rule of its own source (decision d150).
+    "mcc": "2 a",
 }
+
+#: Rules whose single-harmonic range is the major axis 2a of the shear ellipse.
+MAJOR_AXIS_RULES = frozenset({"longest_chord", "mcc"})
 
 
 def shear_rule_of(method) -> str:
@@ -280,7 +318,7 @@ def _apply_harmonic_overrides(
     T0r, T1r = T0r.copy(), T1r.copy()
     sin_vec = np.stack([T_sin_r[:, 0, 2], T_sin_r[:, 1, 2]], axis=1)
     cos_vec = np.stack([T_cos_r[:, 0, 2], T_cos_r[:, 1, 2]], axis=1)
-    if shear_rule == "longest_chord":
+    if shear_rule in MAJOR_AXIS_RULES:
         aa, bb, ab = (
             _rowwise_dot(sin_vec, sin_vec),
             _rowwise_dot(cos_vec, cos_vec),
@@ -295,7 +333,10 @@ def _apply_harmonic_overrides(
     zero = np.abs(span) <= eps
     len_sin = np.sqrt(_rowwise_dot(sin_vec, sin_vec))
     len_cos = np.sqrt(_rowwise_dot(cos_vec, cos_vec))
-    pick_sin = len_sin > eps
+    # relative test: stress (MPa) and elastic strain on the same plane must take the same
+    # direction; an absolute eps picked the sine direction for one and the cosine for the other
+    # on near-degenerate planes (VSE -29 %, scientific review)
+    pick_sin = len_sin > 1e-10 * np.maximum(len_sin, len_cos)
     direction = np.where(pick_sin[:, None], sin_vec, cos_vec)
     dir_norm = np.where(pick_sin, len_sin, len_cos)
     active = ~zero & (dir_norm > eps)

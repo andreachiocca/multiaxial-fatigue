@@ -12,6 +12,7 @@ from multifat.cli.records import (
     archive_record,
     check_record_compatibility,
     content_signature,
+    describe_procedures,
     find_record,
 )
 from workbook_factory import SUMMARY_HEADERS, SUMMARY_VALUES, write_workbook
@@ -100,3 +101,76 @@ def test_incompatible_records_are_rejected(tmp_path):
     stale.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ValueError, match="other formulations"):
         run_workbook(wb, models=["FIN"], results_dir=tmp_path / "res", constants=stale)
+
+
+def test_record_states_mode_schema_and_procedure_of_each_constant(tmp_path):
+    """Issue #14 (protocol 6a): every record names its mode and how each constant was obtained."""
+    wb = _no_k_fi(tmp_path / "H.xlsx")
+    res = tmp_path / "res"
+    run_workbook(wb, models=["FIN"], results_dir=res)
+    side = json.loads((res / "H_calibration.json").read_text(encoding="utf-8"))
+    assert (side["record_schema"], side["calibration_mode"]) == ("1.2", "scatter")
+    k_fi = side["procedures"]["k_FI"]
+    assert (k_fi["kind"], k_fi["verification"], k_fi["used"]) == (
+        "scatter_minimisation",
+        "repository_alternative",
+        True,
+    )
+    assert k_fi["search"] == [0.0, 3.0] and "ln N" in k_fi["objective"]
+    assert "design_case_ids" in k_fi
+    assert "summary_manifest" in side and "Sigm1" in side["summary_manifest"]
+    assert "censoring" in side and side["censoring"]["workflow"] == "fatigue_life"
+    archived = res / "calibrations" / "H" / f"{side['calibration_id']}.json"
+    assert json.loads(archived.read_text(encoding="utf-8"))["procedures"] == side["procedures"]
+    val = json.loads((res / "H_validation.json").read_text(encoding="utf-8"))
+    assert val["schema"] == "multifat-validation-manifest/1.1"
+    roles = val["observation_roles"]
+    assert set(roles["held_out_case_ids"]).isdisjoint(roles["master_curve_design_case_ids"])
+    for ids in roles["calibration_design_case_ids"].values():
+        assert set(roles["held_out_case_ids"]).isdisjoint(ids)
+    assert set(roles["held_out_case_ids"]).isdisjoint(roles["runout_case_ids"])
+    assert "censoring" in val and val["censoring"]["runout_case_ids"] == roles["runout_case_ids"]
+
+
+def test_procedure_descriptors_never_invent_a_procedure():
+    record = {
+        "params": {"k_FS": 1.0, "sigma_f": 900.0, "k_FI": 0.2, "X": 1.0},
+        "source": {
+            "k_FS": "scatter minimisation on uniaxial + torsion tests",
+            "sigma_f": "Basquin fit on the workbook's R = -1 tests",
+            "k_FI": "Findley (1959) Eq. (30) from Sigm1/Taum1",
+        },
+        "author": {"k_FI": {"procedure": "Findley (1959) Eq. (30) from Sigm1/Taum1"}},
+    }
+    out = describe_procedures(record, {"sigma_f": 1000.0, "k_FS": None})
+    assert out["k_FS"]["verification"] == "maintainer_defined" and out["k_FS"]["used"]
+    assert out["sigma_f"]["kind"] == "basquin_fit" and out["sigma_f"]["used"] is False
+    assert out["k_FI"]["kind"] == "author_procedure"
+    assert out["X"] == {"kind": "unknown", "verification": "unknown", "reference": "", "used": True}
+
+
+def test_summary_manifest_traces_limits_and_marks_untraced_constants():
+    """Issue #14: Summary-supplied constants report provenance without inventing specimen IDs."""
+    from multifat.cli.records import describe_censoring, describe_summary_constants
+
+    block = {
+        "material": {
+            "Tensile_fatigue_limit_MPa": 420.0,
+            "Torsional_fatigue_limit_MPa": 260.0,
+            "k_FS": 0.6,
+        },
+        "fatigue_limit_sources": {
+            "Sigm1": [{"excel_row": 2, "value_MPa": 420.0, "reference_cycles": 1e6}],
+        },
+        "cases": {},
+        "runouts": {9: {}, 10: {}},
+    }
+    manifest = describe_summary_constants(block)
+    assert manifest["Sigm1"]["provenance_status"] == "traced_to_summary_sources"
+    assert manifest["Sigm1"]["sources"][0]["reference_cycles"] == 1e6
+    assert manifest["Taum1"]["provenance_status"] == "untraced_in_workbook"
+    assert manifest["k_FS"]["provenance_status"] == "untraced_in_workbook"
+    assert manifest["k_FS"]["design_case_ids"] == []
+    censoring = describe_censoring(block, "fatigue_life")
+    assert censoring["n_runouts"] == 2 and censoring["runout_case_ids"] == [9, 10]
+    assert "Flag = 2" in censoring["runout_policy"]

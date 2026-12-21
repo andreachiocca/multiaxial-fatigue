@@ -43,13 +43,14 @@ On every candidate plane:
 ```
 
 (dimensionless, $E + 1$ of Eq. 13), evaluated on the plane of largest $\tau_a$ with the
-minimum-circumscribed-circle amplitude (`np_shear_rule = "longest_chord"`). $\sigma_{n,\max}$ keeps
+minimum-circumscribed-circle amplitude (`np_shear_rule = "mcc"`; for one harmonic it equals half the longest chord, d150). $\sigma_{n,\max}$ keeps
 its sign, so a compressive mean gives $\rho < 0$. DP is $+\infty$ when
 $\tau_{A,\mathrm{Ref}}(\rho) \le 0$, i.e. for $\rho \ge t_{-1}/(t_{-1} - f_{-1}/2)$ (the paper
 imposes no cut-off for $\rho > 1$), and 0 when $\tau_a = 0$ with no tension.
 
 **Repository choices**
 
+- *Polygonal paths (d151, d152).* On a closed polygonal path, $\tau_a$ is the radius of the smallest circle enclosing the shear polygon on the plane (the definition of p. 66 on its vertices) and $\sigma_{n,\max}$ the vertex maximum. The variable-amplitude form of Susmel & Tovo (2011, maximum variance plane) is not implemented.
 - *No `_ext` variant* (`ext_variant = False`): $\rho$ diverges where $\tau_a \to 0$, so a maximum of
   DP over all planes is not meaningful.
 - *Tie rule.* Planes with equal maximum $\tau_a$ are resolved towards the larger DP; the paper

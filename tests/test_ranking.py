@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from multifat.cli.rank import format_ranking_summary, main as rank_main
 from multifat.models.complexity import get_model_complexity
@@ -31,12 +32,12 @@ def test_model_complexity_definitions():
         "MMCCM": (3, 4),
         # Invariant
         "MMMH": (2, 2),
+        "MATSUBARA": (1, 2),  # static strength for sigma_T = 1.84 Su (d118)
         "GAM": (2, 2),
         "VHN": (3, 2),
         "TVEIT2025": (0, 4),
         # Integral
         "CAIM": (2, 2),
-        "PCR": (2, 2),
         "BP": (2, 2),
         "MOREL": (2, 3),
         # Energy
@@ -225,3 +226,171 @@ def test_evaluate_ranking_full(tmp_path):
     )
     assert (comp_out / "summary_ranking.csv").exists()
     assert (comp_out / "family_selection.csv").exists()
+
+
+def test_loading_type_breakdown_and_life_view_metrics():
+    """Verify per-loading-type error share and life-view stats (n_inf_pred, f3) for issue #37."""
+    from multifat.report.ranking import compute_cell_stats, compute_loading_type_stats
+
+    df = pd.DataFrame(
+        [
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Tensile",
+                "Error_load": 0.05,
+                "Nf_exp": 1e5,
+                "Nf_expected": 1.2e5,  # within factor of 3
+            },
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Tensile",
+                "Error_load": -0.05,
+                "Nf_exp": 1e5,
+                "Nf_expected": 5e5,  # outside factor of 3
+            },
+            {
+                "Method": "MOREL",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Loading_type": "Multiaxial non-proportional",
+                "Error_load": -0.30,
+                "Nf_exp": 1e5,
+                "Nf_expected": float("inf"),  # infinite prediction
+            },
+        ]
+    )
+
+    cells = compute_cell_stats(df, min_tests=3)
+    assert len(cells) == 1
+    assert cells.iloc[0]["n_inf_pred"] == 1
+    assert cells.iloc[0]["f3"] == pytest.approx(1.0 / 3.0)
+
+    lt = compute_loading_type_stats(df)
+    assert len(lt) == 2
+    assert lt["sq_err_share"].sum() == pytest.approx(1.0)
+    nonprop = lt[lt["Loading_type"] == "Multiaxial non-proportional"].iloc[0]
+    assert nonprop["n_inf_pred"] == 1
+    assert nonprop["f3"] == pytest.approx(0.0)
+    assert nonprop["sq_err_share"] > 0.90
+
+
+def _synthetic_cells(seed=1):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for k in range(8):
+        base = rng.uniform(0.08, 0.2)  # difficulty of the dataset, shared by every method
+        for m, scale in (("A", 0.9), ("B", 1.0), ("C", 1.1), ("D", 1.3)):
+            if m == "D" and k > 4:
+                continue  # D covers five datasets
+            rms = scale * base * (1.0 + 0.02 * rng.standard_normal())
+            rows.append({"Method": m, "Material": f"M{k}", "rms": abs(rms)})
+    cells = pd.DataFrame(rows)
+    cells["z"] = np.log(cells["rms"] / cells.groupby("Material")["rms"].transform("median"))
+    return cells
+
+
+def test_paired_dataset_bootstrap():
+    """d137: Z on the full sample equals the ranking Z; pairs are antisymmetric and P in [0, 1]."""
+    from multifat.report.ranking import paired_dataset_bootstrap
+
+    cells = _synthetic_cells()
+    paired = paired_dataset_bootstrap(cells, min_coverage=5, seed=0, n_boot=500)
+    se = paired.se.set_index("Method")
+    assert list(se.index) == ["A", "B", "C", "D"]
+    expected = cells.groupby("Method")["z"].mean()
+    assert np.allclose(se["Z"], expected.loc[se.index])
+    assert (se["SE_dataset"] > 0).all() and se.loc["D", "K"] == 5
+    ab = paired.pairs.set_index(["Method_A", "Method_B"]).loc[("A", "B")]
+    assert ab["dZ"] == pytest.approx(se.loc["A", "Z"] - se.loc["B", "Z"])  # same datasets
+    # D covers five datasets: its pairs are compared on those five only
+    cd = paired.pairs.set_index(["Method_A", "Method_B"]).loc[("C", "D")]
+    zc = cells[cells.Method == "C"].set_index("Material")["z"]
+    zd = cells[cells.Method == "D"].set_index("Material")["z"]
+    assert cd["K_shared"] == 5 and cd["dZ"] == pytest.approx((zc.loc[zd.index] - zd).mean())
+    assert 0.0 <= ab["P_A_better"] <= 1.0 and ab["K_shared"] == 8
+    # A is better than B on every dataset by construction (0.9 vs 1.0 scale, small noise)
+    assert ab["P_A_better"] > 0.9
+    # the same seed gives the same resamples
+    again = paired_dataset_bootstrap(cells, min_coverage=5, seed=0, n_boot=500)
+    assert again.se.equals(paired.se) and again.pairs.equals(paired.pairs)
+    assert paired_dataset_bootstrap(cells, min_coverage=9).se.empty
+
+
+def test_measured_life_cut_filters_only_assessed_short_life_failures():
+    """Issue #14: optional measured-life cut filters statistics on Nf_exp, never predicted life."""
+    from multifat.report.ranking import evaluate_ranking, filter_measured_life
+
+    df = pd.DataFrame(
+        [
+            # Design row below 1e4 must stay untouched
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 0,
+                "Error_load": 0.01,
+                "Nf_exp": 2000.0,
+                "Nf_expected": 2100.0,
+            },
+            # Assessed failure below 1e4 -> dropped by min_life=1e4
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.50,
+                "Nf_exp": 2500.0,
+                "Nf_expected": 5e5,
+            },
+            # Assessed failures >= 1e4 (even if predicted life < 1e4) -> kept
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.05,
+                "Nf_exp": 1.0e4,
+                "Nf_expected": 5000.0,
+            },
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": -0.05,
+                "Nf_exp": 5.0e4,
+                "Nf_expected": 4.5e4,
+            },
+            {
+                "Method": "FIN",
+                "Material": "Mat1",
+                "Flag": 1,
+                "Error_load": 0.02,
+                "Nf_exp": 2.0e5,
+                "Nf_expected": 2.1e5,
+            },
+            # Fatigue-limit row (no Nf_exp) -> kept untouched
+            {
+                "Method": "FIN",
+                "Material": "MatLim",
+                "Flag": 1,
+                "Error_load": 0.03,
+                "Nf_exp": np.nan,
+                "Nf_expected": np.nan,
+            },
+        ]
+    )
+
+    filtered = filter_measured_life(df, 1e4)
+    assert len(filtered) == 5
+    assert (filtered["Flag"] == 0).sum() == 1
+    assert filtered[filtered["Material"] == "MatLim"].shape[0] == 1
+
+    uncut = evaluate_ranking(df, min_tests=3, min_coverage=1, n_boot=50)
+    cut = evaluate_ranking(df, min_tests=3, min_coverage=1, n_boot=50, min_life=1e4)
+    assert uncut.min_life is None and cut.min_life == pytest.approx(1e4)
+    assert int(uncut.cell_stats.iloc[0]["n"]) == 4
+    assert int(cut.cell_stats.iloc[0]["n"]) == 3
+    assert cut.cell_stats.iloc[0]["rms"] < uncut.cell_stats.iloc[0]["rms"]
+    with pytest.raises(ValueError, match="positive finite"):
+        filter_measured_life(df, 0.0)

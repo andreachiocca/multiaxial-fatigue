@@ -5,8 +5,8 @@
     tau_A,Ref(rho) = tau_A + rho (sigma_A/2 - tau_A)  (Eq. 8, using fatigue limits as reference values)
     tau_a <= tau_A,Ref(rho)                           (Eqs. 9-11)
 
-Here tau_a denotes the radius of the smallest circle enclosing the shear path (p.66), which yields the
-longest-chord shear rule; sigma_n,max is the mean plus amplitude of the normal stress acting on that
+Here tau_a denotes the radius of the smallest circle enclosing the shear path (p.66), the ``mcc``
+shear rule (equal to half the longest chord for one harmonic, d150); sigma_n,max is the mean plus amplitude of the normal stress acting on that
 plane (without clipping: a compressive mean makes rho < 0). The damage measure is
 tau_a / tau_A,Ref(rho) = E + 1 from the error index of Eq. (13); it becomes infinite as soon as
 tau_A,Ref(rho) <= 0, i.e. for rho >= tau_A/(tau_A - sigma_A/2) (the paper applies Eq. 11 for rho > 1
@@ -16,7 +16,11 @@ the two Wöhler slopes and is not implemented.
 Repository choices:
   - planes tying in tau_a resolve to the larger damage (the paper does not specify a rule);
   - no ``_ext`` variant, since rho diverges where tau_a vanishes;
-  - high-cycle form only; life from the shared master curve DP = A N^b.
+  - high-cycle form only; life from the shared master curve DP = A N^b;
+  - closed polygonal paths (d151, d152): tau_a is the radius of the smallest circle enclosing the
+    shear polygon on the plane (the definition of p.66 applied to its vertices) and sigma_n,max
+    the vertex maximum. The variable-amplitude form (maximum variance plane, Susmel & Tovo 2011)
+    is not implemented.
 
 User guide: docs/method-guides/MWCM.md.
 """
@@ -56,7 +60,9 @@ class MWCM:
     """Susmel-Lazzarin MWCM, Eq. (11), expressed as the ratio tau_a / tau_A,Ref(rho)."""
 
     name = "MWCM"
-    np_shear_rule = "longest_chord"
+    np_shear_rule = "mcc"
+    # closed polygonal paths (d151): the shear rule above and the vertex extrema of sigma_n
+    path_support = "polygon"
     ext_variant = False  # rho = sigma_n,max/tau_a blows up as tau_a -> 0 (hence no _ext)
 
     def required_params(self) -> set[str]:

@@ -10,6 +10,13 @@ import pandas as pd
 from openpyxl import load_workbook
 
 from multifat.imp.overlays import apply_overlay_to_workbook
+from multifat.imp.paths import (
+    HarmonicsUnavailable,
+    channel_extrema,
+    is_polygon_case,
+    classify_path,
+    read_paths_sheet,
+)
 
 #: Default for the ``overlay`` switch of the importers; the command-line tools set it from
 #: ``--no-overlay`` so that every workbook load in one run sees the same data.
@@ -191,6 +198,48 @@ def _summary_sources(ws, header_row: int, avg_row: int) -> list[dict]:
         if any(not is_nullish(value) for value in values):
             rows.append({"_row": row_number, **{h: v for h, v in zip(heads, values) if h}})
     return rows
+
+
+# Optional Summary column "Material class" (issue #176): the material family, which decides
+# whether family-specific empirical estimates (the uniform material law, steel form) may be
+# applied. Recorded only when declared, so undeclared workbooks keep their dataset fingerprint.
+MATERIAL_CLASS_HEADERS = ("material class",)
+MATERIAL_CLASSES = {
+    "steel": "steel",
+    "cast iron": "cast iron",
+    "aluminium alloy": "aluminium alloy",
+    "aluminum alloy": "aluminium alloy",
+    "titanium alloy": "titanium alloy",
+    "other": "other",
+}
+
+
+def summary_material_class(ws, header_row: int, avg_row: int) -> tuple[str | None, str | None]:
+    """Declared material class of a Summary (value, issue); (None, None) when not declared.
+
+    Read from the source rows and the Average row; one recognised value is required.
+    """
+    heads = {norm_text(c.value): i for i, c in enumerate(ws[header_row], start=1) if c.value}
+    column = next((heads[h] for h in MATERIAL_CLASS_HEADERS if h in heads), None)
+    if column is None:
+        return None, None
+    raw = [
+        ws.cell(row=r, column=column).value
+        for r in range(header_row + 1, avg_row + 1)
+        if not is_nullish(ws.cell(row=r, column=column).value)
+    ]
+    if not raw:
+        return None, None
+    found = {MATERIAL_CLASSES.get(norm_text(v)) for v in raw}
+    if None in found:
+        bad = sorted({str(v) for v in raw if MATERIAL_CLASSES.get(norm_text(v)) is None})
+        return None, (
+            f"material class {bad} not recognised (use one of "
+            f"{sorted(set(MATERIAL_CLASSES.values()))})"
+        )
+    if len(found) > 1:
+        return None, f"material class differs between Summary rows: {sorted(found)}"
+    return found.pop(), None
 
 
 # Optional Summary column: how the axial R = -1 fatigue limit of a source row was obtained.
@@ -421,6 +470,11 @@ def load_material_workbook(
 
     # Dataset
     df = pd.read_excel(dataset_source, sheet_name="Dataset", engine="openpyxl")
+    paths: Dict[str, dict] = {}
+    if "Paths" in wb.sheetnames:  # closed polygonal paths, decision d151
+        paths, path_problems = read_paths_sheet(wb["Paths"])
+        if path_problems:
+            raise WorkbookError(fp.name, "Paths", "", "; ".join(path_problems))
 
     cols: Dict[str, Optional[str]] = {}
     for key, tokens in DATASET_REQUIRED.items():
@@ -470,6 +524,11 @@ def load_material_workbook(
     identity_issues, property_issues, selected_limits, limit_sources = _summary_fatigue_limits(
         material_name, ws, header_row, avg_row
     )
+    material_class, class_issue = summary_material_class(ws, header_row, avg_row)
+    if material_class is not None:
+        material["material_class"] = material_class
+    if class_issue is not None:
+        identity_issues.append(class_issue)
     limit_keys = {
         "Sigm1": "Tensile_fatigue_limit_MPa",
         "Taum1": "Torsional_fatigue_limit_MPa",
@@ -600,6 +659,115 @@ def load_material_workbook(
             for k, c in freq_cols.items()
             if c is not None
         }
+        path_id = None
+        if cols["path"] is not None and not is_nullish(row[cols["path"]]):
+            path_id = str(row[cols["path"]]).strip()
+        if path_id is not None:
+            # Decision d151: the row's load is one period of a closed polygonal path.
+            where = f"row {int(idx) + 2}"
+            if path_id not in paths:
+                raise WorkbookError(
+                    fp.name, "Dataset", where, f"Path {path_id!r} is not in the Paths sheet"
+                )
+            path_spec = paths[path_id]
+            p_mean = to_float_or_zero(row[cols["mean_p"]]) if cols["mean_p"] is not None else 0.0
+            p_amp = to_float_or_zero(row[cols["amp_p"]]) if cols["amp_p"] is not None else 0.0
+            if p_mean or p_amp:
+                exclude("internal pressure with a polygonal path (not supported)")
+                continue
+            path_mean, path_amp = channel_extrema(path_spec["vertices"])
+            row_mean, row_amp = np.array([mr, ma, ms]), np.array([ar, aa, aS])
+            scale = max(float(np.max(np.abs(path_spec["vertices"]))), 1.0)
+            if not (
+                np.allclose(path_mean, row_mean, rtol=0, atol=1e-6 * scale)
+                and np.allclose(path_amp, row_amp, rtol=0, atol=1e-6 * scale)
+            ):
+                raise WorkbookError(
+                    fp.name,
+                    "Dataset",
+                    where,
+                    f"mean and amplitude columns {row_mean.tolist()}, {row_amp.tolist()} do not "
+                    f"match the mid-range and half range of path {path_id!r} "
+                    f"{path_mean.tolist()}, {path_amp.tolist()}",
+                )
+            shape = classify_path(path_spec["vertices"])
+            if shape.kind == "excluded":
+                exclude(f"polygonal path {path_id!r}: {shape.reason}")
+                continue
+            path_meta = {
+                "path_id": path_id,
+                "path_kind": shape.kind,
+                "path_vertices": int(len(path_spec["vertices"])),
+            }
+            if shape.kind == "proportional":
+                # Same segment and extrema as the sinusoid between the end points (d151).
+                upper = build_stress_tensor(*shape.upper)
+                lower = build_stress_tensor(*shape.lower)
+                sigma_mean, sigma_amp = 0.5 * (upper + lower), 0.5 * (upper - lower)
+                zero = np.zeros((3, 3))
+                block = {
+                    "meta": {
+                        "Nf_cycles": float(Nf),
+                        "row_index": int(idx),
+                        "source_file": fp.name,
+                        "phase_rad_deg": 0.0,
+                        "phase_tor_deg": 0.0,
+                        "test_status": status,
+                        "specimen_id": specimen,
+                        "excel_row": int(idx) + 2,
+                        "frequency_text": freq_text,
+                        "observation_type": declared,
+                        **path_meta,
+                    },
+                    1: {
+                        1: {
+                            "stress": upper,
+                            "strain": stress_to_strain_iso(upper, E_file, nu_file),
+                        },
+                        2: {
+                            "stress": lower,
+                            "strain": stress_to_strain_iso(lower, E_file, nu_file),
+                        },
+                    },
+                    "harmonics": {
+                        "S_mean": sigma_mean,
+                        "S_sin": sigma_amp,
+                        "S_cos": zero.copy(),
+                        "E_mean": stress_to_strain_iso(sigma_mean, E_file, nu_file),
+                        "E_sin": stress_to_strain_iso(sigma_amp, E_file, nu_file),
+                        "E_cos": stress_to_strain_iso(zero, E_file, nu_file),
+                    },
+                }
+            else:
+                stresses = np.stack([build_stress_tensor(*v) for v in path_spec["vertices"]])
+                block = {
+                    "meta": {
+                        "Nf_cycles": float(Nf),
+                        "row_index": int(idx),
+                        "source_file": fp.name,
+                        "test_status": status,
+                        "specimen_id": specimen,
+                        "excel_row": int(idx) + 2,
+                        "frequency_text": freq_text,
+                        "observation_type": declared,
+                        **path_meta,
+                    },
+                    1: HarmonicsUnavailable("load-step tensors"),
+                    "harmonics": HarmonicsUnavailable(),
+                    "path": {
+                        "S": stresses,
+                        "E": np.stack([stress_to_strain_iso(t, E_file, nu_file) for t in stresses]),
+                        "time": None if path_spec["time"] is None else path_spec["time"].copy(),
+                        "period": path_spec["period"],
+                    },
+                }
+            if is_runout:
+                data[material_name]["runouts"][runout_id] = block
+                runout_id += 1
+            else:
+                data[material_name]["cases"][case_id] = block
+                case_id += 1
+            continue
         active = {"radial": ar, "axial": aa, "torsional": aS}
         known = [
             to_float_or_none(row[c])
@@ -688,6 +856,10 @@ def load_material_workbook(
     if verbose:
         print(f"[{material_name}] cases kept: {case_id}")
 
+    # tests behind constants supplied in the Summary (d156): design rows for every method
+    from multifat.imp.design_basis import resolve_design_basis
+
+    data[material_name]["design_basis"] = resolve_design_basis(fp, data[material_name])
     return data
 
 
@@ -785,6 +957,8 @@ def design_test_ratio(
     must be positive. The one definition of the "fully reversed uniaxial tests" (#77): the master
     curve, the Basquin constants and the calibration of the plane constants all select with it.
     """
+    if is_polygon_case(case):  # a non-proportional polygon is never a uniaxial test (d151)
+        return float("nan")
     i, j = _COMPONENT[loading]
     steps = [np.asarray(case[node][k]["stress"], dtype=float) for k in (1, 2)]
     v_max = max(float(S[i, j]) for S in steps)
@@ -884,6 +1058,8 @@ def extract_uniaxial_tension(
         runout_points: List[Dict[str, float]] = []
 
         for case_id, case in cases.items():
+            if is_polygon_case(case):  # not a uniaxial test (d151)
+                continue
             # Extract tensors directly from the existing structure
             Smax = np.asarray(case[node][1]["stress"], dtype=float)  # loadstep 1: max
             Emin = np.asarray(
@@ -918,6 +1094,8 @@ def extract_uniaxial_tension(
             )
 
         for runout_id, case in runouts.items():
+            if is_polygon_case(case):  # not a uniaxial test (d151)
+                continue
             Smax = np.asarray(case[node][1]["stress"], dtype=float)
             Emin = np.asarray(case[node][2]["strain"], dtype=float)
             Smin = np.asarray(case[node][2]["stress"], dtype=float)

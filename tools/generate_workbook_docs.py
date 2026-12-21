@@ -20,6 +20,7 @@ from multifat.imp.schema import (  # noqa: E402
     SUMMARY_CONSTANTS,
     SUMMARY_FIELDS,
 )
+from multifat.imp.paths import PATH_COLUMNS, PATH_OPTIONAL_COLUMNS  # noqa: E402
 from multifat.models.registry import param_table  # noqa: E402
 
 OUT = ROOT / "docs/workbook-format.md"
@@ -56,6 +57,11 @@ def render() -> str:
         "or `bending`. The value is kept with the source of `Sigm1`, reported in the validation",
         "summary, and maps the limit onto the FatPy keys `fat_lim_ten_m1` (push-pull) or",
         "`fat_lim_ben_m1` (bending). It does not change the limit value used by the models.",
+        "An optional column `Material class` declares the material family: `steel`, `cast iron`,",
+        "`aluminium alloy`, `titanium alloy` or `other` (one value for the whole Summary). The",
+        "uniform material law, implemented in its steel form, estimates missing strain-life",
+        "constants only for `steel` or an undeclared class; for another class no estimate is made",
+        "and the models that need it are skipped (issue #176).",
         "",
         "| Parameter | Header contains | Required at load |",
         "|---|---|---|",
@@ -118,6 +124,38 @@ def render() -> str:
         "",
         "Every model is calibrated on the uniaxial tension R = -1 tests (design set), so a",
         "workbook needs at least two of them with distinct lives.",
+        "",
+        "## Paths sheet (optional, decision d151)",
+        "",
+        "A test whose load is piecewise linear in time (triangular or trapezoidal waves, a path with",
+        "holds) names its path in the Dataset column `Path`. The optional `Paths` sheet gives one",
+        "row per vertex of one period, in the order the load visits them; the segment from the last",
+        "vertex back to the first closes the period. The Dataset row keeps its mean and amplitude",
+        "columns, which must equal the mid-range and half range of each component over the vertices",
+        "(a mismatch stops the import); its phase and frequency columns are not used.",
+        "",
+        "| Column | Header tokens | Required |",
+        "|---|---|---|",
+    ]
+    for key, tokens in PATH_COLUMNS.items():
+        out.append(f"| {key} | {tokens_text(tokens)} | yes |")
+    for key, tokens in PATH_OPTIONAL_COLUMNS.items():
+        out.append(f"| {key} | {tokens_text(tokens)} | no |")
+    out += [
+        "",
+        "Stresses are in MPa in the Dataset slots: radial `sigma_xx`, axial `sigma_yy`, shear",
+        "`tau_xy`. `Time` is optional; when given, it must increase and the last row must repeat the",
+        "first vertex, its time being the period. The importer then sorts the path:",
+        "",
+        "- a proportional path (all vertices on one line, one maximum and one minimum) is stored as",
+        "  the sinusoid between the same end points: same extrema and segment, so every model",
+        "  evaluates it and it can enter the design set. Its vertex times stay in the workbook only:",
+        "  the imported case keeps no timing;",
+        "- a convex planar single loop is stored as a polygon (vertices and, when given, times). A",
+        "  model without a polygon reduction skips that test only: a life CSV writes it with",
+        "  `Flag = 3` and no value, a fatigue-index CSV with `Validation_level = out_of_scope`;",
+        "- any other path (non-planar, non-convex, several loops or reversals) needs multiaxial cycle",
+        "  counting and is excluded, like loads at different frequencies.",
         "",
         "## Overlays",
         "",

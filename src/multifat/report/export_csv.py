@@ -10,14 +10,24 @@ from typing import Any, Optional
 import numpy as np
 from multifat.eval.metrics import log10_dp_ratio
 from multifat.models.references import method_reference, IMPLEMENTATION_REVISION
+from multifat.models.taxonomy import APPROACH_LABELS, TAXONOMY
 from multifat.report.subsets import IDENTITY_COLUMNS
 
 
 def _strip_variant(method_name: str) -> str:
-    base = str(method_name).strip()
+    base = str(method_name).strip().split(".", 1)[0]
     if base.endswith("_ext"):
         base = base[:-4]
     return base
+
+
+def infer_method_taxonomy(method_name: str) -> tuple[str, str]:
+    """Return ``(quantity, approach)`` from the issue #61 taxonomy, or ``("", "")`` if unknown."""
+    base = _strip_variant(method_name)
+    entry = TAXONOMY.get(base)
+    if entry is None:
+        return "", ""
+    return entry.quantity, entry.approach
 
 
 def _family_from_module(mod: str) -> str:
@@ -36,17 +46,21 @@ def _family_from_module(mod: str) -> str:
 
 
 def infer_method_family(method_name: str) -> str:
-    """Infer the method family robustly.
+    """Infer the method family from the issue #61 taxonomy, falling back to module directory.
 
     Priority:
-      1) Use the central registry (most reliable, no filesystem assumptions).
-      2) Fallback to filesystem search under multifat/models using multifat.__path__.
-
-    Returns a folder-like name, e.g. 'cp_methods', 'invariant_methods', 'energy_based_methods'.
+      1) Runtime taxonomy (``multifat.models.taxonomy``), matching ``docs/catalogue/methods.json``.
+      2) Central registry / module path for unregistered custom models.
+      3) Filesystem search under ``multifat/models``.
     """
     base = _strip_variant(method_name)
 
-    # --- 1) Registry-based inference (works even for namespace packages) ---
+    # --- 1) Controlled taxonomy (issue #61) ---
+    entry = TAXONOMY.get(base)
+    if entry is not None:
+        return APPROACH_LABELS[entry.approach]
+
+    # --- 2) Registry-based inference (works even for unregistered models) ---
     try:
         from multifat.models import registry as reg  # type: ignore
 
@@ -126,6 +140,10 @@ def infer_method_family(method_name: str) -> str:
     return "UNKNOWN"
 
 
+#: Flag of a test outside the model's loading scope (decision d151).
+OUT_OF_SCOPE_FLAG = 3
+
+
 @dataclass(frozen=True)
 class RowGroup:
     """A group of observations (assessment, design, or run-outs) for results export."""
@@ -149,6 +167,7 @@ def save_fatigue_csv(
     cases: RowGroup | None = None,
     design: RowGroup | None = None,
     runouts: RowGroup | None = None,
+    out_of_scope: RowGroup | None = None,
     N_exp=None,
     CP=None,
     N_pred=None,
@@ -195,6 +214,9 @@ def save_fatigue_csv(
     Error_load_design=None,
     # Master-curve model behind Nf_expected and DP_fit (issue #38); adds a last column when given
     sn_model: str | None = None,
+    # Independence level of the Flag = 1 rows (issue #14, d139): "within_batch" or "cross_batch";
+    # adds a last column Validation_level ("design" for Flag = 0, "runout" for Flag = 2)
+    validation_level: str | None = None,
 ) -> str:
     """Export a lightweight results CSV.
 
@@ -208,6 +230,9 @@ def save_fatigue_csv(
       1 = other points
       2 = run-outs: Nf_exp is the recorded cycle count (a lower bound on life), DP_fit is the
           master curve at that count (an upper bound on DP_e); all error columns are empty
+      3 = out of the model's loading scope (a polygonal path the model has no reduction for,
+          decision d151): Nf_exp only, every value and error column empty; written only when
+          such tests exist, after the run-outs
 
     Error_log10_dp = log10(DP_fit / CP_value), for every metric mode.
     DP_fit is DP_e (expected damage at experimental life).
@@ -221,7 +246,8 @@ def save_fatigue_csv(
     Dataset_fingerprint follow. With a survival probability, Survival_probability follows
     them: the probability P_s of the master curve that Nf_expected and DP_fit refer to.
     Error_load (load-equivalent error ln(1/s*), empty for run-outs) and SN_model (the master-curve
-    model, multifat.eval.sn_curves) are appended last.
+    model, multifat.eval.sn_curves) follow; Validation_level (issue #14) and the taxonomy columns
+    Method_quantity and Method_approach (issue #61) are appended last.
 
     Notes:
       * Parameters Error_dp / Error_dp_design are deprecated aliases kept only to avoid breaking older scripts.
@@ -234,6 +260,8 @@ def save_fatigue_csv(
 
     reference = method_reference(method_name)
     family = (method_family or infer_method_family(method_name)).strip() or "UNKNOWN"
+    method_quantity, method_approach = infer_method_taxonomy(method_name)
+    taxonomy_tail = [method_quantity, method_approach]
 
     mode = str(metric_mode or "Nf").strip() or "Nf"
 
@@ -439,6 +467,9 @@ def save_fatigue_csv(
     with_load = Error_load is not None or Error_load_design is not None
     model_tail = [str(sn_model)] if sn_model is not None else []
 
+    def _level(level) -> list:
+        return [str(level)] if validation_level is not None else []
+
     def _load(values, i: int) -> list:
         if not with_load:
             return []
@@ -469,6 +500,8 @@ def save_fatigue_csv(
             + (["Survival_probability"] if survival_probability is not None else [])
             + (["Error_load"] if with_load else [])
             + (["SN_model"] if sn_model is not None else [])
+            + (["Validation_level"] if validation_level is not None else [])
+            + ["Method_quantity", "Method_approach"]
         )
 
         if have_design:
@@ -512,6 +545,8 @@ def save_fatigue_csv(
                     + tail
                     + _load(Error_load_design, i)
                     + model_tail
+                    + _level("design")
+                    + taxonomy_tail
                 )
 
         for i, (ne, cp, npred, err) in enumerate(zip(N_exp, CP, N_pred, err_other)):
@@ -544,6 +579,8 @@ def save_fatigue_csv(
                 + tail
                 + _load(Error_load, i)
                 + model_tail
+                + _level(validation_level)
+                + taxonomy_tail
             )
 
         nan = float("nan")
@@ -571,6 +608,37 @@ def save_fatigue_csv(
                 + tail
                 + _load(None, i)
                 + model_tail
+                + _level("runout")
+                + taxonomy_tail
+            )
+
+        skipped = out_of_scope if out_of_scope is not None else RowGroup(cycles=[])
+        for i, ne in enumerate(skipped.cycles if skipped.cycles is not None else []):
+            w.writerow(
+                [
+                    material_name,
+                    family,
+                    label,
+                    mode,
+                    str(skipped.loading_type[i]) if skipped.loading_type else "UNKNOWN",
+                    float(ne),
+                    nan,
+                    nan,
+                    nan,
+                    OUT_OF_SCOPE_FLAG,
+                    nan,
+                    nan,
+                    nan,
+                    IMPLEMENTATION_REVISION,
+                    reference["url"] or reference["citation"],
+                ]
+                + ([nan, nan] if native else [])
+                + _ids(skipped.observation_ids, i)
+                + tail
+                + _load(None, i)
+                + model_tail
+                + _level("out_of_scope")
+                + taxonomy_tail
             )
 
     return path
