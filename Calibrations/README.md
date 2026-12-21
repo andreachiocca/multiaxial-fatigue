@@ -72,7 +72,10 @@ calibration tests, the C range of the equivalent sets and the calibration confid
 findings. The AISI316L record, made after its fatigue limit was settled (#102, #120), has no
 inputs file: A is the Goodman estimate. The reuse identity holds the repository's
 implementation revision, so the records are regenerated when main bumps it (on 18 November,
-for 2026-11-18: identical constants, points and confidence).
+for 2026-11-18: identical constants, points and confidence; on 21 December, for 2026-12-20 and
+the new overlays: identical for Al7075_T6, 42CrMo4_Reis, Ti6Al4V_Meneghetti and Ti6Al4V_Berto;
+42CrMo4_Santus changed with its fatigue limits (d126) and AISI316L with the removal of the
+Table-4 points (d128): three points between 277.4 and 289 MPa, confidence low).
 
 ## Provisional TVEIT2025 records
 

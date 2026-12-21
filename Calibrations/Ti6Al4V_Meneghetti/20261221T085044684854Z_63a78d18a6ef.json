@@ -738,9 +738,9 @@
    },
    "identity": {
     "procedure": 2,
-    "implementation_revision": "2026-11-18",
+    "implementation_revision": "2026-12-20",
     "workbook_sha256": "78808b28fc8546bf3361b121c2f768dc5b4291be53b68b79d90e8cab1ece04dd",
-    "overlay_sha256": "664a0e3a3c547eee0893fce1abb564c2bb3f8116261b4fe8053544f30f98d50f",
+    "overlay_sha256": "d3a4eed205793c31890f217a8e1dd50969c08ba7ccd315c429ffdca79a958b5d",
     "inputs_sha256": "6250fda8a903455338b7c072501eed1b034ecd7c614d5c1e5fdb464389056889"
    },
    "status": "calibrated",
@@ -778,23 +778,23 @@
   ]
  },
  "provenance": {
-  "created_utc": "2026-11-18T12:40:09+00:00",
+  "created_utc": "2026-12-21T08:50:44+00:00",
   "workbook": "Experimental_Data/1_Ti6Al4V_Meneghetti.xlsx",
   "workbook_sha256": "78808b28fc8546bf3361b121c2f768dc5b4291be53b68b79d90e8cab1ece04dd",
   "failures": 10,
   "runouts": 0,
   "assumptions_applied": {
    "name": "1_Ti6Al4V_Meneghetti.overlay.json",
-   "sha256": "664a0e3a3c547eee0893fce1abb564c2bb3f8116261b4fe8053544f30f98d50f",
+   "sha256": "d3a4eed205793c31890f217a8e1dd50969c08ba7ccd315c429ffdca79a958b5d",
    "base_sha256": "78808b28fc8546bf3361b121c2f768dc5b4291be53b68b79d90e8cab1ece04dd",
-   "operations": 21,
-   "expected_fingerprint": "c3b9a43f4f521b2f5d42196a14b61b824949dbed4b537e6b08d4fd247425871c"
+   "operations": 25,
+   "expected_fingerprint": "27b3555ef45f8ee1fb17a7b358491c3984f42b618dd32cea8a2bad97d595d4f2"
   },
-  "failure_fingerprint": "c3b9a43f4f521b2f5d42196a14b61b824949dbed4b537e6b08d4fd247425871c",
+  "failure_fingerprint": "27b3555ef45f8ee1fb17a7b358491c3984f42b618dd32cea8a2bad97d595d4f2",
   "multifat_version": "0.1.0.dev0",
-  "implementation_revision": "2026-11-18",
+  "implementation_revision": "2026-12-20",
   "git": {
-   "commit": "ff95a2859e44c658bf2b462b22ef836ad1f0bf95",
+   "commit": "3edc6927ab33b419b494d4facc9363ddd96ce208",
    "dirty": false
   },
   "python": "3.11.9",
@@ -812,5 +812,160 @@
   }
  },
  "calibration_procedure": 2,
- "calibration_id": "20261118T124009135687Z_16615341b336"
+ "record_schema": "1.2",
+ "calibration_mode": "scatter",
+ "procedures": {
+  "Sigm1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "Taum1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "A_TVEIT": {
+   "label": "Goodman estimate A = Sigm1 / Su with Su = 980 MPa (Tveit et al. 2025, Sect. 4)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "Goodman estimate A = Sigm1 / Su with Su = 980 MPa (Tveit et al. 2025, Sect. 4)",
+   "used": true
+  },
+  "C_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+   "used": true,
+   "design_case_ids": [
+    4,
+    0,
+    2
+   ]
+  },
+  "K_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    4,
+    0,
+    2
+   ]
+  },
+  "L_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    4,
+    0,
+    2
+   ]
+  },
+  "npts_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "min_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "max_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_alpha_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_damage_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  }
+ },
+ "summary_manifest": {
+  "Sigm1": {
+   "value": 500.0,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 2,
+     "value_MPa": 500.0,
+     "stress_ratio": -1.0,
+     "reference_cycles": 2000000.0,
+     "material_name": "Ti6Al4V",
+     "reference": "10.1016/j.tafmec.2018.06.010",
+     "authors": "Meneghetti et al.",
+     "loading": null
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Taum1": {
+   "value": 422.5,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 2,
+     "value_MPa": 422.5,
+     "stress_ratio": -1.0,
+     "reference_cycles": 2000000.0,
+     "material_name": "Ti6Al4V",
+     "reference": "10.1016/j.tafmec.2018.06.010",
+     "authors": "Meneghetti et al."
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ "censoring": {
+  "workflow": "fatigue_life",
+  "runout_policy": "right-censored observations (Flag = 2, Validation_level = 'runout'): excluded from failure-only calibration objectives, master-curve OLS fits, and error statistics",
+  "limit_state_policy": "established fatigue-limit states are evaluated separately as fatigue indices (FI_load); finite-cycle run-outs below the reference life are never treated as established endurance limits",
+  "n_failures": 10,
+  "n_runouts": 0,
+  "runout_case_ids": []
+ },
+ "calibration_id": "20261221T085044684854Z_63a78d18a6ef"
 }

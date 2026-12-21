@@ -492,7 +492,7 @@ arbitrary member of this family; the grid returns the same family on every run.
 
 Three parameters and three points do not give an exact fit: with $\sigm$ fixed, the curve has a fixed asymptote and
 cannot pass through three arbitrary points. In the examples, $\Emin$ lies between $2.4\times10^{-4}$ and
-$7.8\times10^{-3}$, with residuals of up to $0.37\dec$ at single points.
+$5.0\times10^{-3}$, with residuals of up to $0.30\dec$ at single points.
 
 \FloatBarrier
 \subsection*{Step 5: choose one set}
@@ -732,28 +732,29 @@ Two batches of 42CrMo4 steel, both with $A$ from route 3 (FKM, steel; the inputs
 Fig.~\ref{fig:cr}.
 \begin{description}[leftmargin=0pt,font=\normalfont\bfseries]
 \item[\texttt{6\_42CrMo4\_Santus.xlsx}.] The workbook holds the tests of Benedetti et al.\ and of Santus et al.; the
-  limits are those of Benedetti et al., $\sigm=433$~MPa and $\taum=344$~MPa at $2\times10^6$ cycles
-  ($\lambda=162.8$~MPa), so the calibration uses Benedetti's 10 failures. $A=0.35\cdot875/1000-0.1=0.2063$.
-  Levels 450, 500, 550 and 600~MPa (3, 3, 2 and 1 specimens); MID: $\sqrt{450\cdot600}=519.6$, so 500~MPa.
+  limits are those of Benedetti et al.\ (2022, Table 12), $\sigm=412$~MPa and $\taum=328$~MPa at $5\times10^6$
+  cycles ($\lambda=156.1$~MPa), so the calibration uses Benedetti's 10 failures. $A=0.35\cdot875/1000-0.1=0.2063$.
+  Levels 425, 450, 500, 550 and 600~MPa (1, 3, 3, 2 and 1 specimens); MID: $\sqrt{425\cdot600}=505.0$, so
+  500~MPa.
   \begin{center}
   \begin{tabular}{@{}l l r r r@{}}
   \toprule
   Point & Specimen & $\sigma_a$ [MPa] & $N_\text{exp}$ & Residual \\
   \midrule
-  LOW & Plain\_axial\_24 & 450.0 & 274\,825 & $+0.29$ / $+0.28$ \\
-  MID & Plain\_axial\_20 & 500.0 & 147\,470 & $-0.36$ / $-0.37$ \\
-  HIGH & Plain\_axial\_31 & 600.0 & 3\,620 & $+0.05$ / $-0.05$ \\
+  LOW & Plain\_axial\_26 & 425.0 & 1\,045\,282 & $+0.25$ / $+0.24$ \\
+  MID & Plain\_axial\_20 & 500.0 & 147\,470 & $-0.29$ / $-0.30$ \\
+  HIGH & Plain\_axial\_31 & 600.0 & 3\,620 & $+0.05$ / $-0.03$ \\
   \bottomrule
   \end{tabular}
   \end{center}
-  $\Emin=7.82\times10^{-3}$; 39 equivalent sets, $C$ from $10^{-4}$ to 5.62 and $L$ from 10.4 to 39. Check G2
-  rejects the ten slowest (up to $0.8\dec$ at the HIGH point). Chosen: $C=1.78\times10^{-3}$,
-  $K=1.90\times10^{-5}$, $L=10.4$.
+  $\Emin=4.95\times10^{-3}$; 34 equivalent sets, $C$ from $10^{-4}$ to 5.62 and $L$ from 10.8 to 40.9. Check G2
+  rejects the eleven slowest (up to $0.9\dec$ at the HIGH point). Chosen: $C=2.37\times10^{-3}$,
+  $K=7.11\times10^{-6}$, $L=10.8$.
 
-  Confidence low. The major finding: 12 axial $R=-1$ failures lie below $\sigm=433$~MPa and failed before
-  $2\times10^6$ cycles (lowest 361.1~MPa); 11 of them are of Santus et al., one (425~MPa) of Benedetti et al. Minor
-  findings: one more failure below $\sigm$ after $2\times10^6$ cycles, $A$ estimated, $C$ not identified, the LOW
-  point within 3.9\,\% of $\sigm$, the MID point missed by $0.37\dec$, and a single specimen at the HIGH level.
+  Confidence low. The major finding: 9 axial $R=-1$ failures lie below $\sigm=412$~MPa and failed before
+  $5\times10^6$ cycles (lowest 361.1~MPa), all of Santus et al. Minor findings: $A$ estimated, $C$ not identified,
+  the LOW point within 3.2\,\% of $\sigm$, three run-outs above $\sigm$ (highest 425~MPa), and single specimens
+  at the LOW and HIGH levels.
 \item[\texttt{14\_42CrMo4\_Reis.xlsx}.] Tests of Anes et al., with the limits of another publication of the same
   authors, $\sigm=452$~MPa and $\taum=372$~MPa at $10^6$ cycles ($\lambda=192.3$~MPa). $A=0.35\cdot1100/1000-0.1=0.285$.
   Six failures at six levels from 485 to 700~MPa; MID: $\sqrt{485\cdot700}=582.7$, so 600~MPa.
@@ -859,7 +860,7 @@ Workbook & $\sigm$ & $\taum$ & $A$ & $C$ & $K$ & $L$ & Confidence \\
 Al7075-T6 & 143.8 & 100.9 & 0.3584 & $1.00\times10^{-4}$ & $3.29\times10^{-6}$ & 2.97 & medium \\
 Ti6Al4V, Berto & 475.74 & 388.25 & 0.4864 & $5.62\times10^{-4}$ & $7.70\times10^{-6}$ & 3.61 & medium \\
 Ti6Al4V, Meneghetti & 500 & 422.5 & 0.5102 & 1.33 & $1.71\times10^{-4}$ & 0.05 & low \\
-42CrMo4, Santus & 433 & 344 & 0.2063 & $1.78\times10^{-3}$ & $1.90\times10^{-5}$ & 10.4 & low \\
+42CrMo4, Santus & 412 & 328 & 0.2063 & $2.37\times10^{-3}$ & $7.11\times10^{-6}$ & 10.8 & low \\
 42CrMo4, Reis & 452 & 372 & 0.2850 & 1.33 & $3.68\times10^{-5}$ & 8.93 & medium \\
 Al7075-T651, Wang & 221.99 & 127.1 & 0.3957 & 1.00 & $1.40\times10^{-5}$ & 6.66 & medium \\
 \bottomrule

@@ -102,10 +102,46 @@
 - Open question added on 18 November: should the reuse identity of TVEIT2025 records hold a
   TVEIT-specific version instead of the repository-wide implementation revision, which every
   numerical change to any model bumps?
+- 21 December: review of #114 (20 December): procedure accepted; the other R = -1 axial failures
+  stay design rows (Flag 0); merge of main requested; TVEIT2025 kept out of main, `--models all`
+  and the snapshot for now because of its run time. The compiled loop proposed in the review
+  (branch `proposal/tveit2025-compiled-loop`) was taken by fast-forward (4fc93b8, a5fc0eb:
+  `_tveit2025_loop.py`, extra `fast` = numba, `MULTIFAT_TVEIT_PYTHON=1`,
+  `tests/test_tveit2025_compiled_loop.py`; lock numba 0.68.1, llvmlite 0.50.0), then main
+  `e300558` merged in (3edc692; conflicts in CHANGELOG, the method audit and this file only).
+- Main bumps the implementation revision to 2026-12-20 and changes the overlays of all six
+  materials, so the six records were regenerated from the clean 3edc692 (calibration only,
+  stopped before the evaluation). Al7075_T6, Ti6Al4V_Berto, Ti6Al4V_Meneghetti, 42CrMo4_Reis:
+  identical constants, points, equivalent sets and confidence; only the overlay hash and the
+  revision in the identity differ, plus the schema 1.2 fields (#197). 42CrMo4_Santus, limits
+  412 / 328 MPa at 5e6 (d126): LOW point 425 MPa instead of 450, C 2.37e-3, K 7.11e-6, L 10.8,
+  E_min 4.95e-3 (7.82e-3), confidence low (9 failures of Santus et al. below the limit).
+  AISI316L without the Table-4 points (d128): points 277.4, 283.2, 289.0 MPa (lives 116 000,
+  638 000, 509 000), C 1.78, K 7.59e-5, L 0.05 on its bound, E_min 2.77e-2, confidence low
+  (constant_at_bound and narrow_stress_range major). Calibration guide: Example 3 (Santus), the
+  E_min range and the table of constants updated; figures redrawn with the records reused (only
+  the 42CrMo4 figure changes); the PDF is rebuilt on Overleaf.
+- Evidence (21 December, 3edc692 plus these changes): full suite without numba (the default
+  install, as in CI) 4321 passed, 68 skipped, 146 xfailed and 1 failed: main's check that every
+  method module has a "Repository choices:" paragraph (`tests/test_method_guides.py`) did not
+  list the new helper `_tveit2025_loop`, now in its helper modules (the file then passes, 218).
+  Lint 6/6. With numba 0.68.1 (extra `fast`): `test_tveit2025_compiled_loop.py` 7 passed; the 69
+  time-integrated points stored in the six records (made with the Python loop; chosen and
+  G2-rejected sets) give the same life, termination and block count with the compiled loop
+  (10.8 s); the TVEIT tests 350 passed in 46 s. On this machine the first compilation once failed
+  to write the numba cache file of `_effective_stress` (path beyond the Windows limit of 260
+  characters, long paths disabled); the cached `_block_life` then runs without it.
+- Open questions added on 21 December (in the PR): AISI316L (keep the low-confidence record, or an
+  identifiability gate like #74 that skips TVEIT2025 there); run time without numba (numba as a
+  dependency, or TVEIT2025 opt-in outside `--models all` and the snapshot; CI does not install
+  `fast`, so the equality test is skipped there); the record version
+  again (four records identical in content were made stale by the bump); the complexity classes
+  of TVEIT2025 (d116: p_in 3 and p_fit 3 instead of 0 and 4?).
 - Next action: answer the maintainer's review of #114; later modes `all_eligible` and `subset`
-  (#14); a faster integration (compiled loop or parallel tests) in its own PR, with
-  a resolution check (the three points again at twice npts_TVEIT; minor finding when the life
-  moves by more than 0.05 decade).
+  (#14). The compiled loop proposed in the review was adopted in #114 (21 December, below) and
+  moves no number. A resolution check (the three points again at twice npts_TVEIT; minor finding
+  when the life moves by more than 0.05 decade) is needed only for a change that moves lives,
+  such as cycle jumping, in its own PR.
 
 ## Issue #14 closure: per-constant manifests, censoring, measured-life cut and full Findley/Li comparison (20 December 2026)
 

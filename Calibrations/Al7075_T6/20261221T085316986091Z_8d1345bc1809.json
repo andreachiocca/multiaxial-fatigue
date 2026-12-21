@@ -700,9 +700,9 @@
    },
    "identity": {
     "procedure": 2,
-    "implementation_revision": "2026-11-18",
+    "implementation_revision": "2026-12-20",
     "workbook_sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
-    "overlay_sha256": "2936127f125d7bc2e454aeb3cf8fc2b4725a832ee5752bb6ec6230a435172c31",
+    "overlay_sha256": "374f8cfcf2614dd4c4fa56a4289278c416da04a7a55e883a0ff1bb58b643fbeb",
     "inputs_sha256": "a827bbb7e31d608427ebeed845c28ae1777253e8745d0c4f42d52f07140153a3"
    },
    "status": "calibrated",
@@ -740,23 +740,23 @@
   ]
  },
  "provenance": {
-  "created_utc": "2026-11-18T12:42:23+00:00",
+  "created_utc": "2026-12-21T08:53:16+00:00",
   "workbook": "Experimental_Data/Al7075_T6.xlsx",
   "workbook_sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
   "failures": 87,
   "runouts": 14,
   "assumptions_applied": {
    "name": "Al7075_T6.overlay.json",
-   "sha256": "2936127f125d7bc2e454aeb3cf8fc2b4725a832ee5752bb6ec6230a435172c31",
+   "sha256": "374f8cfcf2614dd4c4fa56a4289278c416da04a7a55e883a0ff1bb58b643fbeb",
    "base_sha256": "2a378823426639986ba534f6fda4adefce621d1757def2531f157818306f94fc",
-   "operations": 25,
-   "expected_fingerprint": "b5007cc636a17ef396693df62aa66cca3c293567442c36f5454045140ec89cad"
+   "operations": 29,
+   "expected_fingerprint": "58eb61242119af959e7f9e0c08ecffe496a4773fdfb715db48a2135643aa57cc"
   },
-  "failure_fingerprint": "b5007cc636a17ef396693df62aa66cca3c293567442c36f5454045140ec89cad",
+  "failure_fingerprint": "58eb61242119af959e7f9e0c08ecffe496a4773fdfb715db48a2135643aa57cc",
   "multifat_version": "0.1.0.dev0",
-  "implementation_revision": "2026-11-18",
+  "implementation_revision": "2026-12-20",
   "git": {
-   "commit": "ff95a2859e44c658bf2b462b22ef836ad1f0bf95",
+   "commit": "3edc6927ab33b419b494d4facc9363ddd96ce208",
    "dirty": false
   },
   "python": "3.11.9",
@@ -774,5 +774,220 @@
   }
  },
  "calibration_procedure": 2,
- "calibration_id": "20261118T124223816838Z_762f5bff116f"
+ "record_schema": "1.2",
+ "calibration_mode": "scatter",
+ "procedures": {
+  "Sigm1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "Taum1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "A_TVEIT": {
+   "label": "fatigue limit sigma_a = 100 MPa at sigma_m = 122.222 MPa on the Haigh line: A = (Sigm1 - sigma_a) / sigma_m (Tveit et al. 2025, Eqs. 22-23)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit sigma_a = 100 MPa at sigma_m = 122.222 MPa on the Haigh line: A = (Sigm1 - sigma_a) / sigma_m (Tveit et al. 2025, Eqs. 22-23)",
+   "used": true
+  },
+  "C_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E and lies on the search bound",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E and lies on the search bound",
+   "used": true,
+   "design_case_ids": [
+    6,
+    0,
+    9
+   ]
+  },
+  "K_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    6,
+    0,
+    9
+   ]
+  },
+  "L_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    6,
+    0,
+    9
+   ]
+  },
+  "npts_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "min_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "max_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_alpha_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_damage_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  }
+ },
+ "summary_manifest": {
+  "Sigm1": {
+   "value": 143.8,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 3,
+     "value_MPa": 143.8,
+     "stress_ratio": -1.0,
+     "reference_cycles": 5000000.0,
+     "material_name": "Al 7075-T6",
+     "reference": "10.1016/j.ijmecsci.2025.109961",
+     "authors": "Pedranz et al.",
+     "loading": "push-pull"
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "Taum1": {
+   "value": 100.9,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 3,
+     "value_MPa": 100.9,
+     "stress_ratio": -1.0,
+     "reference_cycles": 5000000.0,
+     "material_name": "Al 7075-T6",
+     "reference": "10.1016/j.ijmecsci.2025.109961",
+     "authors": "Pedranz et al."
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  "epsilon_f": {
+   "value": 0.131,
+   "origin": "summary_supplied",
+   "kind": "summary_constant",
+   "provenance_status": "untraced_in_workbook",
+   "design_case_ids": [],
+   "note": "supplied in Summary; underlying specimen IDs are not encoded in the workbook"
+  },
+  "c_fat": {
+   "value": -0.674,
+   "origin": "summary_supplied",
+   "kind": "summary_constant",
+   "provenance_status": "untraced_in_workbook",
+   "design_case_ids": [],
+   "note": "supplied in Summary; underlying specimen IDs are not encoded in the workbook"
+  },
+  "gamma_f": {
+   "value": 0.226899,
+   "origin": "summary_supplied",
+   "kind": "summary_constant",
+   "provenance_status": "untraced_in_workbook",
+   "design_case_ids": [],
+   "note": "supplied in Summary; underlying specimen IDs are not encoded in the workbook"
+  },
+  "c0": {
+   "value": -0.674,
+   "origin": "summary_supplied",
+   "kind": "summary_constant",
+   "provenance_status": "untraced_in_workbook",
+   "design_case_ids": [],
+   "note": "supplied in Summary; underlying specimen IDs are not encoded in the workbook"
+  }
+ },
+ "censoring": {
+  "workflow": "fatigue_life",
+  "runout_policy": "right-censored observations (Flag = 2, Validation_level = 'runout'): excluded from failure-only calibration objectives, master-curve OLS fits, and error statistics",
+  "limit_state_policy": "established fatigue-limit states are evaluated separately as fatigue indices (FI_load); finite-cycle run-outs below the reference life are never treated as established endurance limits",
+  "n_failures": 87,
+  "n_runouts": 14,
+  "runout_case_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ "calibration_id": "20261221T085316986091Z_8d1345bc1809"
 }
