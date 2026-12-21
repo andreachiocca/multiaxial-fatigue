@@ -1,5 +1,37 @@
 # Development continuation checkpoint
 
+## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
+
+- `main` at `e300558`. Merged since the previous entries:
+  - #192 (d153): Gates & Fatemi 2017 Tri tests and Kim 2004 (`26_Cr5_WorkRoll_Kim`) as polygonal
+    paths; Gates Fig. 6 reproduced with FS (k = 1, Eq. 2, `_ext` plane); revision 2026-12-19.
+  - #193: ranking life diagnostics on every assessed failure (`compute_life_stats`,
+    `n_load`/`n_life`, `ranking_life_diagnostics.csv`).
+  - #194 (d154): `RANKING_HOLD` keeps TVEIT2025 out of every ranking input.
+  - #195: polygon reductions for CROSSLAND and SINES (`polygon_invariants.py`).
+  - #196 (d155, T. Grossi): frozen v15 comparison cohort (`src/multifat/report/cohort.py`,
+    `examples/freeze_v15_cohort.py`, `examples/data/v15_cohort/`), pinned to `788f5a0`.
+  - #197 (T. Grossi): closes #14; calibration record schema 1.2 (per-constant `summary_manifest`,
+    `censoring`), validation manifest 1.1, `--min-life`, full FIN/LI author-vs-scatter comparison.
+  - #198 (d156): design basis. Tests behind a constant supplied in the Summary are design rows
+    (Flag 0) for every method (`src/multifat/imp/design_basis/`, bound to the dataset
+    fingerprint); first case the 8 Susmel torsion tests behind Taum1. Revision 2026-12-20; derived
+    data regenerated (Susmel 36 -> 28 assessed tests in the homepage ranking, nothing else). The
+    separate freeze tool drafted on that branch was dropped in favour of #196.
+- TVEIT2025 (PR #114, A. Akay): reviewed in
+  https://github.com/andreachiocca/multiaxial-fatigue/pull/114#issuecomment-7884743775; speed-up
+  proposed in ...#issuecomment-7895107961 (branch `proposal/tveit2025-compiled-loop`: numba copy of
+  the block loop, identical TveitLife, 25-40x faster, opt-in extra `fast`). The maintainer does not
+  want TVEIT2025 in `main`, `--models all` or the snapshot for now; open question for the
+  maintainer: whether non-calibration R = -1 axial failures should be scored.
+- Backlog (maintainer, 19 December 2026): items 1-4 done (#193, #114 review, #196/#198, #197).
+  Remaining: close #24 (batch audit: CX18 vs 30NCD16, AISI316L Janssens vs Braun, Delahay
+  run-outs, 25CrMo4 run-outs, 42CrMo4_QT limits); Kim as a second polygon check; triage #65 and
+  #13; arbitrary periodic loading phase 2 (Modified Wang-Brown counting). Proposals for new issues
+  that other contributors can take are being prepared for the maintainer.
+- Exact next action: inventory #24 against PROVENANCE.md, the overlays and the decision log, then
+  ask the maintainer the open data decisions and close the issue with diagnostics and tests.
+
 ## TVEIT2025 stage 2 (calibration) by the authors' procedure (13, 16 and 17 November 2026)
 
 - Branch `tveit2025-calibration` (from main `d5f3a5f`): without supplied constants the pipeline
@@ -138,7 +170,7 @@
   again (four records identical in content were made stale by the bump); the complexity classes
   of TVEIT2025 (d116: p_in 3 and p_fit 3 instead of 0 and 4?).
 - Next action: answer the maintainer's review of #114; later modes `all_eligible` and `subset`
-  (#14). The compiled loop proposed in the review was adopted in #114 (21 December, below) and
+  (#14). The compiled loop proposed in the review was adopted in #114 (21 December, above) and
   moves no number. A resolution check (the three points again at twice npts_TVEIT; minor finding
   when the life moves by more than 0.05 decade) is needed only for a change that moves lives,
   such as cycle jumping, in its own PR.
