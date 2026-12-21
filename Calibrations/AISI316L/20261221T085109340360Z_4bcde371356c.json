@@ -1,0 +1,1023 @@
+{
+ "params": {
+  "Sigm1_TVEIT": 271.6,
+  "Taum1_TVEIT": 144.0,
+  "A_TVEIT": 0.46427350427350433,
+  "C_TVEIT": 1.7782794100389228,
+  "K_TVEIT": 7.586524861427071e-05,
+  "L_TVEIT": 0.05000000000000003,
+  "npts_TVEIT": 1001,
+  "min_blocks_TVEIT": 400,
+  "max_blocks_TVEIT": 60000,
+  "tol_alpha_TVEIT": 0.01,
+  "tol_damage_TVEIT": 0.001
+ },
+ "status": "calibrated",
+ "reason": "",
+ "model_calibrations": {
+  "TVEIT2025": {
+   "params": {
+    "Sigm1_TVEIT": 271.6,
+    "Taum1_TVEIT": 144.0,
+    "A_TVEIT": 0.46427350427350433,
+    "C_TVEIT": 1.7782794100389228,
+    "K_TVEIT": 7.586524861427071e-05,
+    "L_TVEIT": 0.05000000000000003,
+    "npts_TVEIT": 1001,
+    "min_blocks_TVEIT": 400,
+    "max_blocks_TVEIT": 60000,
+    "tol_alpha_TVEIT": 0.01,
+    "tol_damage_TVEIT": 0.001
+   },
+   "source": {
+    "Sigm1_TVEIT": "fatigue limit (workbook Summary)",
+    "Taum1_TVEIT": "fatigue limit (workbook Summary)",
+    "A_TVEIT": "Goodman estimate A = Sigm1 / Su with Su = 585 MPa (Tveit et al. 2025, Sect. 4)",
+    "C_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+    "K_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+    "L_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+    "npts_TVEIT": "time-integration setting checked by gate G2",
+    "min_blocks_TVEIT": "time-integration setting checked by gate G2",
+    "max_blocks_TVEIT": "time-integration setting checked by gate G2",
+    "tol_alpha_TVEIT": "time-integration setting checked by gate G2",
+    "tol_damage_TVEIT": "time-integration setting checked by gate G2"
+   },
+   "design_case_ids": {
+    "C_TVEIT": [
+     2,
+     4,
+     5
+    ],
+    "K_TVEIT": [
+     2,
+     4,
+     5
+    ],
+    "L_TVEIT": [
+     2,
+     4,
+     5
+    ]
+   },
+   "confidence": {
+    "level": "low",
+    "major": 2,
+    "minor": 7,
+    "findings": [
+     {
+      "code": "constant_at_bound",
+      "severity": "major",
+      "what": "L of the chosen set lies on its search bound",
+      "why": "a constant on its bound is set by the search, not by the data",
+      "advice": "more informative tests (another stress level, a mean stress, a multiaxial test); the bound is not a calibrated value"
+     },
+     {
+      "code": "narrow_stress_range",
+      "severity": "major",
+      "what": "the points span only 277.4 to 289 MPa (4.2 %)",
+      "why": "points this close carry little S-N trend, and K and L are poorly determined",
+      "advice": "add failures over a wider stress range of the same source"
+     },
+     {
+      "code": "A_estimated",
+      "severity": "minor",
+      "what": "A = 0.4643 is estimated (goodman), not measured",
+      "why": "every mean-stress prediction depends on A",
+      "advice": "a fatigue limit at a tensile mean stress (e.g. an R = 0.1 staircase) gives A directly (Tveit et al. 2025, Eq. 23)"
+     },
+     {
+      "code": "C_not_identified",
+      "severity": "minor",
+      "what": "C varies from 0.0001 to 3.16 among the equivalent sets",
+      "why": "uniaxial data cannot fix C; it matters under mean shear stress and non-proportional loading",
+      "advice": "a test with a mean shear stress or 90 deg out-of-phase tension-torsion decides C"
+     },
+     {
+      "code": "low_point_near_limit",
+      "severity": "minor",
+      "what": "the LOW point (277.4 MPa) lies within 2.1 % of Sigm1 = 271.6 MPa",
+      "why": "near its asymptote the model curve is steep; a residual of a few tenths of a decade is expected there",
+      "advice": "a LOW level further above the fatigue limit"
+     },
+     {
+      "code": "material_type_for_FKM",
+      "severity": "minor",
+      "what": "Goodman was used because the material type is not declared",
+      "why": "the authors estimate A with the FKM guideline where it gives values for the material type",
+      "advice": "declare material_type in the inputs file (FKM values exist for: steel)"
+     },
+     {
+      "code": "poor_fit",
+      "severity": "minor",
+      "what": "a calibration point is missed by 0.66 decade",
+      "why": "with Sigm1 fixed the curve cannot pass through three arbitrary points; a large residual points at the limit or at one of the points",
+      "advice": "check the fatigue limit and the chosen points"
+     },
+     {
+      "code": "runouts_above_limit",
+      "severity": "minor",
+      "what": "1 axial R = -1 run-out(s) lie above Sigm1 = 271.6 MPa (highest 277.4 MPa)",
+      "why": "the fatigue limit may be conservative",
+      "advice": "check Sigm1 against the run-outs of the same source"
+     },
+     {
+      "code": "single_specimen_level",
+      "severity": "minor",
+      "what": "single specimen at the MID level (283.2 MPa), HIGH level (289 MPa)",
+      "why": "one specimen that disagrees with other data can bend the whole curve",
+      "advice": "more replicates at that level"
+     }
+    ]
+   },
+   "record": {
+    "procedure": 2,
+    "mode": "author",
+    "references": [
+     "Tveit et al. (2025) Mech. Mater. 209, 105452, Sect. 4, Eqs. (22)-(26)",
+     "Ottosen et al. (2008) Int. J. Fatigue 30, 996-1006, Sect. 5, Eqs. (23)-(32)"
+    ],
+    "inputs_file": null,
+    "inputs_sha256": null,
+    "inputs": {},
+    "fatigue_limits": {
+     "Sigm1": 271.6,
+     "Taum1": 144.0,
+     "origin": "workbook Summary",
+     "sources": [
+      {
+       "authors": "Janssens",
+       "reference": "10.1016/j.ijfatigue.2017.12.013 ",
+       "reference_cycles": 2000000.0,
+       "excel_row": 2
+      }
+     ]
+    },
+    "mean_stress_slope": {
+     "A": 0.46427350427350433,
+     "route": "goodman",
+     "equation": "Goodman estimate A = Sigm1 / Su with Su = 585 MPa (Tveit et al. 2025, Sect. 4)",
+     "source": "Goodman relation; Sigm1 and Su from the workbook Summary",
+     "material_type": null,
+     "goodman_because": "material type is not declared"
+    },
+    "numerical_settings": {
+     "npts_TVEIT": 1001,
+     "min_blocks_TVEIT": 400,
+     "max_blocks_TVEIT": 60000,
+     "tol_alpha_TVEIT": 0.01,
+     "tol_damage_TVEIT": 0.001
+    },
+    "calibration_source": {
+     "match": "same reference",
+     "source": "10.1016/j.ijfatigue.2017.12.013"
+    },
+    "candidates": 6,
+    "calibration_points": [
+     {
+      "case_id": 2,
+      "specimen_id": "Uniaxial_5",
+      "excel_row": 6,
+      "sigma_m": 0.0,
+      "sigma_a": 277.4,
+      "N_exp": 116000.0,
+      "source": [
+       "Janssens",
+       "10.1016/j.ijfatigue.2017.12.013"
+      ],
+      "role": "LOW",
+      "replicates": 2,
+      "reason": "LOW level 277.4 MPa (2 replicate(s)); log10 N closest to the level median 5.1316"
+     },
+     {
+      "case_id": 4,
+      "specimen_id": "Uniaxial_8",
+      "excel_row": 9,
+      "sigma_m": 0.0,
+      "sigma_a": 283.2,
+      "N_exp": 638000.0,
+      "source": [
+       "Janssens",
+       "10.1016/j.ijfatigue.2017.12.013"
+      ],
+      "role": "MID",
+      "replicates": 1,
+      "reason": "MID level 283.2 MPa (1 replicate(s)); log10 N closest to the level median 5.8048"
+     },
+     {
+      "case_id": 5,
+      "specimen_id": "Uniaxial_9",
+      "excel_row": 10,
+      "sigma_m": 0.0,
+      "sigma_a": 289.0,
+      "N_exp": 509000.0,
+      "source": [
+       "Janssens",
+       "10.1016/j.ijfatigue.2017.12.013"
+      ],
+      "role": "HIGH",
+      "replicates": 1,
+      "reason": "HIGH level 289 MPa (1 replicate(s)); log10 N closest to the level median 5.7067"
+     }
+    ],
+    "validation": "every other test of the workbook is an independent assessment of these constants; the calibration tests are design points (Flag = 0)",
+    "objective": "Eq. (25): sum (1 - ln N / ln N_exp)^2, closed-form N, 10 per lost point",
+    "optimiser": {
+     "method": "profile over C: simplex in ln K, ln L at each C of a fixed grid",
+     "C_grid": "8 per decade over the C bounds",
+     "bounds": {
+      "C": [
+       0.0001,
+       1000.0
+      ],
+      "K": [
+       1e-12,
+       0.1
+      ],
+      "L": [
+       0.05,
+       50.0
+      ]
+     },
+     "max_evaluations_per_simplex": 2000,
+     "family": "E <= 1.05 E_min",
+     "G2_decades": 0.1
+    },
+    "E_min": 0.02769257932102585,
+    "profile": [
+     {
+      "C": 0.0001,
+      "K": 4.442138517937175e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02780131241427794
+     },
+     {
+      "C": 0.0001333521432163324,
+      "K": 4.442198604887357e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801304828227052
+     },
+     {
+      "C": 0.00017782794100389227,
+      "K": 4.4422785788740983e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801294692235055
+     },
+     {
+      "C": 0.00023713737056616554,
+      "K": 4.442385289484941e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801281196614947
+     },
+     {
+      "C": 0.00031622776601683794,
+      "K": 4.442527461305252e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801263184250233
+     },
+     {
+      "C": 0.00042169650342858224,
+      "K": 4.4427171893081515e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801239182401235
+     },
+     {
+      "C": 0.0005623413251903491,
+      "K": 4.442970228478997e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801207178384538
+     },
+     {
+      "C": 0.0007498942093324559,
+      "K": 4.4433075943983564e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02780116451504985
+     },
+     {
+      "C": 0.001,
+      "K": 4.4437574742892596e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027801107646555717
+     },
+     {
+      "C": 0.001333521432163324,
+      "K": 4.444357336075652e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02780103185121463
+     },
+     {
+      "C": 0.0017782794100389228,
+      "K": 4.4451573616394095e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02780093085143156
+     },
+     {
+      "C": 0.0023713737056616554,
+      "K": 4.446224119336218e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027800796296492465
+     },
+     {
+      "C": 0.0031622776601683794,
+      "K": 4.4476466455494916e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02780061709785482
+     },
+     {
+      "C": 0.004216965034285823,
+      "K": 4.449543595963121e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027800378546402292
+     },
+     {
+      "C": 0.005623413251903491,
+      "K": 4.4520731518111934e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027800061166545986
+     },
+     {
+      "C": 0.007498942093324558,
+      "K": 4.455446107511189e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02779963923503393
+     },
+     {
+      "C": 0.01,
+      "K": 4.459943818771381e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027799078885442634
+     },
+     {
+      "C": 0.01333521432163324,
+      "K": 4.4659409769265645e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027798335725738057
+     },
+     {
+      "C": 0.01778279410038923,
+      "K": 4.4739372938234066e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027797351910112685
+     },
+     {
+      "C": 0.023713737056616554,
+      "K": 4.48459863090773e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027796052666330655
+     },
+     {
+      "C": 0.03162277660168379,
+      "K": 4.498812767061454e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027794342404126135
+     },
+     {
+      "C": 0.042169650342858224,
+      "K": 4.517762167073036e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02779210077446128
+     },
+     {
+      "C": 0.05623413251903491,
+      "K": 4.543021538037821e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027789179486788745
+     },
+     {
+      "C": 0.07498942093324558,
+      "K": 4.5766887310699507e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027785401417968807
+     },
+     {
+      "C": 0.1,
+      "K": 4.621554949749661e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027780564659916643
+     },
+     {
+      "C": 0.1333521432163324,
+      "K": 4.6813340613284364e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02777445568044097
+     },
+     {
+      "C": 0.1778279410038923,
+      "K": 4.760963955799093e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027766877519491067
+     },
+     {
+      "C": 0.23713737056616552,
+      "K": 4.8670052196970304e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027757700105480503
+     },
+     {
+      "C": 0.31622776601683794,
+      "K": 5.0081702589982745e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02774693880011971
+     },
+     {
+      "C": 0.4216965034285822,
+      "K": 5.1960211578090494e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027734861112643117
+     },
+     {
+      "C": 0.5623413251903491,
+      "K": 5.4458966745746084e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027722107102023833
+     },
+     {
+      "C": 0.7498942093324559,
+      "K": 5.7781454955422126e-05,
+      "L": 0.05000000000000001,
+      "E": 0.02770978551026363
+     },
+     {
+      "C": 1.0,
+      "K": 6.219774253196369e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027699482472168968
+     },
+     {
+      "C": 1.333521432163324,
+      "K": 6.80665955621034e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027693112612915814
+     },
+     {
+      "C": 1.7782794100389228,
+      "K": 7.586524861427071e-05,
+      "L": 0.05000000000000003,
+      "E": 0.02769257932102585
+     },
+     {
+      "C": 2.371373705661655,
+      "K": 8.62294489151923e-05,
+      "L": 0.05000000000000001,
+      "E": 0.027699300494533348
+     },
+     {
+      "C": 3.1622776601683795,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 0.027713759932099517
+     },
+     {
+      "C": 4.216965034285822,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 5.623413251903491,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 7.498942093324558,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 10.0,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 13.33521432163324,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 17.78279410038923,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 23.71373705661655,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 31.622776601683793,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 42.169650342858226,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 56.23413251903491,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 74.98942093324558,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 100.0,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 133.3521432163324,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 177.82794100389228,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 237.13737056616552,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 316.22776601683796,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 421.6965034285823,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 562.341325190349,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 749.8942093324558,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     },
+     {
+      "C": 1000.0,
+      "K": 0.00010000722913683664,
+      "L": 0.05000000000000001,
+      "E": 30.0
+     }
+    ],
+    "family": {
+     "n_equivalent": 37,
+     "C_range": [
+      0.0001,
+      3.1622776601683795
+     ],
+     "K_range": [
+      4.442138517937175e-05,
+      0.00010000722913683664
+     ],
+     "L_range": [
+      0.05000000000000001,
+      0.05000000000000003
+     ]
+    },
+    "admissibility_checked": [
+     {
+      "C": 1.7782794100389228,
+      "E": 0.02769257932102585,
+      "G1": true,
+      "G2": true,
+      "points": [
+       {
+        "sigma_m": 0.0,
+        "sigma_a": 277.4,
+        "N_exp": 116000.0,
+        "N_closed": 525246.2889615013,
+        "status": "valid",
+        "N_transient": 503133.5089458626,
+        "termination": "cyclic_steady_state",
+        "blocks": 403,
+        "log10_transient_minus_closed": -0.018679750134024786,
+        "residual_closed": 0.6559050034279672,
+        "residual_transient": 0.637225253293943
+       },
+       {
+        "sigma_m": 0.0,
+        "sigma_a": 283.2,
+        "N_exp": 638000.0,
+        "N_closed": 263288.3032503785,
+        "status": "valid",
+        "N_transient": 256541.39903353184,
+        "termination": "cyclic_steady_state",
+        "blocks": 403,
+        "log10_transient_minus_closed": -0.011274106918589766,
+        "residual_closed": -0.3843891129939493,
+        "residual_transient": -0.3956632199125392
+       },
+       {
+        "sigma_m": 0.0,
+        "sigma_a": 289.0,
+        "N_exp": 509000.0,
+        "N_closed": 175958.63031846014,
+        "status": "valid",
+        "N_transient": 173380.31265209135,
+        "termination": "cyclic_steady_state",
+        "blocks": 402,
+        "log10_transient_minus_closed": -0.006410790953664147,
+        "residual_closed": -0.461307209615304,
+        "residual_transient": -0.46771800056896806
+       }
+      ]
+     }
+    ],
+    "chosen": {
+     "C": 1.7782794100389228,
+     "K": 7.586524861427071e-05,
+     "L": 0.05000000000000003,
+     "E": 0.02769257932102585,
+     "G1": true,
+     "G2": true,
+     "points": [
+      {
+       "sigma_m": 0.0,
+       "sigma_a": 277.4,
+       "N_exp": 116000.0,
+       "N_closed": 525246.2889615013,
+       "status": "valid",
+       "N_transient": 503133.5089458626,
+       "termination": "cyclic_steady_state",
+       "blocks": 403,
+       "log10_transient_minus_closed": -0.018679750134024786,
+       "residual_closed": 0.6559050034279672,
+       "residual_transient": 0.637225253293943
+      },
+      {
+       "sigma_m": 0.0,
+       "sigma_a": 283.2,
+       "N_exp": 638000.0,
+       "N_closed": 263288.3032503785,
+       "status": "valid",
+       "N_transient": 256541.39903353184,
+       "termination": "cyclic_steady_state",
+       "blocks": 403,
+       "log10_transient_minus_closed": -0.011274106918589766,
+       "residual_closed": -0.3843891129939493,
+       "residual_transient": -0.3956632199125392
+      },
+      {
+       "sigma_m": 0.0,
+       "sigma_a": 289.0,
+       "N_exp": 509000.0,
+       "N_closed": 175958.63031846014,
+       "status": "valid",
+       "N_transient": 173380.31265209135,
+       "termination": "cyclic_steady_state",
+       "blocks": 402,
+       "log10_transient_minus_closed": -0.006410790953664147,
+       "residual_closed": -0.461307209615304,
+       "residual_transient": -0.46771800056896806
+      }
+     ],
+     "C_at_search_bound": false
+    },
+    "identifiability": "C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+    "confidence": {
+     "level": "low",
+     "major": 2,
+     "minor": 7,
+     "findings": [
+      {
+       "code": "constant_at_bound",
+       "severity": "major",
+       "what": "L of the chosen set lies on its search bound",
+       "why": "a constant on its bound is set by the search, not by the data",
+       "advice": "more informative tests (another stress level, a mean stress, a multiaxial test); the bound is not a calibrated value"
+      },
+      {
+       "code": "narrow_stress_range",
+       "severity": "major",
+       "what": "the points span only 277.4 to 289 MPa (4.2 %)",
+       "why": "points this close carry little S-N trend, and K and L are poorly determined",
+       "advice": "add failures over a wider stress range of the same source"
+      },
+      {
+       "code": "A_estimated",
+       "severity": "minor",
+       "what": "A = 0.4643 is estimated (goodman), not measured",
+       "why": "every mean-stress prediction depends on A",
+       "advice": "a fatigue limit at a tensile mean stress (e.g. an R = 0.1 staircase) gives A directly (Tveit et al. 2025, Eq. 23)"
+      },
+      {
+       "code": "C_not_identified",
+       "severity": "minor",
+       "what": "C varies from 0.0001 to 3.16 among the equivalent sets",
+       "why": "uniaxial data cannot fix C; it matters under mean shear stress and non-proportional loading",
+       "advice": "a test with a mean shear stress or 90 deg out-of-phase tension-torsion decides C"
+      },
+      {
+       "code": "low_point_near_limit",
+       "severity": "minor",
+       "what": "the LOW point (277.4 MPa) lies within 2.1 % of Sigm1 = 271.6 MPa",
+       "why": "near its asymptote the model curve is steep; a residual of a few tenths of a decade is expected there",
+       "advice": "a LOW level further above the fatigue limit"
+      },
+      {
+       "code": "material_type_for_FKM",
+       "severity": "minor",
+       "what": "Goodman was used because the material type is not declared",
+       "why": "the authors estimate A with the FKM guideline where it gives values for the material type",
+       "advice": "declare material_type in the inputs file (FKM values exist for: steel)"
+      },
+      {
+       "code": "poor_fit",
+       "severity": "minor",
+       "what": "a calibration point is missed by 0.66 decade",
+       "why": "with Sigm1 fixed the curve cannot pass through three arbitrary points; a large residual points at the limit or at one of the points",
+       "advice": "check the fatigue limit and the chosen points"
+      },
+      {
+       "code": "runouts_above_limit",
+       "severity": "minor",
+       "what": "1 axial R = -1 run-out(s) lie above Sigm1 = 271.6 MPa (highest 277.4 MPa)",
+       "why": "the fatigue limit may be conservative",
+       "advice": "check Sigm1 against the run-outs of the same source"
+      },
+      {
+       "code": "single_specimen_level",
+       "severity": "minor",
+       "what": "single specimen at the MID level (283.2 MPa), HIGH level (289 MPa)",
+       "why": "one specimen that disagrees with other data can bend the whole curve",
+       "advice": "more replicates at that level"
+      }
+     ]
+    }
+   },
+   "identity": {
+    "procedure": 2,
+    "implementation_revision": "2026-12-20",
+    "workbook_sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
+    "overlay_sha256": "3aa8a7ceb1406317da604e2720bc9d1d1839e24736cbc4eaec7aa0f967341b39",
+    "inputs_sha256": null
+   },
+   "status": "calibrated",
+   "reason": ""
+  }
+ },
+ "source": {
+  "Sigm1_TVEIT": "fatigue limit (workbook Summary)",
+  "Taum1_TVEIT": "fatigue limit (workbook Summary)",
+  "A_TVEIT": "Goodman estimate A = Sigm1 / Su with Su = 585 MPa (Tveit et al. 2025, Sect. 4)",
+  "C_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+  "K_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+  "L_TVEIT": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+  "npts_TVEIT": "time-integration setting checked by gate G2",
+  "min_blocks_TVEIT": "time-integration setting checked by gate G2",
+  "max_blocks_TVEIT": "time-integration setting checked by gate G2",
+  "tol_alpha_TVEIT": "time-integration setting checked by gate G2",
+  "tol_damage_TVEIT": "time-integration setting checked by gate G2"
+ },
+ "design_case_ids": {
+  "C_TVEIT": [
+   2,
+   4,
+   5
+  ],
+  "K_TVEIT": [
+   2,
+   4,
+   5
+  ],
+  "L_TVEIT": [
+   2,
+   4,
+   5
+  ]
+ },
+ "provenance": {
+  "created_utc": "2026-12-21T08:51:09+00:00",
+  "workbook": "Experimental_Data/8_AISI316L.xlsx",
+  "workbook_sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
+  "failures": 31,
+  "runouts": 13,
+  "assumptions_applied": {
+   "name": "8_AISI316L.overlay.json",
+   "sha256": "3aa8a7ceb1406317da604e2720bc9d1d1839e24736cbc4eaec7aa0f967341b39",
+   "base_sha256": "f822e4c39deb6bacb26c2019bda4744ebaf4c7a327c808ccfc19c9b7358821ee",
+   "operations": 12,
+   "expected_fingerprint": "7b23cb4e64650a56fab69c460d41f6683714c08720da61e8b1bce93833a98a82"
+  },
+  "failure_fingerprint": "7b23cb4e64650a56fab69c460d41f6683714c08720da61e8b1bce93833a98a82",
+  "multifat_version": "0.1.0.dev0",
+  "implementation_revision": "2026-12-20",
+  "git": {
+   "commit": "3edc6927ab33b419b494d4facc9363ddd96ce208",
+   "dirty": false
+  },
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "settings": {
+   "plane_grid": [
+    20,
+    40
+   ],
+   "refined_plane_search": true,
+   "master_curve_stdnum": 0.0,
+   "master_curve_survival_probability": 0.5,
+   "master_curve_model": "basquin",
+   "flat_curve_k_max": 15.0
+  }
+ },
+ "calibration_procedure": 2,
+ "record_schema": "1.2",
+ "calibration_mode": "scatter",
+ "procedures": {
+  "Sigm1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "Taum1_TVEIT": {
+   "label": "fatigue limit (workbook Summary)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "fatigue limit (workbook Summary)",
+   "used": true
+  },
+  "A_TVEIT": {
+   "label": "Goodman estimate A = Sigm1 / Su with Su = 585 MPa (Tveit et al. 2025, Sect. 4)",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "Goodman estimate A = Sigm1 / Su with Su = 585 MPa (Tveit et al. 2025, Sect. 4)",
+   "used": true
+  },
+  "C_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures; C is not identified by uniaxial data: equivalent sets (E <= 1.05 E_min) span C 0.0001 to 3.16; the chosen C is the admissible one of lowest E",
+   "used": true,
+   "design_case_ids": [
+    2,
+    4,
+    5
+   ]
+  },
+  "K_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    2,
+    4,
+    5
+   ]
+  },
+  "L_TVEIT": {
+   "label": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "TVEIT2025 Eq. (25), author procedure, on 3 axial R = -1 failures",
+   "used": true,
+   "design_case_ids": [
+    2,
+    4,
+    5
+   ]
+  },
+  "npts_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "min_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "max_blocks_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_alpha_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  },
+  "tol_damage_TVEIT": {
+   "label": "time-integration setting checked by gate G2",
+   "kind": "unknown",
+   "verification": "unknown",
+   "reference": "time-integration setting checked by gate G2",
+   "used": true
+  }
+ },
+ "summary_manifest": {
+  "Sigm1": {
+   "value": 271.6,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 2,
+     "value_MPa": 271.6,
+     "stress_ratio": -1.0,
+     "reference_cycles": 2000000.0,
+     "material_name": "AISI 316L",
+     "reference": "10.1016/j.ijfatigue.2017.12.013 ",
+     "authors": "Janssens",
+     "loading": null
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Taum1": {
+   "value": 144.0,
+   "origin": "summary_supplied",
+   "kind": "reference_strength",
+   "provenance_status": "traced_to_summary_sources",
+   "sources": [
+    {
+     "excel_row": 2,
+     "value_MPa": 144.0,
+     "stress_ratio": -1.0,
+     "reference_cycles": 2000000.0,
+     "material_name": "AISI 316L",
+     "reference": "10.1016/j.ijfatigue.2017.12.013 ",
+     "authors": "Janssens"
+    }
+   ],
+   "same_workbook_r_m1_case_ids": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "censoring": {
+  "workflow": "fatigue_life",
+  "runout_policy": "right-censored observations (Flag = 2, Validation_level = 'runout'): excluded from failure-only calibration objectives, master-curve OLS fits, and error statistics",
+  "limit_state_policy": "established fatigue-limit states are evaluated separately as fatigue indices (FI_load); finite-cycle run-outs below the reference life are never treated as established endurance limits",
+  "n_failures": 31,
+  "n_runouts": 13,
+  "runout_case_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "calibration_id": "20261221T085109340360Z_4bcde371356c"
+}

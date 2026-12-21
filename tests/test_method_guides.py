@@ -90,6 +90,7 @@ METHOD_DIRS = ("cp_methods", "invariant_methods", "integral_methods", "energy_ba
 HELPER_MODULES = {
     "cp_methods/fin_harmonic",  # explicit-amplitude Findley entry point; see fin.py
     "invariant_methods/stress_invariants",  # invariant amplitudes shared by several criteria
+    "invariant_methods/_tveit2025_loop",  # compiled TVEIT2025 block loop; see tveit2025.py
 }
 # Method modules whose docstring still lacks the "Repository choices:" paragraph required by
 # docs/adding-methods.md (issue #32). All modules now comply; keep empty.
