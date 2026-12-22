@@ -1,0 +1,23 @@
+{
+  "protocol": "docs/research/error-budget-protocol.md",
+  "protocol_section": "Amendments / A1",
+  "protocol_sha256": "1739f74142e9c968c1630fe23994516692be5b1ae33481ce9f7d86d08b2f657e",
+  "git_commit": "8e95e249af0d65a7b0c08dc50673d3841b5a42b3",
+  "n_splits": 200,
+  "n_boot": 2000,
+  "seed": 0,
+  "oracle_reproduced_all_materials": true,
+  "run_files": 462,
+  "run_files_sha256": "a477d66b372dcece2723518a4a647ccfcedf8ffc5e9c44e794ef6fe8aabedc49",
+  "inputs": {
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "manifest.json": "6af3c52be09712763bbcca719e29c32aff8bc92c4db44552174907e3c2d297ff",
+    "cell_stats_all.csv": "3c28c2ada8cc241a946b738da9425616aa97e0931fd5f090d946866036ec7c7f"
+  },
+  "outputs": {
+    "cv_oracle_by_class.csv": "9042d9fe5d9484f97c0471268edbd92a75f47e1caac54a5d1ec640d8818fdef9",
+    "cv_oracle_by_material.csv": "a176e8ea53799c66f43a1f883874f968a1bf51b19a4cc66782af197a5f7c0cee",
+    "cv_oracle_tests.csv": "6ae6c533daa7f552eb1ddaaa74a6a3d17bde854bcfd06664b73c9ec4265e1559"
+  }
+}

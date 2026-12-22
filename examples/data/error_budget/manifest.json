@@ -1,7 +1,7 @@
 {
   "protocol": "docs/research/error-budget-protocol.md",
-  "protocol_sha256": "cad2abd26689b05f25847fbfa2d13ee4b8e9e7ecc8f134861786ca65f5100510",
-  "git_commit": "43df04f5d690d61510a1670f4aa83ca949a3b5c2",
+  "protocol_sha256": "1739f74142e9c968c1630fe23994516692be5b1ae33481ce9f7d86d08b2f657e",
+  "git_commit": "8e95e249af0d65a7b0c08dc50673d3841b5a42b3",
   "n_boot": 2000,
   "seed": 0,
   "batch_scale": 0.07803319121839933,
