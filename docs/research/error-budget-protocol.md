@@ -99,4 +99,67 @@ negative increments on synthetic data, and the committed outputs.
 
 ## Amendments
 
-None.
+### A1. Cross-validated oracle (post hoc, registered 22 December 2026)
+
+Status: registered after the primary run and before any result of this amendment was computed.
+It is a **secondary, post hoc** analysis. The primary budget above is not changed.
+
+**Reason.** The oracle is the method with the lowest RMS among 34 to 48 methods, chosen on the
+same tests it is scored on. Part of H can therefore be scatter fitted by the choice. The primary
+run shows it on 42CrMo4_Santus (oracle below its own floor). The claim that nothing is left
+above the batch scale (R near zero) is exposed to this bias.
+
+**Cross-validated oracle (ORACLE_cv).**
+
+- Inputs: the per-test load errors of every method of the full pipeline run the cohort was
+  frozen from (the run read by `examples/accuracy_ceiling.py`). The candidate pool of a material
+  is the pool of the primary oracle: the methods of `cell_stats_all.csv` for that material,
+  restricted to those with a finite error on every budget test of the material. The run is
+  accepted only if, with all tests, the selection reproduces `ORACLE_method` of every material.
+- Split: for each material, the budget tests are split into two halves at random, stratified by
+  class. Within each class the tests are shuffled and dealt in turn to the two halves, starting
+  from a random half.
+- Selection: the method with the lowest mean squared error on one half (ties: first in
+  alphabetical order) is scored on the other half; then the halves swap. Each test gets one
+  out-of-fold error per split.
+- 200 random splits, seed 0. For each test, $q_i$ is the mean over the splits of its squared
+  out-of-fold error. $M_{OR,cv} = \overline{q_i}$ over the tests of a class, or pooled.
+
+**Shares (fractions of $M_{VM}$).**
+
+- $H_{cv} = (M_{LODO} - M_{OR,cv})/M_{VM}$: information that is specific to the dataset and
+  transfers within it;
+- $S = H - H_{cv} = (M_{OR,cv} - M_{OR})/M_{VM}$: selection noise of the primary oracle;
+- $R_{cv} = (M_{OR,cv} - M_{B})/M_{VM}$.
+
+The secondary ladder is $P + H_{cv} + R_{cv} + B + F = 1$. Negative values keep their sign, as
+in the primary budget.
+
+**Statistics.** Two kinds of spread are reported.
+
+- Split spread: the 2.5 % and 97.5 % quantiles over the 200 splits of $M_{OR,cv}$, $H_{cv}$, $S$
+  and $R_{cv}$, each split scored on all tests.
+- Test sampling: the stratified bootstrap of the primary budget (2000 draws, seed 0, tests
+  resampled within each material), applied jointly to $e_{VM}$, $e_{LODO}$, $e_{OR}$, $q_i$ and
+  the floor, conditional on the splits.
+
+**Interpretation fixed in advance.**
+
+- Two-fold selection uses half the tests, so ORACLE_cv is pessimistic. $H_{cv}$ is a lower bound
+  of the transferable information and $S$ an upper bound of the selection noise. The truth lies
+  between the primary and the cross-validated budget.
+- The conclusion "error above the scatter scale is information-limited" **survives** on a class
+  if the bootstrap interval of $H_{cv}$ excludes zero and $H_{cv} \ge R_{cv}$.
+- If the bootstrap interval of $R_{cv}$ excludes zero, a share above the batch scale that no
+  criterion reaches out of sample is real on that class.
+
+**Outputs.** `uv run python examples/error_budget_cv_oracle.py <pipeline_results_dir>` writes, in
+`examples/data/error_budget/`:
+
+- `cv_oracle_by_class.csv`;
+- `cv_oracle_by_material.csv`, including the reproduction check of the oracle;
+- `cv_oracle_tests.csv` ($q_i$ per test);
+- `manifest_cv.json` (input hashes, including a combined hash of the per-method run files, the
+  protocol hash, the commit, the seeds and the number of splits).
+
+`--check` verifies them.
