@@ -19,8 +19,10 @@ Shares of the control MSE M_VM:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -45,8 +47,6 @@ from examples.error_budget import (  # noqa: E402
     POOLED,
     PROTOCOL,
     SEED,
-    _git_head,
-    _sha256,
     load_inputs,
     stratified_indices,
 )
@@ -247,6 +247,18 @@ def load_budget_tests() -> tuple[pd.DataFrame, float]:
 
 
 # --------------------------------------------------------------------------- manifest
+def _sha256(path: Path) -> str:
+    """SHA-256 of a text file with LF line endings (as in `examples/error_budget.py`)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _git_head() -> str | None:
+    proc = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True
+    )
+    return proc.stdout.strip() or None
+
+
 def write_manifest(out_dir: Path, repro: dict, n_undefined: int) -> Path:
     manifest = dict(
         protocol=PROTOCOL.relative_to(REPO_ROOT).as_posix(),
