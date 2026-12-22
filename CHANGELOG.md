@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Accuracy-ceiling benchmark (d163, goal 3)
+
+- `examples/accuracy_ceiling.py`, run once under the pre-registered protocol
+  `docs/research/accuracy-ceiling-protocol.md`: von Mises and Tresca controls, the full-coverage
+  panel, leave-one-dataset-out selection and the oracle bound, by loading class, against a
+  leave-one-out scatter floor. Outputs in `examples/data/accuracy_ceiling/`, figure
+  `docs/images/accuracy_ceiling.png`, reading in `docs/research/accuracy-ceiling-results.md`.
+  No model output changes.
+
 ### v15b frozen comparison cohort (d163)
 
 - `examples/freeze_v15_cohort.py --min-tests`; `examples/data/v15b_cohort/` frozen at the source
