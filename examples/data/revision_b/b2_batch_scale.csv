@@ -1,0 +1,16 @@
+kind,estimate,family,n_rows,s_B,Path,batches,Batch,n,n_methods,offset
+estimate,"42CrMo4 primary (22 rows, paths A, T, AT-IP, AT-NP)",42CrMo4,22,0.0780332,,,,,,
+estimate,"42CrMo4 multiaxial paths only (AT-IP, AT-NP)",42CrMo4,4,0.0790252,,,,,,
+estimate,"42CrMo4 three-batch rows only (A, T)",42CrMo4,6,0.085447,,,,,,
+estimate,Al7075 two-way (T6 with T651 batches),Al7075,10,0.0413583,,,,,,
+estimate,Ti6Al4V: no second batch with assessed tests,Ti6Al4V,0,,,,,,,
+offset,Al7075 two-way,Al7075,,,IP,Al7075_T6+Al7075_T651_Karolczuk,Al7075_T6,19,23,-0.0423223
+offset,Al7075 two-way,Al7075,,,IP,Al7075_T6+Al7075_T651_Karolczuk,Al7075_T651_Karolczuk,40,23,0.0423223
+offset,Al7075 two-way,Al7075,,,IPm,Al7075_T6+Al7075_T651_Wang,Al7075_T6,5,23,0.0103121
+offset,Al7075 two-way,Al7075,,,IPm,Al7075_T6+Al7075_T651_Wang,Al7075_T651_Wang,4,23,-0.0103121
+offset,Al7075 two-way,Al7075,,,OPm,Al7075_T6+Al7075_T651_Wang,Al7075_T6,6,23,-0.0295103
+offset,Al7075 two-way,Al7075,,,OPm,Al7075_T6+Al7075_T651_Wang,Al7075_T651_Wang,19,23,0.0295103
+offset,Al7075 two-way,Al7075,,,Tmean,Al7075_T6+Al7075_T651_Wang,Al7075_T6,11,23,0.0709469
+offset,Al7075 two-way,Al7075,,,Tmean,Al7075_T6+Al7075_T651_Wang,Al7075_T651_Wang,8,23,-0.0709469
+offset,Al7075 two-way,Al7075,,,Umean,Al7075_T6+Al7075_T651_Wang,Al7075_T6,11,23,-0.0273988
+offset,Al7075 two-way,Al7075,,,Umean,Al7075_T6+Al7075_T651_Wang,Al7075_T651_Wang,8,23,0.0273988

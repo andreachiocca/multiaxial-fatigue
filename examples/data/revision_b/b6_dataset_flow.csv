@@ -1,0 +1,28 @@
+workbook,Material,in_ranking_set,assessment,manifest_status,coverage_status,coverage_reason,n_total,n_reference_axial,n_reference_torsion,n_runouts,n_assessed_cohort,n_methods_run_ok,n_methods_scored_cohort,in_lodo_evidence,n_scored_ceiling,n_torsion_residual_ceiling,dropped_polygon,dropped_other,dropped_missing,below_5_after_class_exclusion,classes_scored,note
+10_En3B.xlsx,En3B,False,,,,,,,,,,,,False,0,0,0,0,0,False,,"only notched observations in the revised file; outside the plain-specimen scope (docs/audit-checkpoint.md, scientific limitations)"
+11_GJS600.xlsx,GJS600,False,,,,,,,,,,,,False,0,0,0,0,0,False,,"only notched observations in the revised file; outside the plain-specimen scope (docs/audit-checkpoint.md, scientific limitations)"
+12_GGG60.xlsx,GGG60,False,,,,,,,,,,,,False,0,0,0,0,0,False,,"under review: axial amplitudes about twice the Summary limit (cohort_manifest.json under_review_materials; d110, issue #24)"
+13_S65A.xlsx,S65A,True,fatigue_limit,included,ranked,,11,1,1,0,9,41,40,True,9,0,0,0,0,False,IP:2;OP:2;OPm:1;Umean:4,
+14_42CrMo4_Reis.xlsx,42CrMo4_Reis,True,fatigue_life,included,ranked,,25,6,5,4,14,48,46,True,14,5,0,0,0,False,IP:8;OP:6,
+15_Ti6Al4V_Berto.xlsx,Ti6Al4V_Berto,True,fatigue_life,included,ranked,,48,9,8,0,31,44,42,True,31,8,0,0,0,False,Tmean:31,
+16_42CrMo4_FABEST.xlsx,42CrMo4_FABEST,True,fatigue_life,included,ranked,,79,20,20,10,39,49,48,True,39,20,0,0,0,False,IP:18;OP:21,
+17_Ti6Al4V_Delahay.xlsx,Ti6Al4V_Delahay,True,fatigue_limit,excluded,excluded,insufficient_shared_tests: 2 < 5,4,1,1,0,2,42,0,False,0,0,0,0,0,False,,
+18_Al7075_T651_Wang.xlsx,Al7075_T651_Wang,True,fatigue_life,included,ranked,,52,5,8,0,39,35,35,True,39,8,0,0,0,False,IPm:4;OPm:19;Tmean:8;Umean:8,
+19_42CrMo4_FABEST_bar.xlsx,42CrMo4_FABEST_bar,True,fatigue_life,included,ranked,,51,13,0,8,38,38,37,True,38,0,0,0,0,False,Umean:38,
+1_Ti6Al4V_Meneghetti.xlsx,Ti6Al4V_Meneghetti,True,fatigue_life,excluded,excluded,insufficient_shared_tests: 0 < 5,10,6,4,0,0,1,0,False,0,0,0,0,0,False,,
+20_34CrNiMo6_Pallares.xlsx,34CrNiMo6_Pallares,True,fatigue_limit,included,ranked,,9,1,1,0,7,24,24,True,7,0,0,0,0,False,Tmean:4;Umean:3,
+21_34Cr4_Zenner1983.xlsx,34Cr4_Zenner1983,True,fatigue_limit,included,ranked,,5,0,0,0,5,42,42,True,5,0,0,0,0,False,IPm:3;OPm:2,
+22_34Cr4_FKM105.xlsx,34Cr4_FKM105,True,fatigue_limit,included,ranked,,15,0,0,0,15,42,41,True,4,0,0,11,0,True,Tmean:1;Umean:3,"11 of 15 limit states carry a radial stress (class 'other'); 4 scored, below the 5-test rule applied at the cohort freeze"
+23_Al2024_T3_Gates.xlsx,Al2024_T3_Gates,True,fatigue_life,included,ranked,,49,6,15,3,24,45,43,True,24,15,0,0,0,False,IP:6;OP:7;Tmean:8;Umean:3,
+24_Al6082_T6_Susmel.xlsx,Al6082_T6_Susmel,True,fatigue_life,included,ranked,,44,8,8,0,28,40,39,True,28,0,0,0,8,False,IP:2;IPm:1;OP:11;OPm:14,"the 8 torsion tests are design rows of every method (d156: Taum1 is fitted on them), so they give no calibration residual (ceiling_log dropped_missing = 8)"
+25_Al7075_T651_Karolczuk.xlsx,Al7075_T651_Karolczuk,True,fatigue_life,included,ranked,,78,19,19,4,40,38,38,True,40,19,0,0,0,False,IP:40,
+26_Cr5_WorkRoll_Kim.xlsx,Cr5_WorkRoll_Kim,True,fatigue_life,included,ranked,,42,6,6,0,13,37,34,True,13,6,0,0,0,False,Umean:13,
+27_AISI316L_Braun.xlsx,AISI316L_Braun,False,,,,,,,,,,,,False,0,0,0,0,0,False,,"Braun et al. 2024 rows split from 8_AISI316L (d160): plain R = 0 tests, no R = -1 limits, no Su/Sy, no E/nu; not in the ranking set"
+2_CX18.xlsx,CX18,True,fatigue_limit,excluded,excluded,insufficient_shared_tests: 3 < 5,5,1,1,0,3,45,0,False,0,0,0,0,0,False,,
+3_25CrMo4.xlsx,25CrMo4,True,fatigue_limit,included,ranked,,11,0,0,0,11,42,42,True,0,0,0,11,0,True,,"all 11 limit states carry a radial (hoop) stress: class 'other' in the ceiling run, none scored; the dataset still enters the LODO evidence (cell_stats_all.csv)"
+4_30NCD16.xlsx,30NCD16,True,fatigue_limit,included,ranked,,27,1,1,0,25,41,41,True,25,0,0,0,0,False,IP:1;IPm:6;OP:1;OPm:9;Tmean:4;Umean:4,
+5_34Cr4.xlsx,34Cr4,True,fatigue_limit,included,ranked,,20,1,1,0,18,43,43,True,18,0,0,0,0,False,IP:4;IPm:3;OP:6;OPm:4;Umean:1,
+6_42CrMo4_Santus.xlsx,42CrMo4_Santus,True,fatigue_life,included,ranked,,45,27,9,11,9,47,47,True,9,9,0,0,0,False,Tmean:9,
+7_982FA.xlsx,982FA,True,fatigue_limit,included,ranked,,10,0,0,0,10,45,45,True,10,0,0,0,0,False,IP:3;OP:7,
+8_AISI316L.xlsx,AISI316L,True,fatigue_life,included,excluded,fewer_than_2_methods_scored (0),17,6,5,10,6,1,0,False,0,0,0,0,0,False,,"listed as included in cohort_manifest.json, but no method scored it: the axial R = -1 master curve is not identifiable (slope not distinct from 0; run report), so the coverage table excludes it (fewer than 2 methods scored) and it has no cell statistics"
+Al7075_T6.xlsx,Al7075_T6,True,fatigue_life,included,ranked,,87,11,12,14,64,41,41,True,64,12,0,0,0,False,IP:19;IPm:5;OP:12;OPm:6;Tmean:11;Umean:11,
