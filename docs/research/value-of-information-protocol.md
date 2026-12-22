@@ -43,7 +43,7 @@ matches it a second time.
     reference life of $10^6$ cycles: $2\,\sigma_{a,fit}(10^6)$. Here $\sigma_{a,fit}$ is the power
     law of `eval.fitting.fit_power_law_with_survival_std` on the FAB111 failures.
   - **Methods affected.** Only methods that read `Sig0` change. Without it they estimate the
-    value from Su (Boehme et al. 2026 Eq. 1) or skip.
+    value from Su (Böhme et al. 2026 Eq. 1) or skip.
 
 Both levels run `multifat-pipeline <copies> --models all`, with the same settings as the v15b run.
 
@@ -101,3 +101,11 @@ levels. Observation ids do not depend on the file, so they match across the copi
      `SN_FL` = 381.9 MPa in the FABEST record FAB_v20261014 (9 failures, FAB111_2 excluded by the
      authors): Sig0 = 763.8 MPa. This is the same rule that gives Sigm1 = 412.3 MPa from `SN_FL`
      of FAB110 (d119).
+2. **22 December 2026, after the run: editorial and reproducibility.**
+   - **Spelling.** The author's name is spelled "Böhme", following the repository's spelling rule
+     for hand-written documentation.
+   - **Bootstrap order.** The order of the resampled tests depended on Python's hash seed: the
+     observation ids were iterated as a set. They are now sorted, so a rerun gives identical files.
+   - **Effect.** Re-scoring left every point estimate and every method's classification unchanged.
+     The interval bounds moved by up to 0.005; for example, the L3 interval of BP and CAIM is now
+     [0.004, 0.070].

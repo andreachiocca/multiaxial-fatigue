@@ -1,13 +1,13 @@
 {
   "protocol": "docs/research/value-of-information-protocol.md",
-  "protocol_sha256": "67fbdf714fab65079f6453b34f56daee040e0a9e701c82f4a4519ad0c21d1065",
+  "protocol_sha256": "cfd32cd504a87bdead247f3baf0fd3bc0c449b15843c4328d8e2979df5793522",
   "cohort_manifest_sha256": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
-  "git_commit": "18c3e88c4a5ccc2daaba67d3d8645680cfb9c30b",
+  "git_commit": "295c3cde81403a7a554de9e60894ce1c9b2a3aad",
   "implementation_revision": "2026-12-22",
   "n_boot": 2000,
   "seed": 0,
   "outputs": {
-    "voi_methods.csv": "e05410d6b4f9b4148f4f5cee9c7ea6e8bfbf64081108c227b1c4591cf68dd0a1",
+    "voi_methods.csv": "a4c6c4e924911b3dcc5be0806ac2db6c0945ec0ab4d03b8b4e32bd8224dfcce4",
     "voi_summary.csv": "66da50f3d2ecbd430d3fe5f4d67e8dbf106b32fcaab60bd6b7f1f9aab61be916",
     "voi_materials.csv": "8e0bd5a9b4a1ab8a4421643e12bda4ed90dc1c4107fae6ff24cd0ff31fcf1e1e",
     "voi_lost.csv": "55d9f8d9562301edca7f3784776ba0276f432a3b9923308aa4d3611fc1a9d77d",

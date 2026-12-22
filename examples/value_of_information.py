@@ -38,7 +38,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.accuracy_ceiling import (  # noqa: E402
-    _life_errors,
+    life_errors,
     harmonic_components,
     loading_class,
     rms,
@@ -182,12 +182,18 @@ def build_l3(workbook: Path, dest: Path) -> dict:
 
 
 def fabest_strength(curve: str) -> float:
-    """Authors' Basquin strength at 1e6 cycles (``SN_FL``) of a FABEST curve."""
+    """Authors' Basquin strength at 1e6 cycles (``SN_FL``) of a FABEST curve.
+
+    The FABEST record stores each curve parameter as a row whose first cell is its key.
+    """
     sys.path.insert(0, str(REPO_ROOT / "tools"))
-    from convert_fabest import SOURCE, _value
+    from convert_fabest import SOURCE
 
     wb = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True, keep_vba=False)
-    return float(_value(list(wb[curve].iter_rows(values_only=True)), "SN_FL"))
+    for row in wb[curve].iter_rows(values_only=True):
+        if row and row[0] == "SN_FL":
+            return float(row[1])
+    raise KeyError(f"{curve}: no SN_FL row")
 
 
 def _reference_life(workbook: Path) -> float:
@@ -243,7 +249,7 @@ def scoring_sets(cohort: FrozenCohort) -> dict[str, dict[str, set[str]]]:
 
 
 def _errors(run: Path, material: str, ids: set[str]) -> pd.DataFrame:
-    e = _life_errors(run, material, ids)
+    e = life_errors(run, material, ids)
     return e.pivot_table(index="Observation_id", columns="Method", values="e")
 
 
@@ -259,7 +265,7 @@ def compare(run_lo: Path, run_hi: Path, sets: dict[str, set[str]], label: str, s
             if full_hi and not full_lo:
                 lost.append(dict(Comparison=label, Material=mat, Method=meth))
             if full_hi and full_lo:
-                for oid in ids:
+                for oid in sorted(ids):
                     paired.append((label, mat, meth, oid, lo.at[oid, meth], hi.at[oid, meth]))
     p = pd.DataFrame(
         paired, columns=["Comparison", "Material", "Method", "Observation_id", "e_lo", "e_hi"]

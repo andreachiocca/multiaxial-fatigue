@@ -1,7 +1,8 @@
 # Value of information: results (goal 4, d163)
 
 These results come from the protocol [`value-of-information-protocol.md`](value-of-information-protocol.md),
-including amendment 1, which sets the source of Sig0 and was recorded before the L3 run. There
+including amendment 1, which sets the source of Sig0 and was recorded before the L3 run, and
+amendment 2, which fixes the spelling and makes the bootstrap order deterministic. There
 was one run on 22 December 2026, with no re-cuts.
 - Outputs: `examples/data/value_of_information/` (`manifest.json` pins the protocol, the cohort
   and the commit).
@@ -60,7 +61,7 @@ mean-stress tests at R = 0.3, -2 and -5.
 **Results.** 37 methods were scored:
 - 32 do not read Sig0 and are unchanged.
 - The five that read it all get worse with the measured value than with their estimate from Su
-  (Boehme et al. 2026 Eq. 1). BP and CAIM worsen by +0.040 [0.004, 0.067], from 0.081 to 0.121.
+  (Böhme et al. 2026 Eq. 1). BP and CAIM worsen by +0.040 [0.004, 0.070], from 0.081 to 0.121.
   MMMH and OTT worsen by +0.028, and MMP by +0.014; these three intervals include zero.
 
 The measured R = 0 strength implies a mean-stress sensitivity of only $\sigma_{-1}/\sigma_{a,R=0} - 1
