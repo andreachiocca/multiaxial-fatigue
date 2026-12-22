@@ -99,8 +99,11 @@ confirmed by T. Grossi on 2026-10-19 (decision d061).
     Lasserre & Froustey 1992 (pp. 114-115) combine bending and torsion. Resolved 2026-12-03 (d122): the
     overlays record `BENDING` on those rows and `bending` in a new Summary column `Axial fatigue limit
     loading`. Resolved 2026-12-09 (d123) for the 1989 paper (doi:10.1016/0142-1123(89)90436-2): Summary row 3
-    is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper: source
-    open (possibly Froustey's 1987 thesis). Resolved 2026-12-09 (d127): row 20 (a copy of row 7) and rows 29,
+    is `plane bending`, Dataset rows 29-39 (its Table 1) `BENDING`. Rows 17-28 are not in that paper.
+    Resolved 2026-12-22 (d161): their source is Robert, Fogue & Bahuaud 1994 (ASTM STP 1231, 369-387,
+    doi:10.1520/STP13959S), Table 3, "Froustey-Lasserre's tests (third group)" (primary, their ref. [11],
+    not identified); rows 17-19, 21-24 and 26-28 agree with it exactly, and the overlay corrects row 25 to
+    sigma_a = 405 MPa (supplied 450; Table 3 row 21 and Tveit et al. 2024 Table A.1 both print 405). Resolved 2026-12-09 (d127): row 20 (a copy of row 7) and rows 29,
     36-39 (the 1992 tests of rows 6, 8-11 published again in 1989) are cleared; 27 limit states remain.
   - S65A: rows 2 and 7 give 866 / 541 MPa against a Summary of 583.8 / 370.7 MPa. Resolved 2026-12-09 (d124):
     the rows are the 11 smooth variants of Bomas et al. 2010 (SAE 52100 bainitic, doi:10.1111/j.1460-2695.2009.01423.x,
@@ -131,6 +134,28 @@ A workbook with an overlay is re-saved in memory before its Dataset sheet is rea
 the last binary digit of a formula cell. For `15_Ti6Al4V_Berto`, which had no overlay before, this
 moves a few stresses by less than 1e-12 (relative) and therefore changes their `Case_id` and
 `Observation_id` hashes; no reported number changes at the printed precision.
+
+## 4_30NCD16.xlsx rows 17-28: Robert, Fogue & Bahuaud 1994 as their source (d161, 22 December 2026)
+
+**Decision (maintainer, issue #24).** Rows 17-28 cite Froustey & Lasserre 1989, which does not print
+them (d123). Robert, Fogue & Bahuaud 1994 (ASTM STP 1231, 369-387, doi:10.1520/STP13959S), Table 3
+(p. 385, "Froustey-Lasserre's tests (third group)", footnote: 30NCD16, N = 1e6, sigma_-1 = 695,
+tau_-1 = 415, sigma_0 = 1040 MPa; transcribed in `tests/data/papers/robert1994_table3.csv`) is the
+source of record for them; its primary, ref. [11], is not identified.
+
+| Workbook row | Table 3 row | Agreement |
+|---|---|---|
+| 17, 18, 19 | 3, 4, 5 | equal |
+| 20 | 7 | cleared (d127: copy of row 7) |
+| 21, 22, 23, 24 | 17, 18, 19, 20 | equal |
+| 25 | 21 | **sigma_a 450 in the workbook, 405 in Table 3** (and in Tveit et al. 2024 Table A.1): corrected by overlay, with the axial load ratio, axial load amplitude, lambda and von Mises amplitude of the row |
+| 26, 27, 28 | 22, 23, 24 | equal |
+
+Checked in `tests/test_30ncd16_robert1994.py`. The loading label of these rows stays `AXIAL` as
+supplied (Tveit et al. 2024 list the FatLim data as bending-torsion limits; the label does not change
+any number, d122). Information only: Table 3 also prints the 1989 Table 1 tests with small differences
+(row 9: 222 against 220 MPa in the 1989 paper and workbook row 32; row 15: 565 against 563 MPa, row 34);
+the 1989 paper, a primary source, governs those rows (d123).
 
 ## 27_AISI316L_Braun.xlsx: the Braun rows of 8_AISI316L as their own batch (d160, 21 December 2026)
 
