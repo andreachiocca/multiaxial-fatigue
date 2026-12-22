@@ -498,6 +498,61 @@
    "to": "steel",
    "decision": "d147",
    "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is a steel (Summary material name); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_case",
+   "row": 25,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Amplitute AXIAL stress  (MPa)",
+   "from": 450,
+   "to": 405,
+   "decision": "d161",
+   "source": "Robert, Fogue & Bahuaud 1994, ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 row 21 (Froustey-Lasserre's tests, third group): sigma_11a = 405 MPa with sigma_11m = 450, sigma_12a = 234 MPa, delta_12 = 90 deg; the same value in Tveit et al. 2024 Table A.1 (decision d161)"
+  },
+  {
+   "op": "set_case",
+   "row": 25,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Load ratio (AXIAL)",
+   "from": 0,
+   "to": 0.05263157894736842,
+   "decision": "d161",
+   "source": "Robert, Fogue & Bahuaud 1994, ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 row 21 (Froustey-Lasserre's tests, third group): sigma_11a = 405 MPa with sigma_11m = 450, sigma_12a = 234 MPa, delta_12 = 90 deg; the same value in Tveit et al. 2024 Table A.1 (decision d161)"
+  },
+  {
+   "op": "set_case",
+   "row": 25,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Amplitute AXIAL load (N)",
+   "from": 35342.917352885175,
+   "to": 31808.625617596656,
+   "decision": "d161",
+   "source": "Robert, Fogue & Bahuaud 1994, ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 row 21 (Froustey-Lasserre's tests, third group): sigma_11a = 405 MPa with sigma_11m = 450, sigma_12a = 234 MPa, delta_12 = 90 deg; the same value in Tveit et al. 2024 Table A.1 (decision d161)"
+  },
+  {
+   "op": "set_case",
+   "row": 25,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Lambda (tauA/sigmaA)",
+   "from": 0.52,
+   "to": 0.5777777777777777,
+   "decision": "d161",
+   "source": "Robert, Fogue & Bahuaud 1994, ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 row 21 (Froustey-Lasserre's tests, third group): sigma_11a = 405 MPa with sigma_11m = 450, sigma_12a = 234 MPa, delta_12 = 90 deg; the same value in Tveit et al. 2024 Table A.1 (decision d161)"
+  },
+  {
+   "op": "set_case",
+   "row": 25,
+   "authors": "Lasserre S, Froustey C.",
+   "specimen": "SPECIMEN_1",
+   "field": "Amplitude von Mises (MPa)",
+   "from": 605.613738285386,
+   "to": 572.9685855262921,
+   "decision": "d161",
+   "source": "Robert, Fogue & Bahuaud 1994, ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 row 21 (Froustey-Lasserre's tests, third group): sigma_11a = 405 MPa with sigma_11m = 450, sigma_12a = 234 MPa, delta_12 = 90 deg; the same value in Tveit et al. 2024 Table A.1 (decision d161)"
   }
  ]
 }

@@ -6,6 +6,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Source of the 30NCD16 rows 17-28 (issue #24, d161)
+
+- Robert, Fogue & Bahuaud 1994, Table 3, is the source of record of `4_30NCD16` rows 17-28; row 25
+  is corrected to sigma_a = 405 MPa by overlay (supplied 450). `IMPLEMENTATION_REVISION` is
+  2026-12-22; derived data regenerated.
+
 ### Material and batch consistency of the datasets (issue #24; d157-d160)
 
 - `3_25CrMo4`: the 11 limit states carry the source's staircase life N = 2e6 (d157); only
