@@ -71,7 +71,11 @@ OUTPUTS = (
     "voi_tests.csv",
     "voi_by_class.csv",
     "voi_by_material.csv",
+    "voi_figure_levels.csv",
+    "voi_figure_delta.csv",
 )
+# estimator ids of the figure tables (figures/tikz/fig_value_information.tex of the article)
+FIGURE_IDS = {"LODO": 0, "ORACLE": 1, "PROBE": 2}
 CROSS_OUTPUTS = ("voi_cross_batch.csv", "voi_cross_batch_summary.csv")
 
 
@@ -252,6 +256,69 @@ def by_material(tests: pd.DataFrame, mats: pd.DataFrame) -> pd.DataFrame:
             )
         )
     return mats.merge(pd.DataFrame(rows), on="Material", how="left")
+
+
+def figure_tables(tests: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tables for the article figure, pooled over the classes with shear.
+
+    Levels: the fixed-physics probe (PROBE) at L1 (von Mises substitute) and L2, and the
+    criteria of the ceiling run (LODO, ORACLE), which use the full calibration information of
+    the pipeline and are placed at L2; all on the same tests (finite for every estimator).
+    Delta: per material, RMS(L2) - RMS(L1) of the probe with the standard error of a bootstrap
+    of its tests (2000 draws, seed 0).
+    """
+    shear = tests[tests["Class"].isin(SHEAR_CLASSES)]
+    shear = shear[np.isfinite(shear[["L1_VM", "L2", "LODO", "ORACLE"]].to_numpy(float)).all(1)]
+    strata = shear["Material"].to_numpy()
+    groups = strata_indices(strata)
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for est, level, col in (
+        ("LODO", 2, "LODO"),
+        ("ORACLE", 2, "ORACLE"),
+        ("PROBE", 1, "L1_VM"),
+        ("PROBE", 2, "L2"),
+    ):
+        e = shear[col].to_numpy(float)
+        boot = np.array(
+            [
+                rms(e[np.concatenate([g[rng.integers(0, g.size, g.size)] for g in groups])])
+                for _ in range(N_BOOT)
+            ]
+        )
+        rows.append(
+            dict(
+                estimator=est,
+                estimator_id=FIGURE_IDS[est],
+                level=level,
+                label=f"L{level}",
+                rms=rms(e),
+                rms_lo=float(np.quantile(boot, 0.025)),
+                rms_hi=float(np.quantile(boot, 0.975)),
+                n_tests=int(e.size),
+                n_materials=int(np.unique(strata).size),
+            )
+        )
+    levels = pd.DataFrame(rows)
+    deltas = []
+    mats = sorted(shear["Material"].unique())
+    for y, mat in enumerate(mats, start=1):
+        g = shear[shear["Material"] == mat]
+        a, b = g["L2"].to_numpy(float), g["L1_VM"].to_numpy(float)
+        boot = paired_bootstrap(a, b, np.zeros(a.size), rng)
+        deltas.append(
+            dict(
+                y=y,
+                label=mat.replace("_", r"\_"),
+                material=mat,
+                step_id=1,
+                step="L2 - L1",
+                delta=rms(a) - rms(b),
+                se=float(np.std(boot, ddof=1)),
+                n_tests=int(a.size),
+            )
+        )
+    return levels, pd.DataFrame(deltas)
 
 
 # --------------------------------------------------------------------------- cross batch
@@ -471,6 +538,9 @@ def main(argv: list[str] | None = None) -> None:
     tests.drop(columns=["VM_ceiling"]).to_csv(out / "voi_tests.csv", **fmt)
     classes.to_csv(out / "voi_by_class.csv", **fmt)
     materials.to_csv(out / "voi_by_material.csv", **fmt)
+    levels, deltas = figure_tables(tests)
+    levels.to_csv(out / "voi_figure_levels.csv", **fmt)
+    deltas.to_csv(out / "voi_figure_delta.csv", **fmt)
     names = list(OUTPUTS)
     extra = dict(l1_vs_ceiling_vm_max_abs=max_dev)
     if args.transfer_dir is not None:

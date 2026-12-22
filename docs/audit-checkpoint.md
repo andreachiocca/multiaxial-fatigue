@@ -1,5 +1,28 @@
 # Development continuation checkpoint
 
+## P1 analysis: common mode and value of information (22 December 2026, branch `feat/p1-analysis`)
+
+- Reproducibility: the full v15b `--models all` pipeline run of the 23 workbooks, regenerated at
+  the source tree of `6e86aa4` (src unchanged up to `1422869`), took 67 min on 4 cores; it
+  reproduces the four committed ceiling outputs bit for bit (manifest SHA-256).
+- Common mode (addendum `docs/research/accuracy-ceiling-common-mode-protocol.md`, registered
+  before the run): `examples/accuracy_ceiling_common_mode.py`,
+  `tests/test_accuracy_ceiling_common_mode.py`, outputs `examples/data/accuracy_ceiling/common_mode_*`,
+  reading `docs/research/accuracy-ceiling-common-mode-results.md`. The scratch numbers (0.89,
+  R^2 0.80) are not reproduced pooled: median Pearson 0.63 [0.58, 0.68], R^2 of MSWT 0.41
+  [0.31, 0.51]; on IP/OP tests 0.85-0.89 and R^2 0.94-0.95.
+- Goal 4, minimal (`docs/research/value-of-information-protocol.md`, registered before the run;
+  amendment 1 adds figure tables): `examples/value_of_information.py`,
+  `tests/test_value_of_information.py`, outputs `examples/data/value_of_information/`, reading
+  `docs/research/value-of-information-results.md`. Fixed-physics probe, L2 - L1: IP -0.037
+  [-0.050, -0.022], OP -0.055 [-0.065, -0.045], worse on mean-stress classes; 42CrMo4 transfer
+  penalty +0.082 [0.062, 0.102], Su scaling -0.069 [-0.075, -0.062] (panel medians).
+- Post hoc sensitivity analyses (`docs/research/accuracy-ceiling-sensitivity-protocol.md`,
+  `examples/accuracy_ceiling_sensitivity.py`, untested) are continued on `feat/p1-sensitivity`.
+- Open for the maintainer: wording of claim 5 of the article (proposal in the common-mode
+  reading); criterion-level L1 and L3 (options in the value-of-information protocol).
+- Exact next action: maintainer review of the two readings; then the L3 choice.
+
 ## Plan to submission: accuracy ceiling and value of information (22 December 2026, d163)
 
 - `main` at `6e86aa4` after #212 (d161) and #213 (d162, Kim Table 4 strict xfails). Earlier
