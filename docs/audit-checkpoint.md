@@ -45,8 +45,14 @@
   Mises only where mean stress acts with shear (factor 1.6-3.2) and modestly out of phase; not on
   in-phase or axial mean-stress life tests; no class reaches the floor (LODO 2-7x the 0.043 LOO
   floor; oracle about the 0.078 batch scale).
-- Exact next action: goal 4 (L1 vs L2 and an L3 mean-stress case study on FABEST_bar / Wang /
-  Al7075_T6, where Umean is the gap).
+- Goal 4 done on branch `feat/value-of-information`: protocol (+ amendment 1) committed before
+  the runs, `examples/value_of_information.py`, outputs in `examples/data/value_of_information/`,
+  reading in `docs/research/value-of-information-results.md`. The value of a characterisation
+  test depends on the criterion: torsion data +0.09 to -0.22, 14 criteria unaffected; the R = 0
+  series worsens the 5 criteria that read Sig0. Side finding: Crossland, VHN, PI, PBP, Kakuno and
+  GAM reject t/f = 1/sqrt(3) by rounding (separate fix).
+- Exact next action: goal 5 (article v15 package: generator on v15b, life/limit table, ceiling
+  and value-of-information subsection, conclusions/abstract/highlights drafts).
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
