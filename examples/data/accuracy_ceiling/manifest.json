@@ -1,0 +1,22 @@
+{
+  "protocol": "docs/research/accuracy-ceiling-protocol.md",
+  "protocol_sha256": "dc0a3b93b5f78aae90625033ed6a8360ec3553070d245d9fc92d1d967d63d0e1",
+  "cohort_id": "v15b",
+  "cohort_manifest_sha256": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+  "git_commit": "d2af1f922aad0fd8b35ab024382b311903d7130c",
+  "implementation_revision": "2026-12-22",
+  "n_boot": 2000,
+  "seed": 0,
+  "floor": {
+    "loo": 0.0432247469152508,
+    "in_sample": 0.028034384297609502,
+    "batch": 0.07803319121839933,
+    "k_median": 9.71454020903291
+  },
+  "outputs": {
+    "ceiling_by_class.csv": "a4bfdc4f364b781403a11683a36a972c0ef707dc42d921d78aeb3fccfab45856",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_log.csv": "48ec12dadf5e233b461d63ccbf7608b3acc6c44009f45f8fe10d494a9b5da4b0"
+  }
+}

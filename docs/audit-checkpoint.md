@@ -38,7 +38,15 @@
   ranked; AISI316L excluded because its design-set master curve is not identifiable, Meneghetti
   and Delahay for too few shared tests, CX18 by d163). The Overleaf generator
   (`article_rank.py`) is pointed at v15b with the article update (goal 5).
-- Exact next action: goal 3 (`examples/accuracy_ceiling.py`).
+- Goal 3 done on branch `feat/accuracy-ceiling`: protocol committed before the run
+  (`docs/research/accuracy-ceiling-protocol.md`), `examples/accuracy_ceiling.py`, outputs in
+  `examples/data/accuracy_ceiling/`, `tests/test_accuracy_ceiling.py`, reading in
+  `docs/research/accuracy-ceiling-results.md`. Main result: without hindsight, criteria beat von
+  Mises only where mean stress acts with shear (factor 1.6-3.2) and modestly out of phase; not on
+  in-phase or axial mean-stress life tests; no class reaches the floor (LODO 2-7x the 0.043 LOO
+  floor; oracle about the 0.078 batch scale).
+- Exact next action: goal 4 (L1 vs L2 and an L3 mean-stress case study on FABEST_bar / Wang /
+  Al7075_T6, where Umean is the gap).
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
