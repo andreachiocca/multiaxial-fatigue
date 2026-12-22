@@ -1,0 +1,31 @@
+{
+  "protocol": "docs/research/revision-protocol.md",
+  "protocol_sha256": "0c305cdf869dc4b725cb3b293cc3b2050b1ecd9e2771f710b7888a49e85aa328",
+  "post_hoc": true,
+  "git_commit": "3632e4bb91926eccbb529277b4a524a412f5ad77",
+  "implementation_revision": "2026-12-22",
+  "pipeline_results": "<scratch>/v15b_run",
+  "n_boot": 2000,
+  "seed": 0,
+  "tolerances": {
+    "mpa": 1.5,
+    "deg": 1.5,
+    "life": 0.01,
+    "min_rows": 2
+  },
+  "inputs": {
+    "cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+    "cell_stats_all.csv": "3c28c2ada8cc241a946b738da9425616aa97e0931fd5f090d946866036ec7c7f",
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "ceiling_by_class.csv": "a4bfdc4f364b781403a11683a36a972c0ef707dc42d921d78aeb3fccfab45856",
+    "ceiling_manifest.json": "6af3c52be09712763bbcca719e29c32aff8bc92c4db44552174907e3c2d297ff"
+  },
+  "outputs": {
+    "leakage_table.csv": "c716373fe341b6e9e19f5bbd05987c7e5b49e7ad61b617679d28c03499a0b0d2",
+    "picks.csv": "cc365751f7b4e6c81e037a228f384a332975d252c51ec3857de8455db25e0f4a",
+    "lodo_by_class.csv": "80b5e2bdd5b263148e86f32dd28f9f7c7e8a694518d9e5afac91a53cf23e7599",
+    "budget_by_class.csv": "5af43243547937d3dd97b34ac57ca8738bca89deea1f546432f5b81150fc2b44",
+    "sign_count.csv": "2420842237c64383a9c04298e8d4417dcc3dd2836c94b8dfb83bbed2eebc9b93"
+  }
+}

@@ -6,6 +6,15 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Revision analyses R1-R3 (post hoc, review of 22 December 2026)
+
+- `examples/revision_analyses.py` under `docs/research/revision-protocol.md` (registered before
+  the run): a leakage table of criterion -> cohort datasets its original paper used, LODO,
+  oracle and error budget without the leaked cells or without BP and CAIM (R1), LODO that leaves
+  out a material batch or grade (R2), and intervals that resample datasets (R3). Outputs in
+  `examples/data/revision/`, reading in `docs/research/revision-results.md`. No model output
+  changes.
+
 ### Common mode and value of information (d163, goal 4)
 
 - `examples/accuracy_ceiling_common_mode.py` (pre-registered addendum): pairwise error

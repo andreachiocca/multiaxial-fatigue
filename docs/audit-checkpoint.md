@@ -1,5 +1,18 @@
 # Development continuation checkpoint
 
+## P1 revision analyses R1-R3 (22 December 2026, branch `feat/p1-revision`)
+
+- Post hoc protocol `docs/research/revision-protocol.md` (review issues 4 and 7) committed before
+  the run, amendment A1 before any selection variant; leakage table committed before the
+  variants. `examples/revision_analyses.py`, `tests/test_revision_analyses.py`, outputs
+  `examples/data/revision/`, reading `docs/research/revision-results.md`.
+- Result: the Tmean gain (life and limit) does not survive leakage removal; pooled budget P 0.33
+  -> 0.10, H 0.52 -> 0.75 without leaked cells; batch and grade grouping change no reading; with
+  datasets resampled only limit Umean, OPm, Tmean and (datasets only) life OP stay resolved.
+- Known, not from this work: `tests/test_fatpy.py::test_no_private_cross_package_imports_in_cli_tools_examples`
+  fails on this branch (private imports in earlier example scripts of the merged P1 branches).
+- Exact next action: maintainer review of the reading; update the manuscript.
+
 ## P1 analysis: common mode and value of information (22 December 2026, branch `feat/p1-analysis`)
 
 - Reproducibility: the full v15b `--models all` pipeline run of the 23 workbooks, regenerated at
