@@ -7,6 +7,10 @@ Usage:
     # 2. Freeze the v15 cohort, paired bootstrap and article tables from that snapshot:
     uv run python examples/freeze_v15_cohort.py <snap_dir>
 
+    # v15b (d163): ranked materials need at least 5 shared assessed tests
+    uv run python examples/freeze_v15_cohort.py <snap_dir> --cohort-id v15b --min-tests 5 \
+        --out-dir examples/data/v15b_cohort
+
     # 3. Verify internal integrity of the committed frozen snapshot:
     uv run python examples/freeze_v15_cohort.py --check
 """
@@ -309,6 +313,13 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("scatter", "author"),
         help="calibration mode pinned in the manifest (default: scatter)",
     )
+    parser.add_argument(
+        "--min-tests",
+        type=int,
+        default=3,
+        help="minimum shared assessed tests for a material to be ranked (default: 3, v15; "
+        "v15b uses 5, d163)",
+    )
     parser.add_argument("--seed", type=int, default=0, help="bootstrap seed (default: 0)")
     parser.add_argument("--n-boot", type=int, default=1000, help="cell bootstrap draws")
     parser.add_argument("--paired-n-boot", type=int, default=2000, help="paired bootstrap draws")
@@ -337,6 +348,7 @@ def main(argv: list[str] | None = None) -> None:
         RANKING_MATERIALS,
         cohort_id=args.cohort_id,
         calibration_mode=args.calibration_mode,
+        min_tests=args.min_tests,
         under_review_materials=UNDER_REVIEW,
     )
     ev = score_frozen_cohort(

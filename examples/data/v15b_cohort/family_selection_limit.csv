@@ -1,0 +1,44 @@
+Method,Family,Z,SE,K,Coverage,Coverage_frac,rms_med,bias_med,w10_med,w20_med,noncons_med,n_inf_total,f3_med,gap,p_in,p_fit,input_classes,fitted_constants,Z_best_family,SE_best_family,Candidate_1SE,Selected
+CAIM,Critical plane,-0.708135,0.0710203,8,8/8,1,0.0455207,0.00730095,1,1,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,True,True
+MOREL,Critical plane,-0.30999,0.0814419,8,8/8,1,0.0834898,-0.0214468,0.868571,1,0.131429,0,,,2,3,"axial fatigue limit, torsional fatigue limit","p, q, r",-0.708135,0.0710203,False,False
+PAPADOPOULOS,Critical plane,-0.30999,0.0819412,8,8/8,1,0.0834898,-0.0214468,0.868571,1,0.131429,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+GSE,Critical plane,-0.209883,0.05291,7,7/8,0.875,0.0960537,0.0604414,0.64,1,0,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+FIN,Critical plane,-0.114418,0.0550018,8,8/8,1,0.105052,0.0493986,0.586667,0.972222,0,0,,,0,3,,k_FI,-0.708135,0.0710203,False,False
+LIU2025,Critical plane,-0.0835379,0.0581709,8,8/8,1,0.105783,0.044062,0.633333,1,0.04,0,,,1,2,static strength,,-0.708135,0.0710203,False,False
+MSWT,Critical plane,-0.0384226,0.0798688,7,7/8,0.875,0.114617,-0.0551212,0.6,0.96,0.388889,0,,,1,3,elastic constants,a_MSWT,-0.708135,0.0710203,False,False
+DANGVAN,Critical plane,-0.00844869,0.108519,8,8/8,1,0.111085,-0.0377468,0.768889,0.904444,0.22,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+ZHANGYAO,Critical plane,0.0140003,0.0923273,7,7/8,0.875,0.124226,0.0196554,0.68,0.909091,0.181818,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+GSA,Critical plane,0.0513486,0.0558276,7,7/8,0.875,0.118307,0.0882598,0.5,0.944444,0,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+MATAKE,Critical plane,0.0568898,0.0770243,8,8/8,1,0.120944,0.0416851,0.486667,0.900794,0.0654545,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+FS,Critical plane,0.0748946,0.0534635,7,7/8,0.875,0.125394,0.0264017,0.222222,1,0.0909091,0,,,2,3,"elastic constants, static strength",k_FS,-0.708135,0.0710203,False,False
+MCD,Critical plane,0.0857196,0.0497994,8,8/8,1,0.114606,0.0272622,0.467532,1,0.116883,0,,,2,2,"static strength, torsional fatigue limit",,-0.708135,0.0710203,False,False
+MGSE_YU,Critical plane,0.0871592,0.0639462,7,7/8,0.875,0.122413,0.0682663,0.555556,0.888889,0.0555556,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+MGSE_ZHU,Critical plane,0.0871592,0.0615211,7,7/8,0.875,0.122413,0.0682663,0.555556,0.888889,0.0555556,0,,,1,3,elastic constants,k_MGSE,-0.708135,0.0710203,False,False
+LIU2021,Critical plane,0.0970343,0.0644301,7,7/8,0.875,0.112721,0.0484832,0.466667,1,0.0909091,0,,,2,2,"elastic constants, static strength",,-0.708135,0.0710203,False,False
+LI,Critical plane,0.148993,0.0602304,7,7/8,0.875,0.134383,0.102694,0.52,0.8,0,0,,,1,3,elastic constants,L_LI,-0.708135,0.0710203,False,False
+MWHS,Critical plane,0.168424,0.0681157,7,7/8,0.875,0.118658,0.0507747,0.52,0.888889,0.0909091,0,,,2,2,"elastic constants, static strength",,-0.708135,0.0710203,False,False
+KUJAWSKI2021,Critical plane,0.237833,0.0832724,7,7/8,0.875,0.173406,-0.12345,0.48,0.8,0.444444,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+SWT,Critical plane,0.316368,0.0833028,7,7/8,0.875,0.173406,-0.12345,0.48,0.8,0.444444,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+MKBM,Critical plane,0.327889,0.0760555,7,7/8,0.875,0.145926,0.020895,0.4,0.84,0.272727,0,,,2,2,"elastic constants, static strength",,-0.708135,0.0710203,False,False
+WANG2018,Critical plane,0.384017,0.0852785,6,6/8,0.75,0.19297,0.0916682,0.420635,0.668889,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+NINIC,Critical plane,0.520427,0.0723847,8,8/8,1,0.252995,0.197308,0.242857,0.563492,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+VSE,Critical plane,0.68348,0.071386,7,7/8,0.875,0.281726,-0.250312,0.222222,0.52,0.777778,0,,,1,2,elastic constants,,-0.708135,0.0710203,False,False
+MWCM,Critical plane,0.954939,0.148605,8,8/8,1,0.246114,0.145597,0.42,0.746032,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.708135,0.0710203,False,False
+SIH,Integral,-1.02977,0.118816,4,4/8,0.5,0.0426625,-0.00949541,1,1,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-1.02977,0.118816,True,True
+BP,Integral,-0.753578,0.0767811,8,8/8,1,0.0439384,0.00217869,0.98,1,0,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-1.02977,0.118816,False,False
+RFB,Integral,-0.52678,0.0854615,8,8/8,1,0.0657145,-0.00688225,0.926768,1,0.0277778,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-1.02977,0.118816,False,False
+PI,Integral,-0.212133,0.0738476,8,8/8,1,0.0772786,-0.0172475,0.78,1,0.171429,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-1.02977,0.118816,False,False
+PDS_FS,Integral,-0.108219,0.0653169,6,6/8,0.75,0.0803811,0.046349,0.728889,0.972222,0,0,,,2,3,"elastic constants, static strength",k_PDS,-1.02977,0.118816,False,False
+PDS_SWT,Integral,0.187964,0.0697124,7,7/8,0.875,0.133219,-0.0735354,0.5,0.866667,0.4,0,,,1,2,elastic constants,,-1.02977,0.118816,False,False
+MATSUBARA,Invariant,-0.632651,0.150747,5,5/8,0.625,0.0658953,-0.0118146,0.866667,1,0.0909091,0,,,1,2,static strength,,-0.632651,0.150747,True,True
+GAM,Invariant,-0.433972,0.0693597,8,8/8,1,0.0808077,0.0056446,0.699495,1,0.0677778,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+MMMH,Invariant,-0.228104,0.0734109,8,8/8,1,0.09377,-0.0532646,0.766667,0.972222,0.2,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+MMP,Invariant,-0.219482,0.0634694,7,7/8,0.875,0.103646,-0.00540837,0.6,0.933333,0.2,0,,,3,2,"axial fatigue limit, elastic constants, torsional fatigue limit",,-0.632651,0.150747,False,False
+VHN,Invariant,-0.180887,0.0902203,8,8/8,1,0.0863556,-0.0330482,0.828571,0.928571,0.151429,0,,,3,2,"axial fatigue limit, static strength, torsional fatigue limit",,-0.632651,0.150747,False,False
+PBP,Invariant,-0.104088,0.0919687,8,8/8,1,0.09941,-0.0403816,0.7,0.928571,0.171429,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+COIN,Invariant,0.0291853,0.0733039,8,8/8,1,0.129763,-0.100771,0.603896,0.92,0.441558,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+OTT,Invariant,0.0535995,0.0942729,8,8/8,1,0.123896,-0.0182908,0.625556,0.914545,0.190909,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+EK,Invariant,0.0645617,0.0722598,7,7/8,0.875,0.116642,-0.0804009,0.555556,0.933333,0.24,0,,,1,2,elastic constants,,-0.632651,0.150747,False,False
+SWTD,Invariant,0.118617,0.098674,7,7/8,0.875,0.119242,-0.0528958,0.6,0.92,0.363636,0,,,1,2,elastic constants,,-0.632651,0.150747,False,False
+CROSSLAND,Invariant,0.169444,0.100658,8,8/8,1,0.123285,-0.0875351,0.705556,0.845238,0.322222,0,,,2,2,"axial fatigue limit, torsional fatigue limit",,-0.632651,0.150747,False,False
+SINES,Invariant,0.411225,0.0944666,8,8/8,1,0.191016,0.022897,0.342857,0.788889,0.138095,0,,,3,2,"axial fatigue limit, static strength, torsional fatigue limit",,-0.632651,0.150747,False,False
