@@ -1,0 +1,17 @@
+{
+  "protocol": "docs/research/error-budget-protocol.md",
+  "protocol_sha256": "cad2abd26689b05f25847fbfa2d13ee4b8e9e7ecc8f134861786ca65f5100510",
+  "git_commit": "43df04f5d690d61510a1670f4aa83ca949a3b5c2",
+  "n_boot": 2000,
+  "seed": 0,
+  "batch_scale": 0.07803319121839933,
+  "inputs": {
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "manifest.json": "6af3c52be09712763bbcca719e29c32aff8bc92c4db44552174907e3c2d297ff"
+  },
+  "outputs": {
+    "budget_by_class.csv": "d285bebf6f6287617808d0c1df0c9a929e0cab734b8f293be188ea4d4f35851d",
+    "budget_by_material.csv": "e248f18bb86005b8ba702cc9e8dc16411ad05ca64a01eb9c1a57e8e6d37ea6de"
+  }
+}
