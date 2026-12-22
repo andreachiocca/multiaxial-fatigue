@@ -12,11 +12,14 @@ sys.path.insert(0, str(ROOT))
 
 from examples.accuracy_ceiling import lodo_selection  # noqa: E402
 from examples.accuracy_ceiling_sensitivity import (  # noqa: E402
+    _value,
     check,
     family_selection,
     goodman_amplitude,
+    lodo_scores,
     lodo_variant,
     median_rank_selection,
+    reading,
 )
 
 
@@ -37,6 +40,16 @@ def test_goodman_closed_forms():
     # compressive mean: no benefit; mean at Su: undefined
     assert goodman_amplitude(300, 0, -200, 0, su) == pytest.approx(300.0)
     assert math.isnan(goodman_amplitude(300, 0, 1000, 0, su))
+    # a negative mean shear alone counts as tensile (sign of the axial mean only)
+    assert goodman_amplitude(0, 150, 0, -100, su) == pytest.approx(
+        goodman_amplitude(0, 150, 0, 100, su)
+    )
+    # Goodman with the Sines mean: a compressive axial mean with a mean shear gets no benefit
+    assert goodman_amplitude(200, 100, -100, 50, su, mean="hydrostatic") == pytest.approx(
+        math.sqrt(200**2 + 3e4)
+    )
+    with pytest.raises(ValueError):
+        goodman_amplitude(1, 1, 1, 1, su, mean="tresca")
 
 
 def _cells():
@@ -72,6 +85,31 @@ def test_median_rank_and_family():
     assert median_rank_selection(cells)["M1"] == "A"
     fam = family_selection(cells, {"A": "X", "B": "Y", "C": "X"})
     assert fam["M1"] == ("X", ["A", "C"])
+
+
+def test_lodo_scores_margin():
+    # held-out M1: mean z on M2, M3 is A -0.25, B 0.35, C 0.15 -> A, runner-up C, margin 0.40
+    sc = lodo_scores(_cells())["M1"]
+    assert list(sc.index) == ["A", "C", "B"]
+    assert sc.iloc[1] - sc.iloc[0] == pytest.approx(0.40)
+
+
+def test_reading_rule():
+    assert reading(-0.2, -0.01) == "lower"
+    assert reading(0.01, 0.2) == "higher"
+    assert reading(-0.01, 0.2) == "includes 0"
+
+
+def test_value_single_and_median():
+    wide = pd.DataFrame(
+        {"A": [0.1, float("nan")], "B": [0.3, 0.2], "C": [0.5, 0.4]}, index=["t1", "t2"]
+    )
+    assert _value(wide, "t1", ["A"]) == pytest.approx(0.1)
+    assert math.isnan(_value(wide, "t2", ["A"]))
+    assert math.isnan(_value(wide, "t3", ["A"]))
+    assert _value(wide, "t1", ["A", "B", "C"]) == pytest.approx(0.3)
+    # the family median skips a method without an error on that test
+    assert _value(wide, "t2", ["A", "B", "C"]) == pytest.approx(0.3)
 
 
 def test_committed_outputs_match_manifest():
