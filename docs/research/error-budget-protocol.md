@@ -163,3 +163,69 @@ in the primary budget.
   protocol hash, the commit, the seeds and the number of splits).
 
 `--check` verifies them.
+
+### A2. Mean-stress rung: von Mises with a Goodman correction (post hoc, registered 22 December 2026)
+
+Status: registered after the primary run and A1, and before any result of this amendment was
+computed. It is a **secondary, post hoc** analysis. The primary budget and A1 are not changed.
+
+**Reason.** The sensitivity analysis S1 (`accuracy-ceiling-sensitivity-results.md`, branch
+`feat/p1-sensitivity`) found that a von Mises control with a Goodman correction that uses only
+$S_u$ and the axial mean (S1b) does as well as LODO on life IPm and OPm. The physics share P of
+the primary budget therefore mixes a trivial mean-stress correction, which needs no multiaxial
+criterion, with multiaxial physics. This was seen before A2 was written: on IPm and OPm the
+class RMS of S1b and LODO are already known, so the expected outcome of $P'$ on those two
+classes is not a test.
+
+**Extra rung (S1b).** Exactly the S1b control of the sensitivity script
+(`examples/accuracy_ceiling_sensitivity.py`, `goodman_amplitude(..., mean="hydrostatic")`,
+replicated, not changed):
+
+- amplitude $\sigma_{S1b} = \sqrt{\sigma_a^2 + 3\tau_a^2}\,/\,(1 - \sigma_m/S_u)$ for
+  $0 < \sigma_m < S_u$; plain von Mises amplitude for $\sigma_m \le 0$ (no benefit from
+  compression); undefined for $\sigma_m \ge S_u$;
+- $\sigma_m$ is the axial mean, the first invariant of the mean stress of the axial-torsion tests
+  (Sines); a mean shear gets no correction; $S_u$ is `Tensile_strength_MPa` of the workbook;
+- error $e_{L,S1b} = \ln(\sigma_{S1b}/\sigma_{fit}(N_{exp}))$ with the axial design fit
+  $\sigma_{fit} = A N^b$ of the ceiling run, as for VM.
+
+Undefined tests: in the sensitivity run S1b is finite on every life budget test. If a test were
+undefined it would be dropped from every level of the A2 budget of its class and counted in the
+output. The run is accepted only if the class RMS of S1b on the budget tests reproduces
+`s1_mean_stress_control.csv` (estimator `GM_H`, life) to its 6 printed digits.
+
+**Ladder and shares (fractions of $M_{VM}$).** $M_{S1b} = \overline{e_{L,S1b}^2}$.
+
+- **mean-stress correction** $M = (M_{VM} - M_{S1b})/M_{VM}$;
+- **multiaxial physics beyond it** $P' = (M_{S1b} - M_{LODO})/M_{VM}$, so $M + P' = P$;
+- $H$, $R$, $B$, $F$ as in the primary budget, and $H_{cv}$, $R_{cv}$ as in A1 (the $q_i$ of
+  `cv_oracle_tests.csv`).
+
+Two ladders: $M + P' + H + R + B + F = 1$ and $M + P' + H_{cv} + R_{cv} + B + F = 1$. Negative
+shares keep their sign. $M < 0$: the correction makes the control worse. $P' < 0$: the method
+chosen without hindsight is worse than the corrected control.
+
+**Interpretation fixed in advance.**
+
+- On a class, multiaxial physics adds to the mean-stress correction if the bootstrap interval of
+  $P'$ excludes zero and $P' > 0$.
+- If the interval of $P'$ includes zero while that of $M$ excludes zero and $M > 0$, the physics
+  share P of the primary budget on that class is a mean-stress correction.
+- Zero-mean classes (IP, OP) are a check: $M$ must be about zero there.
+
+**Statistics.** The stratified bootstrap of the primary budget (2000 draws, seed 0, tests
+resampled within each material, the classes and then the pool drawn in the primary order with one
+generator), applied jointly to $e_{VM}$, $e_{S1b}$, $e_{LODO}$, $e_{OR}$, $q_i$ and the floor. With
+no undefined test the draws are those of the primary run, so H, R, B and F keep their primary
+intervals.
+
+**Outputs.** `uv run python examples/error_budget_goodman.py` (reads the workbooks of the frozen
+cohort; no pipeline run is needed) writes, in `examples/data/error_budget/`:
+
+- `budget_goodman_by_class.csv`: per class and pooled, levels, shares with 95 % intervals;
+- `budget_goodman_by_material.csv`: per material, the same without intervals;
+- `budget_goodman_tests.csv`: $e_{L,S1b}$ per test;
+- `manifest_goodman.json`: input hashes, protocol hash, commit, seed, draws, the reproduction
+  check of S1b.
+
+`--check` verifies them.
