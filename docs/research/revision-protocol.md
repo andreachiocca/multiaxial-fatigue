@@ -147,4 +147,19 @@ commit), written by `examples/revision_analyses.py`; the reading in
 
 ## Amendments
 
-None yet.
+**A1 (22 December 2026, while building the leakage table, before any selection variant or
+budget of R1-R3 was computed).** A first load match of the transcribed tables against every
+cohort dataset gave coincidental hits on large life datasets (for example one Karolczuk test at
+245/123 MPa against a hard-steel fatigue limit of 245.3/122.6 MPa, or one FABEST test against a
+30NCD16 limit), and showed that Carpinteri & Spagnoli (2001) print the Nishihara-Kawamoto hard
+steel limits of `982FA` with other values (e.g. 308.0/63.9 against 304.4/63.9 MPa, same
+f_-1 = 313.9 and t_-1 = 196.2 MPa). The R1.0 rules are made precise:
+
+- `load_match` counts distinct paper rows within one material group of the paper (its material
+  label, or its pair of reference limits when it has no label). For a fatigue-life dataset a hit
+  also needs the life printed by the paper to agree within 1 %, or, if the paper prints no life,
+  the paper's material label to name the grade of the dataset (e.g. "Al 6082-T6").
+- A fifth level, `same_series`, is added and counts as leaked in R1a: the paper names the test
+  series of the dataset (or its figures use the same series with the same reference limits and
+  phases), but its loads are printed with other values or only in figures, so the numeric rule
+  cannot apply. The note gives the evidence.
