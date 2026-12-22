@@ -6,6 +6,17 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Common mode and value of information (d163, goal 4)
+
+- `examples/accuracy_ceiling_common_mode.py` (pre-registered addendum): pairwise error
+  correlations of the top-half full-coverage life methods and the common mode of their errors;
+  outputs `examples/data/accuracy_ceiling/common_mode_*`, reading
+  `docs/research/accuracy-ceiling-common-mode-results.md`.
+- `examples/value_of_information.py` (pre-registered protocol): axial S-N (L1) against axial plus
+  torsion S-N (L2) with the physics held fixed, and the Su-normalised 42CrMo4 cross-batch
+  transfer; outputs `examples/data/value_of_information/`, reading
+  `docs/research/value-of-information-results.md`. No model output changes.
+
 ### Accuracy-ceiling benchmark (d163, goal 3)
 
 - `examples/accuracy_ceiling.py`, run once under the pre-registered protocol

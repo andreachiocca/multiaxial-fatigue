@@ -1,0 +1,61 @@
+{
+  "protocol": "docs/research/accuracy-ceiling-common-mode-protocol.md",
+  "protocol_sha256": "f3b32a4293b703297363c6a293f2877d15493f6980810f562eed322d629febe8",
+  "cohort_id": "v15b",
+  "cohort_manifest_sha256": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+  "ceiling_tests_sha256": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+  "ranking_life_sha256": "239bbcb991b1f9fe4e6d169e0333be57da2f90537e1cd3c82e5dc8a1fb23924d",
+  "git_commit": "d4108e11da2e3a88f51c7fcb4e39905af83bd558",
+  "implementation_revision": "2026-12-22",
+  "n_boot": 2000,
+  "seed": 0,
+  "panels": {
+    "top_half": [
+      "MSWT",
+      "BP",
+      "MMP",
+      "PDS_SWT",
+      "EK",
+      "GSE",
+      "MMMH",
+      "MCD",
+      "KUJAWSKI2021",
+      "SINES",
+      "MATAKE",
+      "PAPADOPOULOS"
+    ],
+    "full_panel": [
+      "MSWT",
+      "BP",
+      "MMP",
+      "PDS_SWT",
+      "EK",
+      "GSE",
+      "MMMH",
+      "MCD",
+      "KUJAWSKI2021",
+      "SINES",
+      "MATAKE",
+      "PAPADOPOULOS",
+      "SWT",
+      "NINIC",
+      "SWTD",
+      "MKBM",
+      "LI",
+      "DANGVAN",
+      "OTT",
+      "MGSE_ZHU",
+      "COIN",
+      "MGSE_YU",
+      "VSE"
+    ]
+  },
+  "outputs": {
+    "common_mode_corr_pearson.csv": "bab607f75fed2b888c39969439f1390587b9497b3c03f06320fd7d4a2b1e89a2",
+    "common_mode_corr_spearman.csv": "a27442231b7ec5e682a598a1a6dff266ed6d773c10dce74a705a4288bbdff5bc",
+    "common_mode_corr_within.csv": "f84b20115e8d4d8257a2a6039174eefa0c7116e3b80991571854dad578c7b155",
+    "common_mode_tests.csv": "a7385449b716f2371aa334c6eed4d8796a553efc6d69c4e99bdefb80db786b89",
+    "common_mode_summary.csv": "ac0c2799fbd29b21854d20d43b278008eed33697a1ff8f59ef13ca8d3820adf9",
+    "common_mode_targets.csv": "d92fcb0431520aba6315fe38cde3014ef0570ee632b982a1e5971f5b2b10de1e"
+  }
+}
