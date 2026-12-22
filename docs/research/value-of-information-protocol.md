@@ -148,4 +148,11 @@ the committed outputs against their manifest.
 
 ## Amendments
 
-None.
+1. (22 December 2026, after the L1/L2 tables were first computed, before the cross-batch run.)
+   Two presentation tables for the article figure were added, `voi_figure_levels.csv` and
+   `voi_figure_delta.csv`: the pooled RMS over the classes with shear, with a stratified
+   bootstrap interval, for the probe at L1 and L2 and for LODO and ORACLE of the ceiling run
+   (placed at L2: the criteria use the full calibration information of the pipeline); and per
+   material the probe's L2 - L1 with the standard error of a bootstrap of its tests. They are
+   derived from `voi_tests.csv` and add no new comparison; the per-material standard errors are
+   descriptive. Reason: the figure of the article reads this schema.
