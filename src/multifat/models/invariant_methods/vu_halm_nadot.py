@@ -22,7 +22,8 @@ Repository choices:
   and the normalized index ``f_max / t_-1`` is returned (Eq. 21 error index is
   ``100 * (index - 1)``).
 - ``t_-1/f_-1 < 1/sqrt(3)`` raises ``MaterialScopeError`` (decision d125): ``gamma3 < 0`` would
-  make a tensile first invariant lower the damage.
+  make a tensile first invariant lower the damage. At ``t_-1/f_-1 = 1/sqrt(3)`` ``gamma3 = 0``
+  and the criterion is evaluated (bound compared with a relative tolerance of 1e-12, d164).
 """
 
 from __future__ import annotations

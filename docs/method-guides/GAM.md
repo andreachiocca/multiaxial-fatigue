@@ -87,7 +87,7 @@ which equals 1 on the fatigue limit, so $I = 100(\mathrm{DP} - 1)$.
 - *Finite life.* The index is used as the damage parameter of the shared master curve
   $\mathrm{DP} = A N_f^b$. This extends an endurance criterion beyond its source and is not part
   of it ([README](README.md#from-damage-parameter-to-life-the-master-curve)).
-- *Material scope (d125).* $f_{-1} \le t_{-1}$ and $f_{-1}/t_{-1} > \sqrt3$ ($\kappa < 0$) raise `MaterialScopeError`; between 1 and 1.3 the criterion runs with a warning.
+- *Material scope (d125).* $f_{-1} \le t_{-1}$ and $f_{-1}/t_{-1} > \sqrt3$ ($\kappa < 0$) raise `MaterialScopeError`; between 1 and 1.3 the criterion runs with a warning. At $f_{-1}/t_{-1} = \sqrt3$ ($\kappa = 0$) the criterion runs with the same warning, since the source range $1.3 \le f_{-1}/t_{-1} < \sqrt3$ is open there; the bound is compared with a relative tolerance of $10^{-12}$ (d164).
 
 ## Material constants and inputs
 

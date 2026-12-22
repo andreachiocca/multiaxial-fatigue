@@ -91,6 +91,7 @@ def harmonic_parts(S0, S1, harmonics):
 
 
 HYDROSTATIC_RATIO_MIN = 1.0 / np.sqrt(3.0)  # t_-1/f_-1 below which the I1 weight turns negative
+HYDROSTATIC_RATIO_RTOL = 1e-12  # relative tolerance: the bound itself (zero weight) is in scope
 
 
 def require_positive_hydrostatic_weight(model: str, f_m1: float, t_m1: float) -> None:
@@ -101,9 +102,14 @@ def require_positive_hydrostatic_weight(model: str, f_m1: float, t_m1: float) ->
     kappa = 3 t_-1/f_-1 - sqrt(3) < 0 below this ratio: a tensile hydrostatic stress, mean or
     amplitude, would then lower the damage, which is physically inverted. The model is skipped
     on such a material (eligibility out_of_scope), not run on an inverted formula.
+
+    At t_-1/f_-1 = 1/sqrt(3) the weight is zero, not negative: the criterion reduces to its
+    shear (von Mises) term, which meets both limits, and is evaluated. The comparison uses the
+    relative tolerance ``HYDROSTATIC_RATIO_RTOL`` so that t_-1 = f_-1/sqrt(3) computed in floating
+    point, which can land one rounding error below the bound, is not skipped.
     """
     t_over_f = float(t_m1) / float(f_m1)
-    if t_over_f < HYDROSTATIC_RATIO_MIN:
+    if t_over_f < HYDROSTATIC_RATIO_MIN * (1.0 - HYDROSTATIC_RATIO_RTOL):
         raise MaterialScopeError(
             f"{model}: t_-1/f_-1 = {t_over_f:.4f} < 1/sqrt(3) = {HYDROSTATIC_RATIO_MIN:.4f}; the "
             "hydrostatic weight of the criterion would be negative (tensile stress lowering "

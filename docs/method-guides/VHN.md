@@ -30,7 +30,7 @@ where $J'_2(t) = \sqrt{\tfrac{1}{2}\,\mathbf{s}_a(t) : \mathbf{s}_a(t)}$ is eval
 - *Boundary at `Su = 750 MPa`:* Values with `Su < 750.0` take the low-strength weights and `Su >= 750.0` take the high-strength branch.
 - *Clamping negative radicands:* Strong compressive mean hydrostatic stress that turns the radicand negative clamps it to $0$ before taking the square root.
 - *Single-harmonic scope:* Tables 13–14 of Vu et al. (2010) involve two-frequency non-periodic signals outside the single-harmonic workbook contract and are excluded.
-- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $\gamma_3 < 0$ would make a tensile first invariant lower the damage.
+- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $\gamma_3 < 0$ would make a tensile first invariant lower the damage. The bound itself is in scope: at equality the weight is zero, the criterion reduces to its shear term and meets both limits; it is compared with a relative tolerance of $10^{-12}$, so that $t_{-1} = f_{-1}/\sqrt3$ computed in floating point is not skipped (d164).
 
 ## Material constants and inputs
 

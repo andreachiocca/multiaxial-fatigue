@@ -1,5 +1,7 @@
 """Material validity ranges added by the December 2026 scientific review (decision d125)."""
 
+import math
+
 import numpy as np
 import pytest
 
@@ -32,6 +34,32 @@ def test_negative_hydrostatic_weight_is_out_of_scope(name):
     params = {"Sigm1": 272.0, "Taum1": 144.0, "Su": 585.0, "Sig0": 400.0}
     with pytest.raises(MaterialScopeError):
         _run(name, params, _case(axial=100.0))
+
+
+def test_the_rounded_bound_lies_below_one_over_sqrt3():
+    """The case of the bug: t_-1 = f_-1/sqrt(3) in floating point is one ulp below the bound."""
+    assert (104.0 / math.sqrt(3)) / 104.0 < 1 / ROOT3
+
+
+@pytest.mark.parametrize("sigm1", [104.0, 100.0, 412.0])
+@pytest.mark.parametrize("name", HYDRO)
+def test_zero_hydrostatic_weight_is_in_scope(name, sigm1):
+    """t_-1 = f_-1/sqrt(3) gives a zero hydrostatic weight, not a negative one: the model runs."""
+    params = {"Sigm1": sigm1, "Taum1": sigm1 / math.sqrt(3), "Su": 3.0 * sigm1, "Sig0": 1.5 * sigm1}
+    h = _case(axial=0.5 * sigm1)
+    if name == "GAM":  # f_-1/t_-1 = sqrt(3) lies outside the source's range [1.3, sqrt(3))
+        with pytest.warns(RuntimeWarning, match="hard-metal range"):
+            value = _run(name, params, h).values[""]
+    else:
+        value = _run(name, params, h).values[""]
+    assert np.isfinite(value) and value > 0.0
+
+
+@pytest.mark.parametrize("name", HYDRO)
+def test_ratio_just_below_the_bound_is_still_out_of_scope(name):
+    params = {"Sigm1": 412.0, "Taum1": 0.99 * 412.0 / math.sqrt(3), "Su": 1200.0, "Sig0": 600.0}
+    with pytest.raises(MaterialScopeError):
+        _run(name, params, _case(axial=200.0))
 
 
 @pytest.mark.parametrize("name", HYDRO)
