@@ -34,7 +34,11 @@
 - Not now: new criteria (#13), Wang-Brown counting (#200), elastic-plastic response (#203),
   FABEST multi-lab import (#65), L5 data collection, re-deriving the Kim xfail. Contributors:
   #201, #202, #204-#209.
-- Exact next action: goal 2 (v15b freeze), then goal 3.
+- Goal 2 done on branch `feat/v15b-cohort`: `examples/data/v15b_cohort/` (min_tests = 5, 19/23
+  ranked; AISI316L excluded because its design-set master curve is not identifiable, Meneghetti
+  and Delahay for too few shared tests, CX18 by d163). The Overleaf generator
+  (`article_rank.py`) is pointed at v15b with the article update (goal 5).
+- Exact next action: goal 3 (`examples/accuracy_ceiling.py`).
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 

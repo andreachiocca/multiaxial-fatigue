@@ -1,0 +1,32 @@
+{
+  "cohort_id": "v15b",
+  "git_commit": "8499e3692c832fcec9fb122eb0a936ce425ac987",
+  "implementation_revision": "2026-12-22",
+  "files": {
+    "cell_stats_all.csv": "3c28c2ada8cc241a946b738da9425616aa97e0931fd5f090d946866036ec7c7f",
+    "cohort_coverage.csv": "b89d6ac6de226f323c36436e2158e2790568c9e917da201c4f463716888d0548",
+    "cohort_exclusions.csv": "e14bfecd579e1649495f7869b0ef07264b92120535aae527dd008aa903261606",
+    "cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+    "cross_batch_summary.csv": "a22ab202ffd781aab3d8c272babe65483597cf15573cee6cccaf27b09598f41f",
+    "family_selection_all.csv": "ee9c5d7ae91f583075a01a131106954decf208529734252b6c9dca21aaa1a5d6",
+    "family_selection_life.csv": "dae699dec3f1dbbdf94d806813e3f5e238fecf6fedaa386ac5151b038ef3697c",
+    "family_selection_limit.csv": "9fcded04ae793bf218fa461a26ff706e8f74ec74ce558769a0f420a3b2ebc2fb",
+    "life_diagnostics.csv": "320f86ba7650c22e6fe715a8db5f51279682730f89debbaea8b0c2f9efebbaf4",
+    "paired_pairs_all.csv": "f1dd8e4e0cfff80f48f16a61e26753ace48dbcb4ccbbf0be58779005e209dcb4",
+    "paired_pairs_life.csv": "e093b70d5ad4d4fefa75124174187f3f4bd3c77ec9a89ff32b8a0b625e0378c1",
+    "paired_pairs_limit.csv": "2e796fad4c1079a3663002a8297cdbcac9a2c6781e592698218364073517739c",
+    "paired_se_all.csv": "57555871a2078d0dc3cf5c354071db36dfcd0b761d334911dd891f2c87ff56c1",
+    "paired_se_life.csv": "c85fcf61888b30c5489df425564ef82685160cd7a364f48e19ee463a07444f65",
+    "paired_se_limit.csv": "a6563541303db1555e207a0a8425183afed0771d00d9dc5d4f74cf0b35c23999",
+    "ranking_all.csv": "15a3321491a93783a18d00b806aecc7f819ed77824ee8cb3826f0ab942df8545",
+    "ranking_life.csv": "239bbcb991b1f9fe4e6d169e0333be57da2f90537e1cd3c82e5dc8a1fb23924d",
+    "ranking_limit.csv": "d466fd18dde58268624d348f0360aeeb2c4d9609865b761fabd1a05b31c28e03",
+    "tables/table_cohort_datasets.tex": "994c3446dd75e9862c3bc5e2b2570a18bede4590151a5b0b0a40635bb44692fd",
+    "tables/table_cross_batch.tex": "61cf2f2f0ba016c6f2d1b40fe9ec16baf6b6c2ec6e4366acb90e2a96834e2e83",
+    "tables/table_paired_top_all.tex": "1ba63702dddd10a337bed5eee359adab766d8c736ba52d9533f398930877a971",
+    "tables/table_paired_top_life.tex": "99c83bb42fbac8df205325e57030ae2a660ea2b9614f4cfb553795e69d0c5e59",
+    "tables/table_ranking_all.tex": "9a2fdd6e4da57cf07648e6bf00f084330b75786c4c33b80eb0759196b81df57a",
+    "tables/table_ranking_life.tex": "2598fb6af8a27c32ed612e08c78887ee0a18975bfe5c4753c3386a3f980ee224",
+    "tables/table_ranking_limit.tex": "4037b48f6ebd3cd551043da222444d75e318ccab7ef8d5b654bebf20b4393ff7"
+  }
+}

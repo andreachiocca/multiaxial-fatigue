@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### v15b frozen comparison cohort (d163)
+
+- `examples/freeze_v15_cohort.py --min-tests`; `examples/data/v15b_cohort/` frozen at the source
+  tree of `6e86aa4` with min_tests = 5: 19/23 materials ranked (CX18, 3 shared tests, leaves the
+  ranking). Life rankings are identical to v15; the limit ranking changes through CX18 and the
+  30NCD16 row 25 correction (d161). v15 stays committed as the earlier record.
+
 ### Kim 2004 Table 4 against the polygon paths (d162)
 
 - `tests/methods/test_kim2004_table4.py`: the vertex reduction of the Kim polygons equals dense

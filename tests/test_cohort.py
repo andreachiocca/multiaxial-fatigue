@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -225,3 +226,17 @@ def test_committed_v15_cohort_integrity() -> None:
     if not (DEFAULT_OUT_DIR / "cohort_manifest.json").is_file():
         pytest.skip("v15 frozen cohort not yet generated")
     assert check_frozen_cohort(DEFAULT_OUT_DIR) == []
+
+
+V15B_DIR = DEFAULT_OUT_DIR.parent / "v15b_cohort"
+
+
+def test_committed_v15b_cohort_integrity_and_settings() -> None:
+    """v15b (d163): intact artifacts, min_tests = 5, CX18 (3 shared tests) left out of ranking."""
+    assert check_frozen_cohort(V15B_DIR) == []
+    manifest = json.loads((V15B_DIR / "cohort_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["cohort_id"] == "v15b"
+    assert manifest["min_tests"] == 5
+    status = {m["material"]: m for m in manifest["materials"]}
+    assert status["CX18"]["cohort_status"] == "excluded"
+    assert "insufficient_shared_tests: 3 < 5" in status["CX18"]["exclusion_reason"]
