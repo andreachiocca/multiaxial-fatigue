@@ -35,10 +35,15 @@
   `27_AISI316L_Braun`, checked on Fig. 13(i); notched rows left out). Revision 2026-12-21,
   derived data regenerated (AISI316L: MOREL on 11 Janssens tests instead of 25). Issues #200-#209
   opened for outside contributors.
-- Remaining for #24: provenance reviews of `7_982FA`, `12_GGG60` and the unsourced rows 17-28 of
-  `4_30NCD16`; S65A/SAE 52100 name warning kept (d124).
-- Exact next action: merge the #24 PR when green; then the remaining #24 reviews or the backlog
-  (Kim as second polygon check, triage #65/#13).
+- Remaining for #24: provenance reviews of `7_982FA` (Papadopoulos 1997 Table 1 "hard steel",
+  original Nishihara & Kawamoto 1945) and `12_GGG60` (suspected mislabel of Gough 1950 steel data);
+  both wait on the papers from the maintainer. S65A/SAE 52100 name warning kept (d124).
+- d161 (22 December 2026, branch `data/30ncd16-robert1994`): `4_30NCD16` rows 17-28 sourced from
+  Robert, Fogue & Bahuaud 1994 Table 3 (`tests/test_30ncd16_robert1994.py`); row 25 corrected by
+  overlay (450 -> 405 MPa, R = 1/19, same 450 MPa mean). Default fingerprint unchanged; derived data
+  regenerated, only 30NCD16 rows and the pooled fatigue-limit statistics moved.
+- Exact next action: merge the d161 PR when green; then 982FA/GGG60 once the papers arrive, or the
+  backlog (Kim as second polygon check, triage #65/#13).
 
 ## Issue #14 closure: per-constant manifests, censoring, measured-life cut and full Findley/Li comparison (20 December 2026)
 
