@@ -1,15 +1,40 @@
 # Development continuation checkpoint
 
-## State on 22 December 2026: #212 merged (d161), Kim Table 4 check (d162)
+## Plan to submission: accuracy ceiling and value of information (22 December 2026, d163)
 
-- `main` at `f8ff11f` after #212 (30NCD16 rows 17-28 from Robert 1994, d161).
-- Branch `test/kim2004-table4` (d162): `tests/data/papers/kim2004_table4.csv`,
-  `tests/methods/test_kim2004_table4.py`. The workbook polygons give the same normal stress range
-  as dense sampling (passes); Table 4 lives and angles are strict xfails, the gap is unexplained
-  (life ratios 0.64-4.9; Table 3 rounding accounts for 4.1 % and 0.2 deg). No numerical change.
-- Remaining: #24 (982FA, GGG60 wait on the Nishihara & Kawamoto 1945 and Gough 1950 papers);
-  triage #65/#13; TVEIT2025 (#114) waits on Arda.
-- Exact next action: PR for d162; then triage #65/#13.
+- `main` at `6e86aa4` after #212 (d161) and #213 (d162, Kim Table 4 strict xfails). Earlier
+  "next action" lines in this file are superseded by the goal list below.
+- Evidence (scratch, not committed): a repo-wide review of 22 December 2026 (state, issues,
+  method spread, scatter floor, information levels, article, adversarial critique). Findings that
+  set the plan: errors of the top-half methods correlate at a median 0.89 test by test; their
+  common mode explains R^2 = 0.80 of the best method's error; about 0.07 in ln load remains above
+  the uniaxial design residual; the 42CrMo4 cross-batch penalty is +0.086; a zero-constant
+  von Mises baseline is close to the best on in-phase tests (0.112 vs 0.073) and separates on
+  out-of-phase (0.151 vs 0.081) and mean-stress tests (0.25-0.29 vs 0.09). Withdrawn: "3-4 of 13
+  life datasets at the floor" (computed on inconsistent test sets).
+- Goals, in order (each closes on its done-criterion; no re-cuts after the run):
+  1. In-flight: #211 workflows approved and reviewed (maintainer); #114 answered (maintainer).
+     Done when no PR waits on us.
+  2. v15b frozen cohort at current main (min_tests = 5; life/limit split, d163). Done when the
+     manifest test passes and the article tables read v15b.
+  3. `examples/accuracy_ceiling.py`: shared observation ids; leave-one-out design floor with the
+     in-sample residual and inter-lab scatter as bands; controls: zero-constant von Mises/Tresca
+     and tau_-1 = sigma_-1/sqrt(3), leave-one-dataset-out method selection plus a fixed panel,
+     path classes (in-phase, out-of-phase, mean stress, torsion; R = -1 torsion reported as a
+     calibration residual); paired bootstrap CIs; life factor stated next to load error.
+     Tables, metrics and floor fixed in a manifest before the run. Done when one command
+     writes one table and one figure, covered by a manifest test.
+  4. Value of information, minimal: L1 (axial S-N) vs L2 (+ torsion S-N) on held-out tests, and
+     the Su-normalised cross-batch result; L3/L4 only as case studies if time remains; no L0
+     (d163); L5 (surface, residual stress, defects) as a bound only. Done when each level's
+     Delta RMS is reported with its paired SE.
+  5. Article: ceiling section, conclusions, abstract, highlights, dataset table for d151-d162.
+     Done when it compiles without xxx markers and every number traces to v15b or goal 3/4 files.
+  - Stretch: close #24 (982FA/GGG60 to a new issue when the papers are missing).
+- Not now: new criteria (#13), Wang-Brown counting (#200), elastic-plastic response (#203),
+  FABEST multi-lab import (#65), L5 data collection, re-deriving the Kim xfail. Contributors:
+  #201, #202, #204-#209.
+- Exact next action: goal 2 (v15b freeze), then goal 3.
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
