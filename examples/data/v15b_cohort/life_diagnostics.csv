@@ -181,6 +181,7 @@ VSE,42CrMo4_Santus,fatigue_life,9,9,0,0,0,True
 WANG2018,42CrMo4_Santus,fatigue_life,9,0,0,0,,True
 WANG2022,42CrMo4_Santus,fatigue_life,9,0,0,0,,True
 ZHANGYAO,42CrMo4_Santus,fatigue_life,9,0,0,0,,True
+MOREL,AISI316L,fatigue_life,6,6,0,3,0.5,False
 BP,Al2024_T3_Gates,fatigue_life,24,24,0,15,0.625,True
 CAIM,Al2024_T3_Gates,fatigue_life,24,24,0,16,0.666667,True
 CARSPA,Al2024_T3_Gates,fatigue_life,24,24,0,17,0.708333,True

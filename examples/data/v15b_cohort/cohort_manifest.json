@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "cohort_id": "v15b",
-  "created_utc": "2026-12-22T15:43:42+00:00",
-  "git_commit": "6e86aa4fef2f0844205dde6c01408161cef5c14f",
+  "created_utc": "2026-12-22T15:46:01+00:00",
+  "git_commit": "8499e3692c832fcec9fb122eb0a936ce425ac987",
   "implementation_revision": "2026-12-22",
   "calibration_mode": "scatter",
   "j2_amplitude": "mcc",
