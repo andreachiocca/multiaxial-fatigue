@@ -61,6 +61,7 @@ PROTOCOL = REPO_ROOT / "docs" / "research" / "accuracy-ceiling-sensitivity-proto
 N_BOOT = 2000
 SEED = 0
 N_SPLITS = 500
+MIN_TORSION_FLOOR = 5  # torsion reference failures needed for a descriptive torsion floor (S4)
 # S2.2: the only documented case of a method whose paper supplied a cohort dataset
 # (Experimental_Data/PROVENANCE.md, section 18_Al7075_T651_Wang; references.py WANG2018)
 SOURCE_PAPER_CELLS = {("WANG2018", "Al7075_T651_Wang")}
@@ -138,17 +139,16 @@ def material_data(results: Path, cohort: FrozenCohort, ceiling: pd.DataFrame) ->
             for r in mc.excluded_observations
             if r.loading_role == "reference_axial"
         ]
+        torsion = [
+            r.observation_id
+            for r in mc.excluded_observations
+            if r.loading_role == "reference_torsion"
+        ]
         A = b = float("nan")
-        Na = sa = np.empty(0)
+        Na = sa = Nt = ta = np.empty(0)
         if is_life:
-            pts = []
-            for oid in axial:
-                kind, cid = index[oid]
-                comp = harmonic_components(block["cases"][cid]) if kind == "case" else None
-                if comp is not None:
-                    pts.append((block["cases"][cid]["meta"]["Nf_cycles"], comp["sigma_a"]))
-            Na = np.array([p[0] for p in pts], float)
-            sa = np.array([p[1] for p in pts], float)
+            Na, sa = _reference_points(block, index, axial, "sigma_a")
+            Nt, ta = _reference_points(block, index, torsion, "tau_a")
             A, b = axial_fit(Na, sa)
         ids = set(rows["Observation_id"])
         if is_life:
@@ -167,6 +167,8 @@ def material_data(results: Path, cohort: FrozenCohort, ceiling: pd.DataFrame) ->
             b=b,
             axial_N=Na,
             axial_sigma=sa,
+            torsion_N=Nt,
+            torsion_tau=ta,
             su=float(mat.get("Tensile_strength_MPa") or float("nan")),
             sigm1=float(mat.get("Tensile_fatigue_limit_MPa") or float("nan")),
             wide=err.pivot_table(index="Observation_id", columns="Method", values="e"),
@@ -177,6 +179,17 @@ def material_data(results: Path, cohort: FrozenCohort, ceiling: pd.DataFrame) ->
             ),
         )
     return out
+
+
+def _reference_points(block, index, ids, component: str) -> tuple[np.ndarray, np.ndarray]:
+    """Lives and amplitudes of the harmonic reference failures `ids` (as in the ceiling run)."""
+    pts = []
+    for oid in ids:
+        kind, cid = index[oid]
+        comp = harmonic_components(block["cases"][cid]) if kind == "case" else None
+        if comp is not None:
+            pts.append((block["cases"][cid]["meta"]["Nf_cycles"], comp[component]))
+    return np.array([p[0] for p in pts], float), np.array([p[1] for p in pts], float)
 
 
 def reference_strength(d: dict, n_exp: float) -> float:
@@ -228,7 +241,18 @@ def by_class_table(tests: pd.DataFrame, estimators, diffs, rng) -> pd.DataFrame:
                     hi=float(np.quantile(boot, 0.975)),
                 )
             )
+            rows[-1]["reading"] = reading(rows[-1]["lo"], rows[-1]["hi"])
     return pd.DataFrame(rows)
+
+
+def reading(lo: float, hi: float) -> str:
+    """Reading rule of the primary protocol on a difference a - b: 'lower' or 'higher' only if
+    the 95 % interval excludes 0, else 'includes 0'."""
+    if hi < 0.0:
+        return "lower"
+    if lo > 0.0:
+        return "higher"
+    return "includes 0"
 
 
 # --------------------------------------------------------------------------- S1
@@ -261,9 +285,10 @@ def _eligible(grp: pd.DataFrame, held: str) -> tuple[pd.DataFrame, int]:
     return others[others["Method"].isin(ok) & others["Method"].isin(on_held)], len(mats)
 
 
-def lodo_variant(cells, *, drop_cells=frozenset(), exclude=frozenset()) -> dict[str, str]:
-    """Primary LODO rule without the cells `drop_cells` as evidence and the
-    (method, held-out material) pairs `exclude` as candidates."""
+def lodo_scores(cells, *, drop_cells=frozenset(), exclude=frozenset()) -> dict[str, pd.Series]:
+    """Mean z of every candidate per held-out material, ascending, under the primary LODO rule
+    without the cells `drop_cells` as evidence and the (method, held-out material) pairs
+    `exclude` as candidates."""
     keep = ~cells.apply(lambda r: (r["Method"], r["Material"]) in drop_cells, axis=1)
     cells = cells[keep]
     out = {}
@@ -271,8 +296,14 @@ def lodo_variant(cells, *, drop_cells=frozenset(), exclude=frozenset()) -> dict[
         for held in sorted(grp["Material"].unique()):
             cand, _ = _eligible(grp, held)
             cand = cand[~cand["Method"].apply(lambda m: (m, held) in exclude)]
-            out[held] = cand.groupby("Method")["z"].mean().idxmin()
+            out[held] = cand.groupby("Method")["z"].mean().sort_values(kind="mergesort")
     return out
+
+
+def lodo_variant(cells, *, drop_cells=frozenset(), exclude=frozenset()) -> dict[str, str]:
+    """Primary LODO pick per held-out material under the variant of `lodo_scores`."""
+    scores = lodo_scores(cells, drop_cells=drop_cells, exclude=exclude)
+    return {held: sc.idxmin() for held, sc in scores.items()}
 
 
 def median_rank_selection(cells: pd.DataFrame) -> dict[str, str]:
@@ -303,27 +334,38 @@ def family_selection(cells: pd.DataFrame, families: dict[str, str]) -> dict[str,
 
 def s2_selection(tests: pd.DataFrame, data: dict, cells: pd.DataFrame, panels: dict):
     families = pd.read_csv(COHORT_DIR / "ranking_all.csv").set_index("Method")["Family"].to_dict()
-    rules = {
-        "LODO": lodo_variant(cells),
-        "MEDIAN_RANK": median_rank_selection(cells),
-        "LODO_NOLEAK_SELECTION": lodo_variant(cells, drop_cells=frozenset(SOURCE_PAPER_CELLS)),
-        "LODO_NOLEAK_SCORING": lodo_variant(cells, exclude=frozenset(SOURCE_PAPER_CELLS)),
-        "LODO_NOLEAK_BOTH": lodo_variant(
-            cells, drop_cells=frozenset(SOURCE_PAPER_CELLS), exclude=frozenset(SOURCE_PAPER_CELLS)
+    variants = {
+        "LODO": {},
+        "LODO_NOLEAK_SELECTION": dict(drop_cells=frozenset(SOURCE_PAPER_CELLS)),
+        "LODO_NOLEAK_SCORING": dict(exclude=frozenset(SOURCE_PAPER_CELLS)),
+        "LODO_NOLEAK_BOTH": dict(
+            drop_cells=frozenset(SOURCE_PAPER_CELLS), exclude=frozenset(SOURCE_PAPER_CELLS)
         ),
-        "LODO_NO_BP": lodo_variant(
-            cells,
+        "LODO_NO_BP": dict(
             exclude=frozenset(
                 (FATLIM_METHOD, m)
                 for m in cells.loc[cells["Assessment"] == "fatigue_limit", "Material"].unique()
-            ),
+            )
         ),
+    }
+    scores = {rule: lodo_scores(cells, **kw) for rule, kw in variants.items()}
+    rules = {rule: {h: sc.idxmin() for h, sc in sel.items()} for rule, sel in scores.items()}
+    rules = {"LODO": rules["LODO"], "MEDIAN_RANK": median_rank_selection(cells)} | {
+        k: v for k, v in rules.items() if k != "LODO"
     }
     fam = family_selection(cells, families)
     picks = []
     for rule, sel in rules.items():
         for mat, m in sel.items():
-            picks.append(dict(Rule=rule, Material=mat, Pick=m, Members=m))
+            row = dict(Rule=rule, Material=mat, Pick=m, Members=m)
+            if rule in scores:
+                sc = scores[rule][mat]
+                row.update(
+                    z_pick=float(sc.iloc[0]),
+                    runner_up=sc.index[1] if len(sc) > 1 else "",
+                    margin_z=float(sc.iloc[1] - sc.iloc[0]) if len(sc) > 1 else float("nan"),
+                )
+            picks.append(row)
     for mat, (f, members) in fam.items():
         picks.append(dict(Rule="FAMILY", Material=mat, Pick=f, Members=";".join(members)))
     for mat in data:
@@ -368,6 +410,29 @@ def _value(wide: pd.DataFrame, oid: str, methods: list[str]) -> float:
 
 
 # --------------------------------------------------------------------------- S3
+CEILING_BY_CLASS = CEILING_DIR / "ceiling_by_class.csv"
+
+
+def with_primary_reading(by_class: pd.DataFrame) -> pd.DataFrame:
+    """Append the primary interval of d_vs_vm, its reading and whether the reading agrees."""
+    prim = pd.read_csv(CEILING_BY_CLASS)[
+        ["Assessment", "Class", "Estimator", "n", "d_vs_vm_lo", "d_vs_vm_hi"]
+    ].rename(columns={"n": "primary_n", "d_vs_vm_lo": "primary_d_lo", "d_vs_vm_hi": "primary_d_hi"})
+    out = by_class.merge(prim, on=["Assessment", "Class", "Estimator"], how="left")
+    now, before, same = [], [], []
+    for r in out.itertuples():
+        a = reading(r.d_vs_vm_lo, r.d_vs_vm_hi)
+        b = reading(r.primary_d_lo, r.primary_d_hi) if np.isfinite(r.primary_d_lo) else None
+        vm = r.Estimator == "VM"
+        now.append(None if vm else a)
+        before.append(None if vm else b)
+        same.append(None if vm or b is None else a == b)
+    out["reading"] = pd.Series(now, index=out.index, dtype=object)
+    out["primary_reading"] = pd.Series(before, index=out.index, dtype=object)
+    out["same_reading"] = pd.Series(same, index=out.index, dtype=object)
+    return out
+
+
 def s3_min_tests3(results: Path, cohort_dir: Path) -> pd.DataFrame:
     cohort = FrozenCohort.from_json(cohort_dir / "cohort_manifest.json")
     cells = pd.read_csv(cohort_dir / "cell_stats_all.csv")
@@ -392,12 +457,16 @@ def s3_min_tests3(results: Path, cohort_dir: Path) -> pd.DataFrame:
         ),
         axis=1,
     )
-    by_class["lodo_picks"] = ";".join(f"{a}:{b}" for a, b in picks.to_numpy())
-    return by_class
+    primary = lodo_selection(pd.read_csv(COHORT_DIR / "cell_stats_all.csv"))
+    by_class["lodo_picks_changed"] = ";".join(
+        f"{a}:{primary.get(a, '-')}->{b}" for a, b in picks.to_numpy() if primary.get(a) != b
+    )
+    return with_primary_reading(by_class)
 
 
 def s3_life_metric(tests: pd.DataFrame, data: dict, panels: dict) -> pd.DataFrame:
     life = tests[tests["Assessment"] == "fatigue_life"].copy()
+    load = life[["VM", "TRESCA", "LODO", "ORACLE"]].copy()
     k = life["Material"].map({m: -1.0 / d["b"] for m, d in data.items()})
     life["VM"] = k * life["VM"]
     life["TRESCA"] = k * life["TRESCA"]
@@ -424,7 +493,29 @@ def s3_life_metric(tests: pd.DataFrame, data: dict, panels: dict) -> pd.DataFram
     by_class["n_panel_nonfinite_tests"] = [
         sum(nonfinite[(r.Class, c)] for c in panel_cols) for r in by_class.itertuples()
     ]
-    return by_class
+    # the same difference in load, on the tests that keep a finite life error: separates the
+    # change of metric from the change of the tests scored
+    rng = np.random.default_rng(SEED)
+    same = {}
+    for cls, g in life.groupby("Class", sort=True):
+        strata = g["Material"].to_numpy()
+        for est in ("TRESCA", "LODO", "ORACLE"):
+            ok = np.isfinite(g[est].to_numpy(float))
+            if ok.sum() < 3:
+                continue
+            e = load.loc[g.index, est].to_numpy(float)[ok]
+            vm = load.loc[g.index, "VM"].to_numpy(float)[ok]
+            boot = stratified_boot_diff(e, vm, strata[ok], rng)
+            same[(cls, est)] = (
+                rms(e) - rms(vm),
+                float(np.quantile(boot, 0.025)),
+                float(np.quantile(boot, 0.975)),
+            )
+    for j, col in enumerate(("d_vs_vm_load_same", "d_vs_vm_load_same_lo", "d_vs_vm_load_same_hi")):
+        by_class[col] = [
+            same.get((r.Class, r.Estimator), (np.nan,) * 3)[j] for r in by_class.itertuples()
+        ]
+    return with_primary_reading(by_class)
 
 
 # --------------------------------------------------------------------------- S4
@@ -451,6 +542,13 @@ def s4_oracle_floor(tests: pd.DataFrame, data: dict) -> pd.DataFrame:
             in_half.append(r_a[j])
             out_half.append(rms(e[b, j]))
         loo = loo_residuals(d["axial_N"], d["axial_sigma"])
+        if not math.isclose(rms(loo), by_mat.loc[mat, "floor_loo"], rel_tol=1e-5):
+            raise SystemExit(f"S4: floor of {mat} does not reproduce the ceiling run")
+        loo_t = (
+            loo_residuals(d["torsion_N"], d["torsion_tau"])
+            if d["torsion_N"].size >= MIN_TORSION_FLOOR
+            else np.empty(0)
+        )
         boot = np.array(
             [rms(loo[rng.integers(0, loo.size, loo.size)]) for _ in range(N_BOOT)], float
         )
@@ -472,6 +570,19 @@ def s4_oracle_floor(tests: pd.DataFrame, data: dict) -> pd.DataFrame:
                 split_out_of_half=float(np.mean(out_half)),
                 split_out_of_half_q25=float(np.quantile(out_half, 0.25)),
                 split_out_of_half_q75=float(np.quantile(out_half, 0.75)),
+                selection_optimism=float(np.mean(out_half) - np.mean(in_half)),
+                out_of_half_below_floor_ci=bool(np.mean(out_half) < np.quantile(boot, 0.025)),
+                n_torsion_ref=int(d["torsion_N"].size),
+                floor_torsion_loo=rms(loo_t) if loo_t.size else float("nan"),
+                assessed_classes=";".join(
+                    f"{c}:{n}"
+                    for c, n in tests.loc[
+                        (tests["Material"] == mat) & (tests["Role"] == "assessed"), "Class"
+                    ]
+                    .value_counts()
+                    .sort_index()
+                    .items()
+                ),
             )
         )
     return pd.DataFrame(rows)
@@ -551,7 +662,7 @@ def main(argv: list[str] | None = None) -> None:
     s1.to_csv(out / "s1_mean_stress_control.csv", **fmt)
     s2, picks = s2_selection(tests, data, cells, panels)
     s2.to_csv(out / "s2_selection_by_class.csv", **fmt)
-    picks.to_csv(out / "s2_selection_picks.csv", index=False)
+    picks.to_csv(out / "s2_selection_picks.csv", index=False, float_format="%.6g")
     s3a = s3_min_tests3(args.results_dir, args.cohort3_dir)
     s3a.to_csv(out / "s3_min_tests3_by_class.csv", **fmt)
     s3b = s3_life_metric(tests, data, panels)
@@ -563,6 +674,10 @@ def main(argv: list[str] | None = None) -> None:
         out,
         cohort,
         dict(
+            cohort3_command=(
+                "uv run python examples/freeze_v15_cohort.py <pipeline_results_dir> "
+                "--cohort-id v15b_min3 --min-tests 3 --out-dir <scratch>"
+            ),
             cohort3_manifest_sha256=_sha256(cohort3),
             cohort3_materials=[
                 m.material

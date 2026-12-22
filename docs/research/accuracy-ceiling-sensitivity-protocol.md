@@ -63,7 +63,7 @@ The primary LODO picked WANG2018 for 8 of 11 life datasets and BP for all 7 limi
     to select a method for every other held-out dataset;
   - *scoring leakage*: when `Al7075_T651_Wang` is held out, WANG2018 is not a candidate;
   - both together.
-  For the limit datasets: BP (Boehme & Papuga 2024) was developed on the FatLim database, from
+  For the limit datasets: BP (Böhme & Papuga 2024) was developed on the FatLim database, from
   which the limit datasets of the cohort are taken; whether each dataset was in its development
   set is not recorded. Reported as a variant with BP removed from every limit selection.
 - Reported per rule: the picks per material, RMS by class with intervals, and the paired
@@ -114,4 +114,33 @@ manifest.
 
 ## Amendments
 
-None.
+Recorded on 22 December 2026, after the first run and before the committed run. None changes a
+registered quantity, estimator, cohort or seed; each adds a column or states how a step was
+implemented.
+
+1. **Floor bootstrap (S4), clarification.** The bootstrap resamples the leave-one-out residuals
+   of the axial design set (the design curve is not refitted on each draw). This was the
+   implementation before the first run; it is stated here because the protocol did not say it.
+2. **Reading columns.** Each paired difference carries `reading` (`lower`, `higher` or
+   `includes 0`, the rule of the primary protocol). The S3 tables also carry the interval and
+   reading of the primary run and `same_reading`. Reason: the first run showed that a reading
+   can keep "0 excluded" while its sign reverses (S3.2, Tmean), so the sign must be compared.
+3. **Selection margins (S2).** `s2_selection_picks.csv` adds, for the LODO rule and its leakage
+   variants, the mean z of the pick, the runner-up and the margin in z. Reason: in the first
+   run the selection-leakage variant changed the pick of Ti6Al4V_Berto, and the size of the
+   margin is needed to read that change.
+4. **Same tests in load (S3.2).** For TRESCA, LODO and ORACLE, the difference to von Mises in
+   load is also given on the tests that keep a finite life error. Reason: the methods whose
+   master curve is too flat for a life prediction (`Metric_mode` DP_DIFF, for example WANG2018 on
+   42CrMo4_FABEST, 42CrMo4_Reis, 42CrMo4_Santus and Ti6Al4V_Berto) have no life
+   error, so S3.2 changes both the metric and the tests scored; this column separates the two.
+   The full-coverage panel in S3.2 keeps only the panel methods with a finite life error on
+   every test of the class (counted in `n_panel_nonfinite_tests`).
+5. **Torsion floor and optimism (S4).** `s4_oracle_floor.csv` adds the selection optimism (mean
+   out-of-half minus mean in-half RMS), whether the out-of-half RMS is below the floor
+   interval, the loading classes of the assessed tests and, as a descriptive reference, the
+   leave-one-out RMS of the R = -1 torsion reference failures (fitted as $\tau_a = A N^b$,
+   reported when at least 5 exist). Reason: the one oracle below the floor (42CrMo4_Santus)
+   is scored on torsion tests only, so its natural scale is the torsion scatter.
+6. **Spelling.** S2.2 writes the author's name as Böhme, the convention of hand-written
+   documentation (`tests/test_notation.py`); no content changed.
