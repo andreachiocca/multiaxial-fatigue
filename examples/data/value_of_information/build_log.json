@@ -1,0 +1,139 @@
+[
+  {
+    "level": "L1",
+    "workbook": "16_42CrMo4_FABEST.xlsx",
+    "copy": "16_42CrMo4_FABEST_L1.xlsx",
+    "removed_rows": 24,
+    "Taum1_measured": 366.5064918918821,
+    "Taum1_L1": 298.65353964743656,
+    "Sigm1": 517.2831045296462,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "19_42CrMo4_FABEST_bar.xlsx",
+    "copy": "19_42CrMo4_FABEST_bar_L1.xlsx",
+    "removed_rows": 0,
+    "Taum1_measured": 366.5064918918821,
+    "Taum1_L1": 238.02791342105817,
+    "Sigm1": 412.2764396648786,
+    "cleared": []
+  },
+  {
+    "level": "L3",
+    "workbook": "19_42CrMo4_FABEST_bar.xlsx",
+    "copy": "19_42CrMo4_FABEST_bar_L3.xlsx",
+    "removed_rows": 13,
+    "SN_FL": 381.90907496272354,
+    "N_ref": 1000000.0,
+    "Sig0": 763.8181499254471
+  },
+  {
+    "level": "L1",
+    "workbook": "18_Al7075_T651_Wang.xlsx",
+    "copy": "18_Al7075_T651_Wang_L1.xlsx",
+    "removed_rows": 16,
+    "Taum1_measured": 127.1,
+    "Taum1_L1": 128.16598625740502,
+    "Sigm1": 221.99,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "6_42CrMo4_Santus.xlsx",
+    "copy": "6_42CrMo4_Santus_L1.xlsx",
+    "removed_rows": 24,
+    "Taum1_measured": 328.0,
+    "Taum1_L1": 237.86831090612583,
+    "Sigm1": 412.0,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "14_42CrMo4_Reis.xlsx",
+    "copy": "14_42CrMo4_Reis_L1.xlsx",
+    "removed_rows": 6,
+    "Taum1_measured": 372.0,
+    "Taum1_L1": 260.96232167371085,
+    "Sigm1": 452.0,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "8_AISI316L.xlsx",
+    "copy": "8_AISI316L_L1.xlsx",
+    "removed_rows": 7,
+    "Taum1_measured": 144.0,
+    "Taum1_L1": 156.80833311190239,
+    "Sigm1": 271.6,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "Al7075_T6.xlsx",
+    "copy": "Al7075_T6_L1.xlsx",
+    "removed_rows": 26,
+    "Taum1_measured": 100.9,
+    "Taum1_L1": 83.0229687094682,
+    "Sigm1": 143.8,
+    "cleared": [
+      "gamma_f",
+      "c0"
+    ]
+  },
+  {
+    "level": "L1",
+    "workbook": "15_Ti6Al4V_Berto.xlsx",
+    "copy": "15_Ti6Al4V_Berto_L1.xlsx",
+    "removed_rows": 39,
+    "Taum1_measured": 388.25,
+    "Taum1_L1": 274.6686170642726,
+    "Sigm1": 475.74,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "23_Al2024_T3_Gates.xlsx",
+    "copy": "23_Al2024_T3_Gates_L1.xlsx",
+    "removed_rows": 23,
+    "Taum1_measured": 141.6,
+    "Taum1_L1": 100.11253667748112,
+    "Sigm1": 173.4,
+    "cleared": [
+      "tau_f",
+      "b0",
+      "gamma_f",
+      "c0"
+    ]
+  },
+  {
+    "level": "L1",
+    "workbook": "24_Al6082_T6_Susmel.xlsx",
+    "copy": "24_Al6082_T6_Susmel_L1.xlsx",
+    "removed_rows": 8,
+    "Taum1_measured": 76.8,
+    "Taum1_L1": 76.78758580222024,
+    "Sigm1": 133.0,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "25_Al7075_T651_Karolczuk.xlsx",
+    "copy": "25_Al7075_T651_Karolczuk_L1.xlsx",
+    "removed_rows": 21,
+    "Taum1_measured": 127.4,
+    "Taum1_L1": 135.38863812496726,
+    "Sigm1": 234.5,
+    "cleared": []
+  },
+  {
+    "level": "L1",
+    "workbook": "26_Cr5_WorkRoll_Kim.xlsx",
+    "copy": "26_Cr5_WorkRoll_Kim_L1.xlsx",
+    "removed_rows": 6,
+    "Taum1_measured": 650.8,
+    "Taum1_L1": 309.80615444715323,
+    "Sigm1": 536.6,
+    "cleared": []
+  }
+]

@@ -161,7 +161,7 @@ def stratified_boot_diff(a: np.ndarray, b: np.ndarray, strata: np.ndarray, rng) 
 
 
 # --------------------------------------------------------------------------- per-test errors
-def _life_errors(results: Path, material: str, ids: set[str]) -> pd.DataFrame:
+def life_errors(results: Path, material: str, ids: set[str]) -> pd.DataFrame:
     rows = []
     for path in sorted(results.glob(f"*_{material}.csv")):
         frame = pd.read_csv(path)
@@ -245,7 +245,7 @@ def collect(results: Path, cohort: FrozenCohort, cells: pd.DataFrame, panels: di
                     floor_in_sample=rms(ins),
                 )
             )
-            err = _life_errors(results, mc.material, set(assessed) | set(torsion))
+            err = life_errors(results, mc.material, set(assessed) | set(torsion))
         else:
             err = _limit_errors(results, mc.material, assessed)
         sigm1 = (
