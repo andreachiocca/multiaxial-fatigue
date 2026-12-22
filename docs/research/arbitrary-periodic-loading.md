@@ -3,7 +3,8 @@
 Status: phase 1 implemented, 19 December 2026: the `mcc` shear rule (d150), the `Paths` sheet
 with the per-test out-of-scope skip (d151), the polygon reductions for FS, MWCM, MATAKE and MCD
 with common-test comparisons (d152), and the Gates Tri and Kim data with the Gates Fig. 6
-reproduction (d153). Next: phase 2, multiaxial counting (Modified Wang-Brown), and the source
+reproduction (d153). Kim Table 4 was checked as a second reproduction and does not follow
+from its own Eq. (1) on the Table 3 loads (d162, strict xfails). Next: phase 2, multiaxial counting (Modified Wang-Brown), and the source
 checks that would enable more methods on polygons. Decisions taken by the
 maintainer on 18 December 2026:
 

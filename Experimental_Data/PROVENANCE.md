@@ -376,6 +376,12 @@ Sigm1 = 536.6 and Taum1 = 650.8 MPa are the repository's Basquin fits of the R =
 (6 tests, 290-128 175 cycles) and T (6 tests, 8 595-1 017 325 cycles) at 1e6 cycles (d142): the
 torsion value is interpolated, the axial one extrapolated about one decade.
 
+**Table 4 (d162, 22 December 2026).** The authors' predicted lives and fracture angles are
+transcribed in `tests/data/papers/kim2004_table4.csv`. They do not follow from Eq. (1) and the
+constants of p. 687 on the loads of Table 3 (life ratios 0.64-4.9, angles up to 5.5 deg apart,
+E3 on the mirror plane), whichever waveform or phase reading is used; the test keeps them as
+strict xfails.
+
 **Open points.** t_-1/f_-1 = 1.21: the torsional strength exceeds the axial one at 1e6 cycles, as
 the data show (T-650 reaches 1.0e6 cycles, U1-650 1.0e5). Criteria with a validity range on this
 ratio are skipped (`MaterialScopeError`). Section 5 quotes a test at Delta sigma = 350 MPa,
