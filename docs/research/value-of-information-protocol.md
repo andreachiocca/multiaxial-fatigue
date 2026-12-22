@@ -88,4 +88,16 @@ levels. Observation ids do not depend on the file, so they match across the copi
 
 ## Amendments
 
-None.
+1. **22 December 2026, before any L3 result was computed: source of Sig0.**
+   - **Why the registered rule fails.**
+     - The registered rule, a power law on the FAB111 failures, includes FAB111_2: amplitude
+       600 MPa and maximum stress 1200 MPa > Su, failing after 19 cycles, a quasi-static failure
+       (`Experimental_Data/PROVENANCE.md`).
+     - Without FAB111_2 the failures span 0.66 decades of life. That is below the 1-decade
+       identifiability rule of the repository's curve fits (`eval/fitting.py`, #74).
+     - With FAB111_2 the fit gives an R = 0 amplitude of 447 MPa at 1e6 cycles, above the
+       R = -1 strength of 412 MPa, which is physically implausible.
+   - **What replaces it.** Sig0 is twice the authors' Basquin strength of FAB111 at 1e6 cycles,
+     `SN_FL` = 381.9 MPa in the FABEST record FAB_v20261014 (9 failures, FAB111_2 excluded by the
+     authors): Sig0 = 763.8 MPa. This is the same rule that gives Sigm1 = 412.3 MPa from `SN_FL`
+     of FAB110 (d119).
