@@ -196,4 +196,9 @@ outputs against their manifest.
 
 ## Amendments
 
-None.
+1. **B5 acceptance tolerance (22 December 2026, after the first run).** The code first required
+   the pooled cross-batch numbers to agree with `voi_cross_batch_summary.csv` to 6 printed digits.
+   Two of them lie on a rounding boundary of the 6th digit: the penalty is 0.08212146 here and
+   0.0821214 as printed, the median of ratios 0.9478565 and 0.947857 (differences below 1e-8,
+   from the order of summation). The check now uses a relative tolerance of 1e-5. No estimator,
+   set, seed or other output changes.
