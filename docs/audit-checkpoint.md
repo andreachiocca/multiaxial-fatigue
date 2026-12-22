@@ -51,8 +51,17 @@
   test depends on the criterion: torsion data +0.09 to -0.22, 14 criteria unaffected; the R = 0
   series worsens the 5 criteria that read Sig0. Side finding: Crossland, VHN, PI, PBP, Kakuno and
   GAM reject t/f = 1/sqrt(3) by rounding (separate fix).
-- Exact next action: goal 5 (article v15 package: generator on v15b, life/limit table, ceiling
-  and value-of-information subsection, conclusions/abstract/highlights drafts).
+- Goal 4 merged (#217, amendment 2: deterministic bootstrap order, Böhme spelling).
+- Goal 5 done outside the repository: Overleaf package v15 (`WG43_overleaf_update_22dec_v15.zip`,
+  ISTRUZIONI_v15.md). The generator reads the frozen v15b cohort (`v15b_adapter.py`); new dataset
+  table and figure (Gates, Susmel, Karolczuk, Kim; non-ranked rows marked); life/limit split table;
+  Section 10.2 "Is there an accuracy ceiling?" (`export_ceiling_pgf.py` from
+  `examples/data/accuracy_ceiling`); drafts of abstract, highlights and conclusions for the shared
+  files; five `Data.bib` entries. Rounding of eta_NP corrected (0.91, 1.28) here and in
+  `docs/np-sensitivity.md`.
+- Exact next action: plan goals 1-5 are closed except goal 1 (maintainer: approve #211's
+  workflows, answer #114). Then the stretch goal (#24: 982FA/GGG60 papers) or the separate fix of
+  the 1/sqrt(3) boundary in the Crossland-type scope checks.
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
