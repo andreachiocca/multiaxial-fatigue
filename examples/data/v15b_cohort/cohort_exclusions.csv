@@ -1,0 +1,60 @@
+Material,Method,Assessment,Reason,Detail
+34Cr4_FKM105,PDS_FS,fatigue_limit,nonfinite_error_load,2/15 limit states have non-finite Error_load
+42CrMo4_FABEST,BOLCHOUN,fatigue_life,missing_shared_assessed_ids,scored 18/39 shared IDs (21 missing or used as design)
+42CrMo4_FABEST_bar,MWCM,fatigue_life,nonfinite_error_load,8/38 shared IDs have non-finite Error_load
+42CrMo4_Reis,BOLCHOUN,fatigue_life,missing_shared_assessed_ids,scored 8/14 shared IDs (6 missing or used as design)
+42CrMo4_Reis,MMCCM,fatigue_life,nonfinite_error_load,6/14 shared IDs have non-finite Error_load
+Al2024_T3_Gates,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,7/24 shared IDs have non-finite Error_load
+Al2024_T3_Gates,MMCCM,fatigue_life,nonfinite_error_load,7/24 shared IDs have non-finite Error_load
+Al6082_T6_Susmel,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,1/28 shared IDs have non-finite Error_load
+CX18,BP,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,CAIM,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,COIN,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,CROSSLAND,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,DANGVAN,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,EK,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,FIN,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,FS,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,GAM,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,GSA,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,GSE,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,KHALIJ,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,KUJAWSKI2021,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,LI,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,LIU2021,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,LIU2025,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MATAKE,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MATSUBARA,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MCD,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MGSE_YU,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MGSE_ZHU,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MKBM,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MMMH,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MMP,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MOREL,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MSWT,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MWCM,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,MWHS,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,NINIC,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,OTT,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,PAPADOPOULOS,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,PBP,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,PDS_FS,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,PDS_SWT,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,PI,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,RFB,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,SIH,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,SINES,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,SWT,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,SWTD,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,VHN,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,VSE,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,WANG2018,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,WANG2022,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+CX18,ZHANGYAO,fatigue_limit,material_excluded,insufficient_shared_tests: 3 < 5
+Cr5_WorkRoll_Kim,MMCCM,fatigue_life,nonfinite_error_load,3/13 shared IDs have non-finite Error_load
+Cr5_WorkRoll_Kim,MOREL,fatigue_life,nonfinite_error_load,1/13 shared IDs have non-finite Error_load
+Cr5_WorkRoll_Kim,MWCM,fatigue_life,nonfinite_error_load,2/13 shared IDs have non-finite Error_load
+S65A,ZHANGYAO,fatigue_limit,nonfinite_error_load,1/9 limit states have non-finite Error_load
+Ti6Al4V_Berto,LIUMAHADEVAN,fatigue_life,nonfinite_error_load,17/31 shared IDs have non-finite Error_load
+Ti6Al4V_Berto,ZHANGYAO,fatigue_life,nonfinite_error_load,9/31 shared IDs have non-finite Error_load
