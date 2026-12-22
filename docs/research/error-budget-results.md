@@ -127,3 +127,54 @@ interval of $H_{cv}$ excludes zero and $H_{cv} \ge R_{cv}$.
    PDS_FS about equal).
 6. **Santus is not a selection artefact.** EK is picked in 61 % of the halves, and the
    out-of-fold RMS is 0.026, still below the material floor of 0.070.
+
+## Amendment A2: mean-stress rung (secondary, post hoc)
+
+Registered in the protocol (section *Amendments*, A2) before it was computed, but after the
+sensitivity analysis S1 had shown that S1b matches LODO on life IPm and OPm. The primary budget
+and A1 are unchanged.
+- Outputs: `budget_goodman_by_class.csv`, `budget_goodman_by_material.csv`,
+  `budget_goodman_tests.csv` and `manifest_goodman.json` in `examples/data/error_budget/`.
+- Reproduce with `uv run python examples/error_budget_goodman.py`; check with `--check`.
+- S1b is the sensitivity control, unchanged: von Mises amplitude over $(1 - \sigma_m/S_u)$, with
+  $\sigma_m$ the axial mean and $S_u$ the tensile strength. Its class RMS reproduces
+  `s1_mean_stress_control.csv` on all six classes. S1b is defined on all 339 tests, so no test
+  is dropped and the bootstrap draws are those of the primary budget.
+
+The physics share P now splits in two: **M**, what a Goodman correction with static properties
+alone removes, and **P'**, what the multiaxial criteria add beyond it ($M + P' = P$).
+
+| Class | RMS VM / S1b / LODO | P | M | P' | H | H_cv | R_cv | B + F | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| Umean | 0.286 / 0.269 / 0.293 | -5 [-45, +25] | +12 [-28, +45] | -17 [-64, +33] | +94 | +87 | +11 | 7 | neither |
+| Tmean | 0.254 / 0.259 / 0.160 | +60 [+45, +70] | -4 [-10, 0] | +64 [+52, +72] | +28 | +24 | +6 | 9 | physics |
+| IP | 0.112 / 0.112 / 0.123 | -22 [-64, +8] | 0 [0, 0] | -22 [-64, +8] | +80 | +74 | -1 | 49 | neither |
+| OP | 0.152 / 0.152 / 0.125 | +32 [+9, +51] | 0 [0, 0] | +32 [+9, +51] | +39 | +30 | +11 | 26 | physics |
+| IPm | 0.307 / 0.102 / 0.095 | +90 [+88, +94] | +89 [+85, +94] | +1 [-3, +5] | +3 | +4 | 0 | 6 | mean stress |
+| OPm | 0.250 / 0.091 / 0.093 | +86 [+81, +90] | +87 [+82, +91] | -1 [-5, +4] | +4 | +2 | +2 | 10 | mean stress |
+| all life | 0.218 / 0.193 / 0.178 | +33 [+19, +47] | +22 [+6, +35] | +12 [-9, +31] | +52 | +47 | +7 | 13 | mean stress |
+
+Shares are in % of the control MSE, with 95 % bootstrap intervals; H, H_cv, R_cv, B and F are
+those of the primary budget and A1. "physics": the interval of P' excludes zero. "mean stress":
+the interval of P' includes zero and that of M excludes it.
+
+### Reading
+
+1. **On combined loading with means (IPm, OPm) the physics share is a mean-stress correction.**
+   A Goodman line with $S_u$ and the axial mean removes 87-89 % of the control error. The
+   multiaxial criteria add nothing beyond it (P' = +1 % and -1 %, intervals include zero).
+2. **Multiaxial physics is real on Tmean and OP.** There the correction does nothing or slightly
+   harms (M = -4 % to 0), and the criteria remove 64 % and 32 % of the control error. The Tmean
+   gain rests on one pick (WANG2018 on Ti6Al4V_Berto, sensitivity S2).
+3. **On Umean and IP neither helps without hindsight.** Goodman with $S_u$ helps on
+   Cr5_WorkRoll_Kim but over-corrects on 42CrMo4_FABEST_bar (M = -91 % there), so M on Umean has
+   a wide interval.
+4. **Pooled, two thirds of P is mean-stress correction.** Of the 33 % physics share, 22 % [6, 35]
+   is the Goodman correction and 12 % [-9, 31] is multiaxial physics beyond it, an interval that
+   includes zero. The pooled split of the control error becomes: information about one half
+   (H_cv 47 %), mean-stress correction one fifth, multiaxial physics about one tenth, scatter one
+   eighth, and 2-7 % beyond the panel.
+5. Zero-mean classes pass the check: M is zero on IP and OP.
+
+Limit. A2 was registered after S1 was read, so on IPm and OPm it restates a known result as
+shares. The new information is the pooled split and the Tmean and OP readings.

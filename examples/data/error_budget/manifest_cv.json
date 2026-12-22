@@ -1,8 +1,8 @@
 {
   "protocol": "docs/research/error-budget-protocol.md",
   "protocol_section": "Amendments / A1",
-  "protocol_sha256": "1739f74142e9c968c1630fe23994516692be5b1ae33481ce9f7d86d08b2f657e",
-  "git_commit": "8e95e249af0d65a7b0c08dc50673d3841b5a42b3",
+  "protocol_sha256": "258b85e04c70bfacf692746549c1a8f3e7e3a797145a3ffd4bd79b40053192a5",
+  "git_commit": "ebcda71dc68b3315c873cfac3dd594d19720d2e9",
   "n_splits": 200,
   "n_boot": 2000,
   "seed": 0,

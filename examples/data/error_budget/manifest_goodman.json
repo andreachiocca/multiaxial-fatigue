@@ -1,0 +1,55 @@
+{
+  "protocol": "docs/research/error-budget-protocol.md",
+  "protocol_section": "Amendments / A2",
+  "protocol_sha256": "258b85e04c70bfacf692746549c1a8f3e7e3a797145a3ffd4bd79b40053192a5",
+  "git_commit": "ebcda71dc68b3315c873cfac3dd594d19720d2e9",
+  "n_boot": 2000,
+  "seed": 0,
+  "s1b_undefined_tests": 0,
+  "s1b_reproduction_source": "feat/p1-sensitivity@ce4389d:examples/data/accuracy_ceiling_sensitivity/s1_mean_stress_control.csv (Estimator GM_H, Assessment fatigue_life)",
+  "s1b_reproduced_all_classes": true,
+  "s1b_reproduction": {
+    "Umean": {
+      "rms": 0.26876148595902605,
+      "sensitivity": 0.268761,
+      "ok": true
+    },
+    "Tmean": {
+      "rms": 0.25917645962278085,
+      "sensitivity": 0.259176,
+      "ok": true
+    },
+    "IP": {
+      "rms": 0.11171678837088135,
+      "sensitivity": 0.111717,
+      "ok": true
+    },
+    "OP": {
+      "rms": 0.1521290700284682,
+      "sensitivity": 0.152129,
+      "ok": true
+    },
+    "IPm": {
+      "rms": 0.10159431563384237,
+      "sensitivity": 0.101594,
+      "ok": true
+    },
+    "OPm": {
+      "rms": 0.09091000457188414,
+      "sensitivity": 0.09091,
+      "ok": true
+    }
+  },
+  "inputs": {
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "manifest.json": "6af3c52be09712763bbcca719e29c32aff8bc92c4db44552174907e3c2d297ff",
+    "cv_oracle_tests.csv": "6ae6c533daa7f552eb1ddaaa74a6a3d17bde854bcfd06664b73c9ec4265e1559",
+    "cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a"
+  },
+  "outputs": {
+    "budget_goodman_by_class.csv": "a8a927414f28df5cadbb0b451f3fe15455bf603666ea54ed7ec2db83cfe90368",
+    "budget_goodman_by_material.csv": "7d9b11f35aa0faf2c8e4b3b0369adb543f4e10c0b9d5aebd1402b601850489b0",
+    "budget_goodman_tests.csv": "a27b6bbdf5895c7f07c51afa099f916c22413496943312ad240549dcb7873284"
+  }
+}
