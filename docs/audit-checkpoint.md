@@ -1,5 +1,16 @@
 # Development continuation checkpoint
 
+## State on 22 December 2026: #212 merged (d161), Kim Table 4 check (d162)
+
+- `main` at `f8ff11f` after #212 (30NCD16 rows 17-28 from Robert 1994, d161).
+- Branch `test/kim2004-table4` (d162): `tests/data/papers/kim2004_table4.csv`,
+  `tests/methods/test_kim2004_table4.py`. The workbook polygons give the same normal stress range
+  as dense sampling (passes); Table 4 lives and angles are strict xfails, the gap is unexplained
+  (life ratios 0.64-4.9; Table 3 rounding accounts for 4.1 % and 0.2 deg). No numerical change.
+- Remaining: #24 (982FA, GGG60 wait on the Nishihara & Kawamoto 1945 and Gough 1950 papers);
+  triage #65/#13; TVEIT2025 (#114) waits on Arda.
+- Exact next action: PR for d162; then triage #65/#13.
+
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
 - `main` at `e300558`. Merged since the previous entries:

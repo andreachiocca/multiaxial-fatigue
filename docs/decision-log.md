@@ -1007,3 +1007,11 @@ ledgers.
 * **Decision (maintainer, issue #24):** Robert, Fogue & Bahuaud (1994), ASTM STP 1231, 369-387, doi:10.1520/STP13959S, Table 3 ("Froustey-Lasserre's tests, third group") is the source of record for Dataset rows 17-28 of `4_30NCD16`, which the cited Froustey & Lasserre (1989) does not print; the primary (their ref. [11]) is not identified. Rows 17-19, 21-24 and 26-28 agree exactly; row 20 stays cleared (d127); row 25 is corrected by overlay to sigma_a = 405 MPa (supplied 450), as printed in Table 3 row 21 and in Tveit et al. 2024 Table A.1, with its derived cells.
 * **Rationale:** two independent secondary sources print 405 MPa; 450 MPa equals the mean of the same row, a likely copying error.
 * **Effect:** `IMPLEMENTATION_REVISION` 2026-12-22. The fatigue-limit outputs of 30NCD16 change on row 25; the default dataset fingerprint (failures only) is unchanged. Derived data regenerated.
+
+### d162
+* **Date:** 2026-12-22
+* **Topic:** Kim et al. 2004 Table 4 as a check of the polygon path handling
+* **Status:** Active
+* **Decision (maintainer):** Table 4 of Kim, Nam, Kwak & Hwang (2004) (predicted lives and fracture angles of the 17 combined tests, Eq. (1) with sigma_f' = 4100 MPa, b = -0.079, k1 = 0.77, plane of maximum normal stress range) is transcribed in `tests/data/papers/kim2004_table4.csv`. `tests/methods/test_kim2004_table4.py` passes only on what the repository owns (the vertex reduction of the workbook polygons equals dense sampling of the triangular waves); the Table 4 lives (tolerance 4.5 %) and angles (1 deg) are strict xfails.
+* **Rationale:** Eq. (1) on the loads of Table 3 gives life ratios 0.64-4.9 and angle gaps up to 5.5 deg (E3-1/E3-2 on the mirror plane), against 4.1 % and 0.2 deg from the rounding of Table 3. Triangular or sinusoidal waves and measured or intended phases all leave a mean |log10 ratio| of about 0.2; with sinusoids the six near-in-phase angles match but the out-of-phase lives are 2-3 times too short. The gap is not explained, so a wider tolerance would hide it (an earlier proposal of 3 deg on angles was withdrawn for this reason).
+* **Effect:** no numerical change. Kim gives no paper reproduction of the polygon path handling; Gates & Fatemi 2017 Fig. 6 (d153) remains the only one.

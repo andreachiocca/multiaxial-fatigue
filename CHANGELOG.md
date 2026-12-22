@@ -6,6 +6,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Kim 2004 Table 4 against the polygon paths (d162)
+
+- `tests/methods/test_kim2004_table4.py`: the vertex reduction of the Kim polygons equals dense
+  sampling of the triangular waves; the authors' Table 4 lives and angles do not follow from
+  their Eq. (1) on the Table 3 loads (life ratios 0.64-4.9) and are strict xfails. No numerical
+  change; Gates Fig. 6 stays the only paper reproduction of polygonal paths.
+
 ### Source of the 30NCD16 rows 17-28 (issue #24, d161)
 
 - Robert, Fogue & Bahuaud 1994, Table 3, is the source of record of `4_30NCD16` rows 17-28; row 25

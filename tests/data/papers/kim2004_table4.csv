@@ -1,0 +1,22 @@
+# Kim KS, Nam KM, Kwak GJ, Hwang SM (2004) A fatigue life model for 5% chrome work roll steel under multiaxial loading. Int J Fatigue 26:683-689. doi:10.1016/j.ijfatigue.2003.11.005
+# Table 4, p. 688: experimental and predicted lives (cycles) and fracture angles (deg, measured from the plane normal to the specimen axis) of the 17 combined axial-torsional tests of Table 3 (p. 685).
+# Prediction: Eq. (1), Delta sigma_n + k1 Delta sigma_h = sigma_f' (2 N_f)^b, on the plane of maximum normal stress range (1 deg increments, 0-180 deg), sigma_f' = 4100 MPa, b = -0.079 (printed 0.079), k1 = 0.77 (p. 687).
+# Loads (sigma_a, tau_a, phase) are in Experimental_Data/sources/Kim2004/work_roll_steel_tables.csv. Transcribed 2026-12-22 from the page text.
+specimen,N_exp,N_pred,angle_exp_deg,angle_pred_deg
+A1,3044,1252,25,24
+A2,46794,5709,10,12
+A3,45385,9579,172,174
+B1,5147,1450,31,32
+B2,6040,14276,25,38
+B3,20609,45150,143,140
+C1,2139,1383,41,37
+C2,13727,6281,40,41
+C3,6890,20514,135,137
+D1,12130,3878,21,24
+D2,45731,36950,10,9
+D3,13842,19832,170,168
+E1,20174,3315,39,31
+E3-1,279968,89102,32,39
+E3-2,110207,87984,35,39
+F3,8889,3069,40,42
+G1,124234,53996,31,34
