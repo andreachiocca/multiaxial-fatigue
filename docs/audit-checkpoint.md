@@ -9,6 +9,8 @@
 - Result: the Tmean gain (life and limit) does not survive leakage removal; pooled budget P 0.33
   -> 0.10, H 0.52 -> 0.75 without leaked cells; batch and grade grouping change no reading; with
   datasets resampled only limit Umean, OPm, Tmean and (datasets only) life OP stay resolved.
+- Checks: full suite 4334 passed, 1 failed (below), 67 skipped, 148 xfailed; black, ruff,
+  `check_docs.py` and `revision_analyses.py --check` clean.
 - Known, not from this work: `tests/test_fatpy.py::test_no_private_cross_package_imports_in_cli_tools_examples`
   fails on this branch (private imports in earlier example scripts of the merged P1 branches).
 - Exact next action: maintainer review of the reading; update the manuscript.
