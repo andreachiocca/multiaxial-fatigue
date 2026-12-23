@@ -20,10 +20,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   BLY $R_{3C}$, and five printed values that do not follow from their own equations. Two
   repository adaptations: Eq. (2b) of LZ corrected to the Williams mode II field, and $e_3$
   derived from the mode III field.
-- **FE consistency.** One azimuthal sector of five round notched bars
-  (`tests/data/notch/sed_sector_elements.csv`, from
-  `tools/fe_notched/extract_sed_sector.py`): the centroid selection on the non-conforming meshes
-  makes the average mesh-dependent (up to 11.5 %); strict `xfail`, open with the maintainer.
+- **FE route: exact control volume.** `average_sed_nodal` interpolates the nodal FE stresses onto
+  Gauss points of the exact sector or crescent (revolved for round bars, full thickness for
+  plates). On the EN3B07_V plate it agrees within 0.3 % with an independent blind integration,
+  and mesh levels 1 and 2 agree within 1.2 % for R_0 = 0.1 and 0.28 mm (2.2 % at 0.5 mm, strict
+  `xfail`). Data: `tests/data/notch/sed_nodes.csv` from `tools/fe_notched/extract_sed_nodes.py`.
+  The element-centroid average is kept only as a diagnostic (its volume error reached 25 %).
+  `sed_blunt` warns when the crescent reaches the flanks.
 - **Docs.** Guide `docs/method-guides/notch/SED.md` (executed example), audit row, bibliography
   and notation rows.
 

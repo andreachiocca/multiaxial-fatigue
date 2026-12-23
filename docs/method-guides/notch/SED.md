@@ -19,7 +19,8 @@ a registered case-level model. Two routes are provided:
 
 - **closed form:** from the notch stress intensity factors (sharp notches, modes I, II, III) or
   from the peak stress (blunt notches, mode I);
-- **numerical:** from the element table of a linear-elastic FE analysis
+- **numerical:** from the nodal stresses of a linear-elastic FE analysis, integrated over the exact
+  control volume
   ([tools/fe_notched](../../../tools/fe_notched/README.md)).
 
 ## Original formulation
@@ -94,8 +95,9 @@ $N$, with $c_W = 1$ for $R = 0$ and $0.5$ for $R = -1$ (p. 938). Mean scatter ba
   `control_radius_crack`, `control_radius_3`, `control_radius_deviatoric`.
 - **Blunt notches.** `r_0`, `filippi_parameters`, `F_2alpha`, `H_blunt`, `sed_blunt`,
   `control_area`.
-- **FE elements.** `strain_energy_density`, `section_axisymmetric`, `section_planar`,
-  `control_volume_mask`, `average_sed`.
+- **FE route.** `strain_energy_density`, `section_axisymmetric`, `section_planar`,
+  `control_volume_points`, `average_sed_nodal`; `flank_threshold`. The element-centroid average
+  (`control_volume_mask`, `average_sed`) is kept as a diagnostic.
 - **Fatigue.** `c_W`, `life` and the bands `BANDS_BLY2011`.
 
 **Repository choices**
@@ -114,17 +116,26 @@ $N$, with $c_W = 1$ for $R = 0$ and $0.5$ for $R = -1$ (p. 938). Mean scatter ba
 - **Blunt-notch parameters.** $\mu_1$, $\chi_{b1}$, $\chi_{c1}$, $\chi_{d1}$ and $\tilde\omega_1$
   have no closed form in the sources held. The blunt functions therefore accept only the eight
   angles of Lazzarin & Berto (2005) Table 1 and use its printed values. $H$ is integrated
-  numerically; Table 3 is the test target, not an input.
+  numerically; Table 3 is the test target, not an input. Beyond `flank_threshold` (the
+  $R_0/\rho$ at which the crescent reaches the rectilinear flanks: 0.618 for U-notches, 0.472 at
+  60°, 0.375 at 90°, 0.202 at 135°) the integral departs from Table 3 by up to 12 %, and
+  `sed_blunt` warns.
 - **Control volume of the FE average.** It is the set of material points within $R_0 + r_0$ of the
-  point $r_0$ behind the tip on the bisector. For $\rho = 0$ this is the sector of radius $R_0$.
+  point $r_0$ behind the tip on the bisector, bounded inside by the root arc and the flanks
+  (Lazzarin & Berto 2005, Eqs. 31-33, with $q = (2\pi-2\alpha)/\pi$). For $\rho = 0$ this is the
+  sector of radius $R_0$.
   - A circumferential notch in a round bar takes the crescent revolved about the bar axis
-    (`section_axisymmetric`).
-  - A plate takes the crescent extruded through the thickness (`section_planar`, or a slab of it
-    selected by the caller).
+    (`root_radius`, Pappus weights), from the nodes of one meridional half-plane.
+  - A plate takes the crescent through its full thickness by default (`layer`): each node layer
+    is integrated in its plane and the layers are combined by the trapezoidal rule. A
+    symmetric half thickness gives the same average.
   - The papers define the plane case only.
-- **Element weighting.** The element SED is Eq. (1) of the element-average stress tensor, a lower
-  bound of the element mean of Eq. (1). An element belongs to the volume when its centroid does;
-  elements are not clipped.
+- **Integration.** Gauss-Legendre points cover the exact section (`control_volume_points`). The
+  nodal stress components are interpolated linearly (Delaunay in the section plane, nearest node
+  outside the convex hull), and Eq. (1) is applied to the interpolated stresses.
+- **Element centroids** are not a route for free meshes. Without clipping, the selected volume
+  differs from the exact one by up to 25 % on the repository meshes, and the average moved by up
+  to 11 % between mesh levels.
 - **Load ratio.** $c_W$ is given only for $R = 0$ and $R = -1$; any other ratio raises
   `LoadingScopeError`.
 - **Phase.** $\Delta\overline W$ from ranges does not depend on the phase. Berto et al. (2011)
@@ -143,7 +154,7 @@ $N$, with $c_W = 1$ for $R = 0$ and $0.5$ for $R = -1$ (p. 938). Mean scatter ba
 | $\Delta K_{3A}$, $\Delta\tau_A$ | `K_3A`, `tau_A` | MPa mm$^{1-\lambda_3}$, MPa | notched and plain torsion strength at $N_A$ | calibration of $R_{3C}$ |
 | $K_1$, $K_2$, $K_3$ | `K_1`, `K_2`, `K_3` | MPa mm$^{1-\lambda_i}$ | FE or handbook | sharp closed form |
 | $\sigma_{\max}$ | `sigma_max` | MPa | linear-elastic peak stress | blunt closed form |
-| element stresses, volumes | `S`, `volume` | MPa, mm³ | FE element table | numerical average |
+| nodal stresses and section coordinates | `S`, `s`, `t` (`layer` for plates) | MPa, mm | FE nodal CSV | numerical average |
 
 ## Calibration
 
@@ -230,21 +241,29 @@ The module returns numbers only: averages, radii, $e$-coefficients and lives. It
 - **Closed-form checks of the numerical average.** Sampled Williams and Filippi fields, on cells
   that conform to the control volume, reproduce Eq. (10) and Eq. (29) within 0.2 %. A uniform
   field gives $\sigma^2/(2E)$ in any volume.
-- **FE consistency** (repository models, not a paper reproduction). One sector of the revolved
-  meshes of five round bars; axial and torsion energies add with no coupling.
+- **FE consistency** (repository models, not a paper reproduction). Nodal stresses near the
+  notch (`tests/data/notch/sed_nodes.csv`, from `tools/fe_notched/extract_sed_nodes.py`), per unit
+  net stress, integrated over the exact control volume.
+  - **Plate EN3B07_V** (60°, $\rho = 0.12$ mm, whole 6 mm thickness). An independent blind
+    integration of the same results agrees within 0.3 %. A clipped Cartesian grid agrees within
+    0.11 %.
 
-  | Case ($2\alpha$, $\rho$) | $R_0$ (mm) | L1 vs L2, axial / torsion | FE (L2) / Eq. (29) |
-  | --- | --- | --- | --- |
-  | EN3B08_R020 (60°, 0.2) | 0.1 / 0.3 | +0.0 % / −0.4 %; +0.8 % / +1.5 % | 1.05 / 0.92 |
-  | EN3B08_R125 (60°, 1.25) | 0.1 / 0.3 | −2.7 % / −1.4 %; −1.0 % / −1.2 % | 1.00 / 0.99 |
-  | GJS_C (60°, 0.3) | 0.1 / 0.3 | −4.8 % / −2.1 %; −11.1 % / −6.7 % | 1.05 / 0.97 |
-  | GJS_F (60°, 1.0) | 0.1 / 0.3 | −7.9 % / −4.6 %; −3.1 % / −2.7 % | 1.01 / 1.01 |
-  | FAB051 (90°, 0.5) | 0.1 / 0.3 | +3.8 % / +1.3 %; +11.5 % / +6.8 % | 1.02 / 1.02 |
+    | $R_0$ (mm) | L1 | L2 | L1 vs L2 | mid-plane (L2) |
+    | --- | --- | --- | --- | --- |
+    | 0.1 | 1.046e-4 | 1.059e-4 | −1.2 % | 1.121e-4 |
+    | 0.28 | 3.960e-5 | 3.945e-5 | +0.4 % | 4.144e-5 |
+    | 0.5 | 2.260e-5 | 2.310e-5 | −2.2 % (strict `xfail`) | 2.417e-5 |
 
-  The meshes do not conform to the control volume. The centroid-selected volume differs from the
-  exact one (`control_area`) by up to 25 %, which explains the mesh dependence. Eq. (29) also
-  assumes plane strain, which an axisymmetric bar is not. Both 2 % checks are strict `xfail`s.
-  Lazzarin's coarse-mesh results assume a mesh built on the control volume.
+  - **Round bars** (meridional nodes of the revolved 3D meshes, about 160 per plane). Axial and
+    torsion energies add with no coupling.
+
+    | Case | $R_0$ (mm) | L1 vs L2, axial / torsion | FE (L2) / Eq. (29) |
+    | --- | --- | --- | --- |
+    | EN3B08_R125 (60°, 1.25) | 0.1 / 0.3 | −0.6 % / −0.5 %; +0.2 % / −0.1 % | 1.03 / 1.02 |
+    | FAB051_V05 (90°, 0.5) | 0.1 / 0.3 | +2.1 % (strict `xfail`) / +0.4 %; −1.7 % / −1.6 % | 1.06 / 1.00 |
+
+    Eq. (29) assumes plane strain, which a round bar is not, so that comparison is a strict
+    `xfail` with no tolerance defined.
 - **Scope.**
   - Linear elasticity; mode I blunt closed form; plane strain for the blunt and tabulated sharp
     expressions.

@@ -116,6 +116,7 @@ normal(s) themselves.
 | Nominal load ratio (TCD Eq. 7, SED weight c_W; notch modules only: `R` is a plane frame elsewhere) | R | `R` | - | - |
 | Element centroids, notch tip and directions, root radius from the bar axis (SED control volume) | - | `xyz`, `tip`, `bisector`, `transverse`, `axis`, `axis_point`, `root_radius` | - | mm, - |
 | Element selection of the SED average and the minimum number of selected elements | - | `mask`, `min_elements` | - | - |
+| Plate node layer (thickness coordinate) and Gauss points of the exact SED control volume | - | `layer`, `n_theta`, `n_r` | - | mm, - |
 
 ## Rules
 

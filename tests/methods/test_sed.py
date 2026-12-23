@@ -393,6 +393,13 @@ def test_blunt_H_tends_to_the_tip_energy():
         assert sed.F_2alpha(a) * H0 == pytest.approx((1 - 0.3**2) / 2, rel=2e-3)
 
 
+def test_sed_blunt_warns_beyond_the_flank():
+    """Beyond the flank threshold the integral departs from LB Table 3: a warning, not silence."""
+    assert sed.flank_threshold(0) == pytest.approx((math.sqrt(5) - 1) / 2, rel=1e-9)
+    with pytest.warns(UserWarning, match="flanks"):
+        sed.sed_blunt(100.0, 2e5, 0.3, 1.0, 0.7, 60)
+
+
 def test_r0_values_lb2005():
     """LB p. 165: r_0 = rho/2 (U), 0.333 rho (pi/2), 0.200 rho (3 pi/4), 0 (pi)."""
     assert sed.r_0(1.0, 0) == pytest.approx(0.5)
@@ -719,7 +726,11 @@ def test_numerical_average_of_the_filippi_crescent(a, x):
     s_, t_ = R * np.cos(T) - r0, R * np.sin(T)
     m = sed.control_volume_mask(s_, t_, rho, a, x * rho * (1 - 1e-9))
     assert m.mean() > 0.999
-    expected = sed.sed_blunt(smax, E, nu, rho, x * rho, a)
+    if x > sed.flank_threshold(a):
+        with pytest.warns(UserWarning, match="flanks"):
+            expected = sed.sed_blunt(smax, E, nu, rho, x * rho, a)
+    else:
+        expected = sed.sed_blunt(smax, E, nu, rho, x * rho, a)
     assert sed.average_sed(W, A, m) == pytest.approx(expected, rel=2e-3)
     if a in (0.0, 135.0):  # Table 1 prints these q exactly; control_area takes (2 pi - 2 alpha)/pi
         assert A.sum() == pytest.approx(sed.control_area(rho, a, x * rho), rel=1e-6)
@@ -735,6 +746,9 @@ def test_control_area_sector_and_revolution():
 
 
 # --- FE consistency (repository FE models; not a paper reproduction) ----------------------------
+#
+# Nodal stresses of tools/fe_notched jobs near the notch (tests/data/notch/sed_nodes.csv, written
+# by tools/fe_notched/extract_sed_nodes.py) are integrated over the exact control volume.
 
 
 def _cases() -> dict[str, dict[str, str]]:
@@ -744,13 +758,13 @@ def _cases() -> dict[str, dict[str, str]]:
         }
 
 
-def _kt() -> dict[str, float]:
+def _kt() -> dict[str, dict[str, str]]:
     with open(ROOT / "tools" / "fe_notched" / "kt_summary_2026-12-23.csv", encoding="utf-8") as fh:
         return {r["case"]: r for r in csv.DictReader(fh)}
 
 
-def _sector():
-    with open(DATA / "notch" / "sed_sector_elements.csv", encoding="utf-8") as fh:
+def _nodes():
+    with open(DATA / "notch" / "sed_nodes.csv", encoding="utf-8") as fh:
         rows = list(csv.DictReader(line for line in fh if not line.startswith("#")))
     out = {}
     for r in rows:
@@ -758,88 +772,204 @@ def _sector():
     return out
 
 
-SECTOR = _sector()
+NODES = _nodes()
 CASES = _cases()
-FE_CASES = sorted({k[0] for k in SECTOR})
+COMPONENTS = ("S_xx", "S_yy", "S_zz", "S_xy", "S_yz", "S_xz")
 
 
-def _fe(case: str, level: str, step: int):
-    rows = SECTOR[case, level, step]
+def _fe(case: str, level: str, step: int = 1):
+    rows = NODES[case, level, step]
+    s = np.array([float(r["s"]) for r in rows])
+    t = np.array([float(r["t"]) for r in rows])
+    w = np.array([float(r["w"]) if r["w"] else np.nan for r in rows])
+    S = np.array([[float(r[k]) for k in COMPONENTS] for r in rows])
+    return s, t, w, S
+
+
+def _fe_average(case: str, level: str, R0: float, step: int = 1, mid_plane: bool = False):
     g = CASES[case]
-    E, nu = float(g["EMOD"]), float(g["PNU"])
-    xyz = np.array([[float(r[k]) for k in ("x", "y", "z")] for r in rows])
-    S = np.array(
-        [[float(r[k]) for k in ("S_xx", "S_yy", "S_zz", "S_xy", "S_yz", "S_xz")] for r in rows]
+    E, nu, rho, a = (float(g[k]) for k in ("EMOD", "PNU", "RHO", "OMEGA"))
+    s, t, w, S = _fe(case, level, step)
+    if g["macro"] == "notched_bar":
+        root = float(g["DN"]) / 2
+        return sed.average_sed_nodal(s, t, S, E, nu, rho, a, R0, root_radius=root)
+    if mid_plane:
+        m = np.abs(w - float(g["TH"]) / 2) < 1e-6
+        return sed.average_sed_nodal(s[m], t[m], S[m], E, nu, rho, a, R0)
+    return sed.average_sed_nodal(s, t, S, E, nu, rho, a, R0, layer=w)
+
+
+#: Independent blind integration of the same FE results (EN3B07_V, whole 6 mm thickness and
+#: mid-plane, unit net stress), reported to the maintainer on 23 December 2026:
+#: (level, R_0) -> W_bar in MPa.
+BLIND_EN3B07_V = {
+    ("L1", 0.1): 1.046e-4,
+    ("L2", 0.1): 1.059e-4,
+    ("L1", 0.28): 3.959e-5,
+    ("L2", 0.28): 3.944e-5,
+    ("L1", 0.5): 2.261e-5,
+    ("L2", 0.5): 2.310e-5,
+}
+BLIND_EN3B07_V_MID_L1 = {0.1: 1.107e-4, 0.28: 4.159e-5, 0.5: 2.364e-5}
+
+
+@pytest.mark.parametrize("level, R0", sorted(BLIND_EN3B07_V))
+def test_fe_plate_matches_the_independent_blind_integration(level, R0):
+    """EN3B07_V (60 deg, rho = 0.12 mm): exact-crescent average within 1 % of a blind check."""
+    assert _fe_average("EN3B07_V", level, R0) == pytest.approx(BLIND_EN3B07_V[level, R0], rel=0.01)
+    if level == "L1":
+        mid = _fe_average("EN3B07_V", "L1", R0, mid_plane=True)
+        assert mid == pytest.approx(BLIND_EN3B07_V_MID_L1[R0], rel=0.01)
+
+
+def _cartesian_grid_average(case: str, level: str, R0: float, h: float) -> float:
+    """Independent integration: uniform Cartesian grid clipped to material and crescent."""
+    from scipy.interpolate import griddata
+
+    g = CASES[case]
+    E, nu, rho, a = (float(g[k]) for k in ("EMOD", "PNU", "RHO", "OMEGA"))
+    alpha = math.radians(a) / 2
+    r0 = sed.r_0(rho, a)
+    s, t, w, S = _fe(case, level)
+    x = np.arange(-(R0 + 2 * r0) + h / 2, R0 + h, h)
+    y = np.arange(-(R0 + r0) + h / 2, R0 + r0, h)
+    X, Y = (v.ravel() for v in np.meshgrid(x, y))
+    # material: outside the root circle (centre rho behind the tip) and outside the V wedge
+    c = rho  # centre of the root arc at s = -rho
+    in_circle = (X + c) ** 2 + Y**2 < rho**2
+    # flank lines tangent to the arc: material where the normal distance to the bisector exceeds
+    # the flank offset, for points behind the tangent points
+    s_t = -rho + rho * math.sin(alpha)  # s of the tangent points
+    flank_t = rho * math.cos(alpha) + (s_t - X) * math.tan(alpha)
+    in_wedge = (X < s_t) & (np.abs(Y) < flank_t)
+    inside = (np.hypot(X + r0, Y) <= R0 + r0) & ~in_circle & ~in_wedge
+    X, Y = X[inside], Y[inside]
+    layers = np.unique(w)
+    Wz = []
+    for z in layers:
+        m = w == z
+        Si = np.column_stack(
+            [griddata((s[m], t[m]), S[m, k], (X, Y), method="linear") for k in range(6)]
+        )
+        Wz.append(np.nanmean(sed.strain_energy_density(Si, E, nu)))
+    return float(np.trapezoid(Wz, layers) / (layers[-1] - layers[0]))
+
+
+@pytest.mark.parametrize("R0", [0.1, 0.28, 0.5])
+def test_fe_plate_polar_gauss_matches_a_cartesian_grid(R0):
+    """The Gauss quadrature of the crescent and an independent clipped Cartesian grid agree."""
+    W = _fe_average("EN3B07_V", "L2", R0)
+    W_grid = _cartesian_grid_average("EN3B07_V", "L2", R0, h=R0 / 100)
+    assert W == pytest.approx(W_grid, rel=0.01)
+
+
+def _plate_levels():
+    out = []
+    for R0 in (0.1, 0.28, 0.5):
+        marks = []
+        if R0 == 0.5:
+            marks.append(
+                pytest.mark.xfail(
+                    strict=True,
+                    reason=(
+                        "EN3B07_V, R_0 = 0.5 mm (R_0/rho = 4.2): mesh levels 1 and 2 differ by "
+                        "2.2 % (2.260e-5 against 2.310e-5 MPa; the blind check: 2.261e-5, 2.310e-5), "
+                        "just above the 2 % acceptance of tools/fe_notched."
+                    ),
+                )
+            )
+        out.append(pytest.param(R0, marks=marks, id=str(R0)))
+    return out
+
+
+@pytest.mark.parametrize("R0", _plate_levels())
+def test_fe_plate_mesh_levels_agree_within_2_percent(R0):
+    W1, W2 = _fe_average("EN3B07_V", "L1", R0), _fe_average("EN3B07_V", "L2", R0)
+    assert W1 == pytest.approx(W2, rel=0.02)
+
+
+def test_fe_plate_mid_plane_above_the_thickness_average():
+    """The free faces relieve the constraint: the mid-plane SED exceeds the through-thickness one."""
+    for R0 in (0.1, 0.28, 0.5):
+        assert _fe_average("EN3B07_V", "L2", R0, mid_plane=True) > _fe_average("EN3B07_V", "L2", R0)
+
+
+@pytest.mark.parametrize("case", ["EN3B08_R125", "FAB051_V05"])
+def test_fe_uniform_field_on_the_bar_nodes(case):
+    g = CASES[case]
+    s, t, w, S = _fe(case, "L2")
+    U = np.tile([0, 150.0, 0, 0, 0, 0], (len(s), 1))
+    W = sed.average_sed_nodal(
+        s,
+        t,
+        U,
+        float(g["EMOD"]),
+        float(g["PNU"]),
+        float(g["RHO"]),
+        float(g["OMEGA"]),
+        0.3,
+        root_radius=float(g["DN"]) / 2,
     )
-    vol = np.array([float(r["volume"]) for r in rows])
-    s, t = sed.section_axisymmetric(xyz, float(g["DN"]) / 2)
-    return s, t, S, vol, E, nu, float(g["RHO"]), float(g["OMEGA"])
+    assert W == pytest.approx(150.0**2 / (2 * float(g["EMOD"])), rel=1e-12)
 
 
-def _fe_average(case, level, step, R0):
-    s, t, S, vol, E, nu, rho, a = _fe(case, level, step)
-    m = sed.control_volume_mask(s, t, rho, a, R0)
-    return sed.average_sed(sed.strain_energy_density(S, E, nu), vol, m)
-
-
-@pytest.mark.parametrize("case", FE_CASES)
-def test_fe_uniform_field_on_the_fe_volumes(case):
-    s, t, S, vol, E, nu, rho, a = _fe(case, "L2", 1)
-    W = sed.strain_energy_density(np.tile([0, 150.0, 0, 0, 0, 0], (len(vol), 1)), E, nu)
-    m = sed.control_volume_mask(s, t, rho, a, 0.3)
-    assert sed.average_sed(W, vol, m) == pytest.approx(150.0**2 / (2 * E), rel=1e-12)
-
-
-@pytest.mark.parametrize("case", FE_CASES)
+@pytest.mark.parametrize("case", ["EN3B08_R125", "FAB051_V05"])
 def test_fe_axial_and_torsion_energies_add(case):
     """The SED of axial + torsion is the sum of the two (no coupling: BLY Eq. 14 sums modes I, III)."""
-    s, t, Sa, vol, E, nu, *_ = _fe(case, "L2", 1)
-    St = _fe(case, "L2", 2)[2]
+    g = CASES[case]
+    E, nu = float(g["EMOD"]), float(g["PNU"])
+    Sa, St = _fe(case, "L2", 1)[3], _fe(case, "L2", 2)[3]
     Wa, Wt = sed.strain_energy_density(Sa, E, nu), sed.strain_energy_density(St, E, nu)
     Wat = sed.strain_energy_density(Sa + St, E, nu)
     assert np.allclose(Wat, Wa + Wt, rtol=1e-4, atol=1e-6 * float(np.max(Wa + Wt)))
 
 
-R0_FE = (0.1, 0.3)
-
-
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Element-centroid selection on the non-conforming revolved meshes: the selected volume "
-        "differs from the exact control volume by up to 25 %, so mesh levels 1 and 2 differ by up "
-        "to 11.5 % (above the 2 % acceptance of tools/fe_notched). Needs a mesh conforming to the "
-        "control volume or element clipping (open with the maintainer)."
-    ),
-)
-def test_fe_mesh_levels_agree_within_2_percent():
-    for case in FE_CASES:
+def _bar_params():
+    out = []
+    for case in ("EN3B08_R125", "FAB051_V05"):
         for step in (1, 2):
-            for R0 in R0_FE:
-                W1, W2 = _fe_average(case, "L1", step, R0), _fe_average(case, "L2", step, R0)
-                assert W1 == pytest.approx(W2, rel=0.02), (case, step, R0)
+            for R0 in (0.1, 0.3):
+                marks = []
+                if (case, step, R0) == ("FAB051_V05", 1, 0.1):
+                    marks.append(
+                        pytest.mark.xfail(
+                            strict=True,
+                            reason=(
+                                "FAB051_V05 axial, R_0 = 0.1 mm: levels 1 and 2 differ by 2.1 % "
+                                "(1.736e-5 against 1.700e-5); the meridional nodes of the "
+                                "revolved 3D mesh are coarse at the root (about 160 per plane)."
+                            ),
+                        )
+                    )
+                out.append(pytest.param(case, step, R0, marks=marks, id=f"{case}-{step}-{R0}"))
+    return out
+
+
+@pytest.mark.parametrize("case, step, R0", _bar_params())
+def test_fe_bar_mesh_levels_agree_within_2_percent(case, step, R0):
+    """Round bars, meridional nodes of the revolved 3D meshes, exact revolved crescent."""
+    W1 = _fe_average(case, "L1", R0, step)
+    W2 = _fe_average(case, "L2", R0, step)
+    assert W1 == pytest.approx(W2, rel=0.02)
 
 
 @pytest.mark.xfail(
     strict=True,
     reason=(
-        "FE crescent averages (axisymmetric bars, L2) against LB Eq. (29) (plane strain, "
-        "sigma_max = FE Kt): ratios 0.92 to 1.05 for R_0 = 0.1 and 0.3 mm, dominated by the "
-        "element selection error (see the mesh-level test) and the plane-strain assumption of "
-        "Eq. (29). Not a paper reproduction."
+        "Round bars (axisymmetric) against LB Eq. (29) (plane strain, sigma_max = FE Kt): "
+        "EN3B08_R125 1.03 and 1.02, FAB051_V05 1.06 and 1.00 for R_0 = 0.1 and 0.3 mm. The "
+        "plane-strain closed form does not describe the hoop constraint of a round bar; no "
+        "tolerance is defined for that model difference. Not a paper reproduction."
     ),
 )
-def test_fe_blunt_closed_form_within_2_percent():
+def test_fe_bar_blunt_closed_form_within_2_percent():
     kt = _kt()
-    for case in FE_CASES:
+    for case in ("EN3B08_R125", "FAB051_V05"):
         g = CASES[case]
-        a, rho, E, nu = float(g["OMEGA"]), float(g["RHO"]), float(g["EMOD"]), float(g["PNU"])
-        if a not in sed.FILIPPI_TABLE:
-            continue
-        for R0 in R0_FE:
-            W = _fe_average(case, "L2", 1, R0)
+        a, rho, E, nu = (float(g[k]) for k in ("OMEGA", "RHO", "EMOD", "PNU"))
+        for R0 in (0.1, 0.3):
             Wcf = sed.sed_blunt(float(kt[case]["axial_L2"]), E, nu, rho, R0, a)
-            assert W == pytest.approx(Wcf, rel=0.02), (case, R0)
+            assert _fe_average(case, "L2", R0) == pytest.approx(Wcf, rel=0.02), (case, R0)
 
 
 def test_inputs_are_checked():

@@ -39,9 +39,10 @@ notch fails (static) or the fatigue curve is read (fatigue) at a critical value 
 t_tz(r, 0)`` (LZ Eq. 22, BLY Eqs. 4-5), in MPa mm^(1-lambda); lengths are in mm, stresses in MPa
 and energies in MPa = N mm/mm^3.
 
-The numerical average reads the element table of a linear-elastic FE analysis:
-``W_bar = sum(W_e V_e) / sum(V_e)`` over the elements whose centroids lie in the control volume,
-``W_e`` being Eq. (1) of the element stresses.
+The numerical average integrates over the exact control volume: the nodal stresses of a
+linear-elastic FE analysis are interpolated onto Gauss points of the exact sector or crescent,
+``W_bar = sum(W(S(p)) w_p) / sum(w_p)`` (``average_sed_nodal``). The element-centroid average
+``sum(W_e V_e) / sum(V_e)`` (``control_volume_mask``, ``average_sed``) is kept as a diagnostic.
 
 Repository choices:
     ``e_3 = (1 + nu)/(2 pi lambda_3)`` with ``lambda_3 = pi/(2 gamma)`` is derived here from the
@@ -60,17 +61,18 @@ Repository choices:
     closed form in the sources held, so the blunt expressions accept only the eight notch angles
     of LB Table 1 and use its printed values; H is integrated numerically (LB Eqs. 18, 21-23,
     27, 31-33), not read from LB Table 3, which the tests use as reproduction targets. The
-    control volume of the numerical average is the set of material points within ``R_0 + r_0``
-    of the point at ``r_0`` behind the tip on the bisector (for rho = 0, the sector of radius
-    R_0): this is the crescent of LB Fig. 3 and Eqs. (31)-(33), whose inner boundary is the notch
-    edge. A circumferential notch in a round bar takes the crescent revolved about the bar axis,
-    a plate the crescent extruded through the thickness (or a slab of it); the papers define the
-    plane case only. The element SED is Eq. (1) of the element-average stress tensor, not the
-    element average of Eq. (1): by Jensen's inequality it is a lower bound of the latter, and the
-    difference vanishes with mesh refinement. An element belongs to the volume when its centroid
-    does; partial elements are not clipped, so on a mesh that does not conform to the control
-    volume the selected volume, and the average, depend on the mesh (``control_area`` gives the
-    exact volume for a check). The fatigue
+    control volume is the set of material points within ``R_0 + r_0`` of the point at ``r_0``
+    behind the tip on the bisector (for rho = 0, the sector of radius R_0): the crescent of LB
+    Fig. 3 and Eqs. (31)-(33), with ``q = (2 pi - 2 alpha)/pi``, whose inner boundary is the
+    notch edge. A circumferential notch in a round bar takes the crescent revolved about the bar
+    axis (Pappus weights; nodes of one meridional half-plane), a plate the crescent extruded
+    through its full thickness by default (node layers combined by the trapezoidal rule); the
+    papers define the plane case only. The nodal stress components are interpolated linearly
+    (Delaunay in the section plane; nearest node outside the convex hull), and Eq. (1) is applied
+    to the interpolated stresses. The element-centroid average is not a route for free meshes:
+    without clipping, the selected volume differs from the exact one (up to 25 % on the
+    repository meshes). ``sed_blunt`` warns when R_0/rho exceeds the flank threshold, where the
+    integral of the printed equations departs from LB Table 3. The fatigue
     weight c_W is given by BLY only for R = 0 and R = -1 (from Lazzarin et al. 2004, not held):
     other load ratios raise ``LoadingScopeError``. Delta W_bar from ranges is phase-insensitive;
     BLY plot out-of-phase data on a separate band (Fig. 16), kept here as a separate band.
@@ -79,6 +81,7 @@ Repository choices:
 from __future__ import annotations
 
 import math
+import warnings
 from typing import Sequence
 
 import numpy as np
@@ -485,6 +488,142 @@ def control_area(
     return float(2 * math.pi * (root_radius * area - moment))
 
 
+def _section_quadrature(rho: float, two_alpha: float, R_0: float, n_theta: int, n_r: int):
+    """Gauss points ``(theta, r, w)`` of the exact sector or crescent (polar, origin at r_0)."""
+    alpha = math.radians(two_alpha) / 2
+    r0 = r_0(rho, two_alpha)
+    R2 = R_0 + r0
+    if rho == 0:
+        g = _gamma(two_alpha)
+        R1 = lambda t: 0.0 * t  # noqa: E731
+        cuts = [0.0, g]
+    else:
+        q = (2 * math.pi - 2 * alpha) / math.pi
+        t_star, t_bar = _crescent_angles(rho, q, alpha, R2)
+        R1 = lambda t: _R_1(t, rho, q, alpha)[0]  # noqa: E731
+        cuts = [0.0, min(t_star, t_bar)] + ([t_bar] if t_bar > t_star else [])
+    xt, wt = np.polynomial.legendre.leggauss(n_theta)
+    xr, wr = np.polynomial.legendre.leggauss(n_r)
+    th, rr, ww = [], [], []
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        t = 0.5 * (b - a) * xt + 0.5 * (b + a)
+        r1 = R1(t)
+        r = 0.5 * np.outer(R2 - r1, xr) + 0.5 * (R2 + r1)[:, None]
+        w = 0.25 * (b - a) * np.outer(wt * (R2 - r1), wr) * r  # r dr dtheta
+        th.append(np.repeat(t, n_r))
+        rr.append(r.ravel())
+        ww.append(w.ravel())
+    th, rr, ww = np.concatenate(th), np.concatenate(rr), np.concatenate(ww)
+    return np.concatenate([th, -th]), np.concatenate([rr, rr]), np.concatenate([ww, ww])
+
+
+def control_volume_points(
+    rho: float,
+    two_alpha: float,
+    R_0: float,
+    root_radius: float | None = None,
+    n_theta: int = 48,
+    n_r: int = 24,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Integration points ``(s, t, weight)`` of the exact control volume.
+
+    Gauss-Legendre points in polar coordinates about the point ``r_0`` behind the tip, between the
+    notch edge (root arc, LB Eq. 31, and flanks, Eq. 32, with ``q = (2 pi - 2 alpha)/pi``) and the
+    circle ``R_0 + r_0``; for rho = 0 the sector of radius R_0. ``s`` is the depth along the
+    bisector from the tip, ``t`` the transverse coordinate. The weights are areas, or volumes of
+    the section revolved about an axis at ``root_radius`` from the tip (round bars).
+    """
+    if R_0 <= 0 or rho < 0:
+        raise ValueError("R_0 must be positive and rho non-negative")
+    th, r, w = _section_quadrature(rho, two_alpha, R_0, n_theta, n_r)
+    s = r * np.cos(th) - r_0(rho, two_alpha)
+    t = r * np.sin(th)
+    if root_radius is not None:
+        w = w * 2 * math.pi * (root_radius - s)
+    return s, t, w
+
+
+def _interpolate(s_nodes, t_nodes, values, s, t):
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+
+    pts = np.column_stack([s_nodes, t_nodes])
+    out = LinearNDInterpolator(pts, values)(s, t)
+    bad = np.isnan(out).any(axis=1)
+    if bad.any():  # points outside the convex hull of the nodes (on a curved edge)
+        out[bad] = NearestNDInterpolator(pts, values)(s[bad], t[bad])
+    return out
+
+
+def average_sed_nodal(
+    s: np.ndarray,
+    t: np.ndarray,
+    S: np.ndarray,
+    E: float,
+    nu: float,
+    rho: float,
+    two_alpha: float,
+    R_0: float,
+    root_radius: float | None = None,
+    layer: np.ndarray | None = None,
+    n_theta: int = 48,
+    n_r: int = 24,
+) -> float:
+    """Return W_bar over the exact control volume from nodal FE stresses.
+
+    The nodal stress components ``S (n, 6)`` at section coordinates ``(s, t)`` are interpolated
+    linearly (Delaunay) onto the points of :func:`control_volume_points`; Eq. (1) of the
+    interpolated stresses is averaged with the exact area or volume weights.
+
+    Parameters
+    ----------
+    s, t : array_like
+        Section coordinates of the nodes (``section_axisymmetric`` or ``section_planar``).
+    S : array_like
+        Nodal stresses ``(n, 6)``, xx, yy, zz, xy, yz, xz, any Cartesian frame.
+    E, nu : float
+        Elastic constants.
+    rho, two_alpha, R_0 : float
+        Notch root radius (mm), opening angle (deg) and control radius (mm).
+    root_radius : float, optional
+        Round bar: distance of the notch tip from the axis; the section is revolved (Pappus
+        weights). The nodes should lie in one meridional half-plane.
+    layer : array_like, optional
+        Plate: thickness coordinate of every node. Each distinct layer is averaged in its plane
+        and the layers are combined by the trapezoidal rule over the thickness they span (a
+        symmetric half-thickness gives the full-thickness average).
+
+    Returns
+    -------
+    float
+        Averaged strain energy density, in the unit of ``S^2 / E``.
+    """
+    s, t = np.asarray(s, float), np.asarray(t, float)
+    S = np.asarray(S, float)
+    sp, tp, wp = control_volume_points(rho, two_alpha, R_0, root_radius, n_theta, n_r)
+
+    def plane(mask):
+        Si = _interpolate(s[mask], t[mask], S[mask], sp, tp)
+        return float(np.sum(strain_energy_density(Si, E, nu) * wp) / np.sum(wp))
+
+    if layer is None:
+        return plane(np.ones(s.size, bool))
+    layer = np.asarray(layer, float)
+    z = np.unique(np.round(layer, 9))
+    if z.size < 2:
+        raise ValueError("a plate needs at least two node layers through the thickness")
+    Wz = np.array([plane(np.abs(layer - zi) < 1e-6) for zi in z])
+    return float(np.trapezoid(Wz, z) / (z[-1] - z[0]))
+
+
+def flank_threshold(two_alpha: float) -> float:
+    """R_0/rho beyond which the crescent reaches the rectilinear flanks (LB Eqs. 31-33)."""
+    p = filippi_parameters(two_alpha)
+    alpha = math.radians(two_alpha) / 2
+    _, t_star = _R_1(np.array([0.0]), 1.0, p["q"], alpha)
+    R_star = float(_R_1(np.array([t_star]), 1.0, p["q"], alpha)[0][0])
+    return R_star - r_0(1.0, two_alpha)
+
+
 def H_blunt(two_alpha: float, R_0_rho: float, nu: float) -> float:
     """Function H(2 alpha, R_0/rho) of LB Eq. (28), integrated over the crescent (rho = 1).
 
@@ -539,7 +678,17 @@ def H_blunt(two_alpha: float, R_0_rho: float, nu: float) -> float:
 def sed_blunt(
     sigma_max: float, E: float, nu: float, rho: float, R_0: float, two_alpha: float
 ) -> float:
-    """``W_bar = F(2 alpha) H(2 alpha, R_0/rho) sigma_max^2 / E``, LB Eq. (29), plane strain mode I."""
+    """``W_bar = F(2 alpha) H(2 alpha, R_0/rho) sigma_max^2 / E``, LB Eq. (29), plane strain mode I.
+
+    Warns when R_0/rho exceeds :func:`flank_threshold`: there the integral of the printed
+    equations departs from LB Table 3 (by up to 12 %, unexplained).
+    """
+    if R_0 / rho > flank_threshold(two_alpha):
+        warnings.warn(
+            f"R_0/rho = {R_0 / rho:.3g} > {flank_threshold(two_alpha):.3g}: the crescent reaches "
+            "the notch flanks, where H departs from Lazzarin & Berto (2005) Table 3",
+            stacklevel=2,
+        )
     return F_2alpha(two_alpha) * H_blunt(two_alpha, R_0 / rho, nu) * sigma_max**2 / E
 
 
@@ -601,7 +750,8 @@ def control_volume_mask(
     """Points of the control volume: within ``R_0 + r_0`` of the point ``r_0`` behind the tip.
 
     ``(s, t)`` are section coordinates from the notch tip (``s`` along the bisector into the
-    material); the points are assumed to lie in the material (FE element centroids). For rho = 0
+    material); the points are assumed to lie in the material. Diagnostic for FE element
+    centroids: without clipping the selected volume depends on the mesh. For rho = 0
     the volume is the circular sector of radius R_0 (LZ Fig. 2), otherwise the crescent of LB
     Fig. 3.
     """
