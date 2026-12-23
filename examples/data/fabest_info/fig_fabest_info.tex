@@ -1,0 +1,43 @@
+% Error of an unseen FABEST axial series against the information added (P1).
+% Written by examples/fabest_info.py; numbers from partB_ladder.csv and partB_lolo.csv.
+% Needs figures/style.tex of the P1 paper (colours ac*, styles "ac base", "est ...", "ref ...").
+% Grey box: Basquin + Goodman(S_u) + additive series shift on the FABEST features (ridge).
+\begin{tikzpicture}
+\begin{axis}[ac base, width=0.78\linewidth, height=0.40\linewidth,
+  xmin=-0.5, xmax=5.5, ymin=0, ymax=0.372,
+  xtick={0,1,2,3,4,5}, xticklabels={{L0: stress,\\$S_u$, other series},{+ geometry},{+ process},{+ $R_a$},{+ residual\\stress},{+ test\\conditions}},
+  xticklabel style={align=center, font=\scriptsize},
+  ylabel={RMS of $e_L$, held-out data}, ymajorgrids,
+  legend style={at={(0.5,1.02)}, anchor=south, font=\scriptsize}, legend columns=3]
+\addlegendimage{ref floor}
+\addlegendentry{floor (own-series calibration)}
+\addplot+[est lodo, est ci, sharp plot, acLODO, line width=0.8pt]
+  table[x index=0, y index=1, y error minus index=2, y error plus index=3] {
+      0.00 0.1718 0.0421 0.0393
+      1.00 0.1765 0.0418 0.0404
+      2.00 0.1746 0.0424 0.0417
+      3.00 0.1753 0.0424 0.0419
+      4.00 0.1781 0.0430 0.0414
+      5.00 0.1646 0.0301 0.0313
+  };
+\addlegendentry{grey box, series out}
+\addplot+[est lodo open, est ci, sharp plot, acLODO, densely dashed, line width=0.6pt]
+  table[x index=0, y index=1, y error minus index=2, y error plus index=3] {
+      0.12 0.2437 0.0378 0.0353
+      1.12 0.2699 0.0446 0.0405
+      2.12 0.2787 0.0435 0.0400
+      3.12 0.2780 0.0434 0.0401
+      4.12 0.2797 0.0444 0.0399
+      5.12 0.2945 0.0411 0.0379
+  };
+\addlegendentry{grey box, lab out}
+\fill[acFloor] (axis cs:-0.5,0.0553) rectangle (axis cs:5.5,0.0715);
+\draw[ref floor] (axis cs:-0.5,0.0636) -- (axis cs:5.5,0.0636);
+\addlegendimage{acInk2, densely dotted, line width=0.8pt}
+\addlegendentry{black box, all information}
+\draw[acInk2, densely dotted, line width=0.8pt] (axis cs:-0.5,0.0839) -- (axis cs:5.5,0.0839);
+\addlegendimage{acTresca, dash dot, line width=0.8pt}
+\addlegendentry{black box, mean stress only (post hoc)}
+\draw[acTresca, dash dot, line width=0.8pt] (axis cs:-0.5,0.1159) -- (axis cs:5.5,0.1159);
+\end{axis}
+\end{tikzpicture}
