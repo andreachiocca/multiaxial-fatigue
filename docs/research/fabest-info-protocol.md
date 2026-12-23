@@ -203,4 +203,23 @@ skipped and the rest runs.
 
 ## Amendments
 
-None.
+### A1 (post hoc, 23 December 2026, after the first run)
+
+The first run (same code and settings as registered; scratch output, not re-cut) showed two
+readings that the registered outputs cannot attribute:
+
+1. the black box beats every grey-box rung by far, but it also receives σ_m/S_u, so it can learn
+   its own mean-stress correction where the grey box keeps Goodman;
+2. in Part A the residual model has a free intercept, so a gain can come from a bias learned on
+   the other multiaxial (or mean-stress) series rather than from the lot, frequency or Ra.
+
+Three diagnostics are added. They are labelled post hoc everywhere; the registered tables, the
+decision rule and its verdicts are unchanged.
+
+- **B-MS**: the same gradient boosting with inputs ln N and σ_m/S_u only (no FABEST feature),
+  leave one series out. GBM − GBM_MS measures what the FABEST features add to a flexible model.
+- **B-R−1**: the Part B ladder, ablation and black boxes on the 29 series at R = −1 only, where
+  the Goodman rule plays no role. Same rules and outputs (`partB_ladder_Rm1.csv`).
+- **A-β0**: in Part A, the intercept-only residual model (β0 learned on the other series, no z).
+  The value of the extra information is then +Z against +β0; +β0 against the baseline is the
+  value of the other series' bias, which is calibration information, not FABEST information.
