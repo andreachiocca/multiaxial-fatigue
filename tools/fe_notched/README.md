@@ -46,11 +46,12 @@ Common to all three macros:
   section for notches, on the gross section for the transverse hole. Combined and out-of-phase
   loads are superposed later in multifat.
 
-Each job writes three files in its folder:
+Each job writes four files in its folder:
 
 | File | Content |
 |---|---|
 | `fe_result.txt` | `NLIST` and `PRNSOL,S,COMP` for every load step, restricted to the nodes near the notch (global Cartesian, nodal averaging), the input of the multifat converter |
+| `elem_result.txt` | `PRETAB` of `ETABLE` items for the elements whose nodes are all exported: volume, centroid, and element-average stresses for every load step (global frame). `convert_results.py` writes it as `<job>_elements.csv`, the input of volume-weighted averages (Effective Critical Plane, strain energy density) |
 | `path_result.txt` | the stress components along the notch bisector, root to axis or opposite edge (Theory of Critical Distances) |
 | `kt_result.txt` | the stress concentration factors at the root, or the maximum over the nodes near the hole |
 
@@ -76,7 +77,7 @@ those words out.
    0 or that wrote no `fe_result.txt`. Then look at `<job>.out` and `<job>.err` in that folder.
 4. After each job the batch file runs `clean_results.bat`, which deletes everything multifat does
    not need: `.rst`, `.db`, `.esav`, `.full`, `.emat`, monitor files and the copies of the macros.
-   - It keeps `fe_result.txt`, `path_result.txt`, `kt_result.txt`, `<job>.out`, `<job>.err` and
+   - It keeps `fe_result.txt`, `elem_result.txt`, `path_result.txt`, `kt_result.txt`, `<job>.out`, `<job>.err` and
      the case macro.
    - Set `KEEP_ALL=1` to keep everything.
    - Run `clean_results.bat` alone to clean a `results` folder that has already run.

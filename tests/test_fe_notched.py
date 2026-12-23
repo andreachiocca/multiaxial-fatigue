@@ -126,3 +126,51 @@ def test_kt_result_parsing(tmp_path):
     kt = parse_kt(path)
     assert kt["KT_AXIAL_NET:SY"] == pytest.approx(4.9321)
     assert headline("notched_bar", kt) == (pytest.approx(4.9321), pytest.approx(2.68))
+
+
+ELEM_LISTING = """
+ PRINT ELEMENT TABLE ITEMS PER ELEMENT
+
+   *****  POST1 ELEMENT TABLE LISTING *****
+
+    STAT     CURRENT         CURRENT         CURRENT         CURRENT
+    ELEM     EVOL            ECX             ECY             ECZ
+       1   0.1250000E-01    7.000000       0.1000000       0.000000
+       2   0.2500000E-01    6.900000      -0.1000000       0.1000000
+
+ MINIMUM VALUES
+ ELEM          1               2               2               1
+ VALUE   0.1250000E-01    6.900000      -0.1000000       0.000000
+ELEMENT STRESS STEP   1.
+ PRINT ELEMENT TABLE ITEMS PER ELEMENT
+    STAT     CURRENT    CURRENT    CURRENT    CURRENT    CURRENT    CURRENT
+    ELEM     ESX        ESY        ESZ        ESXY       ESYZ       ESXZ
+       1   0.1000000    4.800000   0.5000000  -0.2000000   0.000000   0.000000
+       2   0.0500000    3.900000   0.4000000  -0.1000000   0.000000   0.000000
+
+ MAXIMUM VALUES
+ ELEM          1               1               1               2               1               1
+ VALUE    0.1000000    4.800000   0.5000000  -0.1000000   0.000000   0.000000
+"""
+
+
+def test_element_table_converts(tmp_path):
+    """The ETABLE listing gives one row per element and unit case; summary rows are skipped."""
+    from convert_results import convert_elements
+
+    src = tmp_path / "elem_result.txt"
+    src.write_text(ELEM_LISTING, encoding="ascii")
+    n_el, n_st = convert_elements(src, tmp_path / "e.csv")
+    assert (n_el, n_st) == (2, 1)
+    rows = [r for r in (tmp_path / "e.csv").read_text().splitlines() if not r.startswith("#")]
+    assert rows[0].startswith("elem_id,volume,x,y,z,step,S_xx")
+    assert rows[1].split(",")[:7] == ["1", "0.0125", "7.0", "0.1", "0.0", "1", "0.1"]
+
+
+def test_element_table_refuses_ragged_rows(tmp_path):
+    from convert_results import convert_elements
+
+    src = tmp_path / "elem_result.txt"
+    src.write_text(ELEM_LISTING.replace("6.900000      -0.1000000", "6.900000"), encoding="ascii")
+    with pytest.raises(ValueError, match="ragged"):
+        convert_elements(src, tmp_path / "e.csv")
