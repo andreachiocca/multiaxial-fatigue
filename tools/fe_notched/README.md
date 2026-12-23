@@ -102,6 +102,48 @@ those words out.
 
     Mesh level 2 is still to run for the convergence check.
 
+## Full run (40 of 42 jobs, ANSYS 2025 R2, 23 December 2026)
+
+`kt_summary.csv` compares each factor with the published one on the published basis: net for
+the round bars, gross for the En3B plates (`KT_AXIAL_GROSS`).
+
+| Group | FE against published | Change from mesh level 1 to 2 |
+| --- | --- | --- |
+| En3B round bars (Susmel & Taylor 2008) | axial -0.5 to -2.1 %, torsion -0.3 to -2.9 % | at most 1.7 % |
+| En3B plates (Susmel & Taylor 2007), gross | -1.2 to +5.0 % | at most 0.4 % |
+| GJS C, D, F, G (Benedetti et al. 2022) | -0.3 to +0.5 % | at most 1.3 % |
+| GJS E (nominal radius 0.2) | +4.8 % axial, +5.1 % torsion | 0.2 % |
+| FABEST round bars | no published factor | at most 1.4 % |
+
+The jobs completed, but these factors are still open:
+
+- **GJS I (90 degrees, measured radius 0.22).** FE gives 5.61 against the published 4.46
+  (+26 %). With the same diameters, specimen C (60 degrees, radius 0.30) agrees within 0.2 %.
+  A sharper radius should raise the factor, which only the FE value does, so the published value
+  does not fit specimen C's. The geometry has to be checked against the authors.
+- **Braun U and V.** The FE net factors are 2.36 and 7.53 against the published 1.87 and 5.75
+  (+26 % and +31 %); the gross factors are higher still. The published basis is not stated, so
+  the geometry and the basis have to be checked in the paper before these cases are used.
+- **EN3B08_R400.** Both mesh levels give the same mesh, so this case has no convergence
+  check.
+
+### FAB050_H20 (bar with a transverse hole): failed
+
+Both levels meshed the whole 72 mm bar with about 1.05 million SOLID187 elements:
+
+- level 1 stopped with SIGSEGV after two hours;
+- level 2 asked for a 781 GB solver file and ran out of disk.
+
+The macro now:
+
+- splits the bar at z = ±max(3 DH, DG/2), so the bore refinement stays in the middle slice;
+- shortens the bar to ±2 DG;
+- sets coarser sizes and lets the tetrahedra grow away from the bore;
+- stops before the solution when the mesh exceeds 400 000 elements, writing the count to
+  `kt_result.txt`.
+
+These changes are untested: rerun with `run_all.bat FAB050_H20_L1 FAB050_H20_L2`.
+
 ## Converting the results
 
 ```

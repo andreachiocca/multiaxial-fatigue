@@ -46,14 +46,17 @@ def parse_kt(path: Path) -> dict[str, float]:
     return out
 
 
-def headline(macro: str, kt: dict[str, float]) -> tuple[float | None, float | None]:
-    """Axial and torsion factors comparable with the published ones."""
+def headline(
+    macro: str, kt: dict[str, float], basis: str = ""
+) -> tuple[float | None, float | None]:
+    """Axial and torsion factors on the basis of the published ones (net unless ``gross``)."""
     if macro == "notched_bar":
         return kt.get("KT_AXIAL_NET:SY"), (
             abs(kt["KT_TORSION_NET:SYZ"]) if "KT_TORSION_NET:SYZ" in kt else None
         )
     if macro == "flat_notch":
-        return kt.get("KT_AXIAL_NET:SY_MID"), None
+        key = "KT_AXIAL_GROSS:SY_MID" if basis.startswith("gross") else "KT_AXIAL_NET:SY_MID"
+        return kt.get(key), None
     return kt.get("KT_AXIAL_GROSS:S1MAX"), kt.get("KT_TORSION_GROSS:TMAX")
 
 
@@ -96,7 +99,7 @@ def main(argv: list[str] | None = None) -> None:
             if not (jd / "kt_result.txt").is_file():
                 continue
             kt = parse_kt(jd / "kt_result.txt")
-            levels[level] = headline(row["macro"], kt)
+            levels[level] = headline(row["macro"], kt, row.get("kt_basis") or "")
             if (jd / "fe_result.txt").is_file():
                 header = convert_job(jd, args.out_dir / f"{job}.csv", material=case)
                 print(
