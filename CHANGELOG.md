@@ -13,6 +13,23 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   so t_-1 = f_-1/sqrt(3) computed in floating point is evaluated, while smaller ratios are still
   skipped. GAM warns at the bound (its source range is open there). RFB is unchanged. Test in
   `tests/test_material_scope_review.py`; regression snapshot unchanged.
+
+### Notched specimens: APDL models for the FE input (tools/fe_notched)
+
+- **Package.** Parametric ANSYS MAPDL macros (circumferential notch in a round bar, flat specimen
+  with an edge notch or hole, bar with a transverse hole). They cover 21 geometries from FABEST,
+  Susmel & Taylor 2007 and 2008, Benedetti et al. 2022 and Braun et al. 2024, with unit axial,
+  torsion and bending load cases at two mesh levels.
+  - `run_all.bat` runs them, and `convert_results.py` writes FE CSV files of unit cases and a
+    Kt summary against the published factors.
+  - No FE result is committed and no model output changes.
+
+### NP sensitivity note refreshed (d161 follow-up)
+
+- `docs/np-sensitivity.md`: the 30NCD16 median and range (0.99, 0.91-1.05) and the rank
+  correlations (-0.07, 0.14) follow the row 25 correction; eta_NP of 0.9148 and 1.2845 are now
+  rounded to 0.91 and 1.28 (were 0.92 and 1.29). Documentation only.
+
 ### Value of information (d163, goal 4)
 
 - `examples/value_of_information.py` builds information-level workbook copies, without changing

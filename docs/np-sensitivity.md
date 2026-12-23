@@ -62,21 +62,21 @@ Decisions of the maintainer (30 November 2026): von Mises amplitude at equal lif
 | Al7075_T6 | S-N, 11 + 12 failures | 0.58 | 90° | 1.12 (1.08–1.18) |
 | Al7075_T6, $R=0.1$ | S-N, 5 + 6 failures | 1.00 | 90° | 1.03 (0.99–1.34) |
 | 34Cr4 (1.5e6 cycles) | limits | 0.25–2.0 | 60°, 90° | 1.00–1.06, rising with $\lambda$ |
-| 30NCD16 ($\sigma_m$ = 0, 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.92–1.05, rising with $\lambda$ |
+| 30NCD16 ($\sigma_m$ = 0, 300 and 600 MPa) | limits | 0.25–1.75 | 45°–90° | 0.91–1.05, rising with $\lambda$ |
 | CX18 (XC18 carbon steel, Lasserre & Froustey 1992) | limits | 0.58 | 45°, 90° | 1.00, 1.05 |
 | 982FA (Nishihara & Kawamoto) | limits | 0.21–1.21 | 30°–90° | 1.02–1.09, rising with $\delta$ and $\lambda$ |
 | S65A (SAE 52100 bainitic, Bomas et al. 2010, d124) | limits | 0.5, 1.0 | 90° | 0.83, 0.95 |
-| Ti6Al4V_Delahay | limits | 0.58 | 90° | 1.29 (one pair) |
+| Ti6Al4V_Delahay | limits | 0.58 | 90° | 1.28 (one pair) |
 
 What the data show:
 
 - In high-cycle fatigue under load control, the 90° out-of-phase path is **not generally more
   damaging** at equal von Mises amplitude. For the low-alloy steels 42CrMo4 (quenched and
-  tempered), 34Cr4 and 30NCD16, $\eta_{NP}$ lies between 0.92 and 1.06, close to von Mises.
+  tempered), 34Cr4 and 30NCD16, $\eta_{NP}$ lies between 0.91 and 1.06, close to von Mises.
 - The aluminium alloy, the titanium alloy, 982FA and XC18 are **less** sensitive to the out-of-phase path
-  than von Mises assumes ($\eta_{NP}$ 1.02–1.29; the Al7075_T6 interval at $R=0.1$ includes 1).
+  than von Mises assumes ($\eta_{NP}$ 1.02–1.28; the Al7075_T6 interval at $R=0.1$ includes 1).
 - Only the hard bearing steel SAE 52100 of the S65A workbook ($\eta_{NP}=0.83$ at $\lambda=0.5$, 0.95 at $\lambda=1$) and 30NCD16
-  at a small shear share ($\eta_{NP}=0.92$ at $\lambda=0.25$, 90°) are **more** damaged
+  at a small shear share ($\eta_{NP}=0.91$ at $\lambda=0.25$, 90°) are **more** damaged
   ($\eta_{NP}\le0.95$). Each of these values is a single pair of fatigue limits, without an interval.
 - In 34Cr4, 30NCD16 and 982FA $\eta_{NP}$ increases with the share of torsion $\lambda$.
 - The low-cycle literature reports the opposite. Itoh et al. (1995) found lives reduced up to ten
@@ -122,16 +122,16 @@ materials by $\eta_{NP}$:
 | Dataset | Class | $\beta$ | $\tau_{-1}/\sigma_{-1}$ | $\eta_{NP}(90°)$, median (range) |
 |---|---|---|---|---|
 | 42CrMo4_FABEST | low-alloy steel | 0.07 | 0.71 | 1.00 |
-| Ti6Al4V_Delahay | Ti alloy | 0.11 | 0.63 | 1.29 |
+| Ti6Al4V_Delahay | Ti alloy | 0.11 | 0.63 | 1.28 |
 | Al7075_T6 | Al alloy | 0.12 | 0.70 | 1.08 (1.03–1.12) |
-| 30NCD16 | low-alloy steel | 0.14 | 0.63 | 1.01 (0.92–1.05) |
+| 30NCD16 | low-alloy steel | 0.14 | 0.63 | 0.99 (0.91–1.05) |
 | S65A (SAE 52100) | hard steel | 0.17 | 0.62 | 0.89 (0.83–0.95) |
 | 34Cr4 | low-alloy steel | 0.21 | 0.62 | 1.01 (1.00–1.06) |
 | CX18 (XC18) | carbon steel | 0.49 | 0.58 | 1.05 |
 | 982FA | steel | 0.70 | 0.63 | 1.05 (1.02–1.09) |
 
-- Spearman rank correlation of the median with $\beta$ is 0.00, and with
-  $\tau_{-1}/\sigma_{-1}$ it is 0.07. With eight materials neither is distinguishable from no
+- Spearman rank correlation of the median with $\beta$ is $-0.07$, and with
+  $\tau_{-1}/\sigma_{-1}$ it is 0.14 (after d161, which adds a 30NCD16 pair at $\lambda = 0.578$). With eight materials neither is distinguishable from no
   relation.
 - The two materials made more sensitive by the out-of-phase path (SAE 52100 of the S65A workbook,
   30NCD16 at $\lambda=0.25$) lie in the middle of the $\beta$ range (0.17 and 0.14), since the S65A
@@ -254,7 +254,7 @@ $\tau \times r_m/r_o = \tau\,(D_o+D_i)/(2D_o)$ to measure the possible error.
   differ in material (hardness 715 HV against a quenched and tempered steel) and in surface state
   (ground, with -479 MPa residual stress), so the small diameter alone does not explain either value.
 - **This is a smaller effect than the full table above.** That table ranges from 0.83 (S65A) to
-  1.29 (Ti6Al4V_Delahay), on solid, bending-torsion or uncertain data. The materials differ as
+  1.28 (Ti6Al4V_Delahay), on solid, bending-torsion or uncertain data. The materials differ as
   well, so the contrast does not by itself prove a geometry effect.
 - **The shear radius moves $\lambda$, not $\eta_{NP}$.**
   - At the mean radius, $\lambda$ falls by 7 % (FABEST 0.577 → 0.538), 8 % (Wang → 0.531) and
