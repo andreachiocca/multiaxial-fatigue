@@ -20,6 +20,7 @@ from build_package import (  # noqa: E402
     MACRO_DIR,
     case_macro,
     check_geometry,
+    clean_results_bat,
     read_cases,
     run_all_bat,
 )
@@ -43,6 +44,7 @@ def test_committed_case_macros_and_bat_are_the_generated_ones():
             jobs.append(job)
             assert (CASE_DIR / f"{job}.mac").read_text(encoding="utf-8") == case_macro(row, level)
     assert (HERE / "run_all.bat").read_bytes() == run_all_bat(jobs).encode("ascii")
+    assert (HERE / "clean_results.bat").read_bytes() == clean_results_bat().encode("ascii")
     assert sorted(p.stem for p in CASE_DIR.glob("*.mac")) == sorted(jobs)
 
 
@@ -91,6 +93,25 @@ def test_listing_in_the_macro_layout_converts_to_unit_cases(tmp_path):
     assert (header.n_nodes, header.n_steps) == (2, 3)
     csv_text = (tmp_path / "case.csv").read_text(encoding="utf-8")
     assert "step_role: unit_case" in csv_text
+
+
+def test_wide_format_listing_with_negative_e_numbers_converts(tmp_path):
+    """With /FORMAT,9,G,16,7 the negative E-format values stay separated (MAPDL 2025 R2 run of
+    GJS_C_SHARP_AX_L1 with the default width 13 fused them, e.g. -0.33748E-001-0.50019E-001)."""
+    row = "      {n}  -0.3374800E-01  -0.5001900E-01  -0.1165300      0.3357000E-01   0.000000       0.000000"
+    table = "\n".join(row.format(n=n) for n in (1, 2))
+    text = NLIST
+    for st in (1, 2, 3):
+        text += _step(st, 1.0, 0.0).split("    NODE     SX")[0]
+        text += (
+            "    NODE     SX           SY           SZ           SXY          SYZ          SXZ\n"
+        )
+        text += table + "\n\n MINIMUM VALUES\n"
+    job = tmp_path / "W_L1"
+    job.mkdir()
+    (job / "fe_result.txt").write_text(text, encoding="ascii")
+    header = convert_job(job, tmp_path / "w.csv", material="W")
+    assert (header.n_nodes, header.n_steps) == (2, 3)
 
 
 def test_kt_result_parsing(tmp_path):

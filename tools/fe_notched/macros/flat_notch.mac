@@ -104,6 +104,9 @@ ALLSEL,ALL
 
 ! --- pilot node on the loaded end (rigid surface constraint)
 ET,3,TARGE170
+! KEYOPT(2)=1: the pilot keeps only the constraints given here (the default would fix every
+! unloaded pilot DOF, which turns the bending case into a propped cantilever)
+KEYOPT,3,2,1
 ET,4,CONTA174
 KEYOPT,4,2,2
 KEYOPT,4,4,2
@@ -141,6 +144,8 @@ FINISH
 
 /POST1
 /GRAPHICS,FULL
+! wide fields: with the default width 13, negative E-format numbers run into each other
+/FORMAT,9,G,16,7,,240
 ALLSEL,ALL
 SET,1
 NSURF = NODE(XRT,0,0)
@@ -181,7 +186,7 @@ PRPATH,S1,S3
 /OUTPUT
 
 NSEL,S,LOC,Y,-YEXP,YEXP
-/PAGE,99999,,99999
+/PAGE,99999,240,99999,240
 /OUTPUT,fe_result,txt
 NLIST
 /NOPR

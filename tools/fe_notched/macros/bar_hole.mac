@@ -48,6 +48,9 @@ VMESH,ALL
 ALLSEL,ALL
 
 ET,3,TARGE170
+! KEYOPT(2)=1: the pilot keeps only the constraints given here (the default would fix every
+! unloaded pilot DOF, which turns the bending case into a propped cantilever)
+KEYOPT,3,2,1
 ET,4,CONTA174
 KEYOPT,4,2,2
 KEYOPT,4,4,2
@@ -96,6 +99,8 @@ FINISH
 
 /POST1
 /GRAPHICS,FULL
+! wide fields: with the default width 13, negative E-format numbers run into each other
+/FORMAT,9,G,16,7,,240
 *DIM,KTV,ARRAY,4,2
 NSEL,S,LOC,Z,-YEXP,YEXP
 *DO,IS,1,4
@@ -151,7 +156,7 @@ KBY = KTV(4,1)
 /OUTPUT
 
 NSEL,S,LOC,Z,-YEXP,YEXP
-/PAGE,99999,,99999
+/PAGE,99999,240,99999,240
 /OUTPUT,fe_result,txt
 NLIST
 *DO,IS,1,4
