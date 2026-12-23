@@ -24,6 +24,8 @@ for %%J in (%JOBS%) do (
   "!EXE!" -b -smp -np %NPROC% -j %%J -i %%J.mac -o %%J.out
   set RC=!errorlevel!
   popd
+  rem keep only the files needed by multifat (set KEEP_ALL=1 to keep everything)
+  if not defined KEEP_ALL call "%ROOT%clean_results.bat" "!JOBDIR!" %%J
   if not "!RC!"=="0" (
     echo     MAPDL exit code !RC! for %%J
     set FAILED=!FAILED! %%J

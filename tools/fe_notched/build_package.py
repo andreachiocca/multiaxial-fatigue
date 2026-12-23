@@ -140,6 +140,8 @@ def run_all_bat(jobs: list[str]) -> str:
             '  "!EXE!" -b -smp -np %NPROC% -j %%J -i %%J.mac -o %%J.out',
             "  set RC=!errorlevel!",
             "  popd",
+            "  rem keep only the files needed by multifat (set KEEP_ALL=1 to keep everything)",
+            '  if not defined KEEP_ALL call "%ROOT%clean_results.bat" "!JOBDIR!" %%J',
             '  if not "!RC!"=="0" (',
             "    echo     MAPDL exit code !RC! for %%J",
             "    set FAILED=!FAILED! %%J",
@@ -158,6 +160,42 @@ def run_all_bat(jobs: list[str]) -> str:
     )
 
 
+KEEP_FILES = ("fe_result.txt", "path_result.txt", "kt_result.txt")
+
+
+def clean_results_bat() -> str:
+    """Windows batch file deleting every file of a job folder except those multifat needs."""
+    keep = " ".join(KEEP_FILES)
+    return "\r\n".join(
+        [
+            "@echo off",
+            "rem Deletes the files multifat does not need from the job folders (.rst, .db, .esav,",
+            "rem .full, .emat, copies of the macros, ...). Kept: " + keep + ",",
+            "rem <job>.out, <job>.err and the case macro <job>.mac.",
+            "rem Usage: clean_results.bat               (every folder in results)",
+            "rem        clean_results.bat FOLDER JOB    (one job folder; called by run_all.bat)",
+            "setlocal",
+            'if not "%~2"=="" (',
+            '  call :clean "%~1" "%~2"',
+            "  goto :eof",
+            ")",
+            'for /D %%D in ("%~dp0results\\*") do call :clean "%%~fD" "%%~nxD"',
+            "goto :eof",
+            "",
+            ":clean",
+            'pushd "%~1" || goto :eof',
+            "for %%F in (*) do (",
+            "  set KEEP=",
+            f'  for %%K in ({keep} %~2.out %~2.err %~2.mac) do if /I "%%F"=="%%K" set KEEP=1',
+            '  if not defined KEEP del /Q "%%F"',
+            ")",
+            "popd",
+            "goto :eof",
+            "",
+        ]
+    )
+
+
 def build(zip_path: Path | None = None) -> list[str]:
     rows = read_cases()
     bad = {r["case"]: p for r in rows if (p := check_geometry(r))}
@@ -171,13 +209,14 @@ def build(zip_path: Path | None = None) -> list[str]:
             (CASE_DIR / f"{job}.mac").write_text(case_macro(row, level), encoding="utf-8")
             jobs.append(job)
     (HERE / "run_all.bat").write_bytes(run_all_bat(jobs).encode("ascii"))
+    (HERE / "clean_results.bat").write_bytes(clean_results_bat().encode("ascii"))
     if zip_path is not None:
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for p in sorted(MACRO_DIR.glob("*.mac")):
                 zf.write(p, f"fe_notched/macros/{p.name}")
             for p in sorted(CASE_DIR.glob("*.mac")):
                 zf.write(p, f"fe_notched/cases/{p.name}")
-            for name in ("run_all.bat", "README.md", "cases.csv"):
+            for name in ("run_all.bat", "clean_results.bat", "README.md", "cases.csv"):
                 zf.write(HERE / name, f"fe_notched/{name}")
     return jobs
 

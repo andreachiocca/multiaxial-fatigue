@@ -74,9 +74,33 @@ those words out.
 
    Each job runs in `results\<job>`. The batch file reports any job whose MAPDL exit code is not
    0 or that wrote no `fe_result.txt`. Then look at `<job>.out` and `<job>.err` in that folder.
-4. Send back the `results` folder, zipped. For each job it should hold `fe_result.txt`,
-   `path_result.txt`, `kt_result.txt`, `<job>.out` and `<job>.err`. The `.rst` and `.db` files
-   are not needed.
+4. After each job the batch file runs `clean_results.bat`, which deletes everything multifat does
+   not need: `.rst`, `.db`, `.esav`, `.full`, `.emat`, monitor files and the copies of the macros.
+   - It keeps `fe_result.txt`, `path_result.txt`, `kt_result.txt`, `<job>.out`, `<job>.err` and
+     the case macro.
+   - Set `KEEP_ALL=1` to keep everything.
+   - Run `clean_results.bat` alone to clean a `results` folder that has already run.
+5. Send back the `results` folder, zipped.
+
+## First run (GJS_C_SHARP_AX_L1, ANSYS 2025 R2, 23 December 2026)
+
+- **Axial factor:** 4.897 against the published 4.95 (Benedetti et al. 2022), -1.1 % at mesh
+  level 1.
+- **Torsion factor:** 2.49. None is published for this specimen; the sharper torsion notches
+  give 2.69 and 2.74.
+- **Fixes after this run:**
+  - **Bending.** The factor came out 0.92: the pilot TARGE170 had the default `KEYOPT(2)=0`, which
+    fixes every unloaded pilot degree of freedom. The bending case became a propped cantilever,
+    leaving M/4 at mid-length. The pilot now has `KEYOPT(2)=1`.
+  - **Listing format.** With the default field width 13, negative E-format numbers ran into each
+    other and the converter refused the listing. The macros now set `/FORMAT,9,G,16,7,,240`.
+  - **Rerun.** The same job was rerun with the fixes (23 December 2026):
+    - axial 4.897 and torsion 2.494, unchanged;
+    - bending 3.910, with a bending to axial ratio of 0.80;
+    - the listing converts to an FE CSV of 5429 nodes and 3 unit cases;
+    - the cleaned job folder holds 3.6 MB.
+
+    Mesh level 2 is still to run for the convergence check.
 
 ## Converting the results
 
