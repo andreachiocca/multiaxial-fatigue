@@ -23,6 +23,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -41,13 +42,12 @@ from examples.accuracy_ceiling import (  # noqa: E402
     lodo_selection,
 )
 from examples.accuracy_ceiling_sensitivity import (  # noqa: E402
-    _value,
     family_selection,
     goodman_amplitude,
     material_data,
     median_rank_selection,
 )
-from examples.error_budget import CLASSES, N_BOOT, SEED, _git_head  # noqa: E402
+from examples.error_budget import CLASSES, N_BOOT, SEED  # noqa: E402
 from examples.error_budget_goodman import load_budget_tests  # noqa: E402
 from examples.homepage_data import RANKING_MATERIALS  # noqa: E402
 from multifat.imp.experimental_data import load_material_workbook  # noqa: E402
@@ -134,6 +134,29 @@ WORKBOOK_NOTES = {
 # --------------------------------------------------------------------------- small helpers
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _git_head() -> str | None:
+    proc = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True
+    )
+    return proc.stdout.strip() or None
+
+
+def _value(wide: pd.DataFrame, oid: str, methods: list[str]) -> float:
+    """Error of one method, or the median over several, on one test (NaN if absent).
+
+    Same rule as `_value` of `examples/accuracy_ceiling_sensitivity.py` (S2), repeated here so
+    that no private symbol is imported across modules (tests/test_fatpy.py).
+    """
+    cols = [m for m in methods if m in wide.columns]
+    if oid not in wide.index or not cols:
+        return float("nan")
+    vals = wide.loc[oid, cols].to_numpy(float)
+    vals = vals[np.isfinite(vals)]
+    if not vals.size:
+        return float("nan")
+    return float(vals[0]) if len(methods) == 1 else float(np.median(vals))
 
 
 def rms(x) -> float:
