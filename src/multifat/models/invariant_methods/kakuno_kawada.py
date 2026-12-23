@@ -31,7 +31,8 @@ Repository choices:
   - the index is used as the damage parameter of the shared master curve DP = A N^b for
     finite-life comparisons (not part of the criterion);
   - t_w/s_wb < 1/sqrt(3) raises MaterialScopeError (decision d125): B < 0 in Eq. (8) would make a
-    tensile first invariant lower the damage.
+    tensile first invariant lower the damage. At t_w/s_wb = 1/sqrt(3) B = 0 and the criterion
+    is evaluated, the bound being compared with a relative tolerance of 1e-12 (d164).
 
 User guide: docs/method-guides/KAKUNO.md.
 """
