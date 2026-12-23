@@ -1,7 +1,9 @@
 # Revision analyses B: results (post hoc, d163)
 
 These analyses follow [`revision-b-protocol.md`](revision-b-protocol.md), registered after the
-review of 22 December 2026 and before the run (amendment 1 only relaxes a rounding check). All
+review of 22 December 2026 and committed (`d1a284b`, 20:46 UTC) before the first run. Amendment 1,
+which only relaxes a rounding check of B5, was written after the first run and committed with the
+script (`342f76b`, 20:52 UTC) before the committed run. All
 are **post hoc**. They re-express known outputs and check the reviewer's numbers; they change
 no primary table.
 
@@ -181,9 +183,9 @@ classes unchanged.
   zero-mean classes the gain is reproduced by torsion data already in X (B3), so the shortfall
   is in using X, not in X. On IPm the gain is a mean-stress correction; on OPm that holds only
   for S1b (B1). On Umean single picks fail (P = -5 %), but the panel median removes 69 %, so
-  part of H there is also a selection failure. Information-limited in the strict sense are the
-  residual above the floor (9-14 % pooled; no criterion reaches it even in hindsight) and the
-  batch-to-batch shift (B5).
+  part of H there is also a selection failure. What no criterion reaches, even in hindsight, is
+  the residual above the floor (9-14 % pooled; physics and information cannot be separated
+  there) and the batch-to-batch shift (B5).
 - **"One third physics, one half hindsight".** Not robust (B2 ii): P 31-46 %, H 39-55 % pooled,
   and the order reverses with the panel median.
 - **"Scatter about one eighth".** No. The floor is 5 %; the oracle leaves 9-14 % above it (B2 iii).
