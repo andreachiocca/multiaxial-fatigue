@@ -1,5 +1,16 @@
 # Development continuation checkpoint
 
+## Value of information rerun on d164 (23 December 2026, protocol amendment 3)
+
+- Branch `feat/value-of-information` (recreated from `main` after #217; merges the d164 branch of
+  PR #220, so merge #220 first). L1 and L3 rerun with `multifat-pipeline --models all` at a
+  commit with d164; L2 from the regression snapshot of cc0261c (same command, all workbooks).
+  Outputs in `examples/data/value_of_information/` replaced; the results doc quotes the first run.
+- Effect: lost cells 46 -> 32; worse/better/undecided 12/10/22 -> 11/10/23; panel median 0.
+  Only Crossland, VHN, PI, PBP and GAM change; every other value, L3 included, is identical.
+  PBP's Delta changes sign on 6 instead of 3 materials (undecided).
+- Next action: merge #220, then this branch; then continue the goal list below.
+
 ## Hydrostatic-weight bound in scope (22 December 2026, d164)
 
 - Branch `claude/eager-fermat-amjoae`. `require_positive_hydrostatic_weight` (shared by
