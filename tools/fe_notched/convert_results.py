@@ -32,6 +32,7 @@ KT_LINE = re.compile(r"^(KT_[A-Z_]+)\s+(.*)$")
 PAIR = re.compile(r"([A-Za-z0-9_()^/=+\-]+)\s+(-?\d+\.\d+(?:[Ee][+-]?\d+)?)")
 UNIT_CASES = {
     "notched_bar": ("axial FY", "torsion MY", "bending MZ"),
+    "notched_bar_axi": ("axial FY", "torsion"),
     "flat_notch": ("axial FY",),
     "bar_hole": ("axial FZ", "torsion MZ", "bending MX", "bending MY"),
 }
@@ -53,7 +54,7 @@ def headline(
     macro: str, kt: dict[str, float], basis: str = ""
 ) -> tuple[float | None, float | None]:
     """Axial and torsion factors on the basis of the published ones (net unless ``gross``)."""
-    if macro == "notched_bar":
+    if macro in ("notched_bar", "notched_bar_axi"):
         return kt.get("KT_AXIAL_NET:SY"), (
             abs(kt["KT_TORSION_NET:SYZ"]) if "KT_TORSION_NET:SYZ" in kt else None
         )

@@ -1,5 +1,19 @@
 # Development continuation checkpoint
 
+## Axisymmetric notched-bar model for ECP (23 December 2026)
+
+- **Branch** `feat/fe-notched-axisymmetric` (local commit, not pushed). Adds
+  `tools/fe_notched/macros/notched_bar_axi.mac`, which is 2D PLANE183 `KEYOPT(3)=6` with a
+  uniform square of 0.02/0.01 mm around the root. It also adds nine `_AXI` cases (GJS, En3B 2008),
+  updates `build_package.py`, `convert_results.py`, the README, and `tests/test_fe_notched.py`.
+- **Checks.** `tests/test_fe_notched.py`, black, ruff and `check_docs.py` pass. The macro has
+  never run on ANSYS.
+- **Exact next action:** the maintainer runs `run_all.bat GJS_C_SHARP_AX_AXI_L1`, then checks:
+  - the `# CHECK` lines of `kt_result.txt` (all near 1);
+  - net Kt against the 3D values (GJS_C 4.96 axial).
+
+  Then all the `_AXI` jobs are run.
+
 ## Notch methods: TCD done, ECP/MWCM+TCD/SED next (23 December 2026)
 
 - **FE runs.** The maintainer ran 40 of 42 jobs (ANSYS 2025 R2). Kt checked in #223:

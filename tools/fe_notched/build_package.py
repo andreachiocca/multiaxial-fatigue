@@ -7,8 +7,10 @@ Usage:
 Every case of ``cases.csv`` gives two jobs, ``<case>_L1`` and ``<case>_L2`` (mesh levels 1 and 2:
 the element size at the notch root is halved), so that each stress concentration factor comes with
 a convergence check. A case macro sets the parameters and reads the generic macro of
-``macros/`` (notched_bar, flat_notch, bar_hole). ``run_all.bat`` runs every job in its own folder
-``results\\<job>`` with MAPDL in batch mode, or only the jobs given on its command line.
+``macros/`` (notched_bar, notched_bar_axi, flat_notch, bar_hole). ``run_all.bat`` runs every job in
+its own folder ``results\\<job>`` with MAPDL in batch mode, or only the jobs given on its command
+line. The axisymmetric macro also receives the size of its uniform mesh around the notch root
+(``SUNI``, halved at level 2) and the half-side of that square (``HSQ``).
 """
 
 from __future__ import annotations
@@ -27,9 +29,15 @@ ANSYS_EXE = r"C:\Program Files\ANSYS Inc\v252\ansys\bin\winx64\ANSYS252.exe"
 LEVELS = (1, 2)
 PARAMS = {
     "notched_bar": ("DG", "DN", "RHO", "OMEGA", "EMOD", "PNU"),
+    "notched_bar_axi": ("DG", "DN", "RHO", "OMEGA", "EMOD", "PNU"),
     "flat_notch": ("WG", "TH", "HN", "RHO", "OMEGA", "HC", "RC", "RH", "EMOD", "PNU"),
     "bar_hole": ("DG", "DH", "EMOD", "PNU"),
 }
+# notched_bar_axi: uniform element size around the root at level 1 (halved at level 2) and the
+# half-side of the uniform square, so that circles of radius up to AXI_HSQ around the root
+# (Effective Critical Plane, r_c = 0.05 to 0.3 mm) lie in the uniform mesh
+AXI_SUNI = 0.02
+AXI_HSQ = 0.5
 
 
 def read_cases(path: Path = CASES_CSV) -> list[dict]:
@@ -52,7 +60,7 @@ def check_geometry(row: dict) -> list[str]:
     """Offline consistency checks of a case (the macros assume them)."""
     problems = []
     m = row["macro"]
-    if m == "notched_bar":
+    if m in ("notched_bar", "notched_bar_axi"):
         dg, dn, rho, om = (value(row, k) for k in ("DG", "DN", "RHO", "OMEGA"))
         if not (0 < dn < dg and rho > 0 and 0 <= om < 180):
             problems.append("needs 0 < DN < DG, RHO > 0, 0 <= OMEGA < 180")
@@ -103,6 +111,9 @@ def case_macro(row: dict, level: int) -> str:
         lines.append(f"{key} = {value(row, key):g}")
     if row["macro"] == "flat_notch":
         lines.append("CLAMP = 1")
+    if row["macro"] == "notched_bar_axi":
+        lines.append(f"SUNI = {AXI_SUNI / level:g}")
+        lines.append(f"HSQ = {AXI_HSQ:g}")
     lines.append(f"LEVEL = {level}")
     lines.append(f"/INPUT,{row['macro']},mac")
     lines.append("/EXIT,NOSAVE")
