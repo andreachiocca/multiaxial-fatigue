@@ -8,10 +8,11 @@ Three kinds of evidence are kept apart:
 - closed-form checks: the numerical average (element selection and volume weighting) applied to a
   sampled analytical field must return the closed-form average; a uniform field must return
   sigma^2/(2E) for any control volume;
-- FE consistency: the repository FE models (tools/fe_notched, one azimuthal sector of the revolved
-  meshes, tests/data/notch/sed_sector_elements.csv) are compared with the blunt-notch closed form
-  and between mesh levels. No published geometry is among the repository FE jobs, so none of these
-  is a paper reproduction.
+- FE consistency: nodal stresses of the repository FE models (tools/fe_notched,
+  tests/data/notch/sed_nodes.csv) integrated over the exact control volume are compared with an
+  independent blind integration, a clipped Cartesian grid, between mesh levels and with the
+  blunt-notch closed form. No published geometry is among the repository FE jobs, so none of
+  these is a paper reproduction.
 """
 
 from __future__ import annotations
