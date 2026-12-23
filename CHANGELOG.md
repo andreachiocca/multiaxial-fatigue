@@ -6,6 +6,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched specimens: APDL models for the FE input (tools/fe_notched)
+
+- **Package.** Parametric ANSYS MAPDL macros (circumferential notch in a round bar, flat specimen
+  with an edge notch or hole, bar with a transverse hole). They cover 21 geometries from FABEST,
+  Susmel & Taylor 2007 and 2008, Benedetti et al. 2022 and Braun et al. 2024, with unit axial,
+  torsion and bending load cases at two mesh levels.
+  - `run_all.bat` runs them, and `convert_results.py` writes FE CSV files of unit cases and a
+    Kt summary against the published factors.
+  - No FE result is committed and no model output changes.
+
 ### Value of information (d163, goal 4)
 
 - `examples/value_of_information.py` builds information-level workbook copies, without changing
