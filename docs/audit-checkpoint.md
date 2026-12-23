@@ -1,5 +1,35 @@
 # Development continuation checkpoint
 
+## Notch methods: TCD done, ECP/MWCM+TCD/SED next (23 December 2026)
+
+- **FE runs.** The maintainer ran 40 of 42 jobs (ANSYS 2025 R2). Kt checked in #223:
+  - En3B within 3 %; GJS C/D/F/G within 0.5 %;
+  - open: GJS I (+26 %), Braun U/V (+26/+31 %, basis unknown), EN3B08_R400 (one mesh only);
+  - FAB050_H20 failed (1e6 tetrahedra). Macro fixed in #223 but untested: rerun pending.
+- **Element table (#224).** `elem_result.txt` gives element volume, centroid and stresses, for
+  the volume weights of ECP and SED (FFEMS 2026 Eq. 3). It needs a rerun of the jobs.
+- **TCD (branch `feat/tcd-susmel-taylor`).** `src/multifat/notch/tcd.py`, with guide, audit row
+  and tests:
+  - Eqs. 14-16 and 19-21 are exact.
+  - The V-notch FE profile reproduces Eq. 17 within 0.35 %.
+  - Open: Eq. 22 is off by 3.0 % (strict xfail), and the V row of Table 5 does not match.
+- **Papers held** (scratchpad, not committed):
+  - ECP: IJF 108565, IJF 108716, EFA 109517, FFEMS 2026;
+  - TCD: Taylor 1999, El Haddad 1979, Santus 2018 ×2, Santus 2021;
+  - SED: Lazzarin & Zambardi 2001, Lazzarin & Berto 2005, Berto & Lazzarin 2009, Berto et al.
+    2011;
+  - MWCM: Susmel & Taylor 2003 and 2008.
+  - Missing: Lazzarin & Susmel 2003 (FFEMS 26:1171) and Susmel 2008 (FFEMS 31:295).
+- **ECP design.** Arithmetic mean of the stress and strain tensors in a sphere of radius r_c
+  centred on the critical node, then FS/SWT on the averaged tensors. The critical node is found
+  iteratively. r_c is calibrated as argmin S(r_c) on two notched geometries. The analysis is
+  linear elastic. The author code (andreachiocca/ECP) is GPLv3: reimplement from the papers.
+- **Exact next action:**
+  1. merge the TCD PR when green;
+  2. implement ECP on the GJS cases once `elem_result.txt` arrives (reproduction target IJF
+     108716);
+  3. then MWCM+TCD (Susmel & Taylor 2003/2008) and SED.
+
 ## Notched specimens: APDL package (23 December 2026, scheduled job)
 
 - **Branch and PR.** Branch `feat/fe-notched-apdl`, files `tools/fe_notched/`: 3 generic macros,

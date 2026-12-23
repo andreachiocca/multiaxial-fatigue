@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Theory of Critical Distances (multifat.notch.tcd)
+
+- **New notch module.** Point and Line Methods of Taylor (1999). The medium-cycle extension of
+  Susmel & Taylor (2007): $L_M = A N_f^B$ by the static/fatigue-limit or the two-curve strategy,
+  and the life of Fig. 4. Not a registered model: no notched dataset is imported yet.
+- **Evidence.** Eqs. (14)-(16) and (19)-(21) are reproduced from the printed tables. The
+  repository V-notch FE profile (tools/fe_notched, committed as
+  `tests/data/notch/en3b07_bisector.csv`) reproduces Eq. (17) within 0.35 % in stress. Eq. (22)
+  is 3.0 % off at $10^4$ cycles: a strict `xfail`, open.
+- **Docs.** Guide `docs/method-guides/notch/TCD.md` (executed example), audit row, notation rows
+  and `tools/fe_notched/extract_bisector.py`.
+
 ### Notched specimens: APDL models for the FE input (tools/fe_notched)
 
 - **Package.** Parametric ANSYS MAPDL macros (circumferential notch in a round bar, flat specimen

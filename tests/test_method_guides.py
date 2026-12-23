@@ -124,7 +124,33 @@ def test_method_module_docstrings():
     assert not done, f"docstring completed, remove from PENDING_DOCSTRINGS: {done}"
 
 
-@pytest.mark.parametrize("guide", _guides(), ids=lambda p: p.stem)
+NOTCH_GUIDES = GUIDES / "notch"
+NOTCH_SRC = Path(__file__).resolve().parents[1] / "src" / "multifat" / "notch"
+
+
+def _notch_guides() -> list[Path]:
+    return sorted(NOTCH_GUIDES.glob("*.md"))
+
+
+@pytest.mark.parametrize("guide", _notch_guides(), ids=lambda p: p.stem)
+def test_notch_guide_structure(guide):
+    """Notch modules (multifat.notch) are not registered models: same sections, own header."""
+    text = guide.read_text(encoding="utf-8")
+    assert re.findall(r"^## (.+?)\s*$", text, flags=re.M) == SECTIONS
+    assert "**Module:**" in text
+    index = (GUIDES / "README.md").read_text(encoding="utf-8")
+    assert f"](notch/{guide.name})" in index, f"{guide.name} is missing from the guide index"
+
+
+def test_notch_module_docstrings():
+    for path in sorted(NOTCH_SRC.glob("*.py")):
+        if path.name == "__init__.py":
+            continue
+        doc = ast.get_docstring(ast.parse(path.read_text(encoding="utf-8"))) or ""
+        assert "Repository choices:" in doc, f"{path.name}: docstring lacks 'Repository choices:'"
+
+
+@pytest.mark.parametrize("guide", _guides() + _notch_guides(), ids=lambda p: p.stem)
 def test_guide_examples_run(guide):
     examples = _examples(guide.read_text(encoding="utf-8"))
     assert examples, f"{guide.name}: no python worked example"

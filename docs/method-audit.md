@@ -67,6 +67,12 @@ The source catalogue is [bibliography.md](bibliography.md), backed by `src/multi
 
 For FS, SWT, MATAKE, MCD, MKBM, LIU2021 and LI, `_ext` means maximum damage over the sampled planes. This is a repository variant, not automatically the cited author's plane-selection rule. FIN and other methods whose standard metric is already damage return identical standard/`_ext` values. Tied maximum metrics are resolved by the larger damage value (methods that declare `ext_variant = False`, currently MWCM, have no `_ext` and may carry infinite damage away from the critical plane); since 2026-10-17 the refinement also starts from the best plane of up to four distinct basins (10 deg apart), so that every one of several exactly tied maxima is refined (finding F10: Papadopoulos 1997 Table 1 row 21 picked the lower-damage plane of two tied out-of-phase planes). Zero harmonic shear correctly resets the encoded endpoints to their mean, even when the legacy component extrema would suggest a nonzero range.
 
+## Notch methods (`multifat.notch`)
+
+| Name | Implemented quantity | Audit action and reference basis |
+| --- | --- | --- |
+| TCD | PM $\sigma_1(L/2)$ and LM mean of $\sigma_1$ over $2L$ on a bisector profile; $L_M = A N_f^B$ by the static/fatigue-limit or the two-curve strategy; life from Eq. (13) (Taylor 1999; Susmel & Taylor 2007, Eqs. 1-2, 4-8, 13) | Added 2026-12-23. Departures: bisection on $\ln N_f$ instead of the fixed-point iteration (same root); linear interpolation and trapezoidal LM; Area Method not implemented. Equations reproduce Eqs. (14)-(16), (19)-(21) exactly from Tables 1-4. Open: Eq. (22) at $10^4$ cycles is 3.0 % in stress from the repository V-notch profile that reproduces Eq. (17) within 0.35 % (strict `xfail`); the V row of Table 5 (PM $-8.4$ %) is $+1.8$ % with the same profile. Not a registered model; guide in `docs/method-guides/notch/TCD.md`. |
+
 ## Disabled implementations
 
 Both normal and `_ext` names are rejected with an explanatory error. Archived Python source remains for inspection and direct evaluation is guarded. Re-enabling requires a corrected formulation, source traceability, and numerical tests. Existing CSVs are historical outputs, not evidence that these formulations are correct.
