@@ -1,5 +1,22 @@
 # Development continuation checkpoint
 
+## Hydrostatic-weight bound in scope (22 December 2026, d164)
+
+- Branch `claude/eager-fermat-amjoae`. `require_positive_hydrostatic_weight` (shared by
+  CROSSLAND, VHN, PI, PBP, GAM, KAKUNO) compares t_-1/f_-1 with 1/sqrt(3) (1 - 1e-12): at the
+  bound the weight is zero and the criterion runs (both reversed limits give index 1); 0.99 x the
+  bound still skips. GAM warns at the bound (source range open). RFB unchanged. Found by the
+  value-of-information L1 run (Taum1 = Sigm1/sqrt(3)).
+- Files: `stress_invariants.py`, the six model docstrings, their method guides,
+  `docs/method-audit.md`, `docs/decision-log.md` (d164), `CHANGELOG.md`,
+  `tests/test_material_scope_review.py`.
+- Checks (23 December 2026): lint, generators, docs and dossier checks pass; full pytest 4316
+  passed, 67 skipped, 148 xfailed; regression snapshot `main` (1422869) vs branch (cc0261c): script
+  stage byte-identical, 6098 outputs and 1434 logs identical after masking paths, timestamps,
+  commit hashes and calibration ids; the same four steps exit nonzero on both sides (calibrate LI,
+  10_En3B, 11_GJS600, 27_AISI316L_Braun: pre-existing). Next action: rerun the
+  value-of-information L1 level on this fix (protocol amendment on `feat/value-of-information`).
+
 ## Notched specimens: APDL package (23 December 2026, scheduled job)
 
 - **Branch and PR.** Branch `feat/fe-notched-apdl`, files `tools/fe_notched/`: 3 generic macros,

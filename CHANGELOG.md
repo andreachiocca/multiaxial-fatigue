@@ -6,6 +6,14 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Hydrostatic-weight bound in scope (d164)
+
+- CROSSLAND, VHN, PI, PBP, GAM and KAKUNO no longer skip a material with t_-1/f_-1 exactly
+  1/sqrt(3) (zero hydrostatic weight): the d125 check compares with a relative tolerance of 1e-12,
+  so t_-1 = f_-1/sqrt(3) computed in floating point is evaluated, while smaller ratios are still
+  skipped. GAM warns at the bound (its source range is open there). RFB is unchanged. Test in
+  `tests/test_material_scope_review.py`; regression snapshot unchanged.
+
 ### Notched specimens: APDL models for the FE input (tools/fe_notched)
 
 - **Package.** Parametric ANSYS MAPDL macros (circumferential notch in a round bar, flat specimen

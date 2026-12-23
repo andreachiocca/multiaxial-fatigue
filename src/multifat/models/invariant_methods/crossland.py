@@ -16,7 +16,9 @@ Repository choices:
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons (not part of Crossland's criterion);
   - t_-1/f_-1 < 1/sqrt(3) raises MaterialScopeError (decision d125): kappa < 0 would make a
-    tensile hydrostatic stress lower the damage.
+    tensile hydrostatic stress lower the damage. At t_-1/f_-1 = 1/sqrt(3) kappa = 0 and the
+    criterion reduces to sqrt(J2,a) <= t_-1, which meets both limits: it is evaluated, the bound
+    being compared with a relative tolerance of 1e-12 (d164).
 
 User guide: docs/method-guides/CROSSLAND.md.
 """

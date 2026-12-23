@@ -77,7 +77,7 @@ No plane search is needed and there is no `_ext` variant.
   The paper reports for out-of-phase FatLim tests a mean error of the Crossland index of
   $-12.3\,\%$ with MCC and $+2.2\,\%$ with MCE (their Table 2). The output is labelled
   `<MODEL>.j2_mce_<material>.csv` with a `.meta.json` sidecar ([shear amplitudes](../shear-amplitude.md)).
-- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $\kappa < 0$ would make a tensile hydrostatic stress lower the damage (e.g. AISI316L, $t/f = 0.53$).
+- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $\kappa < 0$ would make a tensile hydrostatic stress lower the damage (e.g. AISI316L, $t/f = 0.53$). The bound itself is in scope: at equality the weight is zero, the criterion reduces to its shear term and meets both limits; it is compared with a relative tolerance of $10^{-12}$, so that $t_{-1} = f_{-1}/\sqrt3$ computed in floating point is not skipped (d164).
 
 ## Material constants and inputs
 
