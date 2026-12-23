@@ -6,6 +6,30 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Averaged strain energy density (multifat.notch.sed)
+
+- **New notch module.** The SED method of Lazzarin & Zambardi (2001) and Lazzarin & Berto (2005):
+  closed forms for sharp V-notches (modes I, II, III, plane strain or stress, deviatoric variant)
+  and blunt V-notches (mode I, crescent volume), control radii, and the numerical average over an
+  FE element table (sector or crescent, revolved for round bars). Fatigue: $c_W\Delta\overline W$
+  and the scatter bands of Berto, Lazzarin & Yates (2011), with separate mode I and mode III
+  radii. Not a registered model: no notched dataset is imported yet.
+- **Evidence.** The angular integrals, $e_1$-$e_3$, radii and worked numbers of the four papers
+  are reproduced to the printed digit; $H$ of the blunt notches for U and 30-60 deg notches before
+  the flanks. Open, strict `xfail`: $H$ once the crescent reaches the flanks and at 90-135 deg,
+  BLY $R_{3C}$, and five printed values that do not follow from their own equations. Two
+  repository adaptations: Eq. (2b) of LZ corrected to the Williams mode II field, and $e_3$
+  derived from the mode III field.
+- **FE route: exact control volume.** `average_sed_nodal` interpolates the nodal FE stresses onto
+  Gauss points of the exact sector or crescent (revolved for round bars, full thickness for
+  plates). On the EN3B07_V plate it agrees within 0.3 % with an independent blind integration,
+  and mesh levels 1 and 2 agree within 1.2 % for R_0 = 0.1 and 0.28 mm (2.2 % at 0.5 mm, strict
+  `xfail`). Data: `tests/data/notch/sed_nodes.csv` from `tools/fe_notched/extract_sed_nodes.py`.
+  The element-centroid average is kept only as a diagnostic (its volume error reached 25 %).
+  `sed_blunt` warns when the crescent reaches the flanks.
+- **Docs.** Guide `docs/method-guides/notch/SED.md` (executed example), audit row, bibliography
+  and notation rows.
+
 ### Notched round bars: 2D axisymmetric APDL model (tools/fe_notched)
 
 - **Macro.** `macros/notched_bar_axi.mac`: PLANE183 axisymmetric with torsion (`KEYOPT(3)=6`,
