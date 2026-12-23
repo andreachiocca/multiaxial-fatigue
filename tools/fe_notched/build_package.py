@@ -160,7 +160,7 @@ def run_all_bat(jobs: list[str]) -> str:
     )
 
 
-KEEP_FILES = ("fe_result.txt", "path_result.txt", "kt_result.txt")
+KEEP_FILES = ("fe_result.txt", "elem_result.txt", "path_result.txt", "kt_result.txt")
 
 
 def clean_results_bat() -> str:

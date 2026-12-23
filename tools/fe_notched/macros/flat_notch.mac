@@ -13,7 +13,8 @@
 ! Geometry: profile in the global XY plane (X across the width, Y = load axis), extruded in +Z by
 ! TH. The edge notch opens at X = 0 with its root at (HN, 0); a hole is centred at (WG/2, 0) and its
 ! root is taken at (WG/2 + RH, 0). One load step: axial force FY giving 1 MPa on the net section.
-! Outputs (working directory): fe_result.txt, path_result.txt, kt_result.txt, as notched_bar.mac.
+! Outputs (working directory): fe_result.txt, elem_result.txt, path_result.txt, kt_result.txt, as
+! notched_bar.mac.
 
 /PREP7
 LH = 3*WG
@@ -193,6 +194,31 @@ NLIST
 SET,1
 /GOPR
 PRNSOL,S,COMP
+/OUTPUT
+! element volumes, centroids and element-average stresses (global frame) for volume-weighted
+! averages (Effective Critical Plane, strain energy density): elements whose nodes are all exported
+ESLN,S,1
+/OUTPUT,elem_result,txt
+/NOPR
+SET,1
+ETABLE,EVOL,VOLU
+ETABLE,ECX,CENT,X
+ETABLE,ECY,CENT,Y
+ETABLE,ECZ,CENT,Z
+/GOPR
+PRETAB,EVOL,ECX,ECY,ECZ
+/NOPR
+SET,1
+ETABLE,ESX,S,X
+ETABLE,ESY,S,Y
+ETABLE,ESZ,S,Z
+ETABLE,ESXY,S,XY
+ETABLE,ESYZ,S,YZ
+ETABLE,ESXZ,S,XZ
+/GOPR
+*VWRITE,1
+('ELEMENT STRESS STEP ',F4.0)
+PRETAB,ESX,ESY,ESZ,ESXY,ESYZ,ESXZ
 /OUTPUT
 ALLSEL,ALL
 FINISH

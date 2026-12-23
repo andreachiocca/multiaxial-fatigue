@@ -210,3 +210,12 @@ The results folder then holds:
 | `<MATERIAL>_run_report.tsv` | status of each model (`ok`, `skipped` with the reason) |
 | `<MATERIAL>_validation.txt` | workbook checks |
 | `Comparison/` | error statistics, plots and LaTeX tables |
+
+## Notch methods
+
+These methods read a linear-elastic stress field near a stress raiser. They live in
+`multifat.notch` and are not registered case-level models: no notched dataset is imported yet.
+
+| Guide | Module | Loading | Effective quantity | Material constants |
+| --- | --- | --- | --- | --- |
+| [Theory of Critical Distances](notch/TCD.md) | `multifat.notch.tcd` | uniaxial (Mode I), high- and medium-cycle | $\sigma_1(L/2)$ (PM), mean of $\sigma_1$ over $2L$ (LM) | `K_th`, `sigma_0`; `A`, `B` or `K_Ic`, `su` |
