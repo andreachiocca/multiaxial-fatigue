@@ -2,7 +2,7 @@
   "protocol": "docs/research/revision-b-protocol.md",
   "protocol_sha256": "50f25dbd57d473ae5ab6046b3bb5b32f3f7e1ac33b0db99684a55ad2693db4ad",
   "post_hoc": true,
-  "git_commit": "342f76b098aca3144f09baa925b9d8a3595408f2",
+  "git_commit": "43b88f61d6aa6250b2d1081037defcd2f1f28f8b",
   "n_boot": 2000,
   "seed": 0,
   "run_files": 894,
