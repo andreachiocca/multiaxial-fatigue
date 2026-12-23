@@ -120,6 +120,17 @@ normal(s) themselves.
 | MWCM + TCD: critical-plane rule (`band` default, `strict` the papers') and band of the near-tied maxima | - | `plane_rule`, `band_ratio` | - | -, - |
 | MWCM + TCD: stress error relative to tau_A,Ref (Susmel & Taylor 2003, Table 4) and to tau_0 (Susmel 2008, Eq. 12) | E | `E`, `E_tau_0` | - | - |
 | TCD two-curve calibration: plain and notched curves (sigma_A, k) and the two calibration lives | - | `plain`, `notched`, `N_cal` | - | MPa, -, cycles |
+| Notch opening angle in degrees and notch root radius (SED; Lazzarin & Zambardi 2001, Fig. 1) | 2 alpha, rho | `two_alpha`, `rho` | - | deg, mm |
+| Notch stress intensity factors of modes I, II, III (Gross-Mendelson; LZ Eq. 22, BLY Eqs. 4-5) | K_1, K_2, K_3 | `K_1`, `K_2`, `K_3` | - | MPa mm^(1-lambda_i) |
+| Notched fatigue strength in NSIF and plain strength at N_A, mode I and mode III (BLY Eqs. 15a-15b) | Delta K_1A, Delta K_3A, Delta sigma_A, Delta tau_A | `K_1A`, `K_3A`, `sigma_A`, `tau_A` | - | MPa mm^(1-lambda), MPa |
+| SED control radius (modes I-II) and mode III radius (LZ R, BL R_0, BLY R_1C and R_3C) and its ratio to rho | R_0, R_3C, R_0/rho | `R_0`, `R_3`, `R_0_rho` | - | mm, - |
+| Strain energy density, its averaged range and the band value at N_A (LZ Eq. 1, BLY Figs. 14-17) | W, Delta W_bar, Delta W_A | `W`, `Delta_W`, `Delta_W_A` | - | MPa (N mm/mm^3) |
+| Critical SED, ultimate tensile strength and static strength of the SED criterion (LB Eqs. 12-14, LZ Eq. 28) | W_c, sigma_t, sigma_R | `W_c`, `sigma_t`, `sigma_R` | - | MPa |
+| Peak linear-elastic stress at the notch root (LB Eq. 15; the largest normal stress of the field) | sigma_max | `sigma_max` | - | MPa |
+| Nominal load ratio (TCD Eq. 7, SED weight c_W; notch modules only: `R` is a plane frame elsewhere) | R | `R` | - | - |
+| Element centroids, notch tip and directions, root radius from the bar axis (SED control volume) | - | `xyz`, `tip`, `bisector`, `transverse`, `axis`, `axis_point`, `root_radius` | - | mm, - |
+| Element selection of the SED average and the minimum number of selected elements | - | `mask`, `min_elements` | - | - |
+| Plate node layer (thickness coordinate) and Gauss points of the exact SED control volume | - | `layer`, `n_theta`, `n_r` | - | mm, - |
 | ECP control radius and node coordinates / sphere centre (Chiocca & Frendo 2024, Eq. 4) | r_c, x_i, x_j | `r_c`, `x_i`, `x_j` | - | mm |
 | ECP load amplitude, mean and phase lag of each unit load case, F(t) = F_m + F_a sin(omega t - phi) | F_a, F_m, phi | `F_a`, `F_m`, `phi` | - | load unit, degrees |
 | ECP design curve ECP = A N_f^b and its scatter: std of ln-life residuals, P10/P90 index (Chiocca & Frendo 2026, Eqs. 6-7) | A, b, S, T_ECP | `A`, `b`, `S`, `T_ECP` | - | -, -, -, - |
