@@ -14,6 +14,33 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   skipped. GAM warns at the bound (its source range is open there). RFB is unchanged. Test in
   `tests/test_material_scope_review.py`; regression snapshot unchanged.
 
+### Notched specimens: APDL models for the FE input (tools/fe_notched)
+
+- **Package.** Parametric ANSYS MAPDL macros (circumferential notch in a round bar, flat specimen
+  with an edge notch or hole, bar with a transverse hole). They cover 21 geometries from FABEST,
+  Susmel & Taylor 2007 and 2008, Benedetti et al. 2022 and Braun et al. 2024, with unit axial,
+  torsion and bending load cases at two mesh levels.
+  - `run_all.bat` runs them, and `convert_results.py` writes FE CSV files of unit cases and a
+    Kt summary against the published factors.
+  - No FE result is committed and no model output changes.
+
+### NP sensitivity note refreshed (d161 follow-up)
+
+- `docs/np-sensitivity.md`: the 30NCD16 median and range (0.99, 0.91-1.05) and the rank
+  correlations (-0.07, 0.14) follow the row 25 correction; eta_NP of 0.9148 and 1.2845 are now
+  rounded to 0.91 and 1.28 (were 0.92 and 1.29). Documentation only.
+
+### Value of information (d163, goal 4)
+
+- `examples/value_of_information.py` builds information-level workbook copies, without changing
+  the methods, and scores them against the v15b run under the pre-registered protocol
+  `docs/research/value-of-information-protocol.md` (amendment 1: Sig0 from the authors' SN_FL).
+  - L1 (no torsion tests, tau_-1 = sigma_-1/sqrt(3)) against L2: the panel median change is 0.
+    The torsion curve helps 12 criteria (up to +0.088), harms 10 (up to -0.219) and is ignored
+    by 14.
+  - L3 (FABEST bar R = 0 series as Sig0): the 5 criteria that read Sig0 get worse.
+  - Reading: `docs/research/value-of-information-results.md`. No model output changes.
+
 ### Accuracy-ceiling benchmark (d163, goal 3)
 
 - `examples/accuracy_ceiling.py`, run once under the pre-registered protocol
@@ -684,7 +711,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - Enforced strict identifiability guards: Palmgren requires $\ge 2p = 8$ tests and low-cycle data to identify the offset $B$; on datasets without low-cycle observations (e.g. AISI 316L HCF data) the fit is rejected with singular covariance or parameter on bound, never silently falling back to Basquin.
 - Added comprehensive unit tests in `tests/test_sn_curves.py` covering parameter recovery, asymptotic limits, round-trip inverses, survival shifts, unidentifiability diagnostics, and pipeline integration.
 
-
 ### Relative RMS load error ranking, complexity axis and family selection (issue #57, decision d116)
 
 - Established the relative RMS load error against the material median as the cross-material accuracy KPI
@@ -704,7 +730,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
   exporting `summary_ranking.csv`, `family_selection.csv`, and `ranking_cell_stats.csv`.
 - Added unit tests in `tests/test_ranking.py` covering complexity counts, cell statistics, 1-SE selection,
   equivalence classes, and CLI workflows.
-
 
 ### Master-curve DP_inf refactor and censored S–N fitting with run-outs (issue #38, decision d115)
 
@@ -1164,7 +1189,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - `eval/load_error.py`: the secant search in ln s stops beyond |ln s| = 10 and falls back to the
   bisection, as documented, instead of overflowing (SSF extrapolated on FABEST). Regression
   snapshot: no existing output changes.
-
 
 - Homepage data provenance manifests (issue #80): `examples/homepage_data.py` writes paired
   `.manifest.json` files alongside `examples/data/load_error_ranking.csv` and

@@ -17,6 +17,34 @@
   10_En3B, 11_GJS600, 27_AISI316L_Braun: pre-existing). Next action: rerun the
   value-of-information L1 level on this fix (protocol amendment on `feat/value-of-information`).
 
+## Notched specimens: APDL package (23 December 2026, scheduled job)
+
+- **Branch and PR.** Branch `feat/fe-notched-apdl`, files `tools/fe_notched/`: 3 generic macros,
+  `cases.csv` (21 cases, each with its source), 42 generated case macros, `run_all.bat` (ANSYS
+  2025 R2, `-smp`), `convert_results.py`, README, and `tests/test_fe_notched.py`.
+  - An independent APDL review was applied: the gross Kt was inverted, `*VWRITE` with array
+    elements printed whole columns, and MESH200 needed `KEYOPT(1)=7`. The macros have never run
+    here (no ANSYS).
+- **Sources read for the geometries:**
+  - FABEST summary v1.6 and the database: notched curves FAB050 to FAB056, axial and torsion, no
+    published Kt.
+  - Susmel & Taylor 2007 (flat En3B) and 2008 (round En3B, multiaxial; MWCM + TCD).
+  - Benedetti et al. 2022 (EN-GJS-600-3, multiaxial; TCD + criteria).
+  - Braun et al. 2024 (flat U/V, axial). The 10 cells of Tables 5-6 listed in PROVENANCE match the
+    PDF, so the old workbook values are wrong.
+- **Open points for the maintainer:**
+  - FAB055 radius (0.3 on the drawing, 0.375 in the database);
+  - FAB052 radius (2, database only);
+  - support span and grips of Susmel & Taylor 2007;
+  - Kt basis of Braun.
+- **Exact next action:** the maintainer runs `run_all.bat` (first GJS_C_SHARP_AX_L1) and sends back
+  `results/`. Then:
+  - run `convert_results.py`;
+  - accept the cases whose two mesh levels agree within 2 % and that match the published Kt;
+  - import the notched test data (Braun Tables 5-6, FABEST FAB050-056, En3B 2008 Tables 1-3,
+    GJS600 from Fig. 2) into workbooks;
+  - implement TCD (Susmel & Taylor 2007 Eqs 1-13) and MWCM + TCD (2008), from the originals only.
+
 ## Plan to submission: accuracy ceiling and value of information (22 December 2026, d163)
 
 - `main` at `6e86aa4` after #212 (d161) and #213 (d162, Kim Table 4 strict xfails). Earlier
@@ -62,8 +90,23 @@
   Mises only where mean stress acts with shear (factor 1.6-3.2) and modestly out of phase; not on
   in-phase or axial mean-stress life tests; no class reaches the floor (LODO 2-7x the 0.043 LOO
   floor; oracle about the 0.078 batch scale).
-- Exact next action: goal 4 (L1 vs L2 and an L3 mean-stress case study on FABEST_bar / Wang /
-  Al7075_T6, where Umean is the gap).
+- Goal 4 done on branch `feat/value-of-information`: protocol (+ amendment 1) committed before
+  the runs, `examples/value_of_information.py`, outputs in `examples/data/value_of_information/`,
+  reading in `docs/research/value-of-information-results.md`. The value of a characterisation
+  test depends on the criterion: torsion data +0.09 to -0.22, 14 criteria unaffected; the R = 0
+  series worsens the 5 criteria that read Sig0. Side finding: Crossland, VHN, PI, PBP, Kakuno and
+  GAM reject t/f = 1/sqrt(3) by rounding (separate fix).
+- Goal 4 merged (#217, amendment 2: deterministic bootstrap order, Böhme spelling).
+- Goal 5 done outside the repository: Overleaf package v15 (`WG43_overleaf_update_22dec_v15.zip`,
+  ISTRUZIONI_v15.md). The generator reads the frozen v15b cohort (`v15b_adapter.py`); new dataset
+  table and figure (Gates, Susmel, Karolczuk, Kim; non-ranked rows marked); life/limit split table;
+  Section 10.2 "Is there an accuracy ceiling?" (`export_ceiling_pgf.py` from
+  `examples/data/accuracy_ceiling`); drafts of abstract, highlights and conclusions for the shared
+  files; five `Data.bib` entries. Rounding of eta_NP corrected (0.91, 1.28) here and in
+  `docs/np-sensitivity.md`.
+- Exact next action: plan goals 1-5 are closed except goal 1 (maintainer: approve #211's
+  workflows, answer #114). Then the stretch goal (#24: 982FA/GGG60 papers) or the separate fix of
+  the 1/sqrt(3) boundary in the Crossland-type scope checks.
 
 ## State on 21 December 2026: merges #192-#198, TVEIT2025 review, next #24
 
@@ -800,7 +843,6 @@
 - Checks: `ruff`, `black`, `tools/generate_method_docs.py --check`, `tools/generate_workbook_docs.py --check`, `tools/check_docs.py`, `pytest tests/test_sn_curves.py tests/test_notation.py -q`.
 - Next action: PR closing Issue #38.
 
-
 ## Issue #57: Relative RMS load error ranking, complexity axis and family-wise selection rule (18 November 2026)
 
 - Branch `feat/ranking-kpi-complexity` from `main` (`003b94d`, includes PR #121).
@@ -1417,7 +1459,6 @@ Checks:
 Open: #60 (TVEIT2025 constants rejected by `--constants`). If #64 is merged first, re-merge `main`
 here.
 
-
 ## Issue #13 methods from the second paper batch (6 November 2026)
 
 Merged, each with paper tests, guide, catalogue record, audit row, regression snapshot (no change
@@ -1444,7 +1485,6 @@ taxonomy).
 
 Next exact action: implement the next #13 batch listed in the 6 November comment on #13 as the
 papers arrive (N34, G24, G38, N36, G29, G11, N09, N17, N15, N53, G04, N19).
-
 
 ## Issue #13 methods merged; integration audit (5 November 2026)
 
@@ -1613,7 +1653,6 @@ equation, calibration record, experimental data or numerical benchmark changes.
 ## Janssens final workbook (28 October 2026)
 
 The final author-supplied AISI316L workbook replaces the previous file. The R = -1 tensile fatigue limit is 278.5 MPa, the first uniaxial run-out is 17,225,000 cycles, and the non-proportional torsional phases are 90 degrees. The overlay has been reduced to 15 independent operations. The updated dataset fingerprint is `a63f9325d41155bb7611b2c6272e0bbee9a46e33fefe4bc33faa47f8470f4750`. Older checkpoint notes describe superseded source revisions.
-
 
 ## Issue #22, approved fatigue-limit selection policy (28 October 2026)
 
@@ -2231,5 +2270,4 @@ No pending test failure is known. The unresolved item is source completeness, no
 - `fatigue/report/export_csv.py`
 - `tests/run_material_validation.py`
 - `tests/test_method_audit.py`
-
 
