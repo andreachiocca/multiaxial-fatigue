@@ -1,0 +1,154 @@
+! bar_hole.mac - solid round bar with a transverse through hole, linear elastic, 3D SOLID187.
+!
+! Called by a case macro that first sets (mm, N, MPa):
+!   DG     bar diameter              DH     hole diameter
+!   EMOD, PNU  elastic constants      LEVEL  mesh level (1, or 2 = hole element size halved)
+!
+! Geometry: bar axis = global Z, hole axis = global X through the centre (0, 0, 0).
+! Unit load cases (nominal stress on the GROSS section = 1 MPa), one load step each:
+!   step 1 axial FZ, step 2 torque MZ, step 3 bending MX, step 4 bending MY (hole exits loaded).
+! Bottom face fixed, top face tied to a pilot node (rigid surface constraint). Half-length 3 DG.
+! Outputs (working directory): fe_result.txt (nodes with |Z| <= YEXP), path_result.txt (from the
+! hole bore at (0, DH/2, 0) to the outer surface along +Y), kt_result.txt (maximum principal stress
+! and maximum shear over the exported nodes, gross and net axial factors).
+
+/PREP7
+RG = DG/2
+RHH = DH/2
+LH = 3*DG
+PI = ACOS(-1)
+SROOT = RHH/(8*LEVEL)
+SFAR = DG/8
+YEXP = 3*DH
+ET,1,SOLID187
+MP,EX,1,EMOD
+MP,PRXY,1,PNU
+
+CYLIND,RG,0,-LH,LH
+WPROTA,0,0,90
+CYLIND,RHH,0,-RG-1,RG+1
+WPCSYS,-1,0
+VSBV,1,2
+
+! refine the hole bore: areas whose keypoints all lie within RHH (+ tolerance) of the X axis
+ALLSEL,ALL
+KSEL,S,LOC,Y,-RHH-0.001,RHH+0.001
+KSEL,R,LOC,Z,-RHH-0.001,RHH+0.001
+LSLK,S,1
+LESIZE,ALL,SROOT
+ASLL,S,1
+AESIZE,ALL,SROOT
+ALLSEL,ALL
+ESIZE,SFAR
+MSHAPE,1,3D
+MSHKEY,0
+TYPE,1
+MAT,1
+VMESH,ALL
+ALLSEL,ALL
+
+ET,3,TARGE170
+ET,4,CONTA174
+KEYOPT,4,2,2
+KEYOPT,4,4,2
+KEYOPT,4,12,5
+R,3
+NSEL,S,LOC,Z,LH
+ESLN,S,0
+TYPE,4
+REAL,3
+ESURF
+ALLSEL,ALL
+*GET,NMAX,NODE,0,NUM,MAX
+NPIL = NMAX+1
+N,NPIL,0,0,LH
+TYPE,3
+REAL,3
+TSHAP,PILO
+E,NPIL
+ALLSEL,ALL
+FINISH
+
+FAX = PI*DG**2/4
+TTOR = PI*DG**3/16
+MBEN = PI*DG**3/32
+/SOLU
+ANTYPE,STATIC
+NSEL,S,LOC,Z,-LH
+D,ALL,UX,0,,,,UY,UZ
+ALLSEL,ALL
+TIME,1
+F,NPIL,FZ,FAX
+SOLVE
+TIME,2
+FDELE,NPIL,ALL
+F,NPIL,MZ,TTOR
+SOLVE
+TIME,3
+FDELE,NPIL,ALL
+F,NPIL,MX,MBEN
+SOLVE
+TIME,4
+FDELE,NPIL,ALL
+F,NPIL,MY,MBEN
+SOLVE
+FINISH
+
+/POST1
+*DIM,KTV,ARRAY,4,2
+NSEL,S,LOC,Z,-YEXP,YEXP
+*DO,IS,1,4
+  SET,IS
+  NSORT,S,1
+  *GET,KTV(IS,1),SORT,0,MAX
+  NUSORT
+  NSORT,S,INT
+  *GET,KTV(IS,2),SORT,0,MAX
+  NUSORT
+  KTV(IS,2) = KTV(IS,2)/2
+*ENDDO
+ALLSEL,ALL
+ANET = PI*DG**2/4-DH*DG
+KAN = KTV(1,1)*ANET/FAX
+*CFOPEN,kt_result,txt
+*VWRITE,DG,DH,LEVEL,SROOT
+('# DG ',F9.3,' DH ',F8.3,' LEVEL ',F4.0,' SROOT ',F10.5,'  (nominal stresses on the gross section)')
+*VWRITE,KTV(1,1),KAN
+('KT_AXIAL_GROSS   S1MAX ',F12.5,'  NET(A=pi D^2/4-d D) ',F12.5)
+*VWRITE,KTV(2,1),KTV(2,2)
+('KT_TORSION_GROSS S1MAX ',F12.5,'  TMAX ',F12.5)
+*VWRITE,KTV(3,1)
+('KT_BENDING_X_GROSS S1MAX ',F12.5)
+*VWRITE,KTV(4,1)
+('KT_BENDING_Y_GROSS S1MAX ',F12.5)
+*CFCLOS
+
+/OUTPUT,path_result,txt
+*DO,IS,1,4
+  SET,IS
+  PATH,BORE,2,30,200
+  PPATH,1,0,0,RHH,0
+  PPATH,2,0,0,RG,0
+  PDEF,SX,S,X
+  PDEF,SY,S,Y
+  PDEF,SZ,S,Z
+  PDEF,SXY,S,XY
+  PDEF,SYZ,S,YZ
+  PDEF,SXZ,S,XZ
+  PRPATH,SX,SY,SZ,SXY,SYZ,SXZ
+  PDEF,S1,S,1
+  PDEF,S3,S,3
+  PRPATH,S1,S3
+*ENDDO
+/OUTPUT
+
+NSEL,S,LOC,Z,-YEXP,YEXP
+/OUTPUT,fe_result,txt
+NLIST
+*DO,IS,1,4
+  SET,IS
+  PRNSOL,S,COMP
+*ENDDO
+/OUTPUT
+ALLSEL,ALL
+FINISH

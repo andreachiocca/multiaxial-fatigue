@@ -1,0 +1,208 @@
+! notched_bar.mac - solid round bar with a circumferential notch, linear elastic, 3D SOLID186.
+!
+! Called by a case macro that first sets (mm, N, MPa):
+!   DG     gross diameter            DN     net diameter at the notch root
+!   RHO    notch root radius         OMEGA  notch opening angle (deg; 0 = U notch with parallel flanks)
+!   EMOD   Young's modulus           PNU    Poisson's ratio
+!   LEVEL  mesh level (1 coarse, 2 = root element size halved) for the convergence check
+!
+! Geometry: profile in the global XY plane (X radial, Y = specimen axis), revolved through 360 deg
+! about Y. The notch root lies at (DN/2, 0, 0); its bisector is the X axis.
+! Unit load cases, each a load step (nominal stress on the net section = 1 MPa):
+!   step 1 axial force FY, step 2 torque MY, step 3 bending moment MZ (tension at +X).
+! The bottom face is fixed; the top face is tied to a pilot node (rigid surface constraint) that
+! carries the load. The bar half-length is 3 DG, far from the notch.
+! Outputs, written in the working directory:
+!   fe_result.txt    NLIST + PRNSOL,S,COMP for the three steps, nodes with |Y| <= YEXP
+!                    (input of multifat.fe.solvers.ansys.ansys_listing_to_csv)
+!   path_result.txt  stress components along the notch bisector, root to axis, per step
+!   kt_result.txt    stress concentration factors at the root node
+! Keep the words that the multifat converter refuses out of this file (see README).
+
+/PREP7
+RN = DN/2
+RG = DG/2
+TDEP = RG-RN
+LH = 3*DG
+PI = ACOS(-1)
+AOM = OMEGA/2*PI/180
+XC = RN+RHO
+! root element size: RHO/8 at level 1, RHO/16 at level 2, never above TDEP/6
+SROOT = RHO/(8*LEVEL)
+*IF,SROOT,GT,TDEP/6,THEN
+  SROOT = TDEP/6
+*ENDIF
+SFAR = DG/10
+*IF,SFAR,GT,2,THEN
+  SFAR = 2
+*ENDIF
+NTH = 48
+YEXP = 1.5*TDEP
+*IF,YEXP,LT,4*RHO,THEN
+  YEXP = 4*RHO
+*ENDIF
+*IF,YEXP,LT,1,THEN
+  YEXP = 1
+*ENDIF
+
+ET,1,SOLID186
+ET,9,MESH200
+KEYOPT,9,1,6
+MP,EX,1,EMOD
+MP,PRXY,1,PNU
+
+! --- profile: rectangle minus notch (root circle + flank wedge)
+BLC4,0,-LH,RG,2*LH
+CYL4,XC,0,RHO
+P1X = XC-RHO*SIN(AOM)
+P1Y = RHO*COS(AOM)
+*IF,P1X,LT,RG,THEN
+  ! flank wedge between the tangent points and beyond the outer surface
+  SFL = (RG+1-P1X)/COS(AOM)
+  K,9001,XC,0
+  K,9002,P1X,P1Y
+  K,9003,P1X+SFL*COS(AOM),P1Y+SFL*SIN(AOM)
+  K,9004,P1X+SFL*COS(AOM),-P1Y-SFL*SIN(AOM)
+  K,9005,P1X,-P1Y
+  A,9001,9002,9003,9004,9005
+*ENDIF
+! subtract every other area (root circle and flank wedge) from the rectangle
+ALLSEL,ALL
+ASBA,1,ALL
+! split at Y = 0 so that the bisector is a mesh line
+WPROTA,0,90,0
+ASBW,ALL
+WPCSYS,-1,0
+
+! --- 2D mesh, refined at the root, then revolved
+ALLSEL,ALL
+LSEL,S,RADIUS,,RHO
+LESIZE,ALL,SROOT
+ALLSEL,ALL
+KESIZE,KP(RN,0,0),SROOT
+TYPE,9
+MSHAPE,0,2D
+MSHKEY,0
+ESIZE,SFAR
+AMESH,ALL
+K,9101,0,-LH,0
+K,9102,0,LH,0
+TYPE,1
+MAT,1
+EXTOPT,ESIZE,NTH/4,0
+EXTOPT,ACLEAR,1
+EXTOPT,ATTR,0,0,0
+VROTAT,ALL,,,,,,9101,9102,360,4
+NUMMRG,ALL
+ALLSEL,ALL
+
+! --- load introduction: pilot node on the top face (rigid surface constraint)
+ET,3,TARGE170
+ET,4,CONTA174
+KEYOPT,4,2,2
+KEYOPT,4,4,2
+KEYOPT,4,12,5
+R,3
+NSEL,S,LOC,Y,LH
+ESLN,S,0
+TYPE,4
+REAL,3
+ESURF
+ALLSEL,ALL
+*GET,NMAX,NODE,0,NUM,MAX
+NPIL = NMAX+1
+N,NPIL,0,LH,0
+TYPE,3
+REAL,3
+TSHAP,PILO
+E,NPIL
+ALLSEL,ALL
+FINISH
+
+! --- unit load cases on the net section
+FAX = PI*DN**2/4
+TTOR = PI*DN**3/16
+MBEN = PI*DN**3/32
+/SOLU
+ANTYPE,STATIC
+NSEL,S,LOC,Y,-LH
+D,ALL,UX,0,,,,UY,UZ
+ALLSEL,ALL
+TIME,1
+F,NPIL,FY,FAX
+SOLVE
+TIME,2
+FDELE,NPIL,ALL
+F,NPIL,MY,TTOR
+SOLVE
+TIME,3
+FDELE,NPIL,ALL
+F,NPIL,MZ,MBEN
+SOLVE
+FINISH
+
+! --- results
+/POST1
+ALLSEL,ALL
+NROOT = NODE(RN,0,0)
+*DIM,KTV,ARRAY,3,4
+*DO,IS,1,3
+  SET,IS
+  *GET,KTV(IS,1),NODE,NROOT,S,Y
+  *GET,KTV(IS,2),NODE,NROOT,S,1
+  *GET,KTV(IS,3),NODE,NROOT,S,YZ
+  *GET,KTV(IS,4),NODE,NROOT,S,INT
+*ENDDO
+KTMX = KTV(2,4)/2
+*CFOPEN,kt_result,txt
+*VWRITE,DG,DN,RHO,OMEGA,LEVEL,SROOT
+('# DG ',F10.4,' DN ',F10.4,' RHO ',F10.4,' OMEGA ',F8.2,' LEVEL ',F4.0,' SROOT ',F10.5)
+*VWRITE,KTV(1,1),KTV(1,2)
+('KT_AXIAL_NET   SY ',F12.5,'  S1 ',F12.5)
+*VWRITE,KTV(2,3),KTMX
+('KT_TORSION_NET SYZ ',F12.5,'  TMAX ',F12.5)
+*VWRITE,KTV(3,1),KTV(3,2)
+('KT_BENDING_NET SY ',F12.5,'  S1 ',F12.5)
+*CFCLOS
+
+! stress along the notch bisector: fine segment near the root, then to the axis
+LP1 = 10*RHO
+*IF,LP1,LT,2,THEN
+  LP1 = 2
+*ENDIF
+*IF,LP1,GT,RN/2,THEN
+  LP1 = RN/2
+*ENDIF
+/OUTPUT,path_result,txt
+*DO,IS,1,3
+  SET,IS
+  PATH,BISECT,3,30,100
+  PPATH,1,0,RN,0,0
+  PPATH,2,0,RN-LP1,0,0
+  PPATH,3,0,0,0,0
+  PDEF,SX,S,X
+  PDEF,SY,S,Y
+  PDEF,SZ,S,Z
+  PDEF,SXY,S,XY
+  PDEF,SYZ,S,YZ
+  PDEF,SXZ,S,XZ
+  PRPATH,SX,SY,SZ,SXY,SYZ,SXZ
+  PDEF,S1,S,1
+  PDEF,S3,S,3
+  PRPATH,S1,S3
+*ENDDO
+/OUTPUT
+
+! FE listing for the multifat converter: selected nodes, global Cartesian frame
+NSEL,S,LOC,Y,-YEXP,YEXP
+/OUTPUT,fe_result,txt
+NLIST
+SET,1
+PRNSOL,S,COMP
+SET,2
+PRNSOL,S,COMP
+SET,3
+PRNSOL,S,COMP
+/OUTPUT
+ALLSEL,ALL
+FINISH
