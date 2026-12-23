@@ -220,3 +220,5 @@ These methods read a linear-elastic stress field near a stress raiser. They live
 | --- | --- | --- | --- | --- |
 | [Theory of Critical Distances](notch/TCD.md) | `multifat.notch.tcd` | uniaxial (Mode I), high- and medium-cycle | $\sigma_1(L/2)$ (PM), mean of $\sigma_1$ over $2L$ (LM) | `K_th`, `sigma_0`; `A`, `B` or `K_Ic`, `su` |
 | [Averaged strain energy density](notch/SED.md) | `multifat.notch.sed` | static (brittle) and fatigue; modes I, II, III at sharp notches, mode I at blunt notches; in-phase tension-torsion via $R_{1C}$, $R_{3C}$ | mean elastic SED over a sector ($\rho = 0$) or crescent ($\rho > 0$) of width $R_0$ | `E`, `nu`, `R_0` (from `K_1A`, `sigma_A`), `R_3` (from `K_3A`, `tau_A`) |
+
+| [Effective Critical Plane](notch/ECP.md) | `multifat.notch.ecp` | uniaxial and multiaxial, in- and out-of-phase, constant amplitude | FS or SWT on the stress and strain tensors averaged over a sphere of radius $r_c$ | `r_c`, `E`, `nu`; `k_FS`, `Sy` (FS) |

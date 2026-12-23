@@ -118,6 +118,11 @@ normal(s) themselves.
 | Element selection of the SED average and the minimum number of selected elements | - | `mask`, `min_elements` | - | - |
 | Plate node layer (thickness coordinate) and Gauss points of the exact SED control volume | - | `layer`, `n_theta`, `n_r` | - | mm, - |
 
+| ECP control radius and node coordinates / sphere centre (Chiocca & Frendo 2024, Eq. 4) | r_c, x_i, x_j | `r_c`, `x_i`, `x_j` | - | mm |
+| ECP load amplitude, mean and phase lag of each unit load case, F(t) = F_m + F_a sin(omega t - phi) | F_a, F_m, phi | `F_a`, `F_m`, `phi` | - | load unit, degrees |
+| ECP design curve ECP = A N_f^b and its scatter: std of ln-life residuals, P10/P90 index (Chiocca & Frendo 2026, Eqs. 6-7) | A, b, S, T_ECP | `A`, `b`, `S`, `T_ECP` | - | -, -, -, - |
+| ECP critical-plane criterion, FS or SWT, and the fewest FE points accepted in the sphere | - | `criterion`, `min_count` | - | - |
+
 ## Rules
 
 1. A function that implements one published equation uses that equation's symbols, including the

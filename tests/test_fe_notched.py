@@ -2,9 +2,11 @@
 
 No ANSYS runs here: the tests check the case table, that the committed case macros and run_all.bat
 are exactly the generated ones, and that a listing in the layout the macros write (NLIST + one
-PRNSOL,S,COMP per unit load case, 3D global Cartesian) converts to an FE CSV of unit cases.
+PRNSOL,S,COMP per unit load case, global Cartesian; 3D, or 2D axisymmetric with z = 0) converts to
+an FE CSV of unit cases.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "fe_notched"))
 
 from build_package import (  # noqa: E402
+    AXI_HSQ,
+    AXI_SUNI,
+    axi_half_side,
+    axi_section_volume,
     CASE_DIR,
     HERE,
     LEVELS,
@@ -24,13 +30,20 @@ from build_package import (  # noqa: E402
     read_cases,
     run_all_bat,
 )
-from convert_results import convert_job, headline, parse_kt  # noqa: E402
+from convert_results import (  # noqa: E402
+    UNIT_CASES,
+    check_messages,
+    convert_job,
+    headline,
+    parse_checks,
+    parse_kt,
+)
 
 CASES = read_cases()
 
 
 def test_every_case_is_geometrically_valid_and_sourced():
-    assert len(CASES) == 21
+    assert len(CASES) == 30
     for row in CASES:
         assert check_geometry(row) == [], row["case"]
         assert row["source"].strip(), row["case"]
@@ -174,3 +187,228 @@ def test_element_table_refuses_ragged_rows(tmp_path):
     src.write_text(ELEM_LISTING.replace("6.900000      -0.1000000", "6.900000"), encoding="ascii")
     with pytest.raises(ValueError, match="ragged"):
         convert_elements(src, tmp_path / "e.csv")
+
+
+# --- 2D axisymmetric macro (notched_bar_axi)
+
+AXI_MACRO = MACRO_DIR / "notched_bar_axi.mac"
+REFUSED = (
+    "CYLINDRICAL",
+    "SPHERICAL",
+    "LOCAL COORDINATE",
+    "TOP/BOTTOM",
+    "ELEMENT NODAL",
+    "ELEMENT=",
+    "SECTION POINT",
+    "RSYS",
+)
+
+
+def test_axisymmetric_cases_mirror_the_3d_round_bars():
+    """Every GJS and En3B 2008 round bar has an _AXI twin with the same geometry and source."""
+    by_name = {r["case"]: r for r in CASES}
+    axi = [r for r in CASES if r["macro"] == "notched_bar_axi"]
+    assert len(axi) == 9
+    for row in axi:
+        assert row["case"].endswith("_AXI")
+        twin = by_name[row["case"][: -len("_AXI")]]
+        assert twin["macro"] == "notched_bar"
+        assert twin["case"].startswith(("GJS_", "EN3B08_"))
+        for key in ("DG", "DN", "RHO", "OMEGA", "EMOD", "PNU", "kt_axial", "kt_torsion", "source"):
+            assert row[key] == twin[key], (row["case"], key)
+    assert UNIT_CASES["notched_bar_axi"] == ("axial FY", "torsion")
+
+
+def test_axisymmetric_case_macro_sets_the_uniform_mesh():
+    row = next(r for r in CASES if r["case"] == "GJS_C_SHARP_AX_AXI")
+    for level in LEVELS:
+        text = case_macro(row, level)
+        assert f"SUNI = {AXI_SUNI / level:g}\n" in text
+        assert f"HSQ = {axi_half_side(row, level)[0]:g}\n" in text
+        assert f"HSQNOM = {AXI_HSQ:g}\n" in text
+        assert f"VREV = {axi_section_volume(row):.10g}\n" in text
+        assert text.rstrip().endswith("/INPUT,notched_bar_axi,mac\n/EXIT,NOSAVE")
+    assert (AXI_SUNI, AXI_HSQ) == (0.02, 0.5)
+
+
+def _notch_clearance(row, h, s):
+    """Independent check: sample the upper notch surface densely and measure the distance to the
+    square corner (RN + h, h) and to the edges near it."""
+    import numpy as np
+
+    dg, dn, rho, om = (float(row[k]) for k in ("DG", "DN", "RHO", "OMEGA"))
+    rn, rg, a = dn / 2, dg / 2, np.radians(om / 2)
+    xc = rn + rho
+    t = np.linspace(0, np.pi, 200001)
+    pts = np.c_[xc - rho * np.cos(t), rho * np.sin(t)]
+    p1 = np.array([xc - rho * np.sin(a), rho * np.cos(a)])
+    if p1[0] < rg:
+        pts = pts[t <= np.pi / 2 - a + 1e-12]
+        if a > 0:
+            u = np.linspace(0, (rg - p1[0]) / np.cos(a), 200001)
+            pts = np.r_[pts, p1 + np.c_[u * np.cos(a), u * np.sin(a)]]
+    pts = pts[pts[:, 0] <= rg]
+    corner = np.array([rn + h, h])
+    return np.hypot(*(pts - corner).T).min()
+
+
+def test_axisymmetric_square_keeps_clear_of_the_flanks():
+    """Every square is a whole number of elements, within the limits, and its corner keeps 2 SUNI
+    from the notch surface. GJS_C at level 1 is raised to 0.52: at 0.5 its flank crosses the right
+    edge 0.038 mm below the corner (independent review)."""
+    for row in (r for r in CASES if r["macro"] == "notched_bar_axi"):
+        for level in LEVELS:
+            s = AXI_SUNI / level
+            h, _ = axi_half_side(row, level)
+            assert abs(h / s - round(h / s)) < 1e-9 and h >= AXI_HSQ - 1e-12, row["case"]
+            assert _notch_clearance(row, h, s) >= 2 * s - 1e-6, (row["case"], level)
+    gjs_c = next(r for r in CASES if r["case"] == "GJS_C_SHARP_AX_AXI")
+    assert _notch_clearance(gjs_c, 0.5, 0.02) < 0.04
+    assert axi_half_side(gjs_c, 1)[0] == pytest.approx(0.52)
+    assert axi_half_side(gjs_c, 2)[0] == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize("case", ["GJS_C_SHARP_AX_AXI", "GJS_I_90_AX_AXI", "EN3B08_R400_AXI"])
+def test_axisymmetric_section_volume_matches_a_grid_integration(case):
+    """VREV (Simpson on the notch profile) against an independent midpoint integration of
+    2 pi x over the meridional section with a point-in-notch test (circle or flank wedge)."""
+    import numpy as np
+
+    row = next(r for r in CASES if r["case"] == case)
+    dg, dn, rho, om = (float(row[k]) for k in ("DG", "DN", "RHO", "OMEGA"))
+    rn, rg, a = dn / 2, dg / 2, np.radians(om / 2)
+    xc = rn + rho
+    p1x, p1y = xc - rho * np.sin(a), rho * np.cos(a)
+    n = 2000
+    x = (np.arange(n) + 0.5) * (rg - rn) / n + rn
+    ymax = 6.0
+    y = (np.arange(2 * n) + 0.5) * ymax / (2 * n)
+    X, Y = np.meshgrid(x, y)
+    inside = (X - xc) ** 2 + Y**2 < rho**2
+    if p1x < rg and a > 0:
+        # wedge: beyond the tangent normal, below the flank line
+        along = (X - p1x) * np.cos(a) + (Y - p1y) * np.sin(a)
+        normal = -(X - p1x) * np.sin(a) + (Y - p1y) * np.cos(a)
+        inside |= (Y <= p1y + (X - p1x) * np.tan(a)) & ((X >= xc) | ((along >= 0) & (normal <= 0)))
+    cell = (rg - rn) / n * ymax / (2 * n)
+    v_notch = 2 * (2 * np.pi * X * inside).sum() * cell
+    v_bar = np.pi * rg**2 * 2 * 3 * dg
+    assert axi_section_volume(row) == pytest.approx(v_bar - v_notch, abs=2e-3 * v_notch)
+
+
+def test_axisymmetric_macro_keeps_the_safeguards():
+    """Lessons of the 3D runs: wide listing format, page size, /NOPR around SET, scalar-only
+    *VWRITE, short format lines, no word the converter refuses, element-count guard."""
+    text = AXI_MACRO.read_text(encoding="ascii")
+    upper = text.upper()
+    for word in REFUSED:
+        assert word not in upper, word
+    lines = text.splitlines()
+    assert "/FORMAT,9,G,16,7,,240" in lines
+    assert lines.index("/FORMAT,9,G,16,7,,240") < lines.index("/OUTPUT,fe_result,txt")
+    assert lines.index("/PAGE,99999,240,99999,240") < lines.index("/OUTPUT,fe_result,txt")
+    assert "KEYOPT,1,3,6" in lines and "ET,1,PLANE183" in lines
+    # KEYOPT(3)=6 has UX, UY, ROTY (no UZ): torsion through coupled ROTY and the moment MY
+    assert "CP,NEXT,ROTY,ALL" in lines and "F,NM,MY,TTOR" in lines
+    assert "D,ALL,UX,0,,,,UY,ROTY" in lines and "D,ALL,UX,0" in lines
+    assert not re.search(r"\bUZ\b|\bFZ\b|^CE,", text, re.M)
+    assert "*GET,VSUM,SSUM,,ITEM,EVTOT" in lines and "CVOL = VSUM/VREV" in lines
+    # mapped rectangles: exact divisions on the lines of the material-side rectangles
+    assert "LESIZE,ALL,,,NW,,1" in lines and lines.count("LESIZE,ALL,,,NH,,1") == 2
+    assert "NELMAX = 300000" in lines
+    for i, line in enumerate(lines):
+        if line.strip().upper().startswith("*VWRITE"):
+            assert "(" not in line, line  # array elements print whole columns
+            assert lines[i + 1].startswith("("), line
+            assert len(lines[i + 1]) < 80, lines[i + 1]
+        if line.strip().upper().startswith("*IF"):
+            # conditions on precomputed parameters or numbers only, never expressions
+            assert re.fullmatch(r"\*IF,[A-Z0-9_.]+,[A-Z]{2},[A-Z0-9_.]+,THEN", line.strip()), line
+    # SET inside the listing loops is wrapped in /NOPR ... /GOPR
+    for i, line in enumerate(lines):
+        if line.strip() == "PRNSOL,S,COMP":
+            assert [x.strip() for x in lines[i - 3 : i]] == ["/NOPR", "SET,IS", "/GOPR"]
+
+
+NLIST_AXI = """ LIST ALL SELECTED NODES.   DSYS=      0
+
+    NODE        X             Y             Z           THXY     THYZ     THZX
+        1   7.0000        0.0000        0.0000          0.00     0.00     0.00
+        2   6.9900        0.0100        0.0000          0.00     0.00     0.00
+        3   6.9800       -0.0100        0.0000          0.00     0.00     0.00
+"""
+
+
+def _axi_step(n: int, axial: float, torsion: float) -> str:
+    rows = "\n".join(
+        f"       {k}  {0.1 * axial:.7f}      {axial / k:.7f}      {0.3 * axial:.7f}"
+        f"      {-0.01 * axial:.7f}      {-torsion / k:.7f}      {0.0:.7f}"
+        for k in (1, 2, 3)
+    )
+    return f"""
+ PRINT S    NODAL SOLUTION PER NODE
+
+  ***** POST1 NODAL STRESS LISTING *****
+
+  LOAD STEP=     {n}  SUBSTEP=     1
+   TIME=    {n:.4f}      LOAD CASE=   0
+
+  THE FOLLOWING X,Y,Z VALUES ARE IN GLOBAL COORDINATES
+
+    NODE     SX           SY           SZ           SXY          SYZ          SXZ
+{rows}
+
+ MINIMUM VALUES
+ NODE          3            3            3            1            1            1
+ VALUE   0.1000000      1.6000000      0.3000000     -0.0100000     -2.5000000       0.000000
+"""
+
+
+def test_axisymmetric_listing_converts_to_two_unit_cases(tmp_path):
+    """A 2D listing (z = 0 for every node; SYZ from torsion) converts like the 3D one."""
+    job = tmp_path / "GJS_C_SHARP_AX_AXI_L1"
+    job.mkdir()
+    (job / "fe_result.txt").write_text(
+        NLIST_AXI + _axi_step(1, 4.9, 0.0) + _axi_step(2, 0.0, 2.5), encoding="ascii"
+    )
+    header = convert_job(job, tmp_path / "axi.csv", material="GJS_C_SHARP_AX_AXI")
+    assert (header.n_nodes, header.n_steps) == (3, len(UNIT_CASES["notched_bar_axi"]))
+    import csv
+
+    with open(tmp_path / "axi.csv", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(line for line in fh if not line.startswith("#")))
+    assert {float(r["z"]) for r in rows} == {0.0}
+    root = [r for r in rows if r["node_id"] == "1"]
+    assert {int(r["step"]): float(r["S_yz"]) for r in root} == {1: 0.0, 2: -2.5}
+
+
+def test_axisymmetric_kt_result_parsing(tmp_path):
+    """Warnings are comments and checks are CHECK_ lines; the factors parse as for 3D."""
+    path = tmp_path / "kt_result.txt"
+    path.write_text(
+        "# DG    20.0000 DN    14.0000 RHO     0.3000 OMEGA    60.00\n"
+        "# LEVEL   1. SUNI   0.02000 HSQ   0.52000 SROOT   0.03750\n"
+        "# MODEL 2D AXISYMMETRIC PLANE183 KEYOPT3 6 ELEMENTS     5321.\n"
+        "# WARNING uniform square half-side   0.40000 below nominal   0.50000\n"
+        "KT_AXIAL_NET   SY      4.95120  S1      4.97000\n"
+        "KT_TORSION_NET SYZ    -2.49000  TMAX      2.49500\n"
+        "CHECK_FAR_RATIO SY    1.00010  SYZ    0.99990\n"
+        "CHECK_REACTION_RATIO FY    1.00000  MY    1.00000\n"
+        "CHECK_VOLUME_RATIO VOLU    0.15916  SUM   0.594460E+04\n",
+        encoding="ascii",
+    )
+    kt = parse_kt(path)
+    assert set(kt) == {
+        "KT_AXIAL_NET:SY",
+        "KT_AXIAL_NET:S1",
+        "KT_TORSION_NET:SYZ",
+        "KT_TORSION_NET:TMAX",
+    }
+    assert headline("notched_bar_axi", kt) == (pytest.approx(4.9512), pytest.approx(2.49))
+    checks = parse_checks(path)
+    assert checks["CHECK_REACTION_RATIO:MY"] == 1.0
+    assert checks["CHECK_VOLUME_RATIO:SUM"] == pytest.approx(5944.6)
+    msgs = check_messages(checks)
+    assert len(msgs) == 1 and "per radian" in msgs[0]
+    assert check_messages({**checks, "CHECK_VOLUME_RATIO:VOLU": 1.0004}) == []
+    assert "loads" in check_messages({**checks, "CHECK_FAR_RATIO:SYZ": 0.5})[0]

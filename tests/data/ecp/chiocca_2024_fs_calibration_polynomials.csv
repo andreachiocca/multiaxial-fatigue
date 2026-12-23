@@ -1,0 +1,10 @@
+# Source: https://github.com/andreachiocca/ecp (commit 9d5115258d5a13b926788a0c636a417d94e85efd), CALIBRATION/ data files,
+# values copied unchanged; data only, no code. Relicensed MIT by the copyright holder A. Chiocca, 2026-12-23.
+# En3B steel, Chiocca & Frendo (2024), Int J Fatigue 189:108565, doi:10.1016/j.ijfatigue.2024.108565, FS calibration (R = -1).
+# Polynomial fits (descending powers, numpy.polyval) of the authors' FE results under unit load versus r_c (mm):
+# quantity dgam = shear strain range term Delta gamma~_max, sn = sigma~_n (MPa per N); FS~ = 0.5 (F dgam + F^2 (k/Sy) dgam sn).
+geometry,quantity,c6,c5,c4,c3,c2,c1,c0
+Axial_Hole_8_R_-1,dgam,-1.53215E-06,4.60919E-06,-5.31000E-06,2.92469E-06,-7.66516E-07,3.29228E-08,1.56169E-07
+Axial_Hole_8_R_-1,sn,-0.075496076,0.210767543,-0.226707368,0.117213814,-0.029284817,0.001338808,0.012014037
+Axial_V_notch_R_-1,dgam,-2.35784E-05,4.89655E-05,-2.56979E-05,-1.01227E-05,1.44223E-05,-5.02981E-06,7.48399E-07
+Axial_V_notch_R_-1,sn,-3.6742357340,10.3804749030,-11.2406856458,5.6661016066,-1.1597345047,-0.0473079008,0.0574070065
