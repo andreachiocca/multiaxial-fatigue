@@ -106,6 +106,17 @@ normal(s) themselves.
 | Distance from the notch root along the bisector and maximum principal stress there (TCD) | r, sigma_1 | `r`, `sigma_1` | - | mm, MPa |
 | Woehler curve of the TCD, N_f = N_A (sigma_A / sigma_a)^k (Susmel & Taylor 2007, Eq. 13) | sigma_A, k, N_A, N_f, sigma_a | `sigma_A`, `k`, `N_A`, `N_f`, `sigma_a` | - | MPa, -, cycles |
 | Medium-cycle length L_M = A N_f^B (Susmel & Taylor 2007, Eq. 6) | A, B | `A`, `B` | - | mm, - |
+| MWCM + TCD: fully reversed uniaxial / torsional endurance limits at N_A (Susmel & Taylor 2008) | sigma_A, tau_A | `sigma_A`, `tau_A` | - | MPa |
+| MWCM + TCD: inverse slopes of the uniaxial (rho = 1) and torsional (rho = 0) curves (Eq. 8) | k_tau(1), k_tau(0) | `k_tau_1`, `k_tau_0` | - | - |
+| MWCM + TCD: constants of k_tau = a rho + b and tau_A,Ref = alpha rho + beta (Eqs. 6-9) | a, b, alpha, beta | `a_MWCM`, `b_MWCM`, `alpha_MWCM`, `beta_MWCM` | - | -, -, MPa, MPa |
+| MWCM + TCD: effective critical-plane stress ratio, its limit, critical-plane load ratio (Eqs. 4, 5, 11) | rho_eff, rho_lim, R_CP | `rho_eff`, `rho_lim`, `R_CP` | - | - |
+| MWCM + TCD: mean stress sensitivity index (Susmel 2008, Eq. 10; `m` is the Weibull exponent) | m | `m_MWCM` | - | - |
+| MWCM + TCD: mean / amplitude of the normal stress on the critical plane | sigma_n,m, sigma_n,a | `sigma_n_m`, `sigma_n_a` | - | MPa |
+| MWCM + TCD: reference shear amplitude at N_A and inverse slope at rho_eff (Eqs. 6-7) | tau_A,Ref, k_tau | `tau_A_Ref`, `k_tau` | - | MPa, - |
+| MWCM + TCD: fully reversed limits of the m calibration (Eq. 10) | sigma_0, tau_0 | `sigma_0`, `tau_0` | - | MPa |
+| MWCM + TCD: estimated life (Eq. 13) and life error index (Lazzarin & Susmel 2003, Eqs. 9-10) | N_f,e, E_N | `N_f_e`, `E_N` | - | cycles, - |
+| MWCM + TCD: unit-case tensors along the focus path, load means / amplitudes, out-of-phase angle | U_i, F_m, F_a, delta | `unit_tensors`, `mean`, `amplitude`, `phase_shift` | - | MPa per unit load, -, deg |
+| MWCM + TCD: distance from the notch root of the assessed point | r | `distance` | - | mm |
 
 ## Rules
 

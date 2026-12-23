@@ -6,6 +6,26 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### MWCM with the Theory of Critical Distances (multifat.notch.mwcm_tcd)
+
+- **New notch module.** The MWCM applied at the Point Method distance of the TCD (Susmel & Taylor
+  2003, 2008): tensor history from unit load cases, critical plane of maximum $\tau_a$ (ties:
+  largest $\sigma_{n,\max}$), $\rho_\mathrm{eff}$ with the mean stress sensitivity index $m$
+  (Susmel 2008), $k_\tau$ and $\tau_{A,\mathrm{Ref}}$ linear in $\rho_\mathrm{eff}$ and held at
+  $\rho_\mathrm{lim}$, life of Eq. (12) and the $L_M(N_f)/2 = r$ condition of Fig. 7. The plane
+  search and reference shear of the plain MWCM are reused; its outputs are unchanged. Not a
+  registered model.
+- **Evidence.** Reproduced: Susmel & Taylor (2003) Table 4, Susmel & Taylor (2008) Table 6,
+  Susmel (2008) Table 1 ($m$ of 6 of 8 materials), Lazzarin & Susmel (2003) $\rho_\mathrm{lim}$.
+  Strict `xfail`s: two $m$ values of Susmel (2008) Table 1, a sign misprint in his Eq. (4), and two
+  FE-consistency gaps on the repository En3B bars ($L_M(10^4)$, the 4 mm out-of-phase plane).
+- **Data and tools.** `tests/data/notch/en3b08_bisector_tensors.csv` (unit-case tensors along the
+  bisector of EN3B08_R020/R125/R400, mesh level 2) from
+  `tools/fe_notched/extract_bisector_tensors.py`; `tools/fe_notched/mwcm_tcd_lives.py` estimates
+  the lives of Tables 1-3.
+- **Docs.** Guide `docs/method-guides/notch/MWCM_TCD.md` (executed example), audit row,
+  bibliography and notation rows.
+
 ### Theory of Critical Distances (multifat.notch.tcd)
 
 - **New notch module.** Point and Line Methods of Taylor (1999). The medium-cycle extension of

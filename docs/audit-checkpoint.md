@@ -1,5 +1,23 @@
 # Development continuation checkpoint
 
+## Notch methods: MWCM + TCD on branch `feat/mwcm-tcd-susmel-taylor` (23 December 2026)
+
+- **Module.** `src/multifat/notch/mwcm_tcd.py` (Susmel & Taylor 2003, 2008; Lazzarin & Susmel
+  2003; Susmel 2008). It reuses the plane search and reference shear of the plain MWCM, whose
+  outputs are unchanged (`mwcm.py` untouched).
+- **Tests** (`tests/methods/test_mwcm_tcd.py`, 68 passed, 5 strict `xfail`s):
+  - reproduced: Susmel & Taylor 2003 Table 4, 2008 Table 6, Susmel 2008 Table 1 ($m$ of 6 of 8);
+  - `xfail`: $m$ of 42CrMo4 and 25CrMo4 (2), Susmel 2008 Eq. (4) sign, $L_M(10^4)$ on the
+    repository profile ($-6.2$ %), and the 4 mm out-of-phase plane (near tie).
+- **Data and tools.**
+  - `tests/data/notch/en3b08_bisector_tensors.csv` (104 kB), from
+    `tools/fe_notched/extract_bisector_tensors.py`;
+  - `tools/fe_notched/mwcm_tcd_lives.py` (Tables 1-3 lives).
+- **Docs.** Guide, index, audit, bibliography, CHANGELOG and notation rows.
+- **Open for the maintainer.** The two Table 1 $m$ values, the calibration lives of $A$ and $B$,
+  and the plane rule at near ties (4 mm out of phase).
+- **Exact next action:** maintainer review of the branch, then push and PR.
+
 ## Notch methods: TCD done, ECP/MWCM+TCD/SED next (23 December 2026)
 
 - **FE runs.** The maintainer ran 40 of 42 jobs (ANSYS 2025 R2). Kt checked in #223:

@@ -161,6 +161,23 @@ uv run python tools/fe_notched/convert_results.py <results_dir> <out_dir>
   - The published factors of Benedetti et al. 2022 and Susmel & Taylor 2008 are the main checks:
     their geometry is fully dimensioned.
 
+## Bisector tensors and MWCM + TCD lives
+
+```
+uv run python tools/fe_notched/extract_bisector_tensors.py OUT.csv CASE=<job>/path_result.txt:1+2 ...
+uv run python tools/fe_notched/mwcm_tcd_lives.py OUT.csv
+```
+
+- **Tensors.** `extract_bisector_tensors.py` reads the PRPATH listing of `path_result.txt` (six
+  components per unit load case, interpolated with the element shape functions, so midside nodes
+  count) and writes `case, step, r, S_xx ... S_xz` with the sha256 of each listing. The step is
+  the ordinal of the component group, because ANSYS echoes only the first `SET`.
+  `tests/data/notch/en3b08_bisector_tensors.csv` holds EN3B08_R020/R125/R400 at mesh level 2,
+  unit axial and unit torsion.
+- **Lives.** `mwcm_tcd_lives.py` estimates the lives of Susmel & Taylor (2008), Tables 1-3, with
+  `multifat.notch.mwcm_tcd` on those tensors (about one minute). This is a validation on the
+  repository FE; see `docs/method-guides/notch/MWCM_TCD.md`.
+
 ## Regenerating the package
 
 ```
