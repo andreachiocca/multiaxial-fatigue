@@ -6,6 +6,27 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Averaged strain energy density (multifat.notch.sed)
+
+- **New notch module.** The SED method of Lazzarin & Zambardi (2001) and Lazzarin & Berto (2005):
+  closed forms for sharp V-notches (modes I, II, III, plane strain or stress, deviatoric variant)
+  and blunt V-notches (mode I, crescent volume), control radii, and the numerical average over an
+  FE element table (sector or crescent, revolved for round bars). Fatigue: $c_W\Delta\overline W$
+  and the scatter bands of Berto, Lazzarin & Yates (2011), with separate mode I and mode III
+  radii. Not a registered model: no notched dataset is imported yet.
+- **Evidence.** The angular integrals, $e_1$-$e_3$, radii and worked numbers of the four papers
+  are reproduced to the printed digit; $H$ of the blunt notches for U and 30-60 deg notches before
+  the flanks. Open, strict `xfail`: $H$ once the crescent reaches the flanks and at 90-135 deg,
+  BLY $R_{3C}$, and five printed values that do not follow from their own equations. Two
+  repository adaptations: Eq. (2b) of LZ corrected to the Williams mode II field, and $e_3$
+  derived from the mode III field.
+- **FE consistency.** One azimuthal sector of five round notched bars
+  (`tests/data/notch/sed_sector_elements.csv`, from
+  `tools/fe_notched/extract_sed_sector.py`): the centroid selection on the non-conforming meshes
+  makes the average mesh-dependent (up to 11.5 %); strict `xfail`, open with the maintainer.
+- **Docs.** Guide `docs/method-guides/notch/SED.md` (executed example), audit row, bibliography
+  and notation rows.
+
 ### Theory of Critical Distances (multifat.notch.tcd)
 
 - **New notch module.** Point and Line Methods of Taylor (1999). The medium-cycle extension of

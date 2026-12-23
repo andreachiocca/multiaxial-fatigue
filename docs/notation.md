@@ -106,6 +106,16 @@ normal(s) themselves.
 | Distance from the notch root along the bisector and maximum principal stress there (TCD) | r, sigma_1 | `r`, `sigma_1` | - | mm, MPa |
 | Woehler curve of the TCD, N_f = N_A (sigma_A / sigma_a)^k (Susmel & Taylor 2007, Eq. 13) | sigma_A, k, N_A, N_f, sigma_a | `sigma_A`, `k`, `N_A`, `N_f`, `sigma_a` | - | MPa, -, cycles |
 | Medium-cycle length L_M = A N_f^B (Susmel & Taylor 2007, Eq. 6) | A, B | `A`, `B` | - | mm, - |
+| Notch opening angle in degrees and notch root radius (SED; Lazzarin & Zambardi 2001, Fig. 1) | 2 alpha, rho | `two_alpha`, `rho` | - | deg, mm |
+| Notch stress intensity factors of modes I, II, III (Gross-Mendelson; LZ Eq. 22, BLY Eqs. 4-5) | K_1, K_2, K_3 | `K_1`, `K_2`, `K_3` | - | MPa mm^(1-lambda_i) |
+| Notched fatigue strength in NSIF and plain strength at N_A, mode I and mode III (BLY Eqs. 15a-15b) | Delta K_1A, Delta K_3A, Delta sigma_A, Delta tau_A | `K_1A`, `K_3A`, `sigma_A`, `tau_A` | - | MPa mm^(1-lambda), MPa |
+| SED control radius (modes I-II) and mode III radius (LZ R, BL R_0, BLY R_1C and R_3C) and its ratio to rho | R_0, R_3C, R_0/rho | `R_0`, `R_3`, `R_0_rho` | - | mm, - |
+| Strain energy density, its averaged range and the band value at N_A (LZ Eq. 1, BLY Figs. 14-17) | W, Delta W_bar, Delta W_A | `W`, `Delta_W`, `Delta_W_A` | - | MPa (N mm/mm^3) |
+| Critical SED, ultimate tensile strength and static strength of the SED criterion (LB Eqs. 12-14, LZ Eq. 28) | W_c, sigma_t, sigma_R | `W_c`, `sigma_t`, `sigma_R` | - | MPa |
+| Peak linear-elastic stress at the notch root (LB Eq. 15; the largest normal stress of the field) | sigma_max | `sigma_max` | - | MPa |
+| Nominal load ratio (TCD Eq. 7, SED weight c_W; notch modules only: `R` is a plane frame elsewhere) | R | `R` | - | - |
+| Element centroids, notch tip and directions, root radius from the bar axis (SED control volume) | - | `xyz`, `tip`, `bisector`, `transverse`, `axis`, `axis_point`, `root_radius` | - | mm, - |
+| Element selection of the SED average and the minimum number of selected elements | - | `mask`, `min_elements` | - | - |
 
 ## Rules
 
