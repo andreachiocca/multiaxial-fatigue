@@ -223,3 +223,12 @@ decision rule and its verdicts are unchanged.
 - **A-β0**: in Part A, the intercept-only residual model (β0 learned on the other series, no z).
   The value of the extra information is then +Z against +β0; +β0 against the baseline is the
   value of the other series' bias, which is calibration information, not FABEST information.
+
+### A2 (post hoc, 23 December 2026, after the A1 diagnostics)
+
+A1 showed that the black box gains over GBM_MS on the R = −1 series, while no grey-box rung
+passes the rule. To name the items the black box uses, one diagnostic is added:
+
+- **B-GBM−G**: the black box without one feature group at a time (GBM−G1 … GBM−G5), leave one
+  series out, on all series and on the R = −1 series. A group matters to the black box if its
+  removal raises the RMS. Interpretation only; no decision rule is attached.
