@@ -843,6 +843,7 @@
 - Checks: `ruff`, `black`, `tools/generate_method_docs.py --check`, `tools/generate_workbook_docs.py --check`, `tools/check_docs.py`, `pytest tests/test_sn_curves.py tests/test_notation.py -q`.
 - Next action: PR closing Issue #38.
 
+
 ## Issue #57: Relative RMS load error ranking, complexity axis and family-wise selection rule (18 November 2026)
 
 - Branch `feat/ranking-kpi-complexity` from `main` (`003b94d`, includes PR #121).
@@ -1459,6 +1460,7 @@ Checks:
 Open: #60 (TVEIT2025 constants rejected by `--constants`). If #64 is merged first, re-merge `main`
 here.
 
+
 ## Issue #13 methods from the second paper batch (6 November 2026)
 
 Merged, each with paper tests, guide, catalogue record, audit row, regression snapshot (no change
@@ -1485,6 +1487,7 @@ taxonomy).
 
 Next exact action: implement the next #13 batch listed in the 6 November comment on #13 as the
 papers arrive (N34, G24, G38, N36, G29, G11, N09, N17, N15, N53, G04, N19).
+
 
 ## Issue #13 methods merged; integration audit (5 November 2026)
 
@@ -1653,6 +1656,7 @@ equation, calibration record, experimental data or numerical benchmark changes.
 ## Janssens final workbook (28 October 2026)
 
 The final author-supplied AISI316L workbook replaces the previous file. The R = -1 tensile fatigue limit is 278.5 MPa, the first uniaxial run-out is 17,225,000 cycles, and the non-proportional torsional phases are 90 degrees. The overlay has been reduced to 15 independent operations. The updated dataset fingerprint is `a63f9325d41155bb7611b2c6272e0bbee9a46e33fefe4bc33faa47f8470f4750`. Older checkpoint notes describe superseded source revisions.
+
 
 ## Issue #22, approved fatigue-limit selection policy (28 October 2026)
 
@@ -2270,4 +2274,5 @@ No pending test failure is known. The unresolved item is source completeness, no
 - `fatigue/report/export_csv.py`
 - `tests/run_material_validation.py`
 - `tests/test_method_audit.py`
+
 

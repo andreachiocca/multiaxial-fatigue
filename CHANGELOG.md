@@ -711,6 +711,7 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - Enforced strict identifiability guards: Palmgren requires $\ge 2p = 8$ tests and low-cycle data to identify the offset $B$; on datasets without low-cycle observations (e.g. AISI 316L HCF data) the fit is rejected with singular covariance or parameter on bound, never silently falling back to Basquin.
 - Added comprehensive unit tests in `tests/test_sn_curves.py` covering parameter recovery, asymptotic limits, round-trip inverses, survival shifts, unidentifiability diagnostics, and pipeline integration.
 
+
 ### Relative RMS load error ranking, complexity axis and family selection (issue #57, decision d116)
 
 - Established the relative RMS load error against the material median as the cross-material accuracy KPI
@@ -730,6 +731,7 @@ methods; calibration and statistics; data and import; documentation). Changes:
   exporting `summary_ranking.csv`, `family_selection.csv`, and `ranking_cell_stats.csv`.
 - Added unit tests in `tests/test_ranking.py` covering complexity counts, cell statistics, 1-SE selection,
   equivalence classes, and CLI workflows.
+
 
 ### Master-curve DP_inf refactor and censored S–N fitting with run-outs (issue #38, decision d115)
 
@@ -1189,6 +1191,7 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - `eval/load_error.py`: the secant search in ln s stops beyond |ln s| = 10 and falls back to the
   bisection, as documented, instead of overflowing (SSF extrapolated on FABEST). Regression
   snapshot: no existing output changes.
+
 
 - Homepage data provenance manifests (issue #80): `examples/homepage_data.py` writes paired
   `.manifest.json` files alongside `examples/data/load_error_ranking.csv` and
