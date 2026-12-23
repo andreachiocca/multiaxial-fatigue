@@ -25,6 +25,22 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   the lives of Tables 1-3.
 - **Docs.** Guide `docs/method-guides/notch/MWCM_TCD.md` (executed example), audit row,
   bibliography and notation rows.
+### Effective Critical Plane (multifat.notch.ecp)
+
+- **New notch module.** Effective Critical Plane of Chiocca & Frendo (2024): FS or SWT on the
+  stress and strain tensors averaged over a sphere of radius $r_c$ around the critical node
+  (arithmetic nodal mean, or volume weighted as in Chiocca & Frendo 2026), the iterative search of
+  Chiocca et al. (2025), the calibration $r_c^\star = \arg\min S(r_c)$ and the design curve.
+  Under-resolved spheres raise `UnderResolvedSphereError`. Not a registered model.
+- **Evidence.** From the authors' Zenodo data (CC BY 4.0, committed in `tests/data/papers/`):
+  all published expected lives of the 2024 and 2025 papers, the Table 4 scatters and the 2026
+  Table 6 curves. Strict `xfail`s: the SWT calibration scatter and the prevision pool of the 2024
+  Table 4, and the FE consistency of the repository V-notch model (mesh not uniform over the
+  sphere), and the r_c search on the authors' calibration polynomials (0.219 mm against the
+  published 0.20 mm; data relicensed MIT by the copyright holder, `tests/data/ecp/`). 2D
+  axisymmetric models (circle in the meridional plane) are supported and tested.
+- **Docs.** Guide `docs/method-guides/notch/ECP.md` (executed example), audit row, bibliography,
+  notation rows and `tools/fe_notched/extract_sphere.py`.
 
 ### Theory of Critical Distances (multifat.notch.tcd)
 
@@ -66,10 +82,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 - `examples/value_of_information.py` builds information-level workbook copies, without changing
   the methods, and scores them against the v15b run under the pre-registered protocol
-  `docs/research/value-of-information-protocol.md` (amendment 1: Sig0 from the authors' SN_FL).
+  `docs/research/value-of-information-protocol.md` (amendment 1: Sig0 from the authors' SN_FL;
+  amendment 3: rerun on the d164 fix).
   - L1 (no torsion tests, tau_-1 = sigma_-1/sqrt(3)) against L2: the panel median change is 0.
-    The torsion curve helps 12 criteria (up to +0.088), harms 10 (up to -0.219) and is ignored
-    by 14.
+    The torsion curve helps 11 criteria (up to +0.088), harms 10 (up to -0.219) and is ignored
+    by 14. The rerun on d164 scores Crossland, VHN, PI, PBP and GAM on 14 more material cells
+    (32 lost cells, first run 46); PBP moves from "helps" to undecided.
   - L3 (FABEST bar R = 0 series as Sig0): the 5 criteria that read Sig0 get worse.
   - Reading: `docs/research/value-of-information-results.md`. No model output changes.
 
