@@ -94,7 +94,13 @@ those words out.
     leaving M/4 at mid-length. The pilot now has `KEYOPT(2)=1`.
   - **Listing format.** With the default field width 13, negative E-format numbers ran into each
     other and the converter refused the listing. The macros now set `/FORMAT,9,G,16,7,,240`.
-  - **Rerun needed.** Both fixes call for a new run of this job.
+  - **Rerun.** The same job was rerun with the fixes (23 December 2026):
+    - axial 4.897 and torsion 2.494, unchanged;
+    - bending 3.910, with a bending to axial ratio of 0.80;
+    - the listing converts to an FE CSV of 5429 nodes and 3 unit cases;
+    - the cleaned job folder holds 3.6 MB.
+
+    Mesh level 2 is still to run for the convergence check.
 
 ## Converting the results
 
