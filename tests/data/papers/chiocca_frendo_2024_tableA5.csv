@@ -1,0 +1,36 @@
+# Chiocca A., Frendo F. (2024), Int J Fatigue 189:108565, doi:10.1016/j.ijfatigue.2024.108565, Table A.5, p. 14:
+# uniaxial fatigue data of Susmel & Taylor (2007), R = -1, nominal (gross) stress amplitude sigma_a in MPa.
+dataset,N_f,sigma_a
+Axial_U_notch_R_-1,10480,161.1
+Axial_U_notch_R_-1,11078,161.1
+Axial_U_notch_R_-1,30640,125.5
+Axial_U_notch_R_-1,35970,125.5
+Axial_U_notch_R_-1,86861,97.7
+Axial_U_notch_R_-1,93534,97.7
+Axial_U_notch_R_-1,365413,75.6
+Axial_U_notch_R_-1,829687,61.5
+Axial_V_notch_R_-1,17274,178.1
+Axial_V_notch_R_-1,17379,167.2
+Axial_V_notch_R_-1,25790,165.0
+Axial_V_notch_R_-1,54368,113.5
+Axial_V_notch_R_-1,205936,82.5
+Axial_V_notch_R_-1,246267,82.0
+Axial_V_notch_R_-1,715477,57.8
+Axial_V_notch_R_-1,1624734,51.9
+Axial_V_notch_R_-1,1860848,51.8
+Axial_Hole_8_R_-1,14355,169.4
+Axial_Hole_8_R_-1,20784,170.6
+Axial_Hole_8_R_-1,49582,150.6
+Axial_Hole_8_R_-1,85835,137.1
+Axial_Hole_8_R_-1,94738,137.1
+Axial_Hole_8_R_-1,278724,115.9
+Axial_Hole_8_R_-1,625161,101.6
+Axial_Hole_8_R_-1,689936,94.9
+Axial_Hole_3_5_R_-1,15851,237.8
+Axial_Hole_3_5_R_-1,16756,237.8
+Axial_Hole_3_5_R_-1,46635,200.9
+Axial_Hole_3_5_R_-1,70922,178.4
+Axial_Hole_3_5_R_-1,95947,177.4
+Axial_Hole_3_5_R_-1,307738,149.9
+Axial_Hole_3_5_R_-1,685982,129.8
+Axial_Hole_3_5_R_-1,945291,122.7

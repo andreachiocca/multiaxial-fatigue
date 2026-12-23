@@ -109,3 +109,18 @@ levels. Observation ids do not depend on the file, so they match across the copi
    - **Effect.** Re-scoring left every point estimate and every method's classification unchanged.
      The interval bounds moved by up to 0.005; for example, the L3 interval of BP and CAIM is now
      [0.004, 0.070].
+3. **22 December 2026, after the first run, before any rerun result was computed: L1 rerun on
+   the d164 fix.**
+   - **Why.** In the first run, Crossland, VHN, PI, PBP, Kakuno and GAM were skipped at L1 on
+     about half of the materials: $\tau_{-1} = \sigma_{-1}/\sqrt{3}$ computed in floating point
+     fell one rounding error below their bound $t_{-1}/f_{-1} \ge 1/\sqrt{3}$, where the
+     hydrostatic weight is zero, not negative. This was an implementation artefact, not a
+     property of the level. d164 compares the bound with a relative tolerance of $10^{-12}$; RFB
+     keeps its strict source interval.
+   - **What changes.** Nothing in the protocol: same copies (the rebuilt `build_log.json` is
+     identical), cohort, scoring sets, metrics, bootstrap and decision rule. L1, L2 and L3 are
+     run again at a commit that contains d164, and the outputs replace those of the first run.
+     The first-run numbers stay in the Git history and are quoted next to the rerun in the
+     results.
+   - **Expected effect.** Only the six methods above can change; d164 changes no production
+     output (regression snapshot), so L2 and L3 are expected to be identical to the first run.

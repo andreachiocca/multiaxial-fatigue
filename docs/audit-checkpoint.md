@@ -15,6 +15,22 @@
 
   Then all the `_AXI` jobs are run.
 
+## ECP notch module (branch `feat/ecp-chiocca-frendo`, 23 December 2026)
+
+- `src/multifat/notch/ecp.py`, guide `docs/method-guides/notch/ECP.md`, tests
+  `tests/methods/test_ecp.py`, Zenodo data (CC BY 4.0) in `tests/data/papers/chiocca_*`, FE extract
+  `tests/data/notch/en3b07_ecp_sphere.csv` (`tools/fe_notched/extract_sphere.py`).
+- Reproduced from the published ECP values: all expected lives (2024, 2025), Table 4 scatters,
+  2026 Table 6. Strict `xfail`: 2024 SWT calibration scatter (1.318 vs 1.3255), prevision pool,
+  V-notch FE consistency (2.1x SWT, 2.6x FS).
+- Decisions (maintainer, 23 December 2026): GJS papers used 2D axisymmetric models (circle); a
+  PLANE183 axisymmetric-with-torsion macro with a uniform 0.02 mm root mesh is in preparation;
+  ECP calibration data relicensed MIT (`tests/data/ecp/`). Open: FS scale and GJS k (maintainer
+  checks); r_c = 0.219 mm from the author polynomials vs 0.20 published (strict xfail); GJS
+  nominal loads (Pedranz 2023 App. A) for an FE check.
+- Checks: test_ecp, guides, notation, fatpy, black, ruff, check_docs, generate_method_docs pass.
+- Next action: maintainer review, then the answers above; then MWCM+TCD and SED.
+
 ## Notch methods: TCD done, ECP/MWCM+TCD/SED next (23 December 2026)
 
 - **FE runs.** The maintainer ran 40 of 42 jobs (ANSYS 2025 R2). Kt checked in #223:
@@ -44,6 +60,17 @@
   2. implement ECP on the GJS cases once `elem_result.txt` arrives (reproduction target IJF
      108716);
   3. then MWCM+TCD (Susmel & Taylor 2003/2008) and SED.
+
+## Value of information rerun on d164 (23 December 2026, protocol amendment 3)
+
+- Branch `feat/value-of-information` (recreated from `main` after #217; merges the d164 branch of
+  PR #220, so merge #220 first). L1 and L3 rerun with `multifat-pipeline --models all` at a
+  commit with d164; L2 from the regression snapshot of cc0261c (same command, all workbooks).
+  Outputs in `examples/data/value_of_information/` replaced; the results doc quotes the first run.
+- Effect: lost cells 46 -> 32; worse/better/undecided 12/10/22 -> 11/10/23; panel median 0.
+  Only Crossland, VHN, PI, PBP and GAM change; every other value, L3 included, is identical.
+  PBP's Delta changes sign on 6 instead of 3 materials (undecided).
+- Next action: merge #220, then this branch; then continue the goal list below.
 
 ## Hydrostatic-weight bound in scope (22 December 2026, d164)
 

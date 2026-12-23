@@ -1,16 +1,16 @@
 {
   "protocol": "docs/research/value-of-information-protocol.md",
-  "protocol_sha256": "cfd32cd504a87bdead247f3baf0fd3bc0c449b15843c4328d8e2979df5793522",
+  "protocol_sha256": "20fe6546625465cbee49d5585adba21849d43e9f7b0cba60ec81dfc97c07c0b3",
   "cohort_manifest_sha256": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
-  "git_commit": "295c3cde81403a7a554de9e60894ce1c9b2a3aad",
+  "git_commit": "188c2579837034ab728af95c34f0d57e01734531",
   "implementation_revision": "2026-12-22",
   "n_boot": 2000,
   "seed": 0,
   "outputs": {
-    "voi_methods.csv": "a4c6c4e924911b3dcc5be0806ac2db6c0945ec0ab4d03b8b4e32bd8224dfcce4",
-    "voi_summary.csv": "66da50f3d2ecbd430d3fe5f4d67e8dbf106b32fcaab60bd6b7f1f9aab61be916",
-    "voi_materials.csv": "8e0bd5a9b4a1ab8a4421643e12bda4ed90dc1c4107fae6ff24cd0ff31fcf1e1e",
-    "voi_lost.csv": "55d9f8d9562301edca7f3784776ba0276f432a3b9923308aa4d3611fc1a9d77d",
+    "voi_methods.csv": "1281b43247e857672b82b8d91d75f97cba520e25bb96ac199a4c867773b6f39e",
+    "voi_summary.csv": "17614476ca1c51ce4e2335bb9cd6e15cb0b66e5472696b9f92d27e6bcffe1c9b",
+    "voi_materials.csv": "48286a64696c5b40f23c518740763fe21c77b614e80001bb025758019be79824",
+    "voi_lost.csv": "8da0f951faa775535442b65cd9946254610902b2f7ee55c76db6117ecb18860e",
     "build_log.json": "0ce40f12633837645c21b9bed0d8d93b00ed3389274c61673951a80a489b77a9"
   }
 }
