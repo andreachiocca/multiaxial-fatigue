@@ -6,6 +6,30 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched-specimen datasets and the first notch-method figure
+
+- **Format and reader.** `Experimental_Data/notched/<dataset>/` holds `summary.csv`,
+  `geometry.csv`, `tests.csv` and optional `curves.csv`, with `#` provenance headers; read and
+  validated by `multifat.imp.notched.load_notched_dataset` ([notched data format](docs/notched-data-format.md)).
+  The plain-specimen importer schema and the dataset fingerprints are unchanged.
+- **Datasets.** En3B round bars of Susmel & Taylor 2008 (Tables 1-3, 101 tests); En3B flat bars
+  of Susmel & Taylor 2007 (74 digitised points: the ECP repository files, relicensed MIT by the
+  copyright holder A. Chiocca on 2026-12-23, and five points of `10_En3B.xlsx`); EN-GJS-600 of
+  Pedranz et al. 2023 (Appendix A, 233 tests, run-outs inferred and checked against the Zenodo
+  files of Chiocca et al. 2025); AISI 316L wrought of Braun et al. 2024 (Tables 5-6, 42 tests);
+  FABEST FAB050-FAB056 with the plain curves of the same lots (`tools/convert_fabest_notched.py`).
+  `tests/test_notched_data.py` checks counts, spot values against the PDFs and the supplied
+  workbooks `10_En3B.xlsx` and `11_GJS600.xlsx`.
+- **Evaluation and figure.** `examples/notched_evaluation.py` calibrates the TCD (Point and Line
+  Methods, Susmel & Taylor 2007 strategy 2) on each dataset's own plain and sharpest-notch curves
+  and predicts the other notches (load-equivalent and life errors, design and assessed tests
+  apart, skipped series with reasons in `examples/data/notched/`); homepage figure
+  `docs/images/notched_tcd.png` (`examples/plot_notched_tcd.py`, in `generate_gallery.py`) and
+  README section "Notched specimens". ECP, SED and MWCM + TCD are listed as skipped (meshes not
+  resolving the ECP sphere; SED and MWCM + TCD not on `main` yet).
+- `tools/fe_notched/extract_bisector.py` reads the radial bisector of the round bars
+  (`direction = -1`); profiles in `tests/data/notch/notched_bar_bisector.csv`.
+
 ### Effective Critical Plane (multifat.notch.ecp)
 
 - **New notch module.** Effective Critical Plane of Chiocca & Frendo (2024): FS or SWT on the

@@ -103,3 +103,28 @@ def test_readme_batch_transfer_numbers_follow_the_data():
     assert f"−{-pct('Reis', 'Santus')} % from Reis" in readme
     assert f"−{-pct('FABEST', 'Santus')} % from FABEST" in readme
     assert f"(−{-pct('FABEST', 'Reis')} % and +{pct('Reis', 'FABEST')} %)" in readme
+
+
+def test_notched_evaluation_outputs_are_current():
+    """examples/data/notched/ equals a fresh run of examples/notched_evaluation.py."""
+    from examples import notched_evaluation
+
+    for name, text in notched_evaluation.build().items():
+        committed = (notched_evaluation.OUT_DIR / name).read_text(encoding="utf-8")
+        assert committed == text, f"{name} is stale: rerun examples/notched_evaluation.py"
+
+
+def test_readme_notched_numbers_follow_the_data():
+    """The TCD numbers quoted in the README section are those of the committed summary."""
+    from examples.plot_notched_tcd import headline
+
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    s = headline()
+    lm, pm = s["TCD-LM"]["assessed"], s["TCD-PM"]["assessed"]
+    assert lm["n"] == pm["n"]
+    assert (
+        f"RMS $e_L$ = {lm['rms']:.2f} on the {lm['n']} predicted failures, "
+        f"{100 * lm['f3']:.0f} % within a factor 3 on life" in readme
+    )
+    assert f"RMS $e_L$ = {pm['rms']:.2f}, conservative on average" in readme
+    assert f"(mean $e_L$ = {pm['mean']:+.2f}, {100 * pm['f3']:.0f} % within a" in readme

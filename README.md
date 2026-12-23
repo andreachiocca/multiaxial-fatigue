@@ -163,6 +163,29 @@ covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparis
 
 ![Constants from another batch of the same steel](docs/images/batch_transfer.png)
 
+### Notched specimens
+
+The notch methods are calibrated and assessed on notched datasets taken test by test from their
+primary sources ([notched data format](docs/notched-data-format.md)), with linear-elastic stress
+fields from the repository FE models (`tools/fe_notched`). So far one method is evaluated: the
+Theory of Critical Distances of Susmel & Taylor (2007), with the critical distance $L_M(N_f)$
+calibrated on each dataset's **own** plain curve and its sharpest notch. The other notches of the
+same dataset are then predicted:
+
+- **Line Method**: RMS $e_L$ = 0.11 on the 65 predicted failures, 95 % within a factor 3 on life;
+- **Point Method**: RMS $e_L$ = 0.22, conservative on average (mean $e_L$ = +0.19, 52 % within a
+  factor 3), as Susmel & Taylor found on their own data.
+
+Caveats: only uniaxial (mode I) tests are in scope, on three materials (flat En3B at R = -1 and
+0.1, round 42CrMo4 FABEST bars of the May 2021 lot, EN-GJS-600 at R = -1); the En3B points are
+digitised from the paper's figures. The FABEST November 2021 lot cannot be calibrated (its
+sharpest notch is weaker than its Kt predicts), the Braun specimens are left out because the FE
+and the published Kt disagree by 26-31 %, and the multiaxial datasets wait for MWCM + TCD, SED and
+the 2D axisymmetric ECP models. Every skipped series and its reason is in
+`examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evaluation.py`.
+
+![Notched specimens: Theory of Critical Distances](docs/images/notched_tcd.png)
+
 ## Method coverage
 
 <!-- METHOD_NAVIGATION_START -->

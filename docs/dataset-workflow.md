@@ -35,7 +35,7 @@ Legacy workbooks keep their own conventions: a `Null` stress denotes an inactive
 | CX18 | Resolved (d121): the overlay sets the XC18 values of Lasserre & Froustey 1992 (310 / 179 MPa) and removes the XC18 rows from 30NCD16. |
 | Ti6Al4V | One Summary source names Ti64Al4V (Delahay). Both source rows have R = -1, so the workbook supplies their mean limits of 576 and 416.75 MPa. Resolved by overlay: only the Meneghetti values are kept (d108) and the 4 Delahay rows are removed (d109). |
 | AISI316L | The Average row mixes Janssens' R = -1 amplitude with Braun's R = 0 stress range. The final author-supplied Summary reports 278.5 and 144 MPa at R = -1; the experimental observations and phase shifts are corrected in this final source. The axial limit and the distinct Braun batch require scientific review before using the resulting comparisons. |
-| En3B, GJS600 | Every observation is notched, outside the plain-specimen scope. |
+| En3B, GJS600 | Every observation is notched, outside the plain-specimen scope. The notched tests of these and other sources are read test by test from the primary sources in `Experimental_Data/notched/` ([notched data format](notched-data-format.md)). |
 | Fatigue-limit sets | CX18, 30NCD16, 25CrMo4, 982FA, 34Cr4, GGG60 and S65A contain limit states only. CX18 and S65A are resolved (d121, d124); in 34Cr4 the pure R = -1 rows still contradict the Summary limits and 25CrMo4 holds finite-cycle survivals (see PROVENANCE.md), so their fatigue index errors await the source check. |
 
 ## Assessment and calibration
