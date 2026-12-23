@@ -237,6 +237,7 @@ def test_bisector_tensor_listing_groups_steps_by_component_tables(tmp_path):
     assert any("sha256=" in line for line in lines if line.startswith("#"))
     assert sum(1 for line in lines if line.startswith("CASE,")) == 5
 
+
 # --- 2D axisymmetric macro (notched_bar_axi)
 
 AXI_MACRO = MACRO_DIR / "notched_bar_axi.mac"
