@@ -15,10 +15,16 @@
 /PREP7
 RG = DG/2
 RHH = DH/2
-LH = 3*DG
+! half-length 2 DG (3 DG gave about 1e6 tetrahedra in the first runs)
+LH = 2*DG
 PI = ACOS(-1)
-SROOT = RHH/(8*LEVEL)
-SFAR = DG/8
+SROOT = RHH/(6*LEVEL)
+SFAR = DG/6
+NELMAX = 400000
+ZCUT = 3*DH
+*IF,ZCUT,LT,DG/2,THEN
+  ZCUT = DG/2
+*ENDIF
 YEXP = 3*DH
 ET,1,SOLID187
 MP,EX,1,EMOD
@@ -29,6 +35,13 @@ WPROTA,0,0,90
 CYLIND,RHH,0,-RG-1,RG+1
 WPCSYS,-1,0
 VSBV,1,2
+! split the bar at z = +-ZCUT so that the bore refinement stays in the middle slice
+! (the first runs of FAB050_H20 meshed the whole bar with about 1e6 tetrahedra)
+WPOFFS,0,0,ZCUT
+VSBW,ALL
+WPOFFS,0,0,-2*ZCUT
+VSBW,ALL
+WPCSYS,-1,0
 
 ! refine the hole bore: areas whose keypoints all lie within RHH (+ tolerance) of the X axis
 ALLSEL,ALL
@@ -38,14 +51,27 @@ LSLK,S,1
 LESIZE,ALL,SROOT
 ASLL,S,1
 AESIZE,ALL,SROOT
+! every other line keeps the coarse size, so the refinement stays at the bore
+LSEL,INVE
+LESIZE,ALL,SFAR
 ALLSEL,ALL
 ESIZE,SFAR
 MSHAPE,1,3D
 MSHKEY,0
+! faster growth of the tetrahedra away from the refined bore
+MOPT,TETEXPND,2
 TYPE,1
 MAT,1
 VMESH,ALL
 ALLSEL,ALL
+*GET,NEL,ELEM,0,COUNT
+*IF,NEL,GT,NELMAX,THEN
+  *CFOPEN,kt_result,txt
+  *VWRITE,NEL,NELMAX
+('# MESH TOO LARGE: ',F10.0,' elements > ',F10.0,'; job stopped before the solution')
+  *CFCLOS
+  /EXIT,NOSAVE
+*ENDIF
 
 ET,3,TARGE170
 ! KEYOPT(2)=1: the pilot keeps only the constraints given here (the default would fix every
