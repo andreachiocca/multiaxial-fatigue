@@ -189,6 +189,55 @@ def test_element_table_refuses_ragged_rows(tmp_path):
         convert_elements(src, tmp_path / "e.csv")
 
 
+PATH_LISTING = """
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+
+ ***** PATH VARIABLE SUMMARY *****
+
+         S               SX              SY              SZ              SXY             SYZ             SXZ
+    0.000000       0.1152374E-001   3.780868        1.147717       0.2039251E-002 -0.1818989E-011   0.000000
+   0.1250000E-001  0.2041690        3.372477        1.089021       0.4002974E-002 -0.3624126E-011   0.000000
+
+ ***** PATH VARIABLE SUMMARY *****
+
+         S               SX              SY              SZ              SXY             SYZ             SXZ
+   0.2500000E-001  0.3396457        3.054373        1.038739       0.5941417E-002 -0.1117619E-011   0.000000
+
+ ***** PATH VARIABLE SUMMARY *****
+
+         S               S1              S3
+    0.000000        3.780869       0.1152264E-001
+
+ ***** PATH VARIABLE SUMMARY *****
+
+         S               SX              SY              SZ              SXY             SYZ             SXZ
+    0.000000       0.0             0.0             0.0             0.0            -2.039790        0.0
+   0.1250000E-001  0.0             0.0             0.0             0.0            -1.915260        0.0
+
+ ***** PATH VARIABLE SUMMARY *****
+
+         S               S1              S3
+    0.000000        2.039790      -2.039790
+"""
+
+
+def test_bisector_tensor_listing_groups_steps_by_component_tables(tmp_path):
+    """Only the first SET is echoed: the step is the ordinal of the SX..SXZ group (paged)."""
+    from extract_bisector_tensors import main, path_tensors
+
+    src = tmp_path / "path_result.txt"
+    src.write_text(PATH_LISTING, encoding="ascii")
+    tables = path_tensors(src)
+    assert sorted(tables) == [1, 2]
+    assert [row[0] for row in tables[1]] == [0.0, 0.0125, 0.025]
+    assert tables[1][0][2] == pytest.approx(3.780868)
+    assert tables[2][1][5] == pytest.approx(-1.91526)
+    main([str(tmp_path / "out.csv"), f"CASE={src}:1+2"])
+    lines = (tmp_path / "out.csv").read_text().splitlines()
+    assert any("sha256=" in line for line in lines if line.startswith("#"))
+    assert sum(1 for line in lines if line.startswith("CASE,")) == 5
+
+
 # --- 2D axisymmetric macro (notched_bar_axi)
 
 AXI_MACRO = MACRO_DIR / "notched_bar_axi.mac"
