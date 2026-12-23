@@ -1,0 +1,17 @@
+# Source: https://github.com/andreachiocca/ecp (commit 9d5115258d5a13b926788a0c636a417d94e85efd), CALIBRATION/ data files,
+# values copied unchanged; data only, no code. Relicensed MIT by the copyright holder A. Chiocca, 2026-12-23.
+# En3B steel, Chiocca & Frendo (2024), Int J Fatigue 189:108565, doi:10.1016/j.ijfatigue.2024.108565, FS calibration (R = -1).
+# Calibration tests: experimental life N_f (cycles), nominal stress amplitude sigma_a (MPa), load F (N).
+geometry,N_f,sigma_a,F
+Axial_Hole_8_R_-1,49582.37603,150.5716669,22585.75003
+Axial_Hole_8_R_-1,85835.26308,137.1158935,20567.38403
+Axial_Hole_8_R_-1,94737.72196,137.1281837,20569.22756
+Axial_Hole_8_R_-1,278724.3922,115.8731736,17380.97604
+Axial_Hole_8_R_-1,625160.6386,101.6437848,15246.56772
+Axial_Hole_8_R_-1,689935.7974,94.87394623,14231.09193
+Axial_V_notch_R_-1,54368.21236,113.4753142,17021.29713
+Axial_V_notch_R_-1,205935.5623,82.54092287,12381.13843
+Axial_V_notch_R_-1,246266.9075,81.99432026,12299.14804
+Axial_V_notch_R_-1,715477.0246,57.81559088,8672.338632
+Axial_V_notch_R_-1,1624734.328,51.85065835,7777.598753
+Axial_V_notch_R_-1,1860847.501,51.8377921,7775.668815

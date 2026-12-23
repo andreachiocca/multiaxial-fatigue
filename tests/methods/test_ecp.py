@@ -420,3 +420,89 @@ def test_published_unit_values_are_self_consistent():
         rel = 2 * 0.05 / s  # SWT ~ sigma^2: twice the relative rounding of sigma_a
         assert np.all(np.abs(rows.ECP.to_numpy() / (pub["SWT"] * s**2) - 1) <= 2 * rel)
         assert math.isfinite(pub["FS"][0]) and pub["FS"][0] > 0
+
+
+# ------------------------------- authors' calibration inputs (andreachiocca/ecp, relicensed MIT)
+
+
+def _author_fs_matrix(grid):
+    """FS~ of every calibration test versus r_c from the authors' unit-load polynomials (Eq. 7)."""
+    poly = load_table("../ecp/chiocca_2024_fs_calibration_polynomials")
+    tests = load_table("../ecp/chiocca_2024_fs_calibration_tests")
+    coeffs = ["c6", "c5", "c4", "c3", "c2", "c1", "c0"]
+    cols, N = [], []
+    for geometry in ("Axial_Hole_8_R_-1", "Axial_V_notch_R_-1"):
+        rows = poly[poly.geometry == geometry].set_index("quantity")
+        dgam = np.polyval(rows.loc["dgam", coeffs].to_numpy(float), grid)
+        sn = np.polyval(rows.loc["sn", coeffs].to_numpy(float), grid)
+        for F, n in tests.loc[tests.geometry == geometry, ["F", "N_f"]].to_numpy():
+            cols.append(0.5 * (F * dgam + F**2 * (K_EN3B / SY_EN3B) * dgam * sn))
+            N.append(n)
+    return np.array(cols).T, np.array(N)
+
+
+GRID_2024 = np.linspace(0.0, 0.5, 500)  # trial radii of the authors' script
+
+
+def test_author_polynomials_reproduce_published_fs_values():
+    """At the grid radius nearest 0.20 mm the authors' inputs give the published Zenodo FS~."""
+    i = int(np.argmin(np.abs(GRID_2024 - 0.2)))
+    M, N = _author_fs_matrix(GRID_2024)
+    pub = EN3B[(EN3B.criterion == "FS") & EN3B.dataset.isin(EN3B_CAL)]
+    for n, value in zip(N, M[i]):
+        row = pub[(pub.N_f - n).abs() < 1e-3]
+        assert value == pytest.approx(float(row.ECP.iloc[0]), rel=1e-9)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="IJF 108565 reports r_c(FS) = 0.20 mm (Fig. 6c, R = -1, V notch + 8 mm hole). The authors' "
+    "calibration polynomials (andreachiocca/ecp 9d51152), which reproduce the published FS~ at "
+    "r_c = 0.2004 mm, give S(r_c) minimal at r_c = 0.2194 mm (S = 0.2576 against 0.3133 at 0.2004). "
+    "Open with the maintainer: polynomials of a later version than the paper?",
+)
+def test_author_polynomials_rc_search():
+    M, N = _author_fs_matrix(GRID_2024)
+    cal = ecp.calibrate_control_radius(GRID_2024, M, N)
+    assert cal.r_c == pytest.approx(0.20, abs=0.005)
+
+
+# ---------------------------------------------- 2D axisymmetric models (circle in the meridional plane)
+
+
+def _meridional_lattice(h=0.005, root=7.0, half=0.4):
+    """Uniform nodes of the material side x <= root of a meridional plane (z = 0)."""
+    xs = np.arange(root - 2 * half, root + 1e-9, h)
+    ys = np.arange(-half, half + 1e-9, h)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    return np.column_stack([X.ravel(), Y.ravel(), np.zeros(X.size)])
+
+
+def test_axisymmetric_circle_average_of_a_linear_field():
+    """2D model: x radius, y axis, z = 0; the sphere cuts the plane in a circle of radius r_c.
+
+    Axial unit case sigma_yy = 5 - 2 (7 - x), torsion unit case tau_y-theta (slot S_yz) = 3 - (7 - x).
+    At the root on the free edge the circle is a half disc whose centroid lies 4 r_c / (3 pi)
+    inside the material, so the mean of a linear field is its value there (uniform lattice,
+    discretisation shifts the node centroid by less than h / 2, so the tolerance is the slope
+    times h / 2).
+    """
+    x = _meridional_lattice()
+    depth = 7.0 - x[:, 0]
+    T = np.zeros((len(x), 2, 3, 3))
+    T[:, 0, 1, 1] = 5.0 - 2.0 * depth
+    T[:, 1, 1, 2] = T[:, 1, 2, 1] = 3.0 - depth
+    root, r_c = np.array([7.0, 0.0, 0.0]), 0.12
+    S_bar = ecp.nodal_average(x, T, root, r_c)
+    d = 4 * r_c / (3 * math.pi)
+    assert S_bar[0, 1, 1] == pytest.approx(5.0 - 2.0 * d, abs=2.0 * 0.005 / 2)
+    assert S_bar[1, 1, 2] == pytest.approx(3.0 - d, abs=1.0 * 0.005 / 2)
+    inside = ecp.in_sphere(x, root, r_c)
+    np.testing.assert_allclose(S_bar, T[inside].mean(axis=0), rtol=1e-12)
+    # ECP of 90 deg out-of-phase axial + torsion equals the factor of the averaged unit cases
+    load = dict(F_a=[100.0, 60.0], phi=[0.0, 90.0])
+    value = ecp.ecp_factor(x, T, root, r_c, criterion="SWT", E=174000.0, nu=0.27, **load)
+    assert value == pytest.approx(
+        ecp.cp_factor(S_bar, criterion="SWT", E=174000.0, nu=0.27, **load), rel=1e-12
+    )
+    assert value < ecp.cp_factor(T[np.argmin(depth)], criterion="SWT", E=174000.0, nu=0.27, **load)

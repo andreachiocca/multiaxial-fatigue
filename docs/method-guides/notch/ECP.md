@@ -70,7 +70,8 @@ search of `multifat.eval`.
   normal-strain range. Both clip the largest normal stress at zero; the papers do not clip.
 - **FS scale.** FS is $\gamma_a(1 + k\sigma_n/\sigma_y)$ with $\gamma_a$ the engineering shear
   amplitude (Fatemi & Socie 1988, Eq. 8). The authors' published ECP values are consistent with
-  half of it. This constant changes $A$ only, not $r_c^\star$ nor any life (open question below).
+  half of it. This constant changes $A$ only, not $r_c^\star$ nor any life. The scale and the
+  value of $k$ used for the GJS data (not printed in the 2025 paper) are open with the maintainer.
 - **Loading.** Constant amplitude, $F_k(t) = F_{m,k} + F_{a,k}\sin(\omega t - \varphi_k)$ on each
   unit case $k$. On each plane the shear path is then an ellipse; its minimum circumscribed circle
   has the major axis as diameter, which is the repository `longest_chord` range. The maximum path
@@ -81,6 +82,15 @@ search of `multifat.eval`.
   the sphere. Both means raise `UnderResolvedSphereError` below `min_count` points. A count above
   it does not prove the mesh uniform: an arithmetic mean on a graded mesh is biased towards the
   finer region.
+- **2D axisymmetric models.** The GJS analyses of the 2025 paper used 2D axisymmetric models with
+  a circular area (maintainer, 2026-12-23). Give the meridional nodes with $z = 0$ ($x$ radius,
+  $y$ axis, the torsion shear $\tau_{y\theta}$ in the `S_yz` slot): the sphere test then selects
+  the circle of radius $r_c$, and the arithmetic mean holds on a uniform mesh.
+- **3D revolved meshes are not usable.** The `notched_bar` models of `tools/fe_notched` are
+  revolved in 48 sectors of 7.5° (about 0.46 mm at the root) and list corner nodes only. A sphere
+  of $r_c \le 0.3$ mm holds no element centroid, so `volume_average` refuses it, and only a few
+  meridional nodes of a graded mesh, so the nodal mean is biased. Use 2D axisymmetric (or
+  uniformly refined) models and set `min_count`.
 - **Design curve.** Least squares of $\ln\widetilde{CP}$ on $\ln N_f$, lives from
   $N_f = (\widetilde{CP}/A)^{1/b}$. The papers do not state the regression direction; this one
   reproduces the published Zenodo lives to $10^{-14}$.
@@ -115,7 +125,11 @@ search of `multifat.eval`.
 2. **Repository.** `calibrate_control_radius` takes the ECP factor of every calibration test at
    every trial radius and returns $r_c^\star$, $S(r_c)$ and the design curve. Nothing is fitted
    silently.
-3. **Records.** The published ECP values and lives of the tests are in
+3. **Authors' inputs.** The unit-load polynomials of the 2024 FS calibration (V notch and 8 mm
+   hole) from the authors' repository, relicensed MIT by the copyright holder, are in
+   `tests/data/ecp/`. They reproduce the published $\widetilde{FS}$ at $r_c = 0.2004$ mm, but
+   their scatter curve is minimal at $r_c = 0.219$ mm, not 0.20 mm (strict `xfail`, open).
+4. **Records.** The published ECP values and lives of the tests are in
    `tests/data/papers/chiocca_frendo_2024_ecp_zenodo.csv` and
    `tests/data/papers/chiocca_2025_ecp_gjs_zenodo.csv` (Zenodo, CC BY 4.0).
 
@@ -170,10 +184,12 @@ ranking, because no notched dataset is imported yet.
   - 2025: all published lives within the three-digit rounding of the data, and $T_{ECP}$ 1.177
     and 1.246 against the printed 1.17 and 1.25;
   - 2026: Table 6, $\widetilde{CP}(2\times10^6) = A(2\times10^6)^b$.
-- **Open (strict `xfail`).** Table 4 of 2024 prints 1.318 for the SWT calibration scatter, but
+- **Open (strict `xfail`).** The authors' calibration polynomials give $r_c^\star = 0.219$ mm
+  ($S = 0.258$) against the published 0.20 mm ($S = 0.313$ there). Table 4 of 2024 prints 1.318 for the SWT calibration scatter, but
   the published SWT values give 1.3255. The "prevision dataset" scatters (1.773 and 4.549) are not
   reproduced by any pooling of the published datasets that was tried.
-- **Closed forms.** Uniform field ($\widetilde{CP}$ = local value for any $r_c$), $r_c\to0$,
+- **Closed forms.** 2D axisymmetric circle average of a linear field at a free edge (half-disc
+  centroid $4r_c/3\pi$), uniform field ($\widetilde{CP}$ = local value for any $r_c$), $r_c\to0$,
   tension and torsion values, the load scaling of Eqs. (7)-(8), the iterative search and a
   constructed calibration.
 - **FE consistency** (our FE, not the authors'). The repository V-notch model gives unit-load

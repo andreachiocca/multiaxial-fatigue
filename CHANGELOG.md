@@ -17,7 +17,9 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   all published expected lives of the 2024 and 2025 papers, the Table 4 scatters and the 2026
   Table 6 curves. Strict `xfail`s: the SWT calibration scatter and the prevision pool of the 2024
   Table 4, and the FE consistency of the repository V-notch model (mesh not uniform over the
-  sphere).
+  sphere), and the r_c search on the authors' calibration polynomials (0.219 mm against the
+  published 0.20 mm; data relicensed MIT by the copyright holder, `tests/data/ecp/`). 2D
+  axisymmetric models (circle in the meridional plane) are supported and tested.
 - **Docs.** Guide `docs/method-guides/notch/ECP.md` (executed example), audit row, bibliography,
   notation rows and `tools/fe_notched/extract_sphere.py`.
 

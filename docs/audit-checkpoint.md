@@ -8,10 +8,11 @@
 - Reproduced from the published ECP values: all expected lives (2024, 2025), Table 4 scatters,
   2026 Table 6. Strict `xfail`: 2024 SWT calibration scatter (1.318 vs 1.3255), prevision pool,
   V-notch FE consistency (2.1x SWT, 2.6x FS).
-- Blockers (maintainer): repository meshes do not resolve the sphere (GJS 7.5 deg sectors, hole
-  0.3-0.4 mm); 2D axisymmetric or refined models? FS scale (published values = half the
-  engineering form); FS k for GJS; GJS nominal loads (Pedranz 2023 App. A) for an FE check; the
-  author script's polynomials give r_c = 0.219 mm, not 0.20 mm (FS, En3B).
+- Decisions (maintainer, 23 December 2026): GJS papers used 2D axisymmetric models (circle); a
+  PLANE183 axisymmetric-with-torsion macro with a uniform 0.02 mm root mesh is in preparation;
+  ECP calibration data relicensed MIT (`tests/data/ecp/`). Open: FS scale and GJS k (maintainer
+  checks); r_c = 0.219 mm from the author polynomials vs 0.20 published (strict xfail); GJS
+  nominal loads (Pedranz 2023 App. A) for an FE check.
 - Checks: test_ecp, guides, notation, fatpy, black, ruff, check_docs, generate_method_docs pass.
 - Next action: maintainer review, then the answers above; then MWCM+TCD and SED.
 

@@ -40,7 +40,7 @@ Repository choices:
     repository form ``gamma_a (1 + k sigma_n / sigma_y)`` with ``gamma_a`` the engineering shear
     strain amplitude (Fatemi & Socie 1988, Eq. 8); the published ECP values of the authors are
     consistent with half of it, a constant factor that changes ``A`` but neither ``r_c*`` nor any
-    life. Constant
+    life; the scale and ``k`` used by the authors are open with the maintainer. Constant
     amplitude loading is ``F_k(t) = F_m,k + F_a,k sin(omega t - phi_k)`` on each unit case ``k``;
     on every plane the shear path is then an ellipse, and its minimum circumscribed circle (the
     rule of the 2024 and 2025 papers) has the major axis as diameter, which is the repository
@@ -51,7 +51,9 @@ Repository choices:
     elements much smaller than ``r_c`` in every direction. Both means refuse a sphere with fewer
     than ``min_count`` points (``UnderResolvedSphereError``); a count above it does not prove
     that the mesh is uniform, and an arithmetic mean on a graded mesh is biased towards the
-    finer region. The design
+    finer region. Two-dimensional axisymmetric models (2025 paper) pass their meridional nodes
+    with ``z = 0`` (``x`` radius, ``y`` axis, torsion in the ``S_yz`` slot): the sphere then cuts
+    the plane in the circle of radius ``r_c`` of the papers. The design
     curve regresses ``ln ECP`` on ``ln N_f`` and returns ``N_f = (ECP / A)^(1/b)``: the papers do
     not state the regression direction, and this one reproduces the published Zenodo lives to
     1e-14 (IJF 108565). ``S`` is the sample standard deviation (``n - 1``) of the natural-log
