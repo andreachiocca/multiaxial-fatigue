@@ -1,0 +1,193 @@
+! flat_notch.mac - flat specimen with an edge notch (U or V), an optional opposite circular cutout,
+! or a central through hole; linear elastic, 3D SOLID186, axial load.
+!
+! Called by a case macro that first sets (mm, N, MPa):
+!   WG     gross width               TH     thickness
+!   HN     edge-notch depth          RHO    notch root radius (edge notch)
+!   OMEGA  notch opening angle (deg; 0 = U notch with parallel flanks)
+!   HC, RC depth and radius of the circular cutout on the opposite edge (HC = 0: none)
+!   RH     radius of a central hole (RH > 0: hole instead of edge notch; HN, RHO ignored)
+!   EMOD, PNU  elastic constants      LEVEL  mesh level (1, or 2 = root element size halved)
+!   CLAMP  1: the loaded end keeps its lateral position and rotation (hydraulic grips), 0: free
+!
+! Geometry: profile in the global XY plane (X across the width, Y = load axis), extruded in +Z by
+! TH. The edge notch opens at X = 0 with its root at (HN, 0); a hole is centred at (WG/2, 0) and its
+! root is taken at (WG/2 + RH, 0). One load step: axial force FY giving 1 MPa on the net section.
+! Outputs (working directory): fe_result.txt, path_result.txt, kt_result.txt, as notched_bar.mac.
+
+/PREP7
+LH = 3*WG
+PI = ACOS(-1)
+AOM = OMEGA/2*PI/180
+*IF,RH,GT,0,THEN
+  RRT = RH
+  XRT = WG/2+RH
+  WNET = WG-2*RH
+  XEND = WG
+*ELSE
+  RRT = RHO
+  XRT = HN
+  WNET = WG-HN-HC
+  XEND = WG-HC
+*ENDIF
+SROOT = RRT/(8*LEVEL)
+SMAXR = WNET/12
+*IF,SROOT,GT,SMAXR,THEN
+  SROOT = SMAXR
+*ENDIF
+SFAR = WG/10
+*IF,SFAR,GT,2,THEN
+  SFAR = 2
+*ENDIF
+NZ = 8
+YEXP = 3*RRT
+*IF,YEXP,LT,2,THEN
+  YEXP = 2
+*ENDIF
+
+ET,1,SOLID186
+KEYOPT,1,2,1
+ET,9,MESH200
+KEYOPT,9,1,7
+MP,EX,1,EMOD
+MP,PRXY,1,PNU
+
+! --- profile: rectangle minus notch (or hole) minus opposite cutout
+BLC4,0,-LH,WG,2*LH
+*IF,RH,GT,0,THEN
+  CYL4,WG/2,0,RH
+*ELSE
+  XC = HN-RHO
+  CYL4,XC,0,RHO
+  P1X = XC+RHO*SIN(AOM)
+  P1Y = RHO*COS(AOM)
+  *IF,P1X,GT,0,THEN
+    SFL = (P1X+1)/COS(AOM)
+    K,9001,XC,0
+    K,9002,P1X,P1Y
+    K,9003,P1X-SFL*COS(AOM),P1Y+SFL*SIN(AOM)
+    K,9004,P1X-SFL*COS(AOM),-P1Y-SFL*SIN(AOM)
+    K,9005,P1X,-P1Y
+    A,9001,9002,9003,9004,9005
+  *ENDIF
+*ENDIF
+*IF,HC,GT,0,THEN
+  CYL4,WG-HC+RC,0,RC
+*ENDIF
+ALLSEL,ALL
+ASBA,1,ALL
+WPROTA,0,90,0
+ASBW,ALL
+WPCSYS,-1,0
+
+! --- 2D mesh refined at the root, extruded through the thickness
+ALLSEL,ALL
+LSEL,S,RADIUS,,RRT
+LESIZE,ALL,SROOT
+ALLSEL,ALL
+LSEL,S,RADIUS,,RRT
+KSLL,S
+KESIZE,ALL,SROOT
+ALLSEL,ALL
+TYPE,9
+MSHAPE,0,2D
+MSHKEY,0
+ESIZE,SFAR
+AMESH,ALL
+TYPE,1
+MAT,1
+EXTOPT,ESIZE,NZ,0
+EXTOPT,ACLEAR,1
+EXTOPT,ATTR,0,0,0
+VEXT,ALL,,,0,0,TH
+ALLSEL,ALL
+
+! --- pilot node on the loaded end (rigid surface constraint)
+ET,3,TARGE170
+ET,4,CONTA174
+KEYOPT,4,2,2
+KEYOPT,4,4,2
+KEYOPT,4,12,5
+R,3
+NSEL,S,LOC,Y,LH
+ESLN,S,0
+TYPE,4
+REAL,3
+ESURF
+ALLSEL,ALL
+*GET,NMAX,NODE,0,NUM,MAX
+NPIL = NMAX+1
+N,NPIL,WG/2,LH,TH/2
+TYPE,3
+REAL,3
+TSHAP,PILO
+E,NPIL
+ALLSEL,ALL
+FINISH
+
+FAX = WNET*TH
+/SOLU
+ANTYPE,STATIC
+NSEL,S,LOC,Y,-LH
+D,ALL,UX,0,,,,UY,UZ
+ALLSEL,ALL
+*IF,CLAMP,EQ,1,THEN
+  D,NPIL,UX,0,,,,UZ,ROTX,ROTY,ROTZ
+*ENDIF
+TIME,1
+F,NPIL,FY,FAX
+SOLVE
+FINISH
+
+/POST1
+/GRAPHICS,FULL
+ALLSEL,ALL
+SET,1
+NSURF = NODE(XRT,0,0)
+NMID = NODE(XRT,0,TH/2)
+*GET,KS1,NODE,NSURF,S,Y
+*GET,KM1,NODE,NMID,S,Y
+*GET,KM2,NODE,NMID,S,1
+! net stress 1 MPa, so the gross stress is WNET/WG
+KGS = KS1*WG/WNET
+KGM = KM1*WG/WNET
+*CFOPEN,kt_result,txt
+*VWRITE,WG,TH,HN,RHO
+('# WG ',F9.3,' TH ',F8.3,' HN ',F8.3,' RHO ',F9.4)
+*VWRITE,OMEGA,RH,LEVEL,SROOT
+('# OMEGA ',F7.2,' RH ',F8.3,' LEVEL ',F4.0,' SROOT ',F10.5)
+*VWRITE,WNET,CLAMP
+('# WNET ',F9.4,'  CLAMP ',F4.0)
+*VWRITE,KM1,KM2,KS1
+('KT_AXIAL_NET SY_MID ',F11.5,' S1_MID ',F11.5,' SY_SURFACE ',F11.5)
+*VWRITE,KGM,KGS
+('KT_AXIAL_GROSS SY_MID ',F12.5,'  SY_SURFACE ',F12.5)
+*CFCLOS
+
+/OUTPUT,path_result,txt
+PATH,BISECT,2,30,200
+PPATH,1,0,XRT,0,TH/2
+PPATH,2,0,XEND,0,TH/2
+PDEF,SX,S,X
+PDEF,SY,S,Y
+PDEF,SZ,S,Z
+PDEF,SXY,S,XY
+PDEF,SYZ,S,YZ
+PDEF,SXZ,S,XZ
+PRPATH,SX,SY,SZ,SXY,SYZ,SXZ
+PDEF,S1,S,1
+PDEF,S3,S,3
+PRPATH,S1,S3
+/OUTPUT
+
+NSEL,S,LOC,Y,-YEXP,YEXP
+/PAGE,99999,,99999
+/OUTPUT,fe_result,txt
+NLIST
+/NOPR
+SET,1
+/GOPR
+PRNSOL,S,COMP
+/OUTPUT
+ALLSEL,ALL
+FINISH

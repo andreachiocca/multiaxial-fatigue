@@ -1,5 +1,33 @@
 # Development continuation checkpoint
 
+## Notched specimens: APDL package (23 December 2026, scheduled job)
+
+- **Branch and PR.** Branch `feat/fe-notched-apdl`, files `tools/fe_notched/`: 3 generic macros,
+  `cases.csv` (21 cases, each with its source), 42 generated case macros, `run_all.bat` (ANSYS
+  2025 R2, `-smp`), `convert_results.py`, README, and `tests/test_fe_notched.py`.
+  - An independent APDL review was applied: the gross Kt was inverted, `*VWRITE` with array
+    elements printed whole columns, and MESH200 needed `KEYOPT(1)=7`. The macros have never run
+    here (no ANSYS).
+- **Sources read for the geometries:**
+  - FABEST summary v1.6 and the database: notched curves FAB050 to FAB056, axial and torsion, no
+    published Kt.
+  - Susmel & Taylor 2007 (flat En3B) and 2008 (round En3B, multiaxial; MWCM + TCD).
+  - Benedetti et al. 2022 (EN-GJS-600-3, multiaxial; TCD + criteria).
+  - Braun et al. 2024 (flat U/V, axial). The 10 cells of Tables 5-6 listed in PROVENANCE match the
+    PDF, so the old workbook values are wrong.
+- **Open points for the maintainer:**
+  - FAB055 radius (0.3 on the drawing, 0.375 in the database);
+  - FAB052 radius (2, database only);
+  - support span and grips of Susmel & Taylor 2007;
+  - Kt basis of Braun.
+- **Exact next action:** the maintainer runs `run_all.bat` (first GJS_C_SHARP_AX_L1) and sends back
+  `results/`. Then:
+  - run `convert_results.py`;
+  - accept the cases whose two mesh levels agree within 2 % and that match the published Kt;
+  - import the notched test data (Braun Tables 5-6, FABEST FAB050-056, En3B 2008 Tables 1-3,
+    GJS600 from Fig. 2) into workbooks;
+  - implement TCD (Susmel & Taylor 2007 Eqs 1-13) and MWCM + TCD (2008), from the originals only.
+
 ## Plan to submission: accuracy ceiling and value of information (22 December 2026, d163)
 
 - `main` at `6e86aa4` after #212 (d161) and #213 (d162, Kim Table 4 strict xfails). Earlier

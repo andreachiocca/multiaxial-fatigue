@@ -1,0 +1,26 @@
+# Notched specimen cases for the APDL macros (mm, MPa). One row per geometry; each runs at mesh levels 1 and 2.
+# macro: notched_bar (circumferential notch in a round bar), flat_notch (flat specimen), bar_hole (transverse hole).
+# Published Kt: value and basis as printed by the source (net/gross section); empty when the source gives none.
+# Assumed values are flagged in the note column; every geometry value cites its source.
+case,macro,DG,DN,RHO,OMEGA,WG,TH,HN,HC,RC,RH,DH,EMOD,PNU,kt_axial,kt_torsion,kt_basis,source,note
+FAB051_V05,notched_bar,20,10,0.5,90,,,,,,,,206362,0.296,,,,FABEST FAB051 (axial) and FAB054 (torsion); drawings image106 (D20/D10 90deg R0.5) and V_05_10; summary v1.6 pp.83 and 89,E and nu from summary Table 1
+FAB052_V20,notched_bar,20,10,2.0,90,,,,,,,,206362,0.296,,,,FABEST FAB052 (axial); radius 2 from the database (SP_V3) only: the drawing shows R0.5,radius not on a drawing
+FAB055_V03,notched_bar,12,6,0.3,90,,,,,,,,206362,0.296,,,,FABEST FAB055 (axial); drawing image116 D12/D6 90deg R0.3,database gives 0.375: run both
+FAB055_V0375,notched_bar,12,6,0.375,90,,,,,,,,206362,0.296,,,,FABEST FAB055 (axial); database SP_V3 = 0.375,drawing gives 0.3: run both
+FAB056_V12,notched_bar,12,6,1.2,90,,,,,,,,206362,0.296,,,,FABEST FAB056 (axial); drawing image119 D12/D6 90deg R1.2,
+FAB050_H20,bar_hole,12,,,,,,,,,,2,206362,0.296,,,,FABEST FAB050 (axial; net section) and FAB053 (torsion; gross section); drawings 12_H20 and H_2_12,straight bar: the R50 transitions are not modelled
+EN3B08_R020,notched_bar,8,5,0.2,60,,,,,,,,208500,0.3,3.8,2.1,net,Susmel & Taylor 2008 FFEMS 31:1047 Fig.8a Tables 4-5 (sharp notch),nu assumed 0.3 (not given)
+EN3B08_R125,notched_bar,8,5,1.25,60,,,,,,,,208500,0.3,1.8,1.3,net,Susmel & Taylor 2008 Fig.8a Tables 4-5 (intermediate notch; 60deg from the text p.1055),nu assumed 0.3
+EN3B08_R400,notched_bar,8,5,4.0,0,,,,,,,,208500,0.3,1.3,1.1,net,Susmel & Taylor 2008 Fig.8a Tables 4-5 (blunt R4 groove),depth 1.5 < radius: circular groove without flanks
+GJS_C_SHARP_AX,notched_bar,20,14,0.30,60,,,,,,,,174000,0.270,4.95,,net (INFERRED),Benedetti et al. 2022 IJF 156:106703 Fig.1c Table 2 (measured radius 0.30),nu = E/(2G)-1 from Table 1
+GJS_D_SHARP_TOR,notched_bar,18.6,14,0.23,60,,,,,,,,174000,0.270,,2.69,net (INFERRED),Benedetti et al. 2022 Fig.1d Table 2 and Appendix A (measured radius 0.23),
+GJS_E_SHARP_COMB,notched_bar,20,14,0.2,60,,,,,,,,174000,0.270,5.61,2.74,net (INFERRED),Benedetti et al. 2022 Fig.1e Table 2 (nominal radius 0.2),
+GJS_F_BLUNT_AX,notched_bar,20,14,1.0,60,,,,,,,,174000,0.270,2.87,,net (INFERRED),Benedetti et al. 2022 Fig.1f Table 2 (bar dimensions as 1c: INFERRED),
+GJS_G_BLUNT_TOR,notched_bar,18.6,14,1.0,60,,,,,,,,174000,0.270,,1.68,net (INFERRED),Benedetti et al. 2022 Fig.1g Table 2 and Appendix A Eq. A.4 (1.675),
+GJS_I_90_AX,notched_bar,20,14,0.22,90,,,,,,,,174000,0.270,4.46,,net (INFERRED),Benedetti et al. 2022 Fig.1i Table 2 (measured radius 0.22),
+BRAUN_U,flat_notch,,,2.0,0,14,4,4,4,30,0,,200000,0.3,1.87,,unknown,Braun et al. 2024 Mater Des 244:113122 Fig.2 p.3 (U notch R2 depth 4; opposite R30 cutout depth 4),E assumed (not printed)
+BRAUN_V,flat_notch,,,0.05,135,14,4,4,4,30,0,,200000,0.3,5.75,,unknown,Braun et al. 2024 Fig.2 p.3 (V notch R0.05 135deg depth 4; opposite R30 cutout depth 4),E assumed (not printed)
+EN3B07_V,flat_notch,,,0.12,60,25,6,4,0,0,0,,197400,0.3,16.2,,gross,Susmel & Taylor 2007 FFEMS 30:567 Fig.5 p.574 (single-edge V notch depth 4 R0.12 60deg),single edge as drawn; nu assumed 0.3
+EN3B07_U,flat_notch,,,1.5,0,25,6,5,0,0,0,,197400,0.3,6.1,,gross,Susmel & Taylor 2007 Fig.5 (single-edge U notch depth 5 R1.5),single edge as drawn; nu assumed 0.3
+EN3B07_H80,flat_notch,,,,0,25,6,0,0,0,4.0,,197400,0.3,3.4,,gross,Susmel & Taylor 2007 Fig.5 (central hole d 8),nu assumed 0.3
+EN3B07_H35,flat_notch,,,,0,25,6,0,0,0,1.75,,197400,0.3,3.1,,gross,Susmel & Taylor 2007 Fig.5 (central hole d 3.5),nu assumed 0.3

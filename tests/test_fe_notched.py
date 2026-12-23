@@ -1,0 +1,107 @@
+"""Notched-specimen APDL package (tools/fe_notched): cases, generated macros and result conversion.
+
+No ANSYS runs here: the tests check the case table, that the committed case macros and run_all.bat
+are exactly the generated ones, and that a listing in the layout the macros write (NLIST + one
+PRNSOL,S,COMP per unit load case, 3D global Cartesian) converts to an FE CSV of unit cases.
+"""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "fe_notched"))
+
+from build_package import (  # noqa: E402
+    CASE_DIR,
+    HERE,
+    LEVELS,
+    MACRO_DIR,
+    case_macro,
+    check_geometry,
+    read_cases,
+    run_all_bat,
+)
+from convert_results import convert_job, headline, parse_kt  # noqa: E402
+
+CASES = read_cases()
+
+
+def test_every_case_is_geometrically_valid_and_sourced():
+    assert len(CASES) == 21
+    for row in CASES:
+        assert check_geometry(row) == [], row["case"]
+        assert row["source"].strip(), row["case"]
+
+
+def test_committed_case_macros_and_bat_are_the_generated_ones():
+    jobs = []
+    for row in CASES:
+        for level in LEVELS:
+            job = f"{row['case']}_L{level}"
+            jobs.append(job)
+            assert (CASE_DIR / f"{job}.mac").read_text(encoding="utf-8") == case_macro(row, level)
+    assert (HERE / "run_all.bat").read_bytes() == run_all_bat(jobs).encode("ascii")
+    assert sorted(p.stem for p in CASE_DIR.glob("*.mac")) == sorted(jobs)
+
+
+def test_macros_are_ascii():
+    for p in [*MACRO_DIR.glob("*.mac"), *CASE_DIR.glob("*.mac")]:
+        p.read_bytes().decode("ascii")
+
+
+NLIST = """ LIST ALL SELECTED NODES.   DSYS=      0
+
+    NODE        X             Y             Z           THXY     THYZ     THZX
+        1   5.0000        0.0000        0.0000          0.00     0.00     0.00
+        2   4.9000        0.1000        0.5000          0.00     0.00     0.00
+"""
+
+
+def _step(n: int, sy: float, syz: float) -> str:
+    return f"""
+  ***** POST1 NODAL STRESS LISTING *****
+
+  LOAD STEP=     {n}  SUBSTEP=     1
+   TIME=    {n:.4f}      LOAD CASE=   0
+
+  THE FOLLOWING X,Y,Z VALUES ARE IN GLOBAL COORDINATES
+
+    NODE     SX           SY           SZ           SXY          SYZ          SXZ
+       1  0.10000       {sy:.5f}      0.20000       0.0000      {syz:.5f}      0.0000
+       2  0.05000       {sy / 2:.5f}      0.10000       0.0000      {syz / 2:.5f}      0.0000
+
+ MINIMUM VALUES
+ NODE          2            2            2            1            2            1
+ VALUE   0.05000      0.50000      0.10000       0.0000      0.10000       0.0000
+
+ MAXIMUM VALUES
+ NODE          1            1            1            1            1            1
+ VALUE   0.10000      1.00000      0.20000       0.0000      0.20000       0.0000
+"""
+
+
+def test_listing_in_the_macro_layout_converts_to_unit_cases(tmp_path):
+    job = tmp_path / "CASE_L1"
+    job.mkdir()
+    text = NLIST + _step(1, 4.9, 0.0) + _step(2, 0.0, 2.7) + _step(3, 4.1, 0.0)
+    (job / "fe_result.txt").write_text(text, encoding="ascii")
+    header = convert_job(job, tmp_path / "case.csv", material="CASE")
+    assert (header.n_nodes, header.n_steps) == (2, 3)
+    csv_text = (tmp_path / "case.csv").read_text(encoding="utf-8")
+    assert "step_role: unit_case" in csv_text
+
+
+def test_kt_result_parsing(tmp_path):
+    path = tmp_path / "kt_result.txt"
+    path.write_text(
+        "# DG    20.0000 DN    14.0000\n"
+        "KT_AXIAL_NET   SY      4.93210  S1      4.95000\n"
+        "KT_TORSION_NET SYZ    -2.68000  TMAX      2.69000\n"
+        "KT_BENDING_NET SY      4.10000  S1      4.12000\n",
+        encoding="ascii",
+    )
+    kt = parse_kt(path)
+    assert kt["KT_AXIAL_NET:SY"] == pytest.approx(4.9321)
+    assert headline("notched_bar", kt) == (pytest.approx(4.9321), pytest.approx(2.68))
