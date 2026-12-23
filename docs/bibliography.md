@@ -146,6 +146,10 @@ Implemented as restated by Papadopoulos et al. (1997), Eqs. (44), (62)-(64): htt
 - FS maximum-damage extension: Chiocca (2024), *Closed-form solution for the Fatemi-Socie extended critical plane parameter in case of linear elasticity and proportional loading*, https://doi.org/10.1111/ffe.14153. The repository uses a numerical plane scan, not this closed-form solution.
 - Harmonic shear and deviatoric amplitudes (MCC, MCE; `models/utils/shear_amplitude.py`, `invariant_methods/stress_invariants.py`): Papuga, Cízová & Karolczuk (2021), Validating the methods to process the stress path in multiaxial high-cycle fatigue criteria, Materials 14, 206, https://doi.org/10.3390/ma14010206; Cízová (2021), master thesis, Czech Technical University in Prague. See [shear-amplitude.md](shear-amplitude.md).
 
+## Notch methods
+
+- TCD: Taylor (1999), *Geometrical effects in fatigue: a unifying theoretical model*, International Journal of Fatigue 21, 413–420, https://doi.org/10.1016/S0142-1123(99)00007-9; Susmel & Taylor (2007), *A novel formulation of the theory of critical distances to estimate lifetime of notched components in the medium-cycle fatigue regime*, Fatigue & Fracture of Engineering Materials & Structures 30, 567–581, https://doi.org/10.1111/j.1460-2695.2007.01122.x; El Haddad, Topper & Smith (1979), *Prediction of non propagating cracks*, Engineering Fracture Mechanics 11, 573–584, https://doi.org/10.1016/0013-7944(79)90081-X.
+
 ## Master-curve (S-N) models
 
 Not fatigue criteria: the curves that convert a damage parameter to life (`--sn-model`, `multifat.eval.sn_curves`).

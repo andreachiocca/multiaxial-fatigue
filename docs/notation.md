@@ -99,6 +99,13 @@ normal(s) themselves.
 | Material sensitivity to non-proportional loading: out-of-phase over in-phase von Mises amplitude at equal life (`eval/np_sensitivity.py`) | eta_NP | `eta_NP` | - | - |
 | Reference life of the finite-life comparison of `eta_NP` / reference life of a fatigue limit | N_ref, N_lim | `N_ref`, `N_lim` | - | cycles |
 | Static hardening sigma_u / sigma_y - 1 (Borodii & Shukaev 2007, Eq. 4) | beta | `beta_s` | - | - |
+| TCD characteristic length (high-cycle, Eq. 4) and static length (Eq. 5), Susmel & Taylor (2007) | L, L_S | `L`, `L_S` | - | mm |
+| Threshold stress intensity factor and fracture toughness (TCD) | Delta K_th, K_Ic | `K_th`, `K_Ic` | - | MPa m^0.5 |
+| Plain fatigue limit at the assessed load ratio (TCD, any R; `f_m1` is the R = -1 axial limit) | sigma_0 | `sigma_0` | - | MPa |
+| Reference strength of the static length (TCD, Eq. 5) | sigma_ref | `sigma_ref` | - | MPa |
+| Distance from the notch root along the bisector and maximum principal stress there (TCD) | r, sigma_1 | `r`, `sigma_1` | - | mm, MPa |
+| Woehler curve of the TCD, N_f = N_A (sigma_A / sigma_a)^k (Susmel & Taylor 2007, Eq. 13) | sigma_A, k, N_A, N_f, sigma_a | `sigma_A`, `k`, `N_A`, `N_f`, `sigma_a` | - | MPa, -, cycles |
+| Medium-cycle length L_M = A N_f^B (Susmel & Taylor 2007, Eq. 6) | A, B | `A`, `B` | - | mm, - |
 
 ## Rules
 
