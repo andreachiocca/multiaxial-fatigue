@@ -1,0 +1,9 @@
+# Susmel L., Taylor D. (2008), Fatigue Fract Engng Mater Struct 31:1047-1064, doi:10.1111/j.1460-2695.2008.01296.x
+# Table 4 p.1059: fitted curves N_f = N_A (amplitude_A / amplitude)^k, N_A = 1e6, P_S = 50 %, net nominal amplitudes; per-test values not printed (plotted in Fig. 8b only).
+# Table 4 gives 10 sharp-notch torsion data; Table 1 lists 11 TSN tests of which 2 are run-outs (9 failures).
+specimen_type,load,R,k,amplitude_A,N_A,T,n_data,source,note
+plain,axial,-1,19.7,345.9,1000000,1.105,14,Table 4 p.1059,
+plain,torsion,-1,18.7,268.3,1000000,1.205,9,Table 4 p.1059,
+plain,axial,0,37.4,303.3,1000000,1.095,11,Table 4 p.1059,
+sharp_r0.2,axial,-1,3.75,110.2,1000000,1.961,16,Table 4 p.1059,
+sharp_r0.2,torsion,-1,7.7,170,1000000,1.435,10,Table 4 p.1059,

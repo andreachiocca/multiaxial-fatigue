@@ -1,0 +1,5 @@
+# Braun M. et al. (2024), Materials & Design 244:113122, doi:10.1016/j.matdes.2024.113122
+# Fig. 2 p.4: flat plates W = 14, t = 4 mm, single-edge notch depth 4 and opposite R30 cutout depth 4.
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+U_notch,"flat U notch R2, depth 4",BRAUN_U,,2,0,1.87,,unknown,net (INFERRED),Fig. 2; p.3,published,FE Kt (net) 2.36 vs 1.87 published (+26 %): basis unresolved
+V_notch,"flat V notch R0.05, 135 deg, depth 4",BRAUN_V,,0.05,135,5.75,,unknown,net (INFERRED),Fig. 2; p.3,published,FE Kt (net) 7.53 vs 5.75 published (+31 %): basis unresolved
