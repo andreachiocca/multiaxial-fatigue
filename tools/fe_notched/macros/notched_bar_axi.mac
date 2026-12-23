@@ -1,35 +1,40 @@
 ! notched_bar_axi.mac - round bar with a circumferential notch, linear elastic, 2D axisymmetric
 ! PLANE183 with torsion (KEYOPT(3)=6). Axial and torsion only: no bending in this model.
 !
-! Called by a case macro that first sets (mm, N, MPa):
+! Called by a case macro (written by build_package.py) that first sets (mm, N, MPa):
 !   DG     gross diameter            DN     net diameter at the notch root
-!   RHO    notch root radius         OMEGA  notch opening angle (deg; 0 = U notch with parallel flanks)
+!   RHO    notch root radius         OMEGA  notch opening angle (deg; 0 = U notch, parallel flanks)
 !   EMOD   Young's modulus           PNU    Poisson's ratio
 !   LEVEL  mesh level (1, 2) for the convergence check
 !   SUNI   element size of the uniform square around the root (0.02 at level 1, 0.01 at level 2)
-!   HSQ    half-side of that square (0.5: circles up to 0.5 mm around the root lie in it)
+!   HSQ    half-side of that square, a multiple of SUNI whose corners and edges keep 2 SUNI from
+!          the notch flanks and tangent points (build_package.axi_half_side)
+!   HSQNOM nominal half-side (0.5): circles up to HSQ around the root lie in the square
+!   VREV   analytic volume of the modelled section of revolution (check of ETABLE VOLU)
 !
 ! Purpose: averages over a circle of radius r_c (0.05 to 0.3 mm) centred on the notch root in the
 ! meridional plane (Effective Critical Plane), which the revolved 3D model cannot resolve.
 ! Geometry: meridional section in the global XY plane, X = radius (0 to DG/2), Y = specimen axis
-! (full length -LH to LH, LH = 3 DG), Z = hoop direction (torsional displacement UZ). The notch
-! root lies at (DN/2, 0); its bisector is the X axis.
-! Stresses: SX radial, SY axial, SZ hoop, SXY radial-axial, SYZ axial-hoop (torsion), SXZ
-! radial-hoop. Nodal forces are on a full 360 deg basis (axisymmetric convention).
+! (full length -LH to LH, LH = 3 DG). The notch root lies at (DN/2, 0); its bisector is the X axis.
+! Degrees of freedom of PLANE183 with KEYOPT(3)=6: UX, UY and the twist ROTY about the axis.
+! Stresses keep their 3D meaning: SX radial, SY axial, SZ hoop, SXY radial-axial, SYZ axial-hoop
+! (torsion), SXZ radial-hoop. Forces and moments are input on a full 360 deg basis.
 ! Unit load cases, each a load step (nominal stress on the net section = 1 MPa):
-!   step 1 axial force FY = pi DN^2/4 on the top end, whose UY are coupled (CP);
-!   step 2 torque T = pi DN^3/16: the hoop displacements UZ of the top end follow a rigid
-!          rotation through constraint equations UZ_i = (x_i/RG) UZ_m, master node m at the outer
-!          corner (RG, LH), which carries the hoop force FZ = T/RG.
-! The bottom end (Y = -LH) is fixed; the axis nodes have UX = UZ = 0.
-! UNVERIFIED (no ANSYS where this was written): PLANE183 KEYOPT(3)=6 and the 360 deg basis of FZ
-! are taken from the element documentation as recalled. kt_result.txt therefore prints two
-! checks that must be close to 1: the far-field SY and SYZ at the outer surface (Y = -LH/2)
-! against (DN/DG)^2 and (DN/DG)^3, and the bottom reactions against FY and T. If the torsion
-! check is off, correct FTOR below (the only torsion load parameter).
+!   step 1 axial force FY = pi DN^2/4 on the top end;
+!   step 2 torque MY = pi DN^3/16 on the top end (same sign as F,NPIL,MY in notched_bar.mac).
+! The top-end nodes are coupled in UY and in ROTY (CP), and the load acts on the outer corner
+! node (RG, LH). The bottom end (Y = -LH) is fixed in UX, UY, ROTY; the axis nodes have UX = 0.
+! Mesh around the root: the square is cut at Y = 0 and at X = RN - 2 SUNI. The rectangles on the
+! material side (X <= RN - 2 SUNI) are mapped with exactly uniform divisions; the strip between
+! them and the notch surface is curved and is free-meshed with quadrilaterals of size SUNI.
+! UNVERIFIED (no ANSYS where this was written): the ROTY degree of freedom, the 360 deg basis of
+! MY and the meaning of ETABLE VOLU come from the element reference, not from a run.
+! kt_result.txt therefore prints checks that must be close to 1 (CHECK_ lines): far-field SY
+! and SYZ at the outer surface (Y = -LH/2) against (DN/DG)^2 and (DN/DG)^3, bottom reactions
+! against FY and MY, and the sum of VOLU against VREV (about 0.159 = 1/(2 pi) if VOLU is per
+! radian, far below that if it is the meridional area).
 ! Outputs, written in the working directory:
-!   elem_result.txt  ETABLE listing: element volume (VOLU of an axisymmetric element is its volume
-!                    of revolution over 360 deg), centroid and element-average stresses
+!   elem_result.txt  ETABLE listing: element volume (VOLU), centroid, element-average stresses
 !   fe_result.txt    NLIST + PRNSOL,S,COMP for the two steps, nodes in the uniform square plus a
 !                    margin (input of multifat.fe.solvers.ansys.ansys_listing_to_csv)
 !   path_result.txt  stress components along the notch bisector, root to axis, per step
@@ -48,27 +53,22 @@ NELMAX = 300000
 P1X = XC-RHO*SIN(AOM)
 P1Y = RHO*COS(AOM)
 
-! --- uniform square: keep it inside the bar (clear of the outer surface and the axis)
-HSQ0 = HSQ
-HRED = 0
+! --- uniform square: safety net (build_package already applies these limits)
 HLIM = 0.8*TDEP
 *IF,HSQ,GT,HLIM,THEN
   HSQ = HLIM
-  HRED = 1
 *ENDIF
 HLIM = 0.5*RN
 *IF,HSQ,GT,HLIM,THEN
   HSQ = HLIM
-  HRED = 1
 *ENDIF
-! keep the square edges Y = +-HSQ away from the flank tangent points (sliver areas)
-DHT = ABS(HSQ-P1Y)
-D2 = 2*SUNI
-*IF,P1X,LT,RG,THEN
-  *IF,DHT,LT,D2,THEN
-    HSQ = P1Y-D2
-    HRED = 1
-  *ENDIF
+! whole number of elements along the half-side
+NH = NINT(HSQ/SUNI-0.49)
+HSQ = NH*SUNI
+HRED = 0
+HCMP = HSQNOM-SUNI/2
+*IF,HSQ,LT,HCMP,THEN
+  HRED = 1
 *ENDIF
 HMIN = 5*SUNI
 HSMALL = 0
@@ -80,6 +80,10 @@ SCOARSE = 0
 *IF,SUNI,GT,RQ,THEN
   SCOARSE = 1
 *ENDIF
+! cut between the mapped rectangles and the free strip along the notch
+CSTR = 2*SUNI
+NW = NH-2
+XCUT = RN-CSTR
 ! root arc outside the square: RHO/8 at level 1, RHO/16 at level 2, never above TDEP/6
 ! and never below SUNI
 SROOT = RHO/(8*LEVEL)
@@ -98,7 +102,7 @@ SFAR = DG/10
 MRG = 0.2*HSQ
 
 ET,1,PLANE183
-! KEYOPT(3)=6: axisymmetric with torsion (DOFs UX, UY, UZ; UZ is the hoop displacement)
+! KEYOPT(3)=6: axisymmetric with torsion (DOFs UX, UY, ROTY)
 KEYOPT,1,3,6
 MP,EX,1,EMOD
 MP,PRXY,1,PNU
@@ -128,6 +132,12 @@ ASBA,ABASE,ATOOL
 WPROTA,0,90,0
 ASBW,ALL
 WPCSYS,-1,0
+! split at X = XCUT: rectangles on the material side, free strip along the notch
+ALLSEL,ALL
+WPOFFS,XCUT,0,0
+WPROTA,0,0,90
+ASBW,ALL
+WPCSYS,-1,0
 ALLSEL,ALL
 NUMMRG,KP
 
@@ -147,10 +157,24 @@ KSEL,R,LOC,Y,-HSQ-TOL,HSQ+TOL
 KESIZE,ALL,SUNI
 LSLK,S,1
 ASLL,S,1
+CM,ASQ,AREA
 LSLA,S
 LESIZE,ALL,SUNI,,,,1
+! rectangle lines: exact divisions (NW across, NH along the axis), so opposite sides match
+XMID = RN-(HSQ+CSTR)/2
+LSEL,R,LOC,X,XMID-TOL,XMID+TOL
+LESIZE,ALL,,,NW,,1
+CMSEL,S,ASQ
+LSLA,S
+LSEL,R,LOC,X,RN-HSQ-TOL,RN-HSQ+TOL
+LESIZE,ALL,,,NH,,1
+CMSEL,S,ASQ
+LSLA,S
+LSEL,R,LOC,X,XCUT-TOL,XCUT+TOL
+LESIZE,ALL,,,NH,,1
+CMSEL,S,ASQ
 AESIZE,ALL,SUNI
-! mapped where the area allows it, free quadrilaterals of size SUNI otherwise
+! mapped where the area allows it (the rectangles), free quadrilaterals of size SUNI otherwise
 MSHKEY,2
 AMESH,ALL
 ASEL,INVE
@@ -170,34 +194,21 @@ ALLSEL,ALL
 ! --- supports and load introduction
 ! bottom end fixed
 NSEL,S,LOC,Y,-LH
-D,ALL,UX,0,,,,UY,UZ
-! axis: no radial and no hoop displacement
+D,ALL,UX,0,,,,UY,ROTY
+! axis: no radial displacement
 NSEL,S,LOC,X,0
-D,ALL,UX,0,,,,UZ
-! top end: UY coupled (axial); UZ of a rigid rotation about the axis (torsion)
+D,ALL,UX,0
+! top end: UY coupled (axial) and ROTY coupled (rigid twist), load on the outer corner node
 NSEL,S,LOC,Y,LH
 NM = NODE(RG,LH,0)
 CP,NEXT,UY,ALL
-*GET,NTOP,NODE,0,COUNT
-XTOL = RG*1E-6
-NI = 0
-*DO,II,1,NTOP
-  NI = NDNEXT(NI)
-  XI = NX(NI)
-  CI = -XI/RG
-  *IF,NI,NE,NM,THEN
-    *IF,XI,GT,XTOL,THEN
-      CE,NEXT,0,NI,UZ,1,NM,UZ,CI
-    *ENDIF
-  *ENDIF
-*ENDDO
+CP,NEXT,ROTY,ALL
 ALLSEL,ALL
 FINISH
 
-! --- unit load cases on the net section (forces on a 360 deg basis)
+! --- unit load cases on the net section (360 deg basis)
 FAX = PI*DN**2/4
 TTOR = PI*DN**3/16
-FTOR = TTOR/RG
 /SOLU
 ANTYPE,STATIC
 TIME,1
@@ -205,7 +216,7 @@ F,NM,FY,FAX
 SOLVE
 TIME,2
 FDELE,NM,ALL
-F,NM,FZ,FTOR
+F,NM,MY,TTOR
 SOLVE
 FINISH
 
@@ -231,7 +242,7 @@ KA1 = KTV(1,1)
 KA2 = KTV(1,2)
 KT1 = KTV(2,3)
 KT2 = KTV(2,4)/2
-! checks: far-field stresses at the outer surface and reactions of the bottom end
+! checks: far-field stresses at the outer surface, reactions of the bottom end, volume
 SYTH = (DN/DG)**2
 STTH = (DN/DG)**3
 CAX = KTV(1,5)/SYTH
@@ -251,12 +262,17 @@ TSUM = 0
 NI = 0
 *DO,II,1,NBOT
   NI = NDNEXT(NI)
-  *GET,RFI,NODE,NI,RF,FZ
-  TSUM = TSUM+RFI*NX(NI)
+  *GET,RFI,NODE,NI,RF,MY
+  TSUM = TSUM+RFI
 *ENDDO
 ALLSEL,ALL
 RAX = -RSUM/FAX
 RTO = -TSUM/TTOR
+SET,1
+ETABLE,EVTOT,VOLU
+SSUM
+*GET,VSUM,SSUM,,ITEM,EVTOT
+CVOL = VSUM/VREV
 *CFOPEN,kt_result,txt
 *VWRITE,DG,DN,RHO,OMEGA
 ('# DG ',F10.4,' DN ',F10.4,' RHO ',F10.4,' OMEGA ',F8.2)
@@ -265,8 +281,8 @@ RTO = -TSUM/TTOR
 *VWRITE,NEL
 ('# MODEL 2D AXISYMMETRIC PLANE183 KEYOPT3 6 ELEMENTS ',F10.0)
 *IF,HRED,EQ,1,THEN
-*VWRITE,HSQ0,HSQ
-('# WARNING uniform square half-side reduced from ',F9.5,' to ',F9.5)
+*VWRITE,HSQ,HSQNOM
+('# WARNING uniform square half-side ',F9.5,' below nominal ',F9.5)
 *ENDIF
 *IF,HSMALL,EQ,1,THEN
 *VWRITE,HSQ,SUNI
@@ -281,9 +297,11 @@ RTO = -TSUM/TTOR
 *VWRITE,KT1,KT2
 ('KT_TORSION_NET SYZ ',F12.5,'  TMAX ',F12.5)
 *VWRITE,CAX,CTO
-('# CHECK FAR SY RATIO ',F10.5,' FAR SYZ RATIO ',F10.5,' both near 1')
+('CHECK_FAR_RATIO SY ',F10.5,'  SYZ ',F10.5)
 *VWRITE,RAX,RTO
-('# CHECK REACTION FY RATIO ',F10.5,' TORQUE RATIO ',F10.5,' both 1')
+('CHECK_REACTION_RATIO FY ',F10.5,'  MY ',F10.5)
+*VWRITE,CVOL,VSUM
+('CHECK_VOLUME_RATIO VOLU ',F10.5,'  SUM ',E14.6)
 *CFCLOS
 
 ! stress along the notch bisector: fine segment near the root, then to the axis

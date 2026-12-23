@@ -11,6 +11,8 @@ EMOD = 208500
 PNU = 0.3
 SUNI = 0.01
 HSQ = 0.5
+HSQNOM = 0.5
+VREV = 2377.170113
 LEVEL = 2
 /INPUT,notched_bar_axi,mac
 /EXIT,NOSAVE

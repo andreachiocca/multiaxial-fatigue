@@ -9,8 +9,11 @@ RHO = 0.3
 OMEGA = 60
 EMOD = 174000
 PNU = 0.27
+! HSQ moved from 0.5 by build_package: flank or tangent point within 2 SUNI of the square boundary
 SUNI = 0.02
-HSQ = 0.5
+HSQ = 0.52
+HSQNOM = 0.5
+VREV = 37350.20154
 LEVEL = 1
 /INPUT,notched_bar_axi,mac
 /EXIT,NOSAVE

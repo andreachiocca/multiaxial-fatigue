@@ -8,15 +8,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ### Notched round bars: 2D axisymmetric APDL model (tools/fe_notched)
 
-- **Macro.** `macros/notched_bar_axi.mac`: PLANE183 axisymmetric with torsion (`KEYOPT(3)=6`),
-  full length, axial and torsion unit cases. A uniform mesh of 0.02 mm (0.01 mm at level 2)
-  covers a 1 mm square around the notch root, for the circle averages of the Effective Critical
-  Plane method, which the 48-sector 3D model cannot resolve.
+- **Macro.** `macros/notched_bar_axi.mac`: PLANE183 axisymmetric with torsion (`KEYOPT(3)=6`,
+  DOFs UX, UY, ROTY), full length, axial and torsion unit cases. It is for the circle averages of
+  the Effective Critical Plane method, which the 48-sector 3D model cannot resolve.
+  - A square of about 1 mm around the notch root has elements of 0.02 mm (0.01 mm at level 2).
+  - The square is mapped on the material side and free-meshed in the curved strip along the
+    notch surface.
+  - Its size keeps 2 elements from the flanks (`build_package.axi_half_side`).
 - **Cases.** Nine `_AXI` twins of the GJS and En3B 2008 bars (60 jobs in all). `convert_results.py`
   reads their factors; tests cover a synthetic axisymmetric listing and the macro safeguards.
 - **Not run.** The macro has not run on ANSYS. `kt_result.txt` prints far-field and reaction
-  checks for the two unverified points (`KEYOPT(3)=6`, 360° basis of the hoop force). No model
-  output changes.
+  far-field, reaction and volume checks for the unverified points: ROTY, the 360° basis of MY,
+  and the meaning of `VOLU` against the analytic volume. No model output changes.
 
 ### Theory of Critical Distances (multifat.notch.tcd)
 

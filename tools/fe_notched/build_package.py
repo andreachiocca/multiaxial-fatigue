@@ -40,6 +40,120 @@ AXI_SUNI = 0.02
 AXI_HSQ = 0.5
 
 
+def _axi_notch(row: dict) -> dict:
+    """Notch profile of a round bar in the meridional plane (x radius, y axis; mm, rad)."""
+    dg, dn, rho, om = (value(row, k) for k in ("DG", "DN", "RHO", "OMEGA"))
+    aom = math.radians(om / 2)
+    rn, rg = dn / 2, dg / 2
+    xc = rn + rho
+    p1x, p1y = xc - rho * math.sin(aom), rho * math.cos(aom)
+    return dict(rn=rn, rg=rg, rho=rho, aom=aom, xc=xc, p1x=p1x, p1y=p1y, lh=3 * dg, flanks=p1x < rg)
+
+
+def _arc_end(g: dict) -> float:
+    """Arc parameter t (point xc - rho cos t, rho sin t) where the root arc ends."""
+    if g["flanks"]:
+        return math.pi / 2 - g["aom"]
+    return math.acos(max(-1.0, min(1.0, (g["xc"] - g["rg"]) / g["rho"])))
+
+
+def _simpson(f, a: float, b: float, n: int = 2000) -> float:
+    h = (b - a) / n
+    return (
+        h / 3 * sum((1 if i in (0, n) else 4 if i % 2 else 2) * f(a + i * h) for i in range(n + 1))
+    )
+
+
+def axi_section_volume(row: dict) -> float:
+    """Volume of revolution (360 deg) of the modelled section: bar of length 2 LH minus the notch.
+
+    The notch removes, at each height y, the ring between its surface x_n(y) and the outer radius:
+    V_notch = 2 int pi (RG^2 - x_n^2) dy, over the root arc (substitution y = rho sin t) and the
+    straight flanks. Used to check what ETABLE VOLU of the axisymmetric elements means.
+    """
+    g = _axi_notch(row)
+    rg, rho, xc = g["rg"], g["rho"], g["xc"]
+
+    def ring_arc(t):
+        x = xc - rho * math.cos(t)
+        return math.pi * (rg**2 - x**2) * rho * math.cos(t)
+
+    v = _simpson(ring_arc, 0.0, _arc_end(g))
+    if g["flanks"] and g["aom"] > 0:
+        cot = 1 / math.tan(g["aom"])
+        y_out = g["p1y"] + (rg - g["p1x"]) * math.tan(g["aom"])
+
+        def ring_flank(y):
+            x = g["p1x"] + (y - g["p1y"]) * cot
+            return math.pi * (rg**2 - x**2)
+
+        v += _simpson(ring_flank, g["p1y"], y_out, 2)
+    return math.pi * rg**2 * 2 * g["lh"] - 2 * v
+
+
+def _dist_segment(p, a, b) -> float:
+    ax, ay = a
+    dx, dy = b[0] - ax, b[1] - ay
+    t = ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy) if (dx or dy) else 0.0
+    t = max(0.0, min(1.0, t))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def _dist_notch(g: dict, p) -> float:
+    """Distance from p to the upper notch surface (root arc and flank)."""
+    t_end, n = _arc_end(g), 4000
+    d = min(
+        math.hypot(p[0] - g["xc"] + g["rho"] * math.cos(t), p[1] - g["rho"] * math.sin(t))
+        for t in (t_end * i / n for i in range(n + 1))
+    )
+    if g["flanks"]:
+        y_out = g["p1y"] + (g["rg"] - g["p1x"]) * math.tan(g["aom"]) if g["aom"] > 0 else g["p1y"]
+        d = min(d, _dist_segment(p, (g["p1x"], g["p1y"]), (g["rg"], y_out)))
+    return d
+
+
+def axi_half_side(row: dict, level: int) -> tuple[float, list[str]]:
+    """Half-side of the uniform square of notched_bar_axi and the reasons for any change.
+
+    A whole number of elements SUNI, at most 0.8 times the notch depth and DN/4. The square corner
+    (RN + HSQ, HSQ) keeps 2 SUNI from the notch surface, so the flanks cross the square edges at
+    least 2 SUNI from the corner, and the flank tangent points keep 2 SUNI from the top and right
+    edges (no sliver lines). Starting from AXI_HSQ, the size is raised one element at a time up to
+    the limit, then lowered, until both clearances hold (larger squares cover larger circles).
+    """
+    g = _axi_notch(row)
+    s = AXI_SUNI / level
+    d2 = 2 * s
+    n0 = math.floor(AXI_HSQ / s + 1e-9)
+    n_lim = math.floor(min(0.8 * (g["rg"] - g["rn"]), 0.5 * g["rn"]) / s + 1e-9)
+    reasons = []
+    if n_lim < n0:
+        n0 = n_lim
+        reasons.append("limited by the notch depth or the net radius")
+
+    def clear(n):
+        h = n * s
+        if _dist_notch(g, (g["rn"] + h, h)) < d2:
+            return False
+        if not g["flanks"]:
+            return True
+        p1 = (g["p1x"], g["p1y"])
+        return (
+            min(
+                _dist_segment(p1, (g["rn"] - h, h), (g["rn"] + h, h)),
+                _dist_segment(p1, (g["rn"] + h, -h), (g["rn"] + h, h)),
+            )
+            >= d2
+        )
+
+    for n in [*range(n0, n_lim + 1), *range(n0 - 1, 4, -1)]:
+        if clear(n):
+            if n != n0:
+                reasons.append("flank or tangent point within 2 SUNI of the square boundary")
+            return round(n * s, 10), reasons
+    return 0.0, reasons + ["no clear half-side"]
+
+
 def read_cases(path: Path = CASES_CSV) -> list[dict]:
     """Rows of cases.csv (comment lines start with '#')."""
     with open(path, encoding="utf-8") as fh:
@@ -60,6 +174,10 @@ def check_geometry(row: dict) -> list[str]:
     """Offline consistency checks of a case (the macros assume them)."""
     problems = []
     m = row["macro"]
+    if m == "notched_bar_axi" and not check_geometry({**row, "macro": "notched_bar"}):
+        for level in LEVELS:
+            if axi_half_side(row, level)[0] < 5 * AXI_SUNI / level:
+                problems.append(f"uniform square below 5 elements at level {level}")
     if m in ("notched_bar", "notched_bar_axi"):
         dg, dn, rho, om = (value(row, k) for k in ("DG", "DN", "RHO", "OMEGA"))
         if not (0 < dn < dg and rho > 0 and 0 <= om < 180):
@@ -112,8 +230,13 @@ def case_macro(row: dict, level: int) -> str:
     if row["macro"] == "flat_notch":
         lines.append("CLAMP = 1")
     if row["macro"] == "notched_bar_axi":
+        hsq, reasons = axi_half_side(row, level)
+        if reasons:
+            lines.append(f"! HSQ moved from {AXI_HSQ:g} by build_package: {'; '.join(reasons)}")
         lines.append(f"SUNI = {AXI_SUNI / level:g}")
-        lines.append(f"HSQ = {AXI_HSQ:g}")
+        lines.append(f"HSQ = {hsq:g}")
+        lines.append(f"HSQNOM = {AXI_HSQ:g}")
+        lines.append(f"VREV = {axi_section_volume(row):.10g}")
     lines.append(f"LEVEL = {level}")
     lines.append(f"/INPUT,{row['macro']},mac")
     lines.append("/EXIT,NOSAVE")

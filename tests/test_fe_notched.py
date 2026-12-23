@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT / "tools" / "fe_notched"))
 from build_package import (  # noqa: E402
     AXI_HSQ,
     AXI_SUNI,
+    axi_half_side,
+    axi_section_volume,
     CASE_DIR,
     HERE,
     LEVELS,
@@ -28,7 +30,14 @@ from build_package import (  # noqa: E402
     read_cases,
     run_all_bat,
 )
-from convert_results import UNIT_CASES, convert_job, headline, parse_kt  # noqa: E402
+from convert_results import (  # noqa: E402
+    UNIT_CASES,
+    check_messages,
+    convert_job,
+    headline,
+    parse_checks,
+    parse_kt,
+)
 
 CASES = read_cases()
 
@@ -215,9 +224,76 @@ def test_axisymmetric_case_macro_sets_the_uniform_mesh():
     for level in LEVELS:
         text = case_macro(row, level)
         assert f"SUNI = {AXI_SUNI / level:g}\n" in text
-        assert f"HSQ = {AXI_HSQ:g}\n" in text
+        assert f"HSQ = {axi_half_side(row, level)[0]:g}\n" in text
+        assert f"HSQNOM = {AXI_HSQ:g}\n" in text
+        assert f"VREV = {axi_section_volume(row):.10g}\n" in text
         assert text.rstrip().endswith("/INPUT,notched_bar_axi,mac\n/EXIT,NOSAVE")
     assert (AXI_SUNI, AXI_HSQ) == (0.02, 0.5)
+
+
+def _notch_clearance(row, h, s):
+    """Independent check: sample the upper notch surface densely and measure the distance to the
+    square corner (RN + h, h) and to the edges near it."""
+    import numpy as np
+
+    dg, dn, rho, om = (float(row[k]) for k in ("DG", "DN", "RHO", "OMEGA"))
+    rn, rg, a = dn / 2, dg / 2, np.radians(om / 2)
+    xc = rn + rho
+    t = np.linspace(0, np.pi, 200001)
+    pts = np.c_[xc - rho * np.cos(t), rho * np.sin(t)]
+    p1 = np.array([xc - rho * np.sin(a), rho * np.cos(a)])
+    if p1[0] < rg:
+        pts = pts[t <= np.pi / 2 - a + 1e-12]
+        if a > 0:
+            u = np.linspace(0, (rg - p1[0]) / np.cos(a), 200001)
+            pts = np.r_[pts, p1 + np.c_[u * np.cos(a), u * np.sin(a)]]
+    pts = pts[pts[:, 0] <= rg]
+    corner = np.array([rn + h, h])
+    return np.hypot(*(pts - corner).T).min()
+
+
+def test_axisymmetric_square_keeps_clear_of_the_flanks():
+    """Every square is a whole number of elements, within the limits, and its corner keeps 2 SUNI
+    from the notch surface. GJS_C at level 1 is raised to 0.52: at 0.5 its flank crosses the right
+    edge 0.038 mm below the corner (independent review)."""
+    for row in (r for r in CASES if r["macro"] == "notched_bar_axi"):
+        for level in LEVELS:
+            s = AXI_SUNI / level
+            h, _ = axi_half_side(row, level)
+            assert abs(h / s - round(h / s)) < 1e-9 and h >= AXI_HSQ - 1e-12, row["case"]
+            assert _notch_clearance(row, h, s) >= 2 * s - 1e-6, (row["case"], level)
+    gjs_c = next(r for r in CASES if r["case"] == "GJS_C_SHARP_AX_AXI")
+    assert _notch_clearance(gjs_c, 0.5, 0.02) < 0.04
+    assert axi_half_side(gjs_c, 1)[0] == pytest.approx(0.52)
+    assert axi_half_side(gjs_c, 2)[0] == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize("case", ["GJS_C_SHARP_AX_AXI", "GJS_I_90_AX_AXI", "EN3B08_R400_AXI"])
+def test_axisymmetric_section_volume_matches_a_grid_integration(case):
+    """VREV (Simpson on the notch profile) against an independent midpoint integration of
+    2 pi x over the meridional section with a point-in-notch test (circle or flank wedge)."""
+    import numpy as np
+
+    row = next(r for r in CASES if r["case"] == case)
+    dg, dn, rho, om = (float(row[k]) for k in ("DG", "DN", "RHO", "OMEGA"))
+    rn, rg, a = dn / 2, dg / 2, np.radians(om / 2)
+    xc = rn + rho
+    p1x, p1y = xc - rho * np.sin(a), rho * np.cos(a)
+    n = 2000
+    x = (np.arange(n) + 0.5) * (rg - rn) / n + rn
+    ymax = 6.0
+    y = (np.arange(2 * n) + 0.5) * ymax / (2 * n)
+    X, Y = np.meshgrid(x, y)
+    inside = (X - xc) ** 2 + Y**2 < rho**2
+    if p1x < rg and a > 0:
+        # wedge: beyond the tangent normal, below the flank line
+        along = (X - p1x) * np.cos(a) + (Y - p1y) * np.sin(a)
+        normal = -(X - p1x) * np.sin(a) + (Y - p1y) * np.cos(a)
+        inside |= (Y <= p1y + (X - p1x) * np.tan(a)) & ((X >= xc) | ((along >= 0) & (normal <= 0)))
+    cell = (rg - rn) / n * ymax / (2 * n)
+    v_notch = 2 * (2 * np.pi * X * inside).sum() * cell
+    v_bar = np.pi * rg**2 * 2 * 3 * dg
+    assert axi_section_volume(row) == pytest.approx(v_bar - v_notch, abs=2e-3 * v_notch)
 
 
 def test_axisymmetric_macro_keeps_the_safeguards():
@@ -232,6 +308,13 @@ def test_axisymmetric_macro_keeps_the_safeguards():
     assert lines.index("/FORMAT,9,G,16,7,,240") < lines.index("/OUTPUT,fe_result,txt")
     assert lines.index("/PAGE,99999,240,99999,240") < lines.index("/OUTPUT,fe_result,txt")
     assert "KEYOPT,1,3,6" in lines and "ET,1,PLANE183" in lines
+    # KEYOPT(3)=6 has UX, UY, ROTY (no UZ): torsion through coupled ROTY and the moment MY
+    assert "CP,NEXT,ROTY,ALL" in lines and "F,NM,MY,TTOR" in lines
+    assert "D,ALL,UX,0,,,,UY,ROTY" in lines and "D,ALL,UX,0" in lines
+    assert not re.search(r"\bUZ\b|\bFZ\b|^CE,", text, re.M)
+    assert "*GET,VSUM,SSUM,,ITEM,EVTOT" in lines and "CVOL = VSUM/VREV" in lines
+    # mapped rectangles: exact divisions on the lines of the material-side rectangles
+    assert "LESIZE,ALL,,,NW,,1" in lines and lines.count("LESIZE,ALL,,,NH,,1") == 2
     assert "NELMAX = 300000" in lines
     for i, line in enumerate(lines):
         if line.strip().upper().startswith("*VWRITE"):
@@ -300,17 +383,18 @@ def test_axisymmetric_listing_converts_to_two_unit_cases(tmp_path):
 
 
 def test_axisymmetric_kt_result_parsing(tmp_path):
-    """Warnings and checks are comment lines; the factors parse as for the 3D macro."""
+    """Warnings are comments and checks are CHECK_ lines; the factors parse as for 3D."""
     path = tmp_path / "kt_result.txt"
     path.write_text(
         "# DG    20.0000 DN    14.0000 RHO     0.3000 OMEGA    60.00\n"
-        "# LEVEL   1. SUNI   0.02000 HSQ   0.50000 SROOT   0.03750\n"
+        "# LEVEL   1. SUNI   0.02000 HSQ   0.52000 SROOT   0.03750\n"
         "# MODEL 2D AXISYMMETRIC PLANE183 KEYOPT3 6 ELEMENTS     5321.\n"
-        "# WARNING uniform square half-side reduced from   0.50000 to   0.40000\n"
+        "# WARNING uniform square half-side   0.40000 below nominal   0.50000\n"
         "KT_AXIAL_NET   SY      4.95120  S1      4.97000\n"
         "KT_TORSION_NET SYZ    -2.49000  TMAX      2.49500\n"
-        "# CHECK FAR SY RATIO    1.00010 FAR SYZ RATIO    0.99990 both near 1\n"
-        "# CHECK REACTION FY RATIO    1.00000 TORQUE RATIO    1.00000 both 1\n",
+        "CHECK_FAR_RATIO SY    1.00010  SYZ    0.99990\n"
+        "CHECK_REACTION_RATIO FY    1.00000  MY    1.00000\n"
+        "CHECK_VOLUME_RATIO VOLU    0.15916  SUM   0.594460E+04\n",
         encoding="ascii",
     )
     kt = parse_kt(path)
@@ -321,3 +405,10 @@ def test_axisymmetric_kt_result_parsing(tmp_path):
         "KT_TORSION_NET:TMAX",
     }
     assert headline("notched_bar_axi", kt) == (pytest.approx(4.9512), pytest.approx(2.49))
+    checks = parse_checks(path)
+    assert checks["CHECK_REACTION_RATIO:MY"] == 1.0
+    assert checks["CHECK_VOLUME_RATIO:SUM"] == pytest.approx(5944.6)
+    msgs = check_messages(checks)
+    assert len(msgs) == 1 and "per radian" in msgs[0]
+    assert check_messages({**checks, "CHECK_VOLUME_RATIO:VOLU": 1.0004}) == []
+    assert "loads" in check_messages({**checks, "CHECK_FAR_RATIO:SYZ": 0.5})[0]

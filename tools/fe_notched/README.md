@@ -66,60 +66,83 @@ cannot resolve such a circle. The `_AXI` cases are the GJS and En3B 2008 bars ag
 and torsion unit cases only (an axisymmetric model has no bending).
 
 **Coordinates and stresses.**
-- x is the radius (0 to DG/2), y the specimen axis, z the hoop direction; every node has z = 0.
+- x is the radius (0 to DG/2) and y the specimen axis; every node has z = 0. The element reference
+  describes global z as the reverse of the hoop direction. `SYZ` and `SXZ` are global components,
+  so only their sign depends on this. The torque has the sign of the 3D macro, and the converter
+  takes the absolute value of `SYZ`.
 - The notch root is at (DN/2, 0); the bisector is the x axis.
 - `SX` radial, `SY` axial, `SZ` hoop, `SXY` radial-axial, `SYZ` axial-hoop (the torsion shear),
   `SXZ` radial-hoop. The FE CSV keeps these global labels (`S_xx` … `S_xz`).
 
 **Model.**
-- **Element.** PLANE183 with `KEYOPT(3)=6`: axisymmetric with torsion, degrees of freedom UX,
-  UY and UZ, where UZ is the hoop (torsional) displacement.
+- **Element.** PLANE183 with `KEYOPT(3)=6`: axisymmetric with torsion. The degrees of freedom are
+  UX, UY and the twist ROTY about the axis (there is no UZ). Stresses keep their 3D meaning.
 - **Length.** The full length -3 DG to 3 DG is modelled. The plane y = 0 would be a symmetry plane
   for the axial case and an antisymmetry plane for torsion; the full length avoids relying on
   either.
 - **Supports.**
-  - The bottom end is fixed.
-  - The axis nodes have UX = UZ = 0.
-  - The top end carries the loads:
-    - axial: its UY are coupled (`CP`), and the force FY = π DN²/4 acts on the outer corner node;
-    - torsion: constraint equations `UZ_i = (x_i / RG) UZ_m` make the end rotate rigidly. The
-      master node m is the outer corner (RG, 3 DG), and a hoop force FZ = T / RG on it gives the
-      torque T = π DN³/16.
-  - Both unit cases give 1 MPa on the net section. Nodal forces are on a full 360° basis (the
-    axisymmetric convention).
+  - The bottom end is fixed in UX, UY and ROTY.
+  - The axis nodes have UX = 0; their ROTY is left free.
+  - The top end nodes are coupled in UY and in ROTY (`CP`), so the end translates and twists
+    rigidly. The loads act on the outer corner node (RG, 3 DG):
+    - axial: FY = π DN²/4;
+    - torsion: MY = π DN³/16, with the same sign as `F,NPIL,MY` in `notched_bar.mac`.
+  - Both unit cases give 1 MPa on the net section. Forces and moments are on a full 360° basis
+    (the axisymmetric convention).
 - **Mesh.**
-  - The square of half-side `HSQ` = 0.5 mm around the root is a separate area: the bar is
-    overlapped with the square, then the notch is subtracted.
-  - Its quadrilaterals have the uniform size `SUNI` (0.02 mm at level 1, 0.01 at level 2). The
-    square minus the notch is not four-sided, so the mesh there is free (`MSHKEY,2`: mapped only
-    where possible), with every line divided at `SUNI` and `AESIZE` `SUNI`.
+  - The square of half-side `HSQ` around the root is a separate area: the bar is overlapped with
+    the square, then the notch is subtracted.
+  - The square is cut at y = 0 and at x = RN - 2 `SUNI`. `SUNI` is 0.02 mm at level 1 and
+    0.01 at level 2.
+  - The two rectangles on the material side are **mapped** with exactly uniform divisions:
+    `HSQ / SUNI` along the axis and `HSQ / SUNI - 2` across.
+  - The strip between them and the notch surface is bounded by the curved root and the flanks,
+    so it cannot be mapped. It is **free-meshed** with quadrilaterals of size `SUNI` (every line
+    divided at `SUNI`, `AESIZE` `SUNI`).
   - Outside the square the mesh is free and grades out to DG/10 (at most 2 mm).
-  - A circle of radius up to `HSQ` around the root lies in the uniform mesh.
-- **Square limits.** `HSQ` is reduced to 0.8 times the notch depth and to DN/4, and moved
-  2 `SUNI` away from a flank tangent point. Any reduction is reported as `# WARNING` in
-  `kt_result.txt`. No current case triggers one.
+- **Averaging.** The free strip touches the notch surface, so the circle around the root always
+  crosses it. An arithmetic mean over the nodes in the circle is therefore only approximately
+  uniform. The exact average weights each element by its meridional area, `VOLU / (2π x_c)`, from
+  `elem_result.txt`: area weights give the average over the circle in the meridional plane.
+- **Square size (`build_package.axi_half_side`).**
+  - `HSQ` is a whole number of elements, at most 0.8 times the notch depth and DN/4.
+  - The square corner keeps 2 `SUNI` from the notch surface, so the flanks cross the square edges
+    at least 2 `SUNI` from the corner. The flank tangent points keep 2 `SUNI` from the top and
+    right edges.
+  - Starting from 0.5 mm, `HSQ` is raised one element at a time, then lowered. The case macro
+    states any change.
+  - Only GJS_C at level 1 moves, to 0.52 mm: at 0.5 its flank crosses the right edge 0.038 mm
+    below the corner.
+  - `kt_result.txt` warns when `HSQ` is below the nominal 0.5 mm.
 - **Element limit.** The job stops before the solution when the mesh exceeds 300 000 elements,
   writing the count to `kt_result.txt`.
 
 **Outputs.** The same four files as the 3D macros, with two steps:
 - `fe_result.txt` holds the nodes of the square plus a margin of 0.2 `HSQ`;
-- `elem_result.txt` gives `VOLU`, which for an axisymmetric element is the volume of
-  revolution over 360°. The meridional area is about `VOLU / (2π x_c)` (Pappus, with the ETABLE
-  centroid);
+- `elem_result.txt` gives `VOLU`, `CENT` and the element stresses;
 - in `kt_result.txt`, `KT_AXIAL_NET SY … S1 …` and `KT_TORSION_NET SYZ … TMAX …` are written as in
   `notched_bar.mac`.
 
-**Not verified on ANSYS.** The macro was written without access to ANSYS. Two points come from the
-element documentation as recalled, not from a run:
-- that PLANE183 accepts `KEYOPT(3)=6`;
-- that FZ is on a 360° basis.
+**Not verified on ANSYS.** The macro was written without access to ANSYS. Three points come from
+the PLANE183 element reference, not from a run:
+- the ROTY degree of freedom;
+- the 360° basis of MY;
+- the meaning of `VOLU`.
 
-`kt_result.txt` therefore prints two checks, each of which must be 1 within about 0.5 %:
-- `# CHECK FAR`: `SY` and `SYZ` at the outer surface at y = -1.5 DG, against (DN/DG)² and
+`kt_result.txt` therefore prints checks, each of which must be 1 within about 0.5 %:
+- `CHECK_FAR_RATIO`: `SY` and `SYZ` at the outer surface at y = -1.5 DG, against (DN/DG)² and
   (DN/DG)³;
-- `# CHECK REACTION`: the reactions of the bottom end, against FY and T.
+- `CHECK_REACTION_RATIO`: the reactions FY and MY of the bottom end, against the applied loads;
+- `CHECK_VOLUME_RATIO`: the sum of `VOLU` over all elements, against `VREV`. `VREV` is the
+  analytic volume of revolution of the modelled section, written by `build_package.py` into the
+  case macro.
 
-If the torsion check is off, the only parameter to correct is `FTOR` in the macro.
+`convert_results.py` prints a warning for any ratio that is not 1. It reads the volume ratio as
+follows:
+- about 1: `VOLU` is the volume over 360°, and the meridional area of an element is
+  `VOLU / (2π x_c)`;
+- about 1/(2π) = 0.159: `VOLU` is per radian;
+- much smaller: `VOLU` is the meridional area itself.
 
 **Expected first run.** The net factors should agree with the 3D results of `kt_summary.csv`
 within the mesh tolerance: GJS_C axial 4.96, GJS_D torsion 2.70, GJS_F axial 2.88,
