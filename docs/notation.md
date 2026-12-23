@@ -106,6 +106,10 @@ normal(s) themselves.
 | Distance from the notch root along the bisector and maximum principal stress there (TCD) | r, sigma_1 | `r`, `sigma_1` | - | mm, MPa |
 | Woehler curve of the TCD, N_f = N_A (sigma_A / sigma_a)^k (Susmel & Taylor 2007, Eq. 13) | sigma_A, k, N_A, N_f, sigma_a | `sigma_A`, `k`, `N_A`, `N_f`, `sigma_a` | - | MPa, -, cycles |
 | Medium-cycle length L_M = A N_f^B (Susmel & Taylor 2007, Eq. 6) | A, B | `A`, `B` | - | mm, - |
+| ECP control radius and node coordinates / sphere centre (Chiocca & Frendo 2024, Eq. 4) | r_c, x_i, x_j | `r_c`, `x_i`, `x_j` | - | mm |
+| ECP load amplitude, mean and phase lag of each unit load case, F(t) = F_m + F_a sin(omega t - phi) | F_a, F_m, phi | `F_a`, `F_m`, `phi` | - | load unit, degrees |
+| ECP design curve ECP = A N_f^b and its scatter: std of ln-life residuals, P10/P90 index (Chiocca & Frendo 2026, Eqs. 6-7) | A, b, S, T_ECP | `A`, `b`, `S`, `T_ECP` | - | -, -, -, - |
+| ECP critical-plane criterion, FS or SWT, and the fewest FE points accepted in the sphere | - | `criterion`, `min_count` | - | - |
 
 ## Rules
 

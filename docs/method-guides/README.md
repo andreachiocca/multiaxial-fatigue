@@ -219,3 +219,4 @@ These methods read a linear-elastic stress field near a stress raiser. They live
 | Guide | Module | Loading | Effective quantity | Material constants |
 | --- | --- | --- | --- | --- |
 | [Theory of Critical Distances](notch/TCD.md) | `multifat.notch.tcd` | uniaxial (Mode I), high- and medium-cycle | $\sigma_1(L/2)$ (PM), mean of $\sigma_1$ over $2L$ (LM) | `K_th`, `sigma_0`; `A`, `B` or `K_Ic`, `su` |
+| [Effective Critical Plane](notch/ECP.md) | `multifat.notch.ecp` | uniaxial and multiaxial, in- and out-of-phase, constant amplitude | FS or SWT on the stress and strain tensors averaged over a sphere of radius $r_c$ | `r_c`, `E`, `nu`; `k_FS`, `Sy` (FS) |

@@ -1,5 +1,21 @@
 # Development continuation checkpoint
 
+## ECP notch module (branch `feat/ecp-chiocca-frendo`, 23 December 2026)
+
+- `src/multifat/notch/ecp.py`, guide `docs/method-guides/notch/ECP.md`, tests
+  `tests/methods/test_ecp.py`, Zenodo data (CC BY 4.0) in `tests/data/papers/chiocca_*`, FE extract
+  `tests/data/notch/en3b07_ecp_sphere.csv` (`tools/fe_notched/extract_sphere.py`).
+- Reproduced from the published ECP values: all expected lives (2024, 2025), Table 4 scatters,
+  2026 Table 6. Strict `xfail`: 2024 SWT calibration scatter (1.318 vs 1.3255), prevision pool,
+  V-notch FE consistency (2.1x SWT, 2.6x FS).
+- Decisions (maintainer, 23 December 2026): GJS papers used 2D axisymmetric models (circle); a
+  PLANE183 axisymmetric-with-torsion macro with a uniform 0.02 mm root mesh is in preparation;
+  ECP calibration data relicensed MIT (`tests/data/ecp/`). Open: FS scale and GJS k (maintainer
+  checks); r_c = 0.219 mm from the author polynomials vs 0.20 published (strict xfail); GJS
+  nominal loads (Pedranz 2023 App. A) for an FE check.
+- Checks: test_ecp, guides, notation, fatpy, black, ruff, check_docs, generate_method_docs pass.
+- Next action: maintainer review, then the answers above; then MWCM+TCD and SED.
+
 ## Notch methods: TCD done, ECP/MWCM+TCD/SED next (23 December 2026)
 
 - **FE runs.** The maintainer ran 40 of 42 jobs (ANSYS 2025 R2). Kt checked in #223:
