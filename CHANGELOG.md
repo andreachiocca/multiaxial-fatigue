@@ -6,6 +6,21 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched round bars: 2D axisymmetric APDL model (tools/fe_notched)
+
+- **Macro.** `macros/notched_bar_axi.mac`: PLANE183 axisymmetric with torsion (`KEYOPT(3)=6`,
+  DOFs UX, UY, ROTY), full length, axial and torsion unit cases. It is for the circle averages of
+  the Effective Critical Plane method, which the 48-sector 3D model cannot resolve.
+  - A square of about 1 mm around the notch root has elements of 0.02 mm (0.01 mm at level 2).
+  - The square is mapped on the material side and free-meshed in the curved strip along the
+    notch surface.
+  - Its size keeps 2 elements from the flanks (`build_package.axi_half_side`).
+- **Cases.** Nine `_AXI` twins of the GJS and En3B 2008 bars (60 jobs in all). `convert_results.py`
+  reads their factors; tests cover a synthetic axisymmetric listing and the macro safeguards.
+- **Not run.** The macro has not run on ANSYS. `kt_result.txt` prints far-field and reaction
+  far-field, reaction and volume checks for the unverified points: ROTY, the 360° basis of MY,
+  and the meaning of `VOLU` against the analytic volume. No model output changes.
+
 ### Effective Critical Plane (multifat.notch.ecp)
 
 - **New notch module.** Effective Critical Plane of Chiocca & Frendo (2024): FS or SWT on the

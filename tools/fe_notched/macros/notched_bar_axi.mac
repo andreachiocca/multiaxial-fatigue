@@ -1,0 +1,380 @@
+! notched_bar_axi.mac - round bar with a circumferential notch, linear elastic, 2D axisymmetric
+! PLANE183 with torsion (KEYOPT(3)=6). Axial and torsion only: no bending in this model.
+!
+! Called by a case macro (written by build_package.py) that first sets (mm, N, MPa):
+!   DG     gross diameter            DN     net diameter at the notch root
+!   RHO    notch root radius         OMEGA  notch opening angle (deg; 0 = U notch, parallel flanks)
+!   EMOD   Young's modulus           PNU    Poisson's ratio
+!   LEVEL  mesh level (1, 2) for the convergence check
+!   SUNI   element size of the uniform square around the root (0.02 at level 1, 0.01 at level 2)
+!   HSQ    half-side of that square, a multiple of SUNI whose corners and edges keep 2 SUNI from
+!          the notch flanks and tangent points (build_package.axi_half_side)
+!   HSQNOM nominal half-side (0.5): circles up to HSQ around the root lie in the square
+!   VREV   analytic volume of the modelled section of revolution (check of ETABLE VOLU)
+!
+! Purpose: averages over a circle of radius r_c (0.05 to 0.3 mm) centred on the notch root in the
+! meridional plane (Effective Critical Plane), which the revolved 3D model cannot resolve.
+! Geometry: meridional section in the global XY plane, X = radius (0 to DG/2), Y = specimen axis
+! (full length -LH to LH, LH = 3 DG). The notch root lies at (DN/2, 0); its bisector is the X axis.
+! Degrees of freedom of PLANE183 with KEYOPT(3)=6: UX, UY and the twist ROTY about the axis.
+! Stresses keep their 3D meaning: SX radial, SY axial, SZ hoop, SXY radial-axial, SYZ axial-hoop
+! (torsion), SXZ radial-hoop. Forces and moments are input on a full 360 deg basis.
+! Unit load cases, each a load step (nominal stress on the net section = 1 MPa):
+!   step 1 axial force FY = pi DN^2/4 on the top end;
+!   step 2 torque MY = pi DN^3/16 on the top end (same sign as F,NPIL,MY in notched_bar.mac).
+! The top-end nodes are coupled in UY and in ROTY (CP), and the load acts on the outer corner
+! node (RG, LH). The bottom end (Y = -LH) is fixed in UX, UY, ROTY; the axis nodes have UX = 0.
+! Mesh around the root: the square is cut at Y = 0 and at X = RN - 2 SUNI. The rectangles on the
+! material side (X <= RN - 2 SUNI) are mapped with exactly uniform divisions; the strip between
+! them and the notch surface is curved and is free-meshed with quadrilaterals of size SUNI.
+! UNVERIFIED (no ANSYS where this was written): the ROTY degree of freedom, the 360 deg basis of
+! MY and the meaning of ETABLE VOLU come from the element reference, not from a run.
+! kt_result.txt therefore prints checks that must be close to 1 (CHECK_ lines): far-field SY
+! and SYZ at the outer surface (Y = -LH/2) against (DN/DG)^2 and (DN/DG)^3, bottom reactions
+! against FY and MY, and the sum of VOLU against VREV (about 0.159 = 1/(2 pi) if VOLU is per
+! radian, far below that if it is the meridional area).
+! Outputs, written in the working directory:
+!   elem_result.txt  ETABLE listing: element volume (VOLU), centroid, element-average stresses
+!   fe_result.txt    NLIST + PRNSOL,S,COMP for the two steps, nodes in the uniform square plus a
+!                    margin (input of multifat.fe.solvers.ansys.ansys_listing_to_csv)
+!   path_result.txt  stress components along the notch bisector, root to axis, per step
+!   kt_result.txt    stress concentration factors at the root node, warnings, checks
+! Keep the words that the multifat converter refuses out of this file (see README).
+
+/PREP7
+RN = DN/2
+RG = DG/2
+TDEP = RG-RN
+LH = 3*DG
+PI = ACOS(-1)
+AOM = OMEGA/2*PI/180
+XC = RN+RHO
+NELMAX = 300000
+P1X = XC-RHO*SIN(AOM)
+P1Y = RHO*COS(AOM)
+
+! --- uniform square: safety net (build_package already applies these limits)
+HLIM = 0.8*TDEP
+*IF,HSQ,GT,HLIM,THEN
+  HSQ = HLIM
+*ENDIF
+HLIM = 0.5*RN
+*IF,HSQ,GT,HLIM,THEN
+  HSQ = HLIM
+*ENDIF
+! whole number of elements along the half-side
+NH = NINT(HSQ/SUNI-0.49)
+HSQ = NH*SUNI
+HRED = 0
+HCMP = HSQNOM-SUNI/2
+*IF,HSQ,LT,HCMP,THEN
+  HRED = 1
+*ENDIF
+HMIN = 5*SUNI
+HSMALL = 0
+*IF,HSQ,LT,HMIN,THEN
+  HSMALL = 1
+*ENDIF
+RQ = RHO/4
+SCOARSE = 0
+*IF,SUNI,GT,RQ,THEN
+  SCOARSE = 1
+*ENDIF
+! cut between the mapped rectangles and the free strip along the notch
+CSTR = 2*SUNI
+NW = NH-2
+XCUT = RN-CSTR
+! root arc outside the square: RHO/8 at level 1, RHO/16 at level 2, never above TDEP/6
+! and never below SUNI
+SROOT = RHO/(8*LEVEL)
+SMAXR = TDEP/6
+*IF,SROOT,GT,SMAXR,THEN
+  SROOT = SMAXR
+*ENDIF
+*IF,SROOT,LT,SUNI,THEN
+  SROOT = SUNI
+*ENDIF
+SFAR = DG/10
+*IF,SFAR,GT,2,THEN
+  SFAR = 2
+*ENDIF
+! exported nodes: the square plus a margin
+MRG = 0.2*HSQ
+
+ET,1,PLANE183
+! KEYOPT(3)=6: axisymmetric with torsion (DOFs UX, UY, ROTY)
+KEYOPT,1,3,6
+MP,EX,1,EMOD
+MP,PRXY,1,PNU
+
+! --- section: rectangle overlapped with the square, then minus the notch
+BLC4,0,-LH,RG,2*LH
+BLC4,RN-HSQ,-HSQ,2*HSQ,2*HSQ
+AOVLAP,ALL
+CM,ABASE,AREA
+CYL4,XC,0,RHO
+*IF,P1X,LT,RG,THEN
+  ! flank wedge between the tangent points and beyond the outer surface
+  SFL = (RG+1-P1X)/COS(AOM)
+  K,9001,XC,0
+  K,9002,P1X,P1Y
+  K,9003,P1X+SFL*COS(AOM),P1Y+SFL*SIN(AOM)
+  K,9004,P1X+SFL*COS(AOM),-P1Y-SFL*SIN(AOM)
+  K,9005,P1X,-P1Y
+  A,9001,9002,9003,9004,9005
+*ENDIF
+ALLSEL,ALL
+CMSEL,U,ABASE
+CM,ATOOL,AREA
+ALLSEL,ALL
+ASBA,ABASE,ATOOL
+! split at Y = 0 so that the bisector is a mesh line
+WPROTA,0,90,0
+ASBW,ALL
+WPCSYS,-1,0
+! split at X = XCUT: rectangles on the material side, free strip along the notch
+ALLSEL,ALL
+WPOFFS,XCUT,0,0
+WPROTA,0,0,90
+ASBW,ALL
+WPCSYS,-1,0
+ALLSEL,ALL
+NUMMRG,KP
+
+! --- mesh: uniform square first, then the rest graded away from it
+TYPE,1
+MAT,1
+MSHAPE,0,2D
+ALLSEL,ALL
+! root arc keypoints outside the square: size SROOT (lines graded by keypoint sizes)
+LSEL,S,RADIUS,,RHO
+KSLL,S
+KESIZE,ALL,SROOT
+ALLSEL,ALL
+TOL = SUNI/10
+KSEL,S,LOC,X,RN-HSQ-TOL,RN+HSQ+TOL
+KSEL,R,LOC,Y,-HSQ-TOL,HSQ+TOL
+KESIZE,ALL,SUNI
+LSLK,S,1
+ASLL,S,1
+CM,ASQ,AREA
+LSLA,S
+LESIZE,ALL,SUNI,,,,1
+! rectangle lines: exact divisions (NW across, NH along the axis), so opposite sides match
+XMID = RN-(HSQ+CSTR)/2
+LSEL,R,LOC,X,XMID-TOL,XMID+TOL
+LESIZE,ALL,,,NW,,1
+CMSEL,S,ASQ
+LSLA,S
+LSEL,R,LOC,X,RN-HSQ-TOL,RN-HSQ+TOL
+LESIZE,ALL,,,NH,,1
+CMSEL,S,ASQ
+LSLA,S
+LSEL,R,LOC,X,XCUT-TOL,XCUT+TOL
+LESIZE,ALL,,,NH,,1
+CMSEL,S,ASQ
+AESIZE,ALL,SUNI
+! mapped where the area allows it (the rectangles), free quadrilaterals of size SUNI otherwise
+MSHKEY,2
+AMESH,ALL
+ASEL,INVE
+MSHKEY,0
+ESIZE,SFAR
+AMESH,ALL
+ALLSEL,ALL
+*GET,NEL,ELEM,0,COUNT
+*IF,NEL,GT,NELMAX,THEN
+  *CFOPEN,kt_result,txt
+  *VWRITE,NEL,NELMAX
+('# MESH TOO LARGE ',F10.0,' elements over ',F10.0,' job stopped')
+  *CFCLOS
+  /EXIT,NOSAVE
+*ENDIF
+
+! --- supports and load introduction
+! bottom end fixed
+NSEL,S,LOC,Y,-LH
+D,ALL,UX,0,,,,UY,ROTY
+! axis: no radial displacement
+NSEL,S,LOC,X,0
+D,ALL,UX,0
+! top end: UY coupled (axial) and ROTY coupled (rigid twist), load on the outer corner node
+NSEL,S,LOC,Y,LH
+NM = NODE(RG,LH,0)
+CP,NEXT,UY,ALL
+CP,NEXT,ROTY,ALL
+ALLSEL,ALL
+FINISH
+
+! --- unit load cases on the net section (360 deg basis)
+FAX = PI*DN**2/4
+TTOR = PI*DN**3/16
+/SOLU
+ANTYPE,STATIC
+TIME,1
+F,NM,FY,FAX
+SOLVE
+TIME,2
+FDELE,NM,ALL
+F,NM,MY,TTOR
+SOLVE
+FINISH
+
+! --- results
+/POST1
+/GRAPHICS,FULL
+! wide fields: with the default width 13, negative E-format numbers run into each other
+/FORMAT,9,G,16,7,,240
+ALLSEL,ALL
+NROOT = NODE(RN,0,0)
+NFAR = NODE(RG,-LH/2,0)
+*DIM,KTV,ARRAY,2,6
+*DO,IS,1,2
+  SET,IS
+  *GET,KTV(IS,1),NODE,NROOT,S,Y
+  *GET,KTV(IS,2),NODE,NROOT,S,1
+  *GET,KTV(IS,3),NODE,NROOT,S,YZ
+  *GET,KTV(IS,4),NODE,NROOT,S,INT
+  *GET,KTV(IS,5),NODE,NFAR,S,Y
+  *GET,KTV(IS,6),NODE,NFAR,S,YZ
+*ENDDO
+KA1 = KTV(1,1)
+KA2 = KTV(1,2)
+KT1 = KTV(2,3)
+KT2 = KTV(2,4)/2
+! checks: far-field stresses at the outer surface, reactions of the bottom end, volume
+SYTH = (DN/DG)**2
+STTH = (DN/DG)**3
+CAX = KTV(1,5)/SYTH
+CTO = ABS(KTV(2,6))/STTH
+NSEL,S,LOC,Y,-LH
+*GET,NBOT,NODE,0,COUNT
+SET,1
+RSUM = 0
+NI = 0
+*DO,II,1,NBOT
+  NI = NDNEXT(NI)
+  *GET,RFI,NODE,NI,RF,FY
+  RSUM = RSUM+RFI
+*ENDDO
+SET,2
+TSUM = 0
+NI = 0
+*DO,II,1,NBOT
+  NI = NDNEXT(NI)
+  *GET,RFI,NODE,NI,RF,MY
+  TSUM = TSUM+RFI
+*ENDDO
+ALLSEL,ALL
+RAX = -RSUM/FAX
+RTO = -TSUM/TTOR
+SET,1
+ETABLE,EVTOT,VOLU
+SSUM
+*GET,VSUM,SSUM,,ITEM,EVTOT
+CVOL = VSUM/VREV
+*CFOPEN,kt_result,txt
+*VWRITE,DG,DN,RHO,OMEGA
+('# DG ',F10.4,' DN ',F10.4,' RHO ',F10.4,' OMEGA ',F8.2)
+*VWRITE,LEVEL,SUNI,HSQ,SROOT
+('# LEVEL ',F4.0,' SUNI ',F9.5,' HSQ ',F9.5,' SROOT ',F9.5)
+*VWRITE,NEL
+('# MODEL 2D AXISYMMETRIC PLANE183 KEYOPT3 6 ELEMENTS ',F10.0)
+*IF,HRED,EQ,1,THEN
+*VWRITE,HSQ,HSQNOM
+('# WARNING uniform square half-side ',F9.5,' below nominal ',F9.5)
+*ENDIF
+*IF,HSMALL,EQ,1,THEN
+*VWRITE,HSQ,SUNI
+('# WARNING uniform square half-side ',F9.5,' below 5 SUNI ',F9.5)
+*ENDIF
+*IF,SCOARSE,EQ,1,THEN
+*VWRITE,SUNI,RHO
+('# WARNING SUNI ',F9.5,' above RHO/4, RHO ',F9.5)
+*ENDIF
+*VWRITE,KA1,KA2
+('KT_AXIAL_NET   SY ',F12.5,'  S1 ',F12.5)
+*VWRITE,KT1,KT2
+('KT_TORSION_NET SYZ ',F12.5,'  TMAX ',F12.5)
+*VWRITE,CAX,CTO
+('CHECK_FAR_RATIO SY ',F10.5,'  SYZ ',F10.5)
+*VWRITE,RAX,RTO
+('CHECK_REACTION_RATIO FY ',F10.5,'  MY ',F10.5)
+*VWRITE,CVOL,VSUM
+('CHECK_VOLUME_RATIO VOLU ',F10.5,'  SUM ',E14.6)
+*CFCLOS
+
+! stress along the notch bisector: fine segment near the root, then to the axis
+LP1 = 10*RHO
+*IF,LP1,LT,2,THEN
+  LP1 = 2
+*ENDIF
+LPMAX = RN/2
+*IF,LP1,GT,LPMAX,THEN
+  LP1 = LPMAX
+*ENDIF
+/OUTPUT,path_result,txt
+*DO,IS,1,2
+  SET,IS
+  PATH,BISECT,3,30,100
+  PPATH,1,0,RN,0,0
+  PPATH,2,0,RN-LP1,0,0
+  PPATH,3,0,0,0,0
+  PDEF,SX,S,X
+  PDEF,SY,S,Y
+  PDEF,SZ,S,Z
+  PDEF,SXY,S,XY
+  PDEF,SYZ,S,YZ
+  PDEF,SXZ,S,XZ
+  PRPATH,SX,SY,SZ,SXY,SYZ,SXZ
+  PDEF,S1,S,1
+  PDEF,S3,S,3
+  PRPATH,S1,S3
+*ENDDO
+/OUTPUT
+
+! FE listing for the multifat converter: nodes of the square plus a margin, global Cartesian
+XE1 = RN-HSQ-MRG
+XE2 = RN+HSQ+MRG
+YE = HSQ+MRG
+NSEL,S,LOC,X,XE1,XE2
+NSEL,R,LOC,Y,-YE,YE
+/PAGE,99999,240,99999,240
+/OUTPUT,fe_result,txt
+NLIST
+*DO,IS,1,2
+  /NOPR
+  SET,IS
+  /GOPR
+  PRNSOL,S,COMP
+*ENDDO
+/OUTPUT
+! element volumes, centroids and element-average stresses (global frame) for volume-weighted
+! averages (Effective Critical Plane, strain energy density): elements whose nodes are all exported
+ESLN,S,1
+/OUTPUT,elem_result,txt
+/NOPR
+SET,1
+ETABLE,EVOL,VOLU
+ETABLE,ECX,CENT,X
+ETABLE,ECY,CENT,Y
+ETABLE,ECZ,CENT,Z
+/GOPR
+PRETAB,EVOL,ECX,ECY,ECZ
+*DO,IS,1,2
+  /NOPR
+  SET,IS
+  ETABLE,ESX,S,X
+  ETABLE,ESY,S,Y
+  ETABLE,ESZ,S,Z
+  ETABLE,ESXY,S,XY
+  ETABLE,ESYZ,S,YZ
+  ETABLE,ESXZ,S,XZ
+  /GOPR
+  *VWRITE,IS
+('ELEMENT STRESS STEP ',F4.0)
+  PRETAB,ESX,ESY,ESZ,ESXY,ESYZ,ESXZ
+*ENDDO
+/OUTPUT
+ALLSEL,ALL
+FINISH
