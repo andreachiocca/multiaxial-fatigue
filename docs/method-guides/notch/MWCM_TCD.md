@@ -88,9 +88,12 @@ $N_f > N_{f,e}$, $1 - N_{f,e}/N_f$ otherwise.
 - Stress state: `harmonic_tensors` superposes unit load cases $F_i(t) = F_{i,m} + F_{i,a}\sin(\omega
   t - \delta_i)$ into `S_mean`, `S_sin`, `S_cos`. `tensors_at` interpolates the unit-case tensors
   along the focus path.
-- Critical plane: `critical_plane` returns $\tau_a$, $\sigma_{n,m}$, $\sigma_{n,a}$ and the normal.
-  `assess` evaluates one history, `assess_at` the point at a given distance (high cycle:
-  $L/2$), and `predict_life` solves Eq. (13).
+- Critical plane: `critical_plane` returns $\tau_a$, $\sigma_{n,m}$, $\sigma_{n,a}$ and the normal,
+  with `plane_rule="band"` (default, see below) or `"strict"` (the papers' rule). `assess`
+  evaluates one history, `assess_at` the point at a given distance (high cycle: $L/2$), and
+  `predict_life` solves Eq. (13).
+- Calibration: `calibrate_length_curve` gives $A$ and $B$ of $L_M = A N_f^B$ from the user's FE
+  profile of the calibration notch and the plain and notched fully reversed uniaxial curves.
 
 **Repository choices**
 
@@ -98,7 +101,9 @@ $N_f > N_{f,e}$, $1 - N_{f,e}/N_f$ otherwise.
   `mcc` shear amplitude ([shear amplitude](../../shear-amplitude.md)). For the single-harmonic
   histories of this module the `mcc` amplitude equals the maximum-chord amplitude of Susmel (2008,
   p. 302). Among the planes tied on $\tau_a$ (`TIE_RTOL`) the one of largest $\sigma_{n,\max}$ is
-  kept, as Susmel (2008, p. 296) prescribes, then the larger damage.
+  kept, as Susmel (2008, p. 296) prescribes, then the larger damage. This is `plane_rule="strict"`.
+- **Near-tied planes (`plane_rule="band"`, default).** This is a repository departure from the
+  papers; see *Near-tied critical planes* below.
 - **Cap.** The cap at $\rho_\mathrm{lim}$ applies to $k_\tau$ and $\tau_{A,\mathrm{Ref}}$
   (`cap=True`). `cap=False` gives the uncapped laws of Susmel & Taylor (2003), which applied no
   cap (their Table 4 reaches $\rho = 4.79$).
@@ -111,8 +116,59 @@ $N_f > N_{f,e}$, $1 - N_{f,e}/N_f$ otherwise.
   samples. The life follows Fig. 7: a scan of the samples from the root for the first sign change
   of $A N_f(r)^B/2 - r$, refined by bisection on $r$ (`tol`, default $10^{-6}$ mm).
 - **Calibration.** $L_M(N_f)$ and the MWCM are calibrated on fully reversed curves only (Susmel &
-  Taylor 2008, p. 1055); mean stresses act through $m$.
+  Taylor 2008, p. 1055); mean stresses act through $m$. $A$ and $B$ are always calibrated on the
+  user's own FE and curves (`calibrate_length_curve`); the published En3B values serve only to
+  check the formula. The two calibration lives are not printed in the paper: the default is
+  $10^4$ and $N_A$, the ends of the medium-cycle range it addresses.
+- **Error index.** The default stress error is $(\tau_a - \tau_{A,\mathrm{Ref}})/
+  \tau_{A,\mathrm{Ref}}$, the error of Susmel & Taylor (2003), Table 4. It measures the overstress
+  relative to the strength that the criterion assigns to the assessed $\rho_\mathrm{eff}$, and we
+  judge it more physical than the normalisation by the constant $\tau_0$ of Susmel (2008), Eq. (12),
+  which under-states the relative error where $\tau_{A,\mathrm{Ref}}$ is small (large
+  $\rho_\mathrm{eff}$). Both are published definitions, not ours; `assess` returns both (`E`,
+  `E_tau_0`).
 - **Units.** Lengths in mm, stresses in MPa.
+
+**Near-tied critical planes**
+
+The MWCM selects the plane of maximum $\tau_a$. Two physically different planes can carry
+almost the same $\tau_a$ but very different $\rho_\mathrm{eff}$. On the 4 mm En3B notch under
+90° out-of-phase loading, the 45° plane between the axial and radial directions has
+$\rho_\mathrm{eff} \approx 1.0$, and the transverse plane has $\rho_\mathrm{eff} \approx 2.0$
+(2.5 at $R = 0$), with a $\tau_a$ only 0.4 % smaller. The strict maximum then depends on details
+of the FE that are below its accuracy ($K_t$ within 3 %), and the life changes by a factor of 20.
+
+The question was examined on every test of Tables 1-3 and every limit of Table 5. All planes
+with $\tau_a \ge 0.95\,\tau_{a,\max}$ were sampled (about 1000 to 4000 per test), and for each
+$\sigma_{n,\max}$, $\sigma_{n,m}$, $\sigma_{n,a}$, $\rho_\mathrm{eff}$ and the life of Eq. (12) were
+computed:
+
+- **No plane in the band is closed.** No plane in the band had $\sigma_{n,\max} < 0$ over the
+  cycle. None had a large $\rho_\mathrm{eff}$ from a vanishing $\tau_a$ either: in the band
+  $\tau_a \ge 0.95\,\tau_{a,\max}$ by construction.
+- **The most damaging plane of the band sits on its edge.** Its $\tau_a$ was 0.95 to 0.97 times
+  the maximum: a plane on the slope of the maximum, where $\rho_\mathrm{eff}$ rises as $\tau_a$
+  falls. Taking it would cut the in-phase lives by factors of 4 to 90 (median 0.24 for the sharp
+  notch, 0.02-0.03 for the others), and the result would follow the band edge, not the mechanics.
+  Such planes are not physical candidates: Stage I initiation, the basis of the MWCM, occurs where
+  the shear amplitude is locally maximal.
+- **Separate maxima are genuine competitors.** A separate local maximum within the band, like the
+  transverse plane above, is a distinct mechanism, which a linear-elastic $\tau_a$ cannot rank
+  against the strict maximum.
+
+The default rule therefore assesses the most damaging plane among:
+
+- the strict plane;
+- the separate local maxima of $\tau_a$ with $\tau_a \ge 0.95\,\tau_{a,\max}$ and
+  $\sigma_{n,\max} \ge 0$, by shortest life of Eq. (12), or largest
+  $\tau_a/\tau_{A,\mathrm{Ref}}$ when no slopes are given.
+
+Maxima within 0.2 % of the maximum (the resolution of the plane sampling) count as the maximum
+itself, a point, a conjugate pair or a ridge, and follow the strict rule. A plane whose normal
+stress stays compressive over the whole cycle is not admitted, because in the MWCM damage model
+the normal stress acts by opening the micro/meso-crack (Susmel 2008, Fig. 5). Under proportional
+loading there is a single maximum, and the band rule equals the strict rule. `band_ratio` sets
+the band, and `plane_rule="strict"` restores the papers' rule.
 
 ## Material constants and inputs
 
@@ -122,7 +178,7 @@ $N_f > N_{f,e}$, $1 - N_{f,e}/N_f$ otherwise.
 | $k_\tau(1)$, $k_\tau(0)$ | `k_tau_1`, `k_tau_0` | – | inverse slopes of the same curves | finite life |
 | $N_A$ | `N_A` | cycles | reference life ($10^6$ for En3B) | always |
 | $m$ | `m_MWCM` | – | Eq. (10) on a limit at $R_{CP} > -1$; 1 if not available | mean stresses |
-| $A$, $B$ | `A`, `B` | mm, – | two-curve PM calibration ([TCD](TCD.md)) | finite life |
+| $A$, $B$ | `A`, `B` | mm, – | `calibrate_length_curve` on the user's FE and curves (PM, Fig. 1) | finite life |
 | $L$ | `L` | mm | $(\Delta K_{th}/\Delta\sigma_0)^2/\pi$ at $R=-1$ | high cycle |
 | $r$, unit tensors | `r`, `unit_tensors` | mm, MPa/unit load | linear-elastic FE along the focus path | always |
 | loads | `mean`, `amplitude`, `phase_shift` | unit load, degrees | load history | always |
@@ -138,8 +194,16 @@ $N_f > N_{f,e}$, $1 - N_{f,e}/N_f$ otherwise.
      argument, Fig. 1).
    - For En3B: $B = -0.565$, $A = 118.9$ mm, $m = 0.22$, $\rho_\mathrm{lim} = 1.407$, $N_A =
      10^6$ (Table 6).
-2. **Repository.** Nothing is fitted inside the module. $A$ and $B$ come from
-   `tcd.two_curve_length_curve` on the user's notch profile, or from the paper.
+2. **Repository.**
+   - $A$ and $B$ are calibrated on the user's data with `calibrate_length_curve`: the FE profile
+     of the calibration notch and the plain and notched fully reversed uniaxial curves, at
+     $10^4$ cycles and $N_A$ by default. On the repository En3B FE, with the Table 4 curves, this
+     gives $A = 103.9$ mm and $B = -0.5633$; the published 118.9 mm and $-0.565$ come from the
+     authors' FE.
+   - Every repository prediction uses the calibrated values, and the published values serve only
+     the paper-reproduction tests.
+   - The MWCM constants come from `MWCMConstants` and $m$ from `mean_stress_sensitivity`, so the
+     whole method can be recalibrated on other data.
 3. **Records.**
    - Constants used in the tests: `tests/data/papers/susmel_taylor_2008_constants.csv` and
      `susmel_2008_table1.csv`.
@@ -229,26 +293,34 @@ format.
     profile gives 1.090 ($-6.2$ %). Calibrating at $10^4$ and $10^6$ on the repository profile
     gives $B = -0.563$ (paper $-0.565$) and $A = 104$ mm (paper 118.9 mm). The calibration lives
     are not printed.
-  - **Fig. 10b.** All 12 endurance limits of Table 5, and the sharp-notch torsional limit, lie
-    within $E = \pm 20$ % at $L_M(N_A)/2$, with $E$ as defined by Susmel (2008), Eq. (12). Susmel &
-    Taylor (2008) do not print their error definition.
-  - **Blunt notch, out of phase (strict `xfail`).** Fig. 10b plots the 4 mm out-of-phase limits at
-    $\rho_\mathrm{eff} \approx 2.0$ ($R=-1$) and 2.5 ($R=0$), the values of the transverse plane.
-    With the repository FE the 45° plane carries a $\tau_a$ 0.4 % larger, so the strict maximum
-    gives $\rho_\mathrm{eff} = 1.01$. The two planes nearly tie, so the selection depends on the
-    FE.
-- **Lives of Tables 1-3** (`tools/fe_notched/mwcm_tcd_lives.py`, 91 failures, the Table 6
-  constants, repository FE). The paper shows these lives only in Fig. 10a.
+  - **Fig. 10b.** The 12 endurance limits of Table 5 were assessed at the calibrated
+    $L_M(N_A)/2 = 0.0217$ mm. Susmel & Taylor (2008) do not print their error definition.
+    - With the $\tau_0$ normalisation of Susmel (2008), Eq. (12), all 12 lie within $\pm 20$ % under
+      both plane rules.
+    - With the default error, relative to $\tau_{A,\mathrm{Ref}}$, 4 of the 12 lie outside
+      (+26.6, +26.3, +31.1 and +30.6 %, all conservative). They are strict `xfail`s.
+    - The band rule moves the two 4 mm out-of-phase limits from $-27.1$ and $-17.8$ % to $-7.0$
+      and $-8.1$ %, and gives the $\rho_\mathrm{eff}$ of Fig. 10b (2.0 and 2.5). The strict rule
+      gives 1.01 (strict `xfail`).
+    - The sharp-notch torsional limit is at +16.4 %.
+- **Lives of Tables 1-3** (`tools/fe_notched/mwcm_tcd_lives.py`, 91 failures). The run uses the
+  Table 4 and 6 constants, $A$ and $B$ calibrated on the repository FE, and the repository FE. The
+  paper shows these lives only in Fig. 10a. Median $N_{f,e}/N_f$, with P10-P90 in brackets:
 
-  | Notch | Median $N_{f,e}/N_f$, in phase | Median $N_{f,e}/N_f$, 90° out of phase |
+  | Notch, phase | Band rule (default) | Strict rule |
   | --- | --- | --- |
-  | $r_n = 0.2$ mm | 0.73 | 0.53 |
-  | $r_n = 1.25$ mm | 0.24 | 0.26 |
-  | $r_n = 4$ mm | 0.45 | 24 |
+  | $r_n = 0.2$ mm, in phase | 0.61 (0.18-2.0) | 0.61 (0.18-2.0) |
+  | $r_n = 0.2$ mm, 90° | 0.45 (0.18-1.3) | 0.45 (0.18-1.3) |
+  | $r_n = 1.25$ mm, in phase | 0.21 (0.16-0.59) | 0.21 (0.16-0.59) |
+  | $r_n = 1.25$ mm, 90° | 0.22 (0.08-0.81) | 0.22 (0.08-0.88) |
+  | $r_n = 4$ mm, in phase | 0.41 (0.15-1.4) | 0.41 (0.15-1.4) |
+  | $r_n = 4$ mm, 90° | 1.5 (0.56-4.5) | 23 (4.2-31) |
 
-  - 66 of 91 lie within a factor of 5 and 79 within a factor of 10.
-  - The blunt out-of-phase series is non-conservative (3.6 to 150 times). This is the near tie of
-    the critical plane above: the authors' plane would give shorter lives.
+  - The band rule changes 18 of the 101 tests: the 16 blunt out-of-phase tests, run-outs included,
+    and two at 1.25 mm.
+  - Within a factor of 2, 3, 5 and 10: 31, 49, 67 and 86 of 91 with the band rule, against 26,
+    40, 57 and 78 with the strict rule.
+  - Non-conservative predictions: 23 of 91 with the band rule, 29 with the strict rule.
 - **Scope.**
   - Linear elasticity.
   - Single-harmonic, synchronous loads (constant amplitude, one frequency, any phase).

@@ -19,6 +19,12 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   Susmel (2008) Table 1 ($m$ of 6 of 8 materials), Lazzarin & Susmel (2003) $\rho_\mathrm{lim}$.
   Strict `xfail`s: two $m$ values of Susmel (2008) Table 1, a sign misprint in his Eq. (4), and two
   FE-consistency gaps on the repository En3B bars ($L_M(10^4)$, the 4 mm out-of-phase plane).
+- **Maintainer decisions (23 December 2026).** Near-tied critical planes: default
+  `plane_rule="band"`, the most damaging of the strict plane and the separate local maxima of
+  $\tau_a$ within 95 % of the maximum that open the plane ($\sigma_{n,\max} \ge 0$); off-peak
+  planes excluded; `strict` keeps the papers' rule. $L_M = A N_f^B$ calibrated on the user's FE
+  (`calibrate_length_curve`); the published A, B only test the formula. Default stress error
+  relative to $\tau_{A,\mathrm{Ref}}$ (Susmel & Taylor 2003), $\tau_0$ form kept (`E_tau_0`).
 - **Data and tools.** `tests/data/notch/en3b08_bisector_tensors.csv` (unit-case tensors along the
   bisector of EN3B08_R020/R125/R400, mesh level 2) from
   `tools/fe_notched/extract_bisector_tensors.py`; `tools/fe_notched/mwcm_tcd_lives.py` estimates

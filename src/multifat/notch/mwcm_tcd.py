@@ -25,6 +25,7 @@ bisector), built by superposing unit load cases. On the plane of maximum shear s
     N_f = N_A [tau_A,Ref(rho_eff) / tau_a]^k_tau(rho_eff)        (2008b, Eq. 12)
     L_M = A N_f^B;  failure where L_M(N_f)/2 = r                 (2008b, Eqs. 3, 13)
     high cycle: tau_a <= tau_A,Ref(rho) at r = L/2               (2003a, Eq. 5; 2008a, Eq. 6)
+    E = (tau_a - tau_A,Ref) / tau_A,Ref                          (2003a, Table 4)
     E = (tau_a - tau_A,Ref) / b,  b = tau_0                      (2008a, Eq. 12)
     E_N = N_f/N_f,e - 1 (N_f > N_f,e),  1 - N_f,e/N_f (N_f < N_f,e)  (2003b, Eqs. 9-10)
 
@@ -37,19 +38,42 @@ Repository choices:
     The critical plane is searched with the repository plane search of the plain MWCM
     (``models/cp_methods/mwcm.py``: 522-plane grid, seeds, refinement, ``mcc`` shear amplitude,
     ``TIE_RTOL``); among the planes tied on ``tau_a`` the one of largest ``sigma_n,max`` is
-    taken (Susmel 2008a, p. 296), then the larger damage. For the single-harmonic histories this
-    module accepts, the ``mcc`` amplitude equals the maximum-chord amplitude of Susmel (2008a,
-    p. 302). The cap at ``rho_lim`` applies to both ``k_tau`` and ``tau_A,Ref`` (2008b, Fig. 2b
-    and Fig. 7) and is optional (``cap=False`` gives the uncapped laws of 2003a, which applied
-    no cap). ``rho_lim`` needs ``2 tau_A > sigma_A``; otherwise ``MaterialScopeError``. Eq. (10)
+    taken (Susmel 2008a, p. 296), then the larger damage (``plane_rule="strict"``, the papers'
+    rule). For the single-harmonic histories this module accepts, the ``mcc`` amplitude equals
+    the maximum-chord amplitude of Susmel (2008a, p. 302).
+
+    Near-tied planes (default ``plane_rule="band"``, a departure from the papers): the other
+    local maxima of ``tau_a`` over the plane orientations whose ``tau_a`` is within
+    ``band_ratio = 0.95`` of the maximum (but below the top level, ``(1 - 2e-3)`` times it, the
+    resolution of the plane sampling) compete with the strict plane, and the most damaging
+    (shortest life of Eq. 12) is assessed. Reasons: (i) the MWCM assumes Stage I initiation on
+    the plane of maximum shear amplitude, so the candidates are planes where ``tau_a`` is
+    locally maximal; a plane on the slope of a maximum is not a separate mechanism, and taking
+    the most damaging plane of the whole band would always land on the band edge, making the
+    answer depend on the band itself (on the En3B notches it would cut the in-phase lives by a
+    factor 4-90); (ii) two separate maxima within a few per cent cannot be ranked by a
+    linear-elastic ``tau_a`` whose FE uncertainty is of that order (the En3B ``K_t`` agree with
+    the published ones within 3 %), while their ``rho_eff`` can differ by a factor of two (4 mm
+    notch, 90 deg out of phase: 1.0 and 2.0); (iii) a candidate whose normal stress stays
+    compressive over the whole cycle (``sigma_n,max < 0``) is not admitted, since in the MWCM
+    damage model the normal stress acts by opening the micro/meso-crack (Susmel 2008a, Fig. 5).
+    Under proportional loading there is one maximum (a point, a conjugate pair or a ridge) and
+    the band rule equals the strict rule.
+
+    The cap at ``rho_lim`` applies to both ``k_tau`` and ``tau_A,Ref`` (2008b, Fig. 2b and
+    Fig. 7) and is optional (``cap=False`` gives the uncapped laws of 2003a, which applied no
+    cap). ``rho_lim`` needs ``2 tau_A > sigma_A``; otherwise ``MaterialScopeError``. Eq. (10)
     can return ``m`` outside [0, 1]; Susmel (2008a, p. 300) states that ``m`` ranges between 0
     and 1 and his Table 1 prints 1.00 where Eq. (10) gives more, so ``m`` is clipped to [0, 1]
-    unless ``clip=False``. The tensors at a distance ``r`` are linearly interpolated between the
-    samples of the bisector profile. The life of Eq. (13) is found as in Fig. 7: the profile
-    samples are scanned from the root outwards for the first sign change of
-    ``A N_f(r)^B / 2 - r``, which is then refined by bisection on ``r``. Life equations use
-    the published fully reversed calibration only (2008b, p. 1055). Lengths are in mm and
-    stresses in MPa.
+    unless ``clip=False``. ``L_M = A N_f^B`` is calibrated on the user's FE and curves by
+    ``calibrate_length_curve`` (the PM argument of Fig. 1, default lives ``1e4`` and ``N_A``,
+    which the paper does not print). The default stress error is relative to ``tau_A,Ref``
+    (2003a, Table 4), judged more physical than the ``tau_0`` normalisation of 2008a, Eq. (12),
+    which ``stress_error`` also offers. The tensors at a distance ``r`` are linearly
+    interpolated between the samples of the bisector profile. The life of Eq. (13) is found as
+    in Fig. 7: the profile samples are scanned from the root outwards for the first sign change
+    of ``A N_f(r)^B / 2 - r``, which is then refined by bisection on ``r``. Life equations use
+    the fully reversed calibration only (2008b, p. 1055). Lengths are in mm and stresses in MPa.
 """
 
 from __future__ import annotations
@@ -220,10 +244,16 @@ def life(tau_a: float, rho_eff: float, constants: MWCMConstants, cap: bool = Tru
 
 
 def stress_error(tau_a: float, tau_A_Ref: float, tau_0: float | None = None) -> float:
-    """Return the error in stress, ``(tau_a - tau_A,Ref) / tau_0``.
+    """Return the error in stress, ``(tau_a - tau_A,Ref) / tau_A,Ref`` (default) or ``/ tau_0``.
 
-    With ``tau_0`` this is Susmel (2008a), Eq. (12), where ``b = tau_0``; without it the divisor
-    is ``tau_A,Ref``, the error printed in Table 4 of Susmel & Taylor (2003a).
+    Neither index is a repository invention. The default divides by ``tau_A,Ref``, the local
+    strength of the modified Woehler curve at the assessed ``rho_eff``: it is the overstress
+    relative to the strength the criterion assigns to that stress state, the error printed in
+    Table 4 of Susmel & Taylor (2003a) (their equation is not printed; this definition reproduces
+    every row). With ``tau_0`` it is Susmel (2008a), Eq. (12), ``(tau_a - a rho_eff - b) / b`` with
+    ``b = tau_0``: the same stress difference relative to the torsional limit, a constant that
+    under-states the relative error where ``tau_A,Ref`` is small (large ``rho_eff``). The default
+    is the repository's choice as the more physical of the two.
     """
     return (tau_a - tau_A_Ref) / (tau_A_Ref if tau_0 is None else tau_0)
 
@@ -231,6 +261,54 @@ def stress_error(tau_a: float, tau_A_Ref: float, tau_0: float | None = None) -> 
 def life_error_index(N_f: float, N_f_e: float) -> float:
     """Return the life error index ``E_N`` of Lazzarin & Susmel (2003b), Eqs. (9)-(10)."""
     return N_f / N_f_e - 1 if N_f > N_f_e else 1 - N_f_e / N_f
+
+
+def calibrate_length_curve(
+    r: Sequence[float],
+    unit_tensors: np.ndarray,
+    plain: tuple[float, float],
+    notched: tuple[float, float],
+    N_A: float,
+    N_cal: tuple[float, float] | None = None,
+) -> dict[str, float]:
+    """Calibrate ``L_M = A N_f^B`` on the user's FE and fatigue curves (2008b, Fig. 1, Eq. 3).
+
+    The PM argument of Susmel & Taylor (2008b), Fig. 1: at each calibration life the distance
+    ``L_M/2`` from the root is where the linear-elastic maximum principal stress of the
+    calibration notch (per unit nominal stress) equals the ratio of the plain to the notched
+    fully reversed uniaxial amplitudes at that life; ``tcd.two_curve_length_curve`` does the
+    computation.
+
+    Parameters
+    ----------
+    r : sequence of float
+        Distances from the root of the calibration notch along its bisector, mm.
+    unit_tensors : array (len(r), 3, 3) or (len(r), n_loads, 3, 3)
+        Stress tensors of the unit uniaxial load (the first load if several), MPa per MPa of the
+        nominal stress of ``notched``.
+    plain, notched : tuple of float
+        ``(sigma_A, k)`` of the plain and of the notched fully reversed uniaxial curves at ``N_A``.
+    N_A : float
+        Reference life of both curves.
+    N_cal : tuple of float, optional
+        The two calibration lives. Default ``(1e4, N_A)``: Susmel & Taylor (2008b) do not print
+        theirs; the ends of the medium-cycle range they address (``1e4``-``1e6``, with
+        ``N_A = 1e6``) are the repository default (on the repository En3B FE they give
+        ``B = -0.563`` against the published ``-0.565``).
+
+    Returns
+    -------
+    dict
+        ``L_1``, ``L_2`` (``L_M`` at the two lives), ``A`` and ``B``.
+    """
+    from multifat.notch import tcd
+
+    U = np.asarray(unit_tensors, dtype=float)
+    if U.ndim == 4:
+        U = U[:, 0]
+    sigma_1 = np.linalg.eigvalsh(U)[:, -1]
+    lives = (1e4, N_A) if N_cal is None else N_cal
+    return tcd.two_curve_length_curve(r, sigma_1, plain, notched, N_cal=lives, N_A=N_A)
 
 
 def harmonic_tensors(
@@ -281,19 +359,76 @@ class _CriticalPlane:
         return np.maximum(S0r[:, 2, 2], S1r[:, 2, 2])
 
 
+PLANE_RULES = ("band", "strict")
+BAND_RATIO = 0.95
+_TOP_RTOL = 2e-3
+_DENSE: tuple[np.ndarray, list[np.ndarray]] | None = None
+
+
+def _dense_hemisphere(n: int = 5000, radius_deg: float = 4.0):
+    """Fibonacci hemisphere normals and, for each, its neighbours within ``radius_deg``.
+
+    ``n`` and ``-n`` denote the same plane, so neighbourhoods use ``|n_i . n_j|``.
+    """
+    global _DENSE
+    if _DENSE is None:
+        i = np.arange(n) + 0.5
+        phi = np.arccos(1.0 - i / n)
+        theta = np.pi * (1.0 + 5.0**0.5) * i
+        normals = np.column_stack(
+            [np.cos(theta) * np.sin(phi), np.sin(theta) * np.sin(phi), np.cos(phi)]
+        )
+        cos_r = np.cos(np.radians(radius_deg))
+        neighbours = []
+        for k in range(0, n, 500):
+            near = np.abs(normals[k : k + 500] @ normals.T) >= cos_r
+            neighbours += [np.flatnonzero(row) for row in near]
+        _DENSE = (normals, neighbours)
+    return _DENSE
+
+
+def _severity(tau_a, sigma_n_m, sigma_n_a, c: MWCMConstants, cap: bool):
+    """``ln(N_A / N_f)`` of Eq. (12) when the slopes are finite, else ``ln(tau_a/tau_A,Ref)``."""
+    tau_a = np.asarray(tau_a, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rho = (c.m_MWCM * np.asarray(sigma_n_m) + np.asarray(sigma_n_a)) / tau_a
+        tau_ref = reference_shear(rho, c.sigma_A, c.tau_A, cap and 2 * c.tau_A > c.sigma_A)
+        log_sev = np.log(tau_a / np.where(tau_ref > 0, tau_ref, np.nan))
+        if math.isfinite(c.k_tau_1) and math.isfinite(c.k_tau_0):
+            rho_c = _capped(rho, c.sigma_A, c.tau_A, cap and 2 * c.tau_A > c.sigma_A)
+            log_sev = (c.a_MWCM * rho_c + c.b_MWCM) * log_sev
+    return np.where(tau_ref > 0, log_sev, np.inf)
+
+
 def critical_plane(
     S_mean: np.ndarray,
     S_sin: np.ndarray,
     S_cos: np.ndarray,
     constants: MWCMConstants | None = None,
     cap: bool = True,
+    plane_rule: str = "band",
+    band_ratio: float = BAND_RATIO,
 ) -> PlaneQuantities:
-    """Return the quantities on the plane of maximum ``tau_a`` (ties: largest ``sigma_n,max``).
+    """Return the quantities on the critical plane of one single-harmonic history.
 
-    The history is ``S(t) = S_mean + S_sin sin(w t) + S_cos cos(w t)``. ``constants`` only
-    orders planes still tied on both ``tau_a`` and ``sigma_n,max`` (by the larger
-    ``tau_a / tau_A,Ref``).
+    The history is ``S(t) = S_mean + S_sin sin(w t) + S_cos cos(w t)``.
+
+    ``plane_rule = "strict"`` is the rule of the papers: the plane of maximum ``tau_a``, ties
+    resolved by the largest ``sigma_n,max`` (Susmel 2008a, p. 296) and then by the larger
+    ``tau_a / tau_A,Ref``.
+
+    ``plane_rule = "band"`` (default, a repository choice, see the module docstring) also
+    considers the other *local maxima* of ``tau_a`` over the plane orientations whose ``tau_a``
+    is at least ``band_ratio`` times the maximum and whose normal stress opens the plane at
+    some time of the cycle (``sigma_n,max >= 0``), and returns the most damaging of these
+    planes and the strict one (shortest life of Eq. 12, or largest ``tau_a / tau_A,Ref`` when
+    the slopes are not given). Planes on the slope of a maximum are not candidates.
+    ``constants`` sets the damage used by both rules.
     """
+    if plane_rule not in PLANE_RULES:
+        raise ValueError(f"plane_rule must be one of {PLANE_RULES}")
+    if not 0 < band_ratio <= 1:
+        raise ValueError("band_ratio must lie in (0, 1]")
     global _GRID
     if _GRID is None:
         _GRID = build_R_list()
@@ -307,6 +442,15 @@ def critical_plane(
 
     def prepare(R_list, **kw):
         return prepare_planes(R_list=R_list, **kw)
+
+    def quantities(normals):
+        planes = prepare(plane_search.frames_from_normals(normals), **tensors, shear_rule="mcc")
+        tau_a = 0.5 * np.hypot(
+            planes.S0r[:, 0, 2] - planes.S1r[:, 0, 2], planes.S0r[:, 1, 2] - planes.S1r[:, 1, 2]
+        )
+        sigma_n_m = 0.5 * (planes.S0r[:, 2, 2] + planes.S1r[:, 2, 2])
+        sigma_n_a = 0.5 * np.abs(planes.S0r[:, 2, 2] - planes.S1r[:, 2, 2])
+        return planes, tau_a, sigma_n_m, sigma_n_a
 
     grid = prepare(_GRID, **tensors, shear_rule="mcc")
     case = dict(tensors, shear_rule="mcc")
@@ -323,11 +467,56 @@ def critical_plane(
     tied &= key >= top - tol * abs(top) - 1e-14
     j = int(np.flatnonzero(tied)[np.argmax(damage[tied])])
     S0r, S1r = planes.S0r[j], planes.S1r[j]
-    return PlaneQuantities(
+    out = PlaneQuantities(
         tau_a=0.5 * float(metric[j]),
         sigma_n_m=0.5 * float(S0r[2, 2] + S1r[2, 2]),
         sigma_n_a=0.5 * abs(float(S0r[2, 2] - S1r[2, 2])),
         n=tuple(float(v) for v in unit[j]),
+    )
+    if plane_rule == "strict" or band_ratio == 1 or out.tau_a <= 0:
+        return out
+    # Repository choice (not in the papers): secondary local maxima of tau_a within the band.
+    # A Stage I crack forms where the shear amplitude is locally maximal; a plane on the slope
+    # of the same maximum is not a separate mechanism, and taking it would make the answer
+    # depend on the band edge (it always sits there). A separate local maximum whose tau_a is
+    # within the band is a competing mechanism that the linear-elastic tau_a, with its FE
+    # uncertainty of a few per cent, cannot rank against the strict maximum: the more
+    # damaging of the two is assessed. Planes whose normal stress keeps the micro-crack closed
+    # over the whole cycle (sigma_n,max < 0) are not admitted (Susmel 2008a, Fig. 5: the normal
+    # stress acts by opening the micro/meso-crack).
+    dense, neighbours = _dense_hemisphere()
+    _, tau_d, _, _ = quantities(dense)
+    # Local maxima at the top level, within _TOP_RTOL of the maximum (the resolution of the
+    # dense sampling), belong to the maximum itself (a point, a conjugate pair or a ridge such as
+    # the 45 deg cone of uniaxial loading) and are left to the strict rule.
+    top_level = (1 - _TOP_RTOL) * out.tau_a
+    peaks = [
+        i
+        for i in range(len(dense))
+        if band_ratio * out.tau_a <= tau_d[i] < top_level and tau_d[i] >= tau_d[neighbours[i]].max()
+    ]
+    if not peaks:
+        return out
+
+    def evaluate_normals(normals):
+        return evaluate_planes(method, prepare(plane_search.frames_from_normals(normals),
+                                               **tensors, shear_rule="mcc"), params)  # fmt: skip
+
+    *_, refined = plane_search._refine_metric(evaluate_normals, dense[peaks])
+    refined = refined / np.linalg.norm(refined, axis=1, keepdims=True)
+    _, tau_r, snm_r, sna_r = quantities(refined)
+    keep = (tau_r >= band_ratio * out.tau_a) & (tau_r < top_level) & (snm_r + sna_r >= 0)
+    if not keep.any():
+        return out
+    sev = _severity(tau_r[keep], snm_r[keep], sna_r[keep], c, cap)
+    k = int(np.argmax(sev))
+    if sev[k] <= float(_severity(out.tau_a, out.sigma_n_m, out.sigma_n_a, c, cap)):
+        return out
+    return PlaneQuantities(
+        tau_a=float(tau_r[keep][k]),
+        sigma_n_m=float(snm_r[keep][k]),
+        sigma_n_a=float(sna_r[keep][k]),
+        n=tuple(float(v) for v in refined[keep][k]),
     )
 
 
@@ -337,6 +526,8 @@ def assess(
     S_cos: np.ndarray,
     constants: MWCMConstants,
     cap: bool = True,
+    plane_rule: str = "band",
+    band_ratio: float = BAND_RATIO,
 ) -> dict[str, float]:
     """Return the MWCM quantities and life of one history (Eqs. 4-12).
 
@@ -344,10 +535,11 @@ def assess(
     -------
     dict
         ``tau_a``, ``sigma_n_m``, ``sigma_n_a``, ``rho_eff`` (Eq. 4, uncapped), ``rho`` (used,
-        capped when ``cap``), ``tau_A_Ref``, ``k_tau``, ``N_f`` (Eq. 12) and ``E`` (stress
-        error of Susmel 2008a, Eq. 12).
+        capped when ``cap``), ``tau_A_Ref``, ``k_tau``, ``N_f`` (Eq. 12), ``E`` (stress error
+        relative to ``tau_A,Ref``, Susmel & Taylor 2003a Table 4) and ``E_tau_0`` (relative to
+        ``tau_A``, Susmel 2008a Eq. 12); see :func:`stress_error`.
     """
-    q = critical_plane(S_mean, S_sin, S_cos, constants, cap)
+    q = critical_plane(S_mean, S_sin, S_cos, constants, cap, plane_rule, band_ratio)
     if q.tau_a <= 0:
         raise ValueError("no shear amplitude on any plane: rho_eff is undefined")
     rho_eff = effective_ratio(q.tau_a, q.sigma_n_m, q.sigma_n_a, constants.m_MWCM)
@@ -368,7 +560,8 @@ def assess(
         tau_A_Ref=tau_ref,
         k_tau=k_tau,
         N_f=N_f,
-        E=stress_error(q.tau_a, tau_ref, constants.tau_A),
+        E=stress_error(q.tau_a, tau_ref),
+        E_tau_0=stress_error(q.tau_a, tau_ref, constants.tau_A),
     )
 
 
@@ -401,10 +594,14 @@ def assess_at(
     phase_shift: Sequence[float] | None,
     constants: MWCMConstants,
     cap: bool = True,
+    plane_rule: str = "band",
+    band_ratio: float = BAND_RATIO,
 ) -> dict[str, float]:
     """MWCM of the history at ``distance`` from the root (high cycle: ``distance = L/2``)."""
     U = tensors_at(r, unit_tensors, distance)
-    return assess(*harmonic_tensors(U, mean, amplitude, phase_shift), constants, cap)
+    return assess(
+        *harmonic_tensors(U, mean, amplitude, phase_shift), constants, cap, plane_rule, band_ratio
+    )
 
 
 def predict_life(
@@ -417,6 +614,8 @@ def predict_life(
     A: float,
     B: float,
     cap: bool = True,
+    plane_rule: str = "band",
+    band_ratio: float = BAND_RATIO,
     tol: float = 1e-6,
 ) -> dict[str, float]:
     """Return the estimated life ``N_f,e`` of Susmel & Taylor (2008b), Eq. (13) and Fig. 7.
@@ -452,7 +651,7 @@ def predict_life(
 
     def at(distance: float) -> dict[str, float]:
         S = harmonic_tensors(tensors_at(r_arr, U, distance), mean, amplitude, phase_shift)
-        return assess(*S, constants, cap)
+        return assess(*S, constants, cap, plane_rule, band_ratio)
 
     def residual(out: dict[str, float], distance: float) -> float:
         n = out["N_f"]

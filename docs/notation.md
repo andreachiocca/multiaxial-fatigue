@@ -117,6 +117,9 @@ normal(s) themselves.
 | MWCM + TCD: estimated life (Eq. 13) and life error index (Lazzarin & Susmel 2003, Eqs. 9-10) | N_f,e, E_N | `N_f_e`, `E_N` | - | cycles, - |
 | MWCM + TCD: unit-case tensors along the focus path, load means / amplitudes, out-of-phase angle | U_i, F_m, F_a, delta | `unit_tensors`, `mean`, `amplitude`, `phase_shift` | - | MPa per unit load, -, deg |
 | MWCM + TCD: distance from the notch root of the assessed point | r | `distance` | - | mm |
+| MWCM + TCD: critical-plane rule (`band` default, `strict` the papers') and band of the near-tied maxima | - | `plane_rule`, `band_ratio` | - | -, - |
+| MWCM + TCD: stress error relative to tau_A,Ref (Susmel & Taylor 2003, Table 4) and to tau_0 (Susmel 2008, Eq. 12) | E | `E`, `E_tau_0` | - | - |
+| TCD two-curve calibration: plain and notched curves (sigma_A, k) and the two calibration lives | - | `plain`, `notched`, `N_cal` | - | MPa, -, cycles |
 | ECP control radius and node coordinates / sphere centre (Chiocca & Frendo 2024, Eq. 4) | r_c, x_i, x_j | `r_c`, `x_i`, `x_j` | - | mm |
 | ECP load amplitude, mean and phase lag of each unit load case, F(t) = F_m + F_a sin(omega t - phi) | F_a, F_m, phi | `F_a`, `F_m`, `phi` | - | load unit, degrees |
 | ECP design curve ECP = A N_f^b and its scatter: std of ln-life residuals, P10/P90 index (Chiocca & Frendo 2026, Eqs. 6-7) | A, b, S, T_ECP | `A`, `b`, `S`, `T_ECP` | - | -, -, -, - |
