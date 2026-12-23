@@ -27,6 +27,10 @@ Repository choices:
   - f_-1 <= t_-1 (kappa, lambda undefined) and f_-1/t_-1 > sqrt(3) (kappa < 0, a tensile stress
     lowering the damage) raise MaterialScopeError (decision d125); between 1 and 1.3, outside the
     hard-metal range of the source, the criterion is evaluated with a warning;
+  - f_-1/t_-1 = sqrt(3), where kappa = 0 and the criterion reduces to its shear term, is
+    evaluated, with the out-of-range warning since the source range is open there; the bound is
+    compared with a relative tolerance of 1e-12 so that t_-1 = f_-1/sqrt(3) computed in floating
+    point is not skipped (d164);
   - the fatigue-limit index is used as the damage parameter of the shared master curve
     DP = A N^b for finite-life comparisons (not part of the criterion).
 
@@ -43,6 +47,7 @@ import numpy as np
 from ..base import CaseResult
 from ..errors import MaterialScopeError
 from .stress_invariants import (
+    HYDROSTATIC_RATIO_RTOL,
     harmonic_parts,
     peak_principal_stress,
     require_positive_hydrostatic_weight,
@@ -75,7 +80,8 @@ def gam_index(S_mean, S_sin, S_cos, f_m1: float, t_m1: float) -> float:
     """Fatigue index (sqrt(sum a_i^2) + kappa sigma_p,max) / lambda of Eq. (12)."""
     weight, limit = gam_constants(f_m1, t_m1)
     kappa = float(f_m1) / float(t_m1)  # repository notation: f_-1/t_-1, not Eq. (12)'s kappa
-    if not (1.3 <= kappa < SQRT3):
+    # the source range is open at sqrt(3): its rounded bound (t_-1 = f_-1/sqrt(3)) also warns
+    if not (1.3 <= kappa < SQRT3 * (1.0 - HYDROSTATIC_RATIO_RTOL)):
         warnings.warn(
             f"GAM: f_-1/t_-1 = {kappa:.3f} lies outside the hard-metal range [1.3, sqrt(3)) "
             "of the source",

@@ -47,7 +47,7 @@ $\mathrm{DP} = $ LHS $/f_{-1}$, with the sphere average on a 48 × 192 Gauss–L
 - *Life:* the index is the DP of the shared master curve
   ([README](README.md#from-damage-parameter-to-life-the-master-curve)).
 - No `_ext` variant.
-- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $b_I = f_{-1}(3-\kappa^2) < 0$ would make a tensile normal stress lower the damage.
+- *Material scope (d125).* $t_{-1}/f_{-1} < 1/\sqrt3$ raises `MaterialScopeError`: $b_I = f_{-1}(3-\kappa^2) < 0$ would make a tensile normal stress lower the damage. The bound itself is in scope: at equality the weight is zero, the criterion reduces to its shear term and meets both limits; it is compared with a relative tolerance of $10^{-12}$, so that $t_{-1} = f_{-1}/\sqrt3$ computed in floating point is not skipped (d164).
 
 ## Material constants and inputs
 

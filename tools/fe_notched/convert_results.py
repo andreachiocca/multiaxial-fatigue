@@ -9,6 +9,9 @@ with ``fe_result.txt``, ``path_result.txt`` and ``kt_result.txt``). For every jo
 - ``fe_result.txt`` becomes ``<out_dir>/<job>.csv``, an atomic FE CSV with one step per unit load
   case (``step_role = unit_case``; MPa, mm, global Cartesian, PRNSOL nodal averaging), through
   ``multifat.fe.solvers.ansys.ansys_listing_to_csv``;
+- ``elem_result.txt`` (when present) becomes ``<out_dir>/<job>_elements.csv``: element id, volume,
+  centroid and element-average stresses per unit case, for volume-weighted averages (Effective
+  Critical Plane, strain energy density);
 - the factors of ``kt_result.txt`` go into ``<out_dir>/kt_summary.csv`` next to the published value
   of ``cases.csv`` and the change between mesh levels 1 and 2 (convergence check).
 """
@@ -79,6 +82,83 @@ def convert_job(job_dir: Path, out_csv: Path, material: str):
     )
 
 
+STRESS_LABELS = ("ESX", "ESY", "ESZ", "ESXY", "ESYZ", "ESXZ")
+GEOMETRY_LABELS = ("EVOL", "ECX", "ECY", "ECZ")
+STEP_LINE = re.compile(r"^\s*ELEMENT STRESS STEP\s+(\d+)\.?\s*$")
+
+
+def _pretab_tables(lines: list[str]):
+    """Yield (labels, rows, step) for each PRETAB table; rows map element id to floats.
+
+    A table starts at a header ``ELEM <labels>`` whose labels are not numbers (the ``ELEM`` line
+    of the MINIMUM/MAXIMUM summary holds element ids and is skipped) and ends at the first line
+    that is not a data row. A data row must have exactly one value per label.
+    """
+    step = None
+    i = 0
+    while i < len(lines):
+        m = STEP_LINE.match(lines[i])
+        if m:
+            step = int(m.group(1))
+        tok = lines[i].split()
+        if len(tok) > 1 and tok[0] == "ELEM" and not re.fullmatch(r"-?\d+", tok[1]):
+            labels = tuple(tok[1:])
+            rows: dict[int, tuple[float, ...]] = {}
+            i += 1
+            while i < len(lines):
+                t = lines[i].split()
+                if not t or not re.fullmatch(r"\d+", t[0]):
+                    break
+                if len(t) != len(labels) + 1:
+                    raise ValueError(f"elem_result: ragged row {lines[i]!r}")
+                rows[int(t[0])] = tuple(float(v) for v in t[1:])
+                i += 1
+            yield labels, rows, step
+            continue
+        i += 1
+
+
+def convert_elements(elem_txt: Path, out_csv: Path) -> tuple[int, int]:
+    """Write the element table of ``elem_result.txt``; return (elements, unit cases)."""
+    geometry = None
+    steps: dict[int, dict[int, tuple[float, ...]]] = {}
+    lines = elem_txt.read_text(encoding="ascii", errors="strict").splitlines()
+    for labels, rows, step in _pretab_tables(lines):
+        if labels == GEOMETRY_LABELS:
+            if geometry is not None:
+                raise ValueError("elem_result: geometry table listed twice")
+            geometry = rows
+        elif labels == STRESS_LABELS:
+            if step is None or step in steps:
+                raise ValueError(f"elem_result: stress table without a new step label ({step})")
+            steps[step] = rows
+        else:
+            raise ValueError(f"elem_result: unexpected table {labels}")
+    if geometry is None or not steps:
+        raise ValueError("elem_result: geometry or stress tables missing")
+    for st, rows in steps.items():
+        if set(rows) != set(geometry):
+            raise ValueError(f"elem_result: step {st} lists other elements than the geometry")
+        if any(v <= 0 for v in (g[0] for g in geometry.values())):
+            raise ValueError("elem_result: non-positive element volume")
+    with open(out_csv, "w", newline="", encoding="utf-8") as fh:
+        fh.write("# format: fe_notched element table 1.0\n")
+        fh.write("# stress_unit: MPa\n# length_unit: mm\n# coordinate_system: global_cartesian\n")
+        fh.write(
+            "# averaging: element_average (ETABLE S); volume and centroid from ETABLE VOLU, CENT\n"
+        )
+        fh.write("# step_role: unit_case\n")
+        w = csv.writer(fh)
+        w.writerow(
+            ["elem_id", "volume", "x", "y", "z", "step"]
+            + ["S_xx", "S_yy", "S_zz", "S_xy", "S_yz", "S_xz"]
+        )
+        for st in sorted(steps):
+            for e in sorted(geometry):
+                w.writerow([e, *geometry[e], st, *steps[st][e]])
+    return len(geometry), len(steps)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("results_dir", type=Path, help="results folder written by run_all.bat")
@@ -106,6 +186,13 @@ def main(argv: list[str] | None = None) -> None:
                     f"{job}: {header.n_nodes} nodes, {header.n_steps} unit cases "
                     f"({', '.join(UNIT_CASES[row['macro']])})"
                 )
+            if (jd / "elem_result.txt").is_file():
+                n_el, n_st = convert_elements(
+                    jd / "elem_result.txt", args.out_dir / f"{job}_elements.csv"
+                )
+                if n_st != len(UNIT_CASES[row["macro"]]):
+                    raise ValueError(f"{job}: {n_st} element stress steps")
+                print(f"{job}: {n_el} elements with volume, centroid and stresses")
         if not levels:
             continue
         rec = dict(case=case, macro=row["macro"], kt_basis=row.get("kt_basis", ""))

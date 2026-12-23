@@ -7,8 +7,9 @@
 ! Geometry: bar axis = global Z, hole axis = global X through the centre (0, 0, 0).
 ! Unit load cases (nominal stress on the GROSS section = 1 MPa), one load step each:
 !   step 1 axial FZ, step 2 torque MZ, step 3 bending MX, step 4 bending MY (hole exits loaded).
-! Bottom face fixed, top face tied to a pilot node (rigid surface constraint). Half-length 3 DG.
-! Outputs (working directory): fe_result.txt (nodes with |Z| <= YEXP), path_result.txt (from the
+! Bottom face fixed, top face tied to a pilot node (rigid surface constraint). Half-length 2 DG.
+! Outputs (working directory): fe_result.txt (nodes with |Z| <= YEXP), elem_result.txt (element
+! volumes, centroids, stresses), path_result.txt (from the
 ! hole bore at (0, DH/2, 0) to the outer surface along +Y), kt_result.txt (maximum principal stress
 ! and maximum shear over the exported nodes, gross and net axial factors).
 
@@ -190,6 +191,33 @@ NLIST
   SET,IS
   /GOPR
   PRNSOL,S,COMP
+*ENDDO
+/OUTPUT
+! element volumes, centroids and element-average stresses (global frame) for volume-weighted
+! averages (Effective Critical Plane, strain energy density): elements whose nodes are all exported
+ESLN,S,1
+/OUTPUT,elem_result,txt
+/NOPR
+SET,1
+ETABLE,EVOL,VOLU
+ETABLE,ECX,CENT,X
+ETABLE,ECY,CENT,Y
+ETABLE,ECZ,CENT,Z
+/GOPR
+PRETAB,EVOL,ECX,ECY,ECZ
+*DO,IS,1,4
+  /NOPR
+  SET,IS
+  ETABLE,ESX,S,X
+  ETABLE,ESY,S,Y
+  ETABLE,ESZ,S,Z
+  ETABLE,ESXY,S,XY
+  ETABLE,ESYZ,S,YZ
+  ETABLE,ESXZ,S,XZ
+  /GOPR
+  *VWRITE,IS
+('ELEMENT STRESS STEP ',F4.0)
+  PRETAB,ESX,ESY,ESZ,ESXY,ESYZ,ESXZ
 *ENDDO
 /OUTPUT
 ALLSEL,ALL

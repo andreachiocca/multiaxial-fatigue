@@ -24,6 +24,8 @@ Repository choices:
   would rise with ``rho``, a tensile mean lowering the damage), and a load with
   ``sqrt(J_{2A,rho}) <= 0`` (beyond the zero of the reference line, reached when
   ``t_-1 > f_-1/sqrt(3)``) raises ``LoadingScopeError`` instead of returning ``inf``.
+- At ``t_-1 = f_-1/sqrt(3)`` the reference line is flat (``sqrt(J_{2A,rho}) = t_-1``) and the
+  criterion is evaluated; the bound is compared with a relative tolerance of 1e-12 (d164).
 """
 
 from __future__ import annotations
