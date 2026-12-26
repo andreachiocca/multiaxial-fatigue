@@ -1,0 +1,56 @@
+cal_type,Material,LODO_pick,coverage_rule_dropped,ORACLE_pick,panel_median_methods,panel_median_rule
+LD,42CrMo4_FABEST,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,42CrMo4_FABEST_bar,,False,,0,type criteria scoring the test
+LD,42CrMo4_Reis,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,42CrMo4_Santus,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,Al2024_T3_Gates,,False,,0,type criteria scoring the test
+LD,Al6082_T6_Susmel,,False,,0,type criteria scoring the test
+LD,Al7075_T6,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,Al7075_T651_Karolczuk,MDC,True,MDC,0,type criteria scoring the test
+LD,Al7075_T651_Wang,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,Cr5_WorkRoll_Kim,LIUMAHADEVAN,True,LIUMAHADEVAN,0,type criteria scoring the test
+LD,Ti6Al4V_Berto,MDC,True,MDC,0,type criteria scoring the test
+FIXED,42CrMo4_FABEST,WANG2018,False,RFB,23,full-coverage panel
+FIXED,42CrMo4_FABEST_bar,MSWT,False,LIU2025,23,full-coverage panel
+FIXED,42CrMo4_Reis,PI,False,WANG2018,23,full-coverage panel
+FIXED,42CrMo4_Santus,MSWT,False,EK,23,full-coverage panel
+FIXED,Al2024_T3_Gates,WANG2018,False,PI,23,full-coverage panel
+FIXED,Al6082_T6_Susmel,WANG2018,False,GSE,23,full-coverage panel
+FIXED,Al7075_T6,WANG2018,False,FIN,23,full-coverage panel
+FIXED,Al7075_T651_Karolczuk,WANG2018,False,PDS_FS,23,full-coverage panel
+FIXED,Al7075_T651_Wang,WANG2018,False,WANG2018,23,full-coverage panel
+FIXED,Cr5_WorkRoll_Kim,WANG2018,False,DANGVAN,23,full-coverage panel
+FIXED,Ti6Al4V_Berto,WANG2018,False,CARSPA,23,full-coverage panel
+FL,42CrMo4_FABEST,WANG2018,False,RFB,11,full-coverage panel
+FL,42CrMo4_FABEST_bar,PI,False,ZHANGYAO,11,full-coverage panel
+FL,42CrMo4_Reis,PI,False,WANG2018,11,full-coverage panel
+FL,42CrMo4_Santus,WANG2018,False,WANG2018,11,full-coverage panel
+FL,Al2024_T3_Gates,WANG2018,False,PI,11,full-coverage panel
+FL,Al6082_T6_Susmel,WANG2018,False,PI,11,full-coverage panel
+FL,Al7075_T6,WANG2018,False,GAM,11,full-coverage panel
+FL,Al7075_T651_Karolczuk,WANG2018,False,SINES,11,full-coverage panel
+FL,Al7075_T651_Wang,WANG2018,False,WANG2018,11,full-coverage panel
+FL,Cr5_WorkRoll_Kim,WANG2018,False,DANGVAN,11,full-coverage panel
+FL,Ti6Al4V_Berto,WANG2018,False,CARSPA,11,full-coverage panel
+FC,42CrMo4_FABEST,MSWT,False,MSWT,3,full-coverage panel
+FC,42CrMo4_FABEST_bar,MSWT,False,FIN,3,full-coverage panel
+FC,42CrMo4_Reis,MSWT,False,MSWT,3,full-coverage panel
+FC,42CrMo4_Santus,MSWT,False,MSWT,3,full-coverage panel
+FC,Al2024_T3_Gates,MSWT,False,FIN,3,full-coverage panel
+FC,Al6082_T6_Susmel,MSWT,False,MSWT,3,full-coverage panel
+FC,Al7075_T6,MSWT,False,FIN,3,full-coverage panel
+FC,Al7075_T651_Karolczuk,MSWT,False,PDS_FS,3,full-coverage panel
+FC,Al7075_T651_Wang,MSWT,False,MSWT,3,full-coverage panel
+FC,Cr5_WorkRoll_Kim,MSWT,False,MSWT,3,full-coverage panel
+FC,Ti6Al4V_Berto,MSWT,False,FIN,3,full-coverage panel
+FF,42CrMo4_FABEST,EK,False,GSE,9,full-coverage panel
+FF,42CrMo4_FABEST_bar,PDS_SWT,False,LIU2025,9,full-coverage panel
+FF,42CrMo4_Reis,GSE,False,MWHS,9,full-coverage panel
+FF,42CrMo4_Santus,GSE,False,EK,9,full-coverage panel
+FF,Al2024_T3_Gates,PDS_SWT,False,GSE,9,full-coverage panel
+FF,Al6082_T6_Susmel,PDS_SWT,False,GSE,9,full-coverage panel
+FF,Al7075_T6,EK,False,PDS_SWT,9,full-coverage panel
+FF,Al7075_T651_Karolczuk,PDS_SWT,False,MWHS,9,full-coverage panel
+FF,Al7075_T651_Wang,EK,False,GSE,9,full-coverage panel
+FF,Cr5_WorkRoll_Kim,EK,False,PDS_SWT,9,full-coverage panel
+FF,Ti6Al4V_Berto,EK,False,MATSUBARA,9,full-coverage panel

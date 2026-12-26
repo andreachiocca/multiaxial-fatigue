@@ -1,0 +1,291 @@
+{
+  "protocol": "docs/research/round3-design-protocol.md",
+  "protocol_sha256": "4454fa3334e5b55068af8a40a81f0ec68c59ac89deb34c69d7e951b3ca9667df",
+  "post_hoc": true,
+  "git_commit": "3a48ff47d59affe8c6918f6d6c25f9344ba2d919",
+  "n_boot": 2000,
+  "seed": 0,
+  "run_files": 894,
+  "run_files_sha256": "05fe42cd0781b5304ffd715eb47a1e7a987f2a2d497337fbc3a148e3cfd141ac",
+  "acceptance": {
+    "D1_all_type_reproduces_primary": {
+      "ALL:42CrMo4_FABEST": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "RFB",
+        "oracle_primary": "RFB",
+        "ok": true
+      },
+      "ALL:42CrMo4_FABEST_bar": {
+        "lodo": "MSWT",
+        "lodo_primary": "MSWT",
+        "oracle": "LIU2025",
+        "oracle_primary": "LIU2025",
+        "ok": true
+      },
+      "ALL:42CrMo4_Reis": {
+        "lodo": "PI",
+        "lodo_primary": "PI",
+        "oracle": "WANG2018",
+        "oracle_primary": "WANG2018",
+        "ok": true
+      },
+      "ALL:42CrMo4_Santus": {
+        "lodo": "MSWT",
+        "lodo_primary": "MSWT",
+        "oracle": "EK",
+        "oracle_primary": "EK",
+        "ok": true
+      },
+      "ALL:Al2024_T3_Gates": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "PI",
+        "oracle_primary": "PI",
+        "ok": true
+      },
+      "ALL:Al6082_T6_Susmel": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "GSE",
+        "oracle_primary": "GSE",
+        "ok": true
+      },
+      "ALL:Al7075_T6": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "FIN",
+        "oracle_primary": "FIN",
+        "ok": true
+      },
+      "ALL:Al7075_T651_Karolczuk": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "PDS_FS",
+        "oracle_primary": "PDS_FS",
+        "ok": true
+      },
+      "ALL:Al7075_T651_Wang": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "WANG2018",
+        "oracle_primary": "WANG2018",
+        "ok": true
+      },
+      "ALL:Cr5_WorkRoll_Kim": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "LIUMAHADEVAN",
+        "oracle_primary": "LIUMAHADEVAN",
+        "ok": true
+      },
+      "ALL:Ti6Al4V_Berto": {
+        "lodo": "WANG2018",
+        "lodo_primary": "WANG2018",
+        "oracle": "CARSPA",
+        "oracle_primary": "CARSPA",
+        "ok": true
+      }
+    },
+    "D4_level_rms": {
+      "VM:Umean": {
+        "rms": 0.28611803695903654,
+        "reference": 0.286118,
+        "ok": true
+      },
+      "LODO:Umean": {
+        "rms": 0.29341593111761666,
+        "reference": 0.293416,
+        "ok": true
+      },
+      "ORACLE:Umean": {
+        "rms": 0.09431917463780873,
+        "reference": 0.0943192,
+        "ok": true
+      },
+      "VM:Tmean": {
+        "rms": 0.25408003019607384,
+        "reference": 0.25408,
+        "ok": true
+      },
+      "LODO:Tmean": {
+        "rms": 0.16032530272279985,
+        "reference": 0.160325,
+        "ok": true
+      },
+      "ORACLE:Tmean": {
+        "rms": 0.08882398401383021,
+        "reference": 0.088824,
+        "ok": true
+      },
+      "VM:IP": {
+        "rms": 0.11168610946419316,
+        "reference": 0.111686,
+        "ok": true
+      },
+      "LODO:IP": {
+        "rms": 0.12349879781378359,
+        "reference": 0.123499,
+        "ok": true
+      },
+      "ORACLE:IP": {
+        "rms": 0.072669687342421,
+        "reference": 0.0726697,
+        "ok": true
+      },
+      "VM:OP": {
+        "rms": 0.15197122163704582,
+        "reference": 0.151971,
+        "ok": true
+      },
+      "LODO:OP": {
+        "rms": 0.12530101890134956,
+        "reference": 0.125301,
+        "ok": true
+      },
+      "ORACLE:OP": {
+        "rms": 0.08151954946640133,
+        "reference": 0.0815195,
+        "ok": true
+      },
+      "VM:IPm": {
+        "rms": 0.3071404942229344,
+        "reference": 0.30714,
+        "ok": true
+      },
+      "LODO:IPm": {
+        "rms": 0.09509189256700325,
+        "reference": 0.0950919,
+        "ok": true
+      },
+      "ORACLE:IPm": {
+        "rms": 0.07852344886176815,
+        "reference": 0.0785234,
+        "ok": true
+      },
+      "VM:OPm": {
+        "rms": 0.24979548904743595,
+        "reference": 0.249795,
+        "ok": true
+      },
+      "LODO:OPm": {
+        "rms": 0.09332400438715185,
+        "reference": 0.093324,
+        "ok": true
+      },
+      "ORACLE:OPm": {
+        "rms": 0.07760317898039508,
+        "reference": 0.0776032,
+        "ok": true
+      },
+      "VM:all_life": {
+        "rms": 0.21829786810875224,
+        "reference": 0.218298,
+        "ok": true
+      },
+      "LODO:all_life": {
+        "rms": 0.17807894351616324,
+        "reference": 0.178079,
+        "ok": true
+      },
+      "ORACLE:all_life": {
+        "rms": 0.08316144458489343,
+        "reference": 0.0831614,
+        "ok": true
+      },
+      "GP:IP": {
+        "rms": 0.0743770971452637,
+        "reference": 0.0743771,
+        "ok": true
+      },
+      "GP:OP": {
+        "rms": 0.09674505636924366,
+        "reference": 0.0967451,
+        "ok": true
+      },
+      "GM_VM:Umean": {
+        "rms": 0.26876148595902605,
+        "reference": 0.268761,
+        "ok": true
+      },
+      "GM_AX:Umean": {
+        "rms": 0.26876148595902605,
+        "reference": 0.268761,
+        "ok": true
+      },
+      "GM_VM:Tmean": {
+        "rms": 1.0160021251128815,
+        "reference": 1.016,
+        "ok": true
+      },
+      "GM_AX:Tmean": {
+        "rms": 0.25917645962278085,
+        "reference": 0.259176,
+        "ok": true
+      },
+      "GM_VM:IP": {
+        "rms": 0.11174836568680956,
+        "reference": 0.111748,
+        "ok": true
+      },
+      "GM_AX:IP": {
+        "rms": 0.11171678837088135,
+        "reference": 0.111717,
+        "ok": true
+      },
+      "GM_VM:OP": {
+        "rms": 0.15222541890457733,
+        "reference": 0.152225,
+        "ok": true
+      },
+      "GM_AX:OP": {
+        "rms": 0.1521290700284682,
+        "reference": 0.152129,
+        "ok": true
+      },
+      "GM_VM:IPm": {
+        "rms": 0.11227179322410816,
+        "reference": 0.112272,
+        "ok": true
+      },
+      "GM_AX:IPm": {
+        "rms": 0.10159431563384237,
+        "reference": 0.101594,
+        "ok": true
+      },
+      "GM_VM:OPm": {
+        "rms": 0.1713960264025109,
+        "reference": 0.171396,
+        "ok": true
+      },
+      "GM_AX:OPm": {
+        "rms": 0.09091000457188414,
+        "reference": 0.09091,
+        "ok": true
+      }
+    }
+  },
+  "all_accepted": true,
+  "inputs": {
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "ceiling_manifest.json": "6af3c52be09712763bbcca719e29c32aff8bc92c4db44552174907e3c2d297ff",
+    "cv_oracle_tests.csv": "6ae6c533daa7f552eb1ddaaa74a6a3d17bde854bcfd06664b73c9ec4265e1559",
+    "budget_by_class.csv": "d285bebf6f6287617808d0c1df0c9a929e0cab734b8f293be188ea4d4f35851d",
+    "voi_tests.csv": "b76959135cf0191569c116aeb4e2b5b52db2d6b50104454e9ed2820e86cc9fbe",
+    "voi_by_class.csv": "59be5c32f61cc2c2db31f12336d8e304a33445a64a1214cee240d0bd31d01482",
+    "b1_goodman_s1a_by_class.csv": "a1ce5b712d5f6e4f7856f157e14e58e50d1d081d091f46d92e0760342896293e",
+    "cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+    "cell_stats_all.csv": "3c28c2ada8cc241a946b738da9425616aa97e0931fd5f090d946866036ec7c7f",
+    "ranking_all.csv": "15a3321491a93783a18d00b806aecc7f819ed77824ee8cb3826f0ab942df8545",
+    "ranking_life.csv": "239bbcb991b1f9fe4e6d169e0333be57da2f90537e1cd3c82e5dc8a1fb23924d"
+  },
+  "outputs": {
+    "d1_calibration_types.csv": "c960fbf3f567eae99235e939e7f5efa9d5d1380973c4a612905ec19c212d2180",
+    "d1_type_picks.csv": "3718193b5198d5323134fab518a56137680371b2ae7a9cf397f9efa6400a7550",
+    "d1_type_comparison.csv": "e4fba3a2bb8b64d37eacef8481a9952d61e2a8eede9330c6a1062a141fb06dc1",
+    "d2_mde.csv": "9de432b52fcbaf3e1ee7e9a04bc9a785ae497f66759f2f2b6e17d82f919a32f3",
+    "d3_design_numbers.csv": "6f03795114a4f9cb52de0f0730d3f057d9649622ea5c7c1d0767e90569974628",
+    "budget_round3_by_class.csv": "6b4bb7e7efef49674a143a17ecbc9555e06e88a0ef049205a7caf923aa07dccb"
+  }
+}
