@@ -1,5 +1,31 @@
 # Development continuation checkpoint
 
+## Notch methods: MWCM + TCD on branch `feat/mwcm-tcd-susmel-taylor` (23 December 2026)
+
+- **Module.** `src/multifat/notch/mwcm_tcd.py` (Susmel & Taylor 2003, 2008; Lazzarin & Susmel
+  2003; Susmel 2008). It reuses the plane search and reference shear of the plain MWCM, whose
+  outputs are unchanged (`mwcm.py` untouched).
+- **Tests** (`tests/methods/test_mwcm_tcd.py`, first commit 68 passed, 5 strict `xfail`s):
+  - reproduced: Susmel & Taylor 2003 Table 4, 2008 Table 6, Susmel 2008 Table 1 ($m$ of 6 of 8);
+  - `xfail`: $m$ of 42CrMo4 and 25CrMo4 (2), Susmel 2008 Eq. (4) sign, $L_M(10^4)$ on the
+    repository profile ($-6.2$ %), and the 4 mm out-of-phase plane (near tie).
+- **Data and tools.**
+  - `tests/data/notch/en3b08_bisector_tensors.csv` (104 kB), from
+    `tools/fe_notched/extract_bisector_tensors.py`;
+  - `tools/fe_notched/mwcm_tcd_lives.py` (Tables 1-3 lives).
+- **Docs.** Guide, index, audit, bibliography, CHANGELOG and notation rows.
+- **Open for the maintainer.** The two Table 1 $m$ values, the calibration lives of $A$ and $B$,
+  and the plane rule at near ties (4 mm out of phase).
+- **Maintainer decisions applied (second commit).**
+  - Default `plane_rule="band"`: the most damaging of the strict plane and the separate local
+    maxima of tau_a within 95 % with sigma_n,max >= 0. It changes 18 of 101 tests; the blunt
+    out-of-phase median N_f,e/N_f goes from 23 to 1.5.
+  - A and B are calibrated on our FE (`calibrate_length_curve`: 103.9 mm, -0.5633).
+  - The default error is relative to tau_A,Ref: 4 of 12 Table 5 series lie outside +-20 %
+    (strict `xfail`s).
+- **Checks:** 82 passed, 9 xfailed; `-k mwcm` 111 passed.
+- **Exact next action:** maintainer confirms the band rule, then push and PR.
+
 ## Axisymmetric notched-bar model for ECP (23 December 2026)
 
 - **Branch** `feat/fe-notched-axisymmetric` (local commit, not pushed). Adds

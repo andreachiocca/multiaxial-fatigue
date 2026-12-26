@@ -106,6 +106,20 @@ normal(s) themselves.
 | Distance from the notch root along the bisector and maximum principal stress there (TCD) | r, sigma_1 | `r`, `sigma_1` | - | mm, MPa |
 | Woehler curve of the TCD, N_f = N_A (sigma_A / sigma_a)^k (Susmel & Taylor 2007, Eq. 13) | sigma_A, k, N_A, N_f, sigma_a | `sigma_A`, `k`, `N_A`, `N_f`, `sigma_a` | - | MPa, -, cycles |
 | Medium-cycle length L_M = A N_f^B (Susmel & Taylor 2007, Eq. 6) | A, B | `A`, `B` | - | mm, - |
+| MWCM + TCD: fully reversed uniaxial / torsional endurance limits at N_A (Susmel & Taylor 2008) | sigma_A, tau_A | `sigma_A`, `tau_A` | - | MPa |
+| MWCM + TCD: inverse slopes of the uniaxial (rho = 1) and torsional (rho = 0) curves (Eq. 8) | k_tau(1), k_tau(0) | `k_tau_1`, `k_tau_0` | - | - |
+| MWCM + TCD: constants of k_tau = a rho + b and tau_A,Ref = alpha rho + beta (Eqs. 6-9) | a, b, alpha, beta | `a_MWCM`, `b_MWCM`, `alpha_MWCM`, `beta_MWCM` | - | -, -, MPa, MPa |
+| MWCM + TCD: effective critical-plane stress ratio, its limit, critical-plane load ratio (Eqs. 4, 5, 11) | rho_eff, rho_lim, R_CP | `rho_eff`, `rho_lim`, `R_CP` | - | - |
+| MWCM + TCD: mean stress sensitivity index (Susmel 2008, Eq. 10; `m` is the Weibull exponent) | m | `m_MWCM` | - | - |
+| MWCM + TCD: mean / amplitude of the normal stress on the critical plane | sigma_n,m, sigma_n,a | `sigma_n_m`, `sigma_n_a` | - | MPa |
+| MWCM + TCD: reference shear amplitude at N_A and inverse slope at rho_eff (Eqs. 6-7) | tau_A,Ref, k_tau | `tau_A_Ref`, `k_tau` | - | MPa, - |
+| MWCM + TCD: fully reversed limits of the m calibration (Eq. 10) | sigma_0, tau_0 | `sigma_0`, `tau_0` | - | MPa |
+| MWCM + TCD: estimated life (Eq. 13) and life error index (Lazzarin & Susmel 2003, Eqs. 9-10) | N_f,e, E_N | `N_f_e`, `E_N` | - | cycles, - |
+| MWCM + TCD: unit-case tensors along the focus path, load means / amplitudes, out-of-phase angle | U_i, F_m, F_a, delta | `unit_tensors`, `mean`, `amplitude`, `phase_shift` | - | MPa per unit load, -, deg |
+| MWCM + TCD: distance from the notch root of the assessed point | r | `distance` | - | mm |
+| MWCM + TCD: critical-plane rule (`band` default, `strict` the papers') and band of the near-tied maxima | - | `plane_rule`, `band_ratio` | - | -, - |
+| MWCM + TCD: stress error relative to tau_A,Ref (Susmel & Taylor 2003, Table 4) and to tau_0 (Susmel 2008, Eq. 12) | E | `E`, `E_tau_0` | - | - |
+| TCD two-curve calibration: plain and notched curves (sigma_A, k) and the two calibration lives | - | `plain`, `notched`, `N_cal` | - | MPa, -, cycles |
 | Notch opening angle in degrees and notch root radius (SED; Lazzarin & Zambardi 2001, Fig. 1) | 2 alpha, rho | `two_alpha`, `rho` | - | deg, mm |
 | Notch stress intensity factors of modes I, II, III (Gross-Mendelson; LZ Eq. 22, BLY Eqs. 4-5) | K_1, K_2, K_3 | `K_1`, `K_2`, `K_3` | - | MPa mm^(1-lambda_i) |
 | Notched fatigue strength in NSIF and plain strength at N_A, mode I and mode III (BLY Eqs. 15a-15b) | Delta K_1A, Delta K_3A, Delta sigma_A, Delta tau_A | `K_1A`, `K_3A`, `sigma_A`, `tau_A` | - | MPa mm^(1-lambda), MPa |

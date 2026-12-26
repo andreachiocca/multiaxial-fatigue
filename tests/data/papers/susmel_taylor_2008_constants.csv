@@ -1,0 +1,17 @@
+# Susmel L., Taylor D. (2008), The Modified Woehler Curve Method applied along with the Theory of
+# Critical Distances to estimate finite life of notched components subjected to complex multiaxial
+# loading paths, Fatigue Fract Engng Mater Struct 31:1047-1064, doi:10.1111/j.1460-2695.2008.01296.x.
+# Table 4 p.1059 (En3B calibration curves at N_A = 1e6, net nominal amplitudes, PS 50 %) and
+# Table 6 p.1060 (MWCM + PM constants; m = n.a. left empty).
+# table4: specimen,R,load,k,amplitude_A,K_t
+# table6: material,B,A,a,b,alpha,beta,m,rho_lim,N_A
+table,key,R,load,k,amplitude_A,K_t,B,A,a,b,alpha,beta,m,rho_lim,N_A
+table4,plain,-1,axial,19.7,345.9,1.0,,,,,,,,,
+table4,plain,-1,torsion,18.7,268.3,1.0,,,,,,,,,
+table4,plain,0,axial,37.4,303.3,1.0,,,,,,,,,
+table4,sharp,-1,axial,3.75,110.2,3.8,,,,,,,,,
+table4,sharp,-1,torsion,7.7,170.0,2.1,,,,,,,,,
+table6,En3B,,,,,,-0.565,118.9,1.0,18.7,-95.3,268.3,0.22,1.407,1e6
+table6,LCS31,,,,,,-0.399,34.5,-7.6,22.8,-79.6,192.8,,1.210,1e6
+table6,SAE1045,,,,,,-0.151,25.8,-1.15,10.2,-17.9,115.8,,3.235,2e6
+table6,C40,,,,,,-0.345,48.7,-1.2,17.5,-63.3,194.3,1,1.534,2e6
