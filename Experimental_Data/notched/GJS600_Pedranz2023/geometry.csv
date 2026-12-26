@@ -5,7 +5,7 @@ plain_a,"plain bar, axial",,,,,1,,net,net,Fig. 3a,published,
 plain_b,"plain bar, torsion and multiaxial",,,,,1,1,net,net,Fig. 3b,published,
 sharp_c,"sharp V notch 60 deg, axial",GJS_C_SHARP_AX,GJS_C_SHARP_AX_AXI,0.3,60,4.95,,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,
 sharp_d,"sharp V notch 60 deg, torsion",GJS_D_SHARP_TOR,GJS_D_SHARP_TOR_AXI,0.23,60,,2.69,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,
-sharp_e,"sharp V notch 60 deg, tension-torsion",GJS_E_SHARP_COMB,GJS_E_SHARP_COMB_AXI,0.23,60,5.61,2.74,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,FE case modelled with the nominal radius 0.2; measured 0.23 (Pedranz Table 2): rerun with 0.23 requested (PR #231)
+sharp_e,"sharp V notch 60 deg, tension-torsion",GJS_E_SHARP_COMB,GJS_E_SHARP_COMB_AXI,0.23,60,5.61,2.74,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,FE case with the measured radius 0.23 (Pedranz Table 2; PR #231): net Kt 5.56 and 2.73 against 5.61 and 2.74 published
 blunt_f,"blunt V notch 60 deg R1, axial",GJS_F_BLUNT_AX,GJS_F_BLUNT_AX_AXI,1,60,2.87,,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,
 blunt_g,"blunt V notch 60 deg R1, torsion",GJS_G_BLUNT_TOR,GJS_G_BLUNT_TOR_AXI,1,60,,1.68,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,
 blunt_h,"blunt V notch 60 deg R1, tension-torsion",,,1,60,2.87,1.69,net (INFERRED),net,Table 2 p.4; Benedetti 2022 Table 2,published,no FE case in tools/fe_notched (bar dimensions of Fig. 1h not transcribed)

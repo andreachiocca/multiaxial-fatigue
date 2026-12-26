@@ -167,13 +167,18 @@ covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparis
 
 The notch methods are calibrated and assessed on notched datasets taken test by test from their
 primary sources ([notched data format](docs/notched-data-format.md)), with linear-elastic stress
-fields from the repository FE models (`tools/fe_notched`). Every method is calibrated on the
-dataset's **own** plain curve and its sharpest notch; the other notches are then predicted:
+fields from the repository FE models (`tools/fe_notched`: 3D models, and 2D axisymmetric models
+for ECP). Every method is calibrated on the dataset's **own** data: the plain curve and the
+sharpest notch (TCD, SED, MWCM + TCD), or the axial tests of two notch geometries (ECP, as its
+papers prescribe). Those calibration tests are reported apart; the numbers below are on the
+other notches only, which are predicted:
 
 - **TCD, Line Method**: RMS $e_L$ = 0.11 on 55 predicted failures (mean +0.07, 98 % within a factor 3 on life);
 - **TCD, Point Method**: RMS $e_L$ = 0.23 on 55 predicted failures (mean +0.22, 51 % within a factor 3 on life), conservative as Susmel & Taylor found;
 - **averaged SED**: RMS $e_L$ = 0.20 on 16 predicted failures (mean +0.08, 50 % within a factor 3 on life);
-- **MWCM + TCD**: RMS $e_L$ = 0.29 on 139 predicted failures (mean +0.02, 46 % within a factor 3 on life): 0.18 on the multiaxial En3B bars, but strongly non-conservative on EN-GJS-600, where the deep critical distance meets a triaxial stress state.
+- **MWCM + TCD**: RMS $e_L$ = 0.28 on 167 predicted failures (mean +0.04, 48 % within a factor 3 on life): 0.18 on the multiaxial En3B bars. On EN-GJS-600 the method reaches its limit: at $L_M/2$ the sharp-notch root is strongly triaxial and $\rho_{lim}$ = 0.96 < 1, so it misses even its own calibration notch (non-conservative);
+- **ECP, SWT**: RMS $e_L$ = 0.12 on 68 predicted failures (mean -0.01, 76 % within a factor 3 on life), EN-GJS-600 only, $r_c^\star$ = 0.14 mm (the paper: 0.14 mm);
+- **ECP, Fatemi-Socie**: RMS $e_L$ = 0.46 on 68 predicted failures (mean -0.20, 32 % within a factor 3 on life): $k$ calibrated on the plain axial and torsion curves stops at the bound of `multifat-calibrate` (3) because this cast iron's torsion strength almost equals its axial strength; whether the repository FS is twice the authors' is still open (it changes $A$, not $r_c^\star$ or the lives).
 
 Caveats: TCD and SED see only the axial tests (flat En3B at R = -1 and 0.1, EN-GJS-600 at
 R = -1), and the En3B 2007 points are digitised from the paper's figures; the En3B 2008
@@ -181,10 +186,11 @@ constants come from the paper's printed curves. No FABEST lot enters: the May 20
 are statistically incompatible with each other, and the November 2021 calibration notch is as
 weak as its Kt predicts (no resolved critical distance or control volume). The Braun specimens
 are left out because the paper gives no basis for its Kt, which the FE misses by 26-31 %. ECP
-waits for the 2D axisymmetric models. Every skipped series and its reason is in
+runs where a 2D axisymmetric model resolves the control circle (EN-GJS-600; the En3B round bars
+have no axial notched tests to calibrate on). Every skipped series and its reason is in
 `examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evaluation.py`.
 
-![Notched specimens: four notch methods](docs/images/notched_methods.png)
+![Notched specimens: five notch methods](docs/images/notched_methods.png)
 
 ## Method coverage
 

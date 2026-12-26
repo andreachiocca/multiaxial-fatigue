@@ -31,6 +31,13 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   `generate_gallery.py`) and README section "Notched specimens". ECP is listed as skipped
   (meshes not resolving the control sphere). Bisector tensors and SED nodes of the round bars in
   `tests/data/notch/notched_bar_bisector_tensors.csv` and `sed_nodes_evaluation.csv`.
+- **ECP in the evaluation (26 December 2026).** On the 2D axisymmetric GJS models (FE results
+  res_v6, 60 jobs): circle of radius `r_c` with area weights, iterative centre search,
+  `r_c* = 0.14 mm` for FS and SWT on the sharp and blunt axial calibration sets (the paper:
+  0.12 and 0.14 mm); `k_FS` from the plain axial and torsion curves (at its bound 3). GJS (e)
+  back in the evaluation with the 0.23 mm FE (PR #231). Figure with six panels (five methods,
+  ECP with SWT and FS), README numbers and tests refreshed; GJS tests stopped at 2e6 or 3e6
+  cycles are run-outs (maintainer decision, final).
 - **Maintainer decisions (26 December 2026).** GJS run-outs by the rule of Benedetti et al.
   2022 (terminated at 5e6 cycles); the 15 rows at 2e6 and 3e6 cycles are marked `unclear` and
   left out of the analyses (`NotchedDataset.failures`). The five En3B 2007 points from

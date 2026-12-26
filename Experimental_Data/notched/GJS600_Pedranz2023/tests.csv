@@ -4,11 +4,10 @@
 # sigma_a sin(theta), tau_a sin(theta + phi) (Eq. 16), so phase_deg = phi (torsion leading). Means derived from R.
 # Run-outs are not marked in Appendix A. Rule of the original article (Benedetti et al. 2022, IJF 156:106703, p.4):
 # run-out tests were terminated at 5e6 cycles, so rows at 5,000,000-5,000,012 cycles are run-outs (maintainer decision
-# 2026-12-26). Rows at exactly 2e6 or 3e6 cycles keep runout = 0 with runout_basis 'unclear': Pedranz 2023 says nothing on
-# them; Benedetti 2022 Fig. 2 draws some at 5e6 with run-out arrows (torsion (b) 160, (d) 180, (g) 190 and 200 MPa;
-# multiaxial (b) phi = 0 at 90 and phi = 90 at 140 MPa) and the others cannot be identified ((d) 100 and 150 MPa are not
-# plotted; (e) 80 and (b) phi = 0 at 100 MPa coincide with failures near 2e6). The Zenodo files of Chiocca et al. 2025
-# (tests/data/papers/chiocca_2025_ecp_gjs_zenodo.csv) omit all of them; analyses leave the unclear rows out.
+# 2026-12-26). Rows at exactly 2e6 or 3e6 cycles are run-outs too, by maintainer decision (2026-12-26, final): Pedranz
+# 2023 says nothing on them; Benedetti 2022 Fig. 2 draws some at 5e6 with run-out arrows (torsion (b) 160, (d) 180, (g)
+# 190 and 200 MPa; multiaxial (b) phi = 0 at 90 and phi = 90 at 140 MPa), the others cannot be identified; the Zenodo
+# files of Chiocca et al. 2025 (tests/data/papers/chiocca_2025_ecp_gjs_zenodo.csv) omit all of them (no failure).
 # Frequency: 150 Hz axial (Rumul), 15-20 Hz
 # torsion and multiaxial (Walter + Bai), p.3. Also the tests of Chiocca et al. 2025 IJF 192:108716 (ECP).
 # The supplied workbook Experimental_Data/11_GJS600.xlsx holds the notched rows of the same source (not modified).
@@ -85,7 +84,7 @@ sharp90_i_axi_R0.1_21,sharp90_i,axial,0.1,90,0,0,110,0,0,0,150,187023,0,,Appendi
 sharp90_i_axi_R0.1_22,sharp90_i,axial,0.1,100,0,0,122.222222,0,0,0,150,101563,0,,Appendix A.1 p.20,
 sharp90_i_axi_R0.1_23,sharp90_i,axial,0.1,100,0,0,122.222222,0,0,0,150,100282,0,,Appendix A.1 p.20,
 sharp90_i_axi_R0.1_24,sharp90_i,axial,0.1,100,0,0,122.222222,0,0,0,150,87474,0,,Appendix A.1 p.20,
-plain_b_tor_R-1_1,plain_b,torsion,-1,0,160,0,0,0,0,0,15-20,3000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.20,
+plain_b_tor_R-1_1,plain_b,torsion,-1,0,160,0,0,0,0,0,15-20,3000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.20,
 plain_b_tor_R-1_2,plain_b,torsion,-1,0,240,0,0,0,0,0,15-20,152000,0,,Appendix A.2 p.20,
 plain_b_tor_R-1_3,plain_b,torsion,-1,0,260,0,0,0,0,0,15-20,46000,0,,Appendix A.2 p.20,
 plain_b_tor_R-1_4,plain_b,torsion,-1,0,200,0,0,0,0,0,15-20,534000,0,,Appendix A.2 p.20,
@@ -96,7 +95,7 @@ plain_b_tor_R-1_8,plain_b,torsion,-1,0,180,0,0,0,0,0,15-20,940862,0,,Appendix A.
 plain_b_tor_R-1_9,plain_b,torsion,-1,0,180,0,0,0,0,0,15-20,754196,0,,Appendix A.2 p.21,
 plain_b_tor_R-1_10,plain_b,torsion,-1,0,200,0,0,0,0,0,15-20,1013395,0,,Appendix A.2 p.21,
 plain_b_tor_R-1_11,plain_b,torsion,-1,0,220,0,0,0,0,0,15-20,392869,0,,Appendix A.2 p.21,
-plain_b_tor_R-1_12,plain_b,torsion,-1,0,160,0,0,0,0,0,15-20,3000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+plain_b_tor_R-1_12,plain_b,torsion,-1,0,160,0,0,0,0,0,15-20,3000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 plain_b_tor_R-1_13,plain_b,torsion,-1,0,240,0,0,0,0,0,15-20,210340,0,,Appendix A.2 p.21,
 plain_b_tor_R-1_14,plain_b,torsion,-1,0,220,0,0,0,0,0,15-20,209996,0,,Appendix A.2 p.21,
 blunt_g_tor_R-1_1,blunt_g,torsion,-1,0,200,0,0,0,0,0,15-20,1960572,0,,Appendix A.2 p.21,
@@ -105,9 +104,9 @@ blunt_g_tor_R-1_3,blunt_g,torsion,-1,0,240,0,0,0,0,0,15-20,239157,0,,Appendix A.
 blunt_g_tor_R-1_4,blunt_g,torsion,-1,0,200,0,0,0,0,0,15-20,2353571,0,,Appendix A.2 p.21,
 blunt_g_tor_R-1_5,blunt_g,torsion,-1,0,220,0,0,0,0,0,15-20,791874,0,,Appendix A.2 p.21,
 blunt_g_tor_R-1_6,blunt_g,torsion,-1,0,240,0,0,0,0,0,15-20,214739,0,,Appendix A.2 p.21,
-blunt_g_tor_R-1_7,blunt_g,torsion,-1,0,190,0,0,0,0,0,15-20,3000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+blunt_g_tor_R-1_7,blunt_g,torsion,-1,0,190,0,0,0,0,0,15-20,3000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 blunt_g_tor_R-1_8,blunt_g,torsion,-1,0,260,0,0,0,0,0,15-20,83000,0,,Appendix A.2 p.21,
-blunt_g_tor_R-1_9,blunt_g,torsion,-1,0,200,0,0,0,0,0,15-20,3000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+blunt_g_tor_R-1_9,blunt_g,torsion,-1,0,200,0,0,0,0,0,15-20,3000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 blunt_g_tor_R-1_10,blunt_g,torsion,-1,0,260,0,0,0,0,0,15-20,90600,0,,Appendix A.2 p.21,
 blunt_g_tor_R-1_11,blunt_g,torsion,-1,0,220,0,0,0,0,0,15-20,690738,0,,Appendix A.2 p.21,
 blunt_g_tor_R-1_12,blunt_g,torsion,-1,0,240,0,0,0,0,0,15-20,208668,0,,Appendix A.2 p.21,
@@ -122,14 +121,14 @@ blunt_g_tor_R0.1_6,blunt_g,torsion,0.1,0,150,0,0,183.333333,0,0,15-20,286159,0,,
 blunt_g_tor_R0.1_7,blunt_g,torsion,0.1,0,110,0,0,134.444444,0,0,15-20,1245382,0,,Appendix A.2 p.21,
 blunt_g_tor_R0.1_8,blunt_g,torsion,0.1,0,110,0,0,134.444444,0,0,15-20,1260414,0,,Appendix A.2 p.21,
 blunt_g_tor_R0.1_9,blunt_g,torsion,0.1,0,130,0,0,158.888889,0,0,15-20,591800,0,,Appendix A.2 p.21,
-sharp_d_tor_R-1_1,sharp_d,torsion,-1,0,100,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
-sharp_d_tor_R-1_2,sharp_d,torsion,-1,0,150,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+sharp_d_tor_R-1_1,sharp_d,torsion,-1,0,100,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
+sharp_d_tor_R-1_2,sharp_d,torsion,-1,0,150,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 sharp_d_tor_R-1_3,sharp_d,torsion,-1,0,220,0,0,0,0,0,15-20,70000,0,,Appendix A.2 p.21,
-sharp_d_tor_R-1_4,sharp_d,torsion,-1,0,180,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+sharp_d_tor_R-1_4,sharp_d,torsion,-1,0,180,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 sharp_d_tor_R-1_5,sharp_d,torsion,-1,0,270,0,0,0,0,0,15-20,5597,0,,Appendix A.2 p.21,
 sharp_d_tor_R-1_6,sharp_d,torsion,-1,0,220,0,0,0,0,0,15-20,126125,0,,Appendix A.2 p.21,
 sharp_d_tor_R-1_7,sharp_d,torsion,-1,0,200,0,0,0,0,0,15-20,409480,0,,Appendix A.2 p.21,
-sharp_d_tor_R-1_8,sharp_d,torsion,-1,0,180,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.2 p.21,
+sharp_d_tor_R-1_8,sharp_d,torsion,-1,0,180,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.2 p.21,
 sharp_d_tor_R-1_9,sharp_d,torsion,-1,0,250,0,0,0,0,0,15-20,17285,0,,Appendix A.2 p.21,
 sharp_d_tor_R-1_10,sharp_d,torsion,-1,0,200,0,0,0,0,0,15-20,475383,0,,Appendix A.2 p.21,
 sharp_d_tor_R-1_11,sharp_d,torsion,-1,0,220,0,0,0,0,0,15-20,103954,0,,Appendix A.2 p.21,
@@ -142,11 +141,11 @@ plain_b_mul_R-1_l1_p0_1,plain_b,axial+torsion,-1,150,150,0,0,0,0,0,15-20,212099,
 plain_b_mul_R-1_l1_p0_2,plain_b,axial+torsion,-1,130,130,0,0,0,0,0,15-20,415072,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_3,plain_b,axial+torsion,-1,100,100,0,0,0,0,0,15-20,1518569,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_4,plain_b,axial+torsion,-1,100,100,0,0,0,0,0,15-20,1897706,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
-plain_b_mul_R-1_l1_p0_5,plain_b,axial+torsion,-1,90,90,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
+plain_b_mul_R-1_l1_p0_5,plain_b,axial+torsion,-1,90,90,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_6,plain_b,axial+torsion,-1,130,130,0,0,0,0,0,15-20,182211,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_7,plain_b,axial+torsion,-1,150,150,0,0,0,0,0,15-20,484191,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
-plain_b_mul_R-1_l1_p0_8,plain_b,axial+torsion,-1,90,90,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
-plain_b_mul_R-1_l1_p0_9,plain_b,axial+torsion,-1,100,100,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
+plain_b_mul_R-1_l1_p0_8,plain_b,axial+torsion,-1,90,90,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
+plain_b_mul_R-1_l1_p0_9,plain_b,axial+torsion,-1,100,100,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_10,plain_b,axial+torsion,-1,150,150,0,0,0,0,0,15-20,165936,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_11,plain_b,axial+torsion,-1,170,170,0,0,0,0,0,15-20,61149,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p0_12,plain_b,axial+torsion,-1,170,170,0,0,0,0,0,15-20,38332,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
@@ -154,7 +153,7 @@ plain_b_mul_R-1_l1_p0_13,plain_b,axial+torsion,-1,150,150,0,0,0,0,0,15-20,269280
 plain_b_mul_R-1_l1_p0_14,plain_b,axial+torsion,-1,130,130,0,0,0,0,0,15-20,338738,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p90_1,plain_b,axial+torsion,-1,160,160,0,0,0,0,90,15-20,260432,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p90_2,plain_b,axial+torsion,-1,180,180,0,0,0,0,90,15-20,145035,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
-plain_b_mul_R-1_l1_p90_3,plain_b,axial+torsion,-1,140,140,0,0,0,0,90,15-20,3000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
+plain_b_mul_R-1_l1_p90_3,plain_b,axial+torsion,-1,140,140,0,0,0,0,90,15-20,3000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p90_4,plain_b,axial+torsion,-1,150,150,0,0,0,0,90,15-20,781387,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p90_5,plain_b,axial+torsion,-1,150,150,0,0,0,0,90,15-20,769140,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
 plain_b_mul_R-1_l1_p90_6,plain_b,axial+torsion,-1,160,160,0,0,0,0,90,15-20,168574,0,,Appendix A.3 p.22,tau_a = lambda sigma_a (derived)
@@ -217,7 +216,7 @@ sharp_e_mul_R-1_l1_p0_1,sharp_e,axial+torsion,-1,95,95,0,0,0,0,0,15-20,230649,0,
 sharp_e_mul_R-1_l1_p0_2,sharp_e,axial+torsion,-1,95,95,0,0,0,0,0,15-20,257809,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_3,sharp_e,axial+torsion,-1,95,95,0,0,0,0,0,15-20,121839,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_4,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,1672262,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
-sharp_e_mul_R-1_l1_p0_5,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
+sharp_e_mul_R-1_l1_p0_5,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_6,sharp_e,axial+torsion,-1,115,115,0,0,0,0,0,15-20,25443,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_7,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,1566089,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_8,sharp_e,axial+torsion,-1,115,115,0,0,0,0,0,15-20,55185,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
@@ -228,9 +227,9 @@ sharp_e_mul_R-1_l1_p0_12,sharp_e,axial+torsion,-1,85,85,0,0,0,0,0,15-20,1880865,
 sharp_e_mul_R-1_l1_p0_13,sharp_e,axial+torsion,-1,85,85,0,0,0,0,0,15-20,1289763,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_14,sharp_e,axial+torsion,-1,85,85,0,0,0,0,0,15-20,792446,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_15,sharp_e,axial+torsion,-1,95,95,0,0,0,0,0,15-20,249467,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
-sharp_e_mul_R-1_l1_p0_16,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
+sharp_e_mul_R-1_l1_p0_16,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_17,sharp_e,axial+torsion,-1,115,115,0,0,0,0,0,15-20,51000,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
-sharp_e_mul_R-1_l1_p0_18,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,0,unclear: test stopped at a round count below 5e6; see header,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
+sharp_e_mul_R-1_l1_p0_18,sharp_e,axial+torsion,-1,80,80,0,0,0,0,0,15-20,2000000,1,maintainer decision 2026-12-26: test stopped at exactly 2e6 or 3e6 cycles is a run-out,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_19,sharp_e,axial+torsion,-1,115,115,0,0,0,0,0,15-20,43913,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_20,sharp_e,axial+torsion,-1,90,90,0,0,0,0,0,15-20,448817,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)
 sharp_e_mul_R-1_l1_p0_21,sharp_e,axial+torsion,-1,90,90,0,0,0,0,0,15-20,168000,0,,Appendix A.3 p.23,tau_a = lambda sigma_a (derived)

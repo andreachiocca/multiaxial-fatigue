@@ -58,7 +58,7 @@ print(ds.constant("E"), len(sharp), ds.geometry["sharp_c"]["fe_case"])
 | --- | --- | --- | --- | --- |
 | `En3B_SusmelTaylor2008` | Susmel & Taylor 2008, FFEMS 31:1047, Tables 1-3 (pp. 1058-1059) | 101 (10) | tension-torsion in and 90° out of phase, torsion; R = -1, 0 | `EN3B08_R020`, `_R125`, `_R400` |
 | `En3B_SusmelTaylor2007` | Susmel & Taylor 2007, FFEMS 30:567, Figs. 6-7: points digitised by the ECP authors (github.com/andreachiocca/ecp, relicensed MIT by A. Chiocca, 2026-12-23) and 5 points of `10_En3B.xlsx` | 74 (0) | axial, R = -1, 0.1 | `EN3B07_V`, `_U`, `_H80`, `_H35` |
-| `GJS600_Pedranz2023` | Pedranz et al. 2023, IJF 175:107824, Appendix A (pp. 19-24) | 233 (25; 15 unclear) | axial, torsion, tension-torsion (λ = 1, 2; φ = 0, 45, 90°); R = -1, 0.1, 0.5 | `GJS_C`, `_D`, `_E`, `_F`, `_G`, `_I` (`(h)` has none) |
+| `GJS600_Pedranz2023` | Pedranz et al. 2023, IJF 175:107824, Appendix A (pp. 19-24) | 233 (40) | axial, torsion, tension-torsion (λ = 1, 2; φ = 0, 45, 90°); R = -1, 0.1, 0.5 | `GJS_C`, `_D`, `_E`, `_F`, `_G`, `_I` (`(h)` has none) |
 | `AISI316L_Braun2024` | Braun et al. 2024, Mater Des 244:113122, Tables 5-6 (p. 13), wrought | 42 (15) | axial, R = 0 | `BRAUN_U`, `BRAUN_V` |
 | `42CrMo4_FABEST_notched` | FABEST database FAB_v20261014 (doi:10.5281/zenodo.23359038), FAB050-FAB056 and the plain curves of the same lots, by `tools/convert_fabest_notched.py` | 169 (21) | axial or torsion, R = -1 | `FAB050_H20`, `FAB051_V05`, `FAB052_V20`, `FAB055_V0375`, `FAB056_V12` |
 
@@ -70,12 +70,11 @@ Known limits of the data, all in the file headers:
 - Susmel & Taylor 2007 tabulate no test: the values are digitised points, and run-outs are
   missing (see the counts in the header). Five points come from `10_En3B.xlsx`; they were located
   in Figs. 6a-6b of the paper before being kept. The three-point-bending series have no data.
-- Pedranz et al. 2023 do not mark run-outs. The rule of the original article (Benedetti et al.
-  2022, p. 4: run-outs terminated at 5 x 10^6 cycles) flags the 5,000,000-5,000,012 rows. The
-  15 rows at exactly 2 or 3 million cycles are `unclear`: Benedetti's Fig. 2 draws some of them
-  as run-outs at 5 x 10^6, the others cannot be identified, and the Zenodo files of Chiocca et
-  al. 2025 omit them all. Without them every series equals the Zenodo failures
-  (`tests/test_notched_data.py`).
+- Pedranz et al. 2023 do not mark run-outs. Run-outs are the rows terminated at 5 x 10^6
+  cycles (the rule of the original article, Benedetti et al. 2022, p. 4) and the 15 rows stopped
+  at exactly 2 or 3 million cycles (maintainer decision, 26 December 2026; Benedetti's Fig. 2
+  draws several of them as run-outs). The failures then equal the Zenodo files of Chiocca et
+  al. 2025 series by series (`tests/test_notched_data.py`).
 - Braun et al. 2024 print stress ranges (halved here), no static properties (E and nu assumed),
   and a Kt "determined by finite element simulations" (p. 3) with no basis or reference, which
   the FE models miss by 26 % and 31 %.
@@ -112,6 +111,15 @@ calibration rules, all in the script docstring:
   critical distance falls below the first profile point, or whose `R_0` cannot be found, is
   reported as skipped (the November 2021 FABEST lot: its sharpest notch is as weak as its Kt
   predicts at long life).
+- **ECP** on the 2D axisymmetric models (`tests/data/notch/ecp_axi_elements.csv`, written by
+  `tools/fe_notched/extract_axi_elements.py`; level 1, 0.02 mm around the root): the tensors are
+  averaged over the circle of radius `r_c` with element areas as weights; the centre follows
+  the iterative search of Chiocca et al. (2025); `r_c* = arg min S(r_c)` on the axial R = -1
+  failures of two notch geometries (EN-GJS-600: sharp (c) and blunt (f), the calibration sets
+  of the paper); FS with `k_FS` fitted on the plain axial and torsion failures within the bounds
+  of `multifat-calibrate` (0-3) and `Sy` = 363 MPa (Pedranz et al. 2023, Table 1), and SWT. The
+  En3B round bars have no axial notched tests to calibrate on, and the flat and FABEST models
+  are 3D only.
 - **Transverse holes** (FAB050, FAB053) are skipped: a hole in a round bar has no notch bisector,
   and the hot spot on the bore moves with the load type. The general alternative is the focus
   path (the stress along the normal to the surface from the hot spot of each load case, Taylor

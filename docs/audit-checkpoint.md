@@ -2,28 +2,21 @@
 
 ## Notched datasets and the notch-method homepage figure (branch `feat/notched-dataset-figure`, 26 December 2026)
 
-- **Format.** `Experimental_Data/notched/<dataset>/` (summary, geometry, tests, curves CSV with
-  provenance headers), reader `src/multifat/imp/notched.py`, page `docs/notched-data-format.md`.
-  The plain importer schema and fingerprints are untouched.
-- **Datasets.** En3B_SusmelTaylor2008 (101), En3B_SusmelTaylor2007 (74: ECP repo files at
-  9d51152, relicensed MIT, and 5 points of `10_En3B.xlsx` located in Figs. 6a-6b),
-  GJS600_Pedranz2023 (233; 25 run-outs by the 5e6 rule of Benedetti 2022, 15 rows at 2e6/3e6
-  `unclear`, left out; without them every series equals the Zenodo failures),
-  AISI316L_Braun2024 (42), 42CrMo4_FABEST_notched (169).
-- **Evaluation** (`examples/notched_evaluation.py`, about 100 s). Assessed RMS e_L: TCD-LM 0.106
-  (n = 55), TCD-PM 0.234 (55, mean +0.22), SED 0.196 (16), MWCM + TCD 0.292 (139; En3B 2008
-  0.177 on 91, GJS 0.432 on 48 and 0.627 on its own calibration notch, non-conservative: at
-  L_M/2 = 0.36 mm the GJS sharp notch is strongly triaxial and rho_lim = 0.96 < 1).
-- **FABEST.** May 2021 lot skipped (FAB001 and FAB004 incompatible, F-test p = 5e-7); November
-  2021 lot: plain FAB025-027 + FAB029 pooled (p = 0.32, FAB028 dropped), but FAB055 (r = 0.375)
-  is as weak as its Kt at long life (ratio 3.104 against a peak 3.114 at N_2 = 7.3e5):
-  L_M(N_2)/2 = 0.0007 mm, below the profile resolution, and no SED R_0 exists. So no FABEST
-  lot is evaluated.
-- **Checks.** test_notched_data, test_gallery_figures, test_notation, test_fatpy,
-  test_dataset_overlays, test_tcd, test_sed, test_mwcm_tcd, black, ruff, check_docs, both
-  generators --check, `notched_evaluation.py --check`.
-- **Next action.** GJS (e) with the 0.23 mm FE (PR #231); ECP on the `_AXI` results; the focus
-  path for the FABEST holes if wanted.
+- **Format and data.** `Experimental_Data/notched/<dataset>/`, reader `src/multifat/imp/notched.py`,
+  page `docs/notched-data-format.md`; five datasets (En3B 2007 and 2008, GJS-600, Braun, FABEST).
+  GJS run-outs: terminated at 5e6 (Benedetti 2022) or stopped at exactly 2e6/3e6 (maintainer,
+  final); failures equal the Zenodo lists.
+- **FE.** res_v6 (60 jobs): 3D bisector tensors and SED nodes; 2D axisymmetric element tables for
+  ECP (`tests/data/notch/ecp_axi_elements.csv`, level 1).
+- **Evaluation** (`examples/notched_evaluation.py`, about 7 min). Predicted tests, RMS e_L:
+  TCD-LM 0.106 (55), TCD-PM 0.234 (55), SED 0.196 (16), MWCM + TCD 0.280 (167; En3B 0.177,
+  GJS 0.367 with the method-limit note), ECP-SWT 0.117 (68), ECP-FS 0.459 (68; k_FS at its bound
+  3). ECP r_c* = 0.14 mm (FS and SWT; paper 0.12 and 0.14).
+- **Skipped.** FABEST (May lot: plain curves incompatible; Nov lot: degenerate calibration),
+  Braun (Kt basis), GJS (i) (Kt +23-26 %), GJS (h) (no FE), holes (no bisector; focus path not
+  implemented), ECP on 3D-only datasets and on En3B 2008 (no axial calibration tests).
+- **Open.** FS scale (factor 1/2) and the GJS k_FS bound; MWCM + TCD on GJS (method limit).
+- **Next action.** Maintainer review of the branch; then PR.
 
 ## Notch methods: MWCM + TCD on branch `feat/mwcm-tcd-susmel-taylor` (23 December 2026)
 

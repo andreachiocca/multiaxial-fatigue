@@ -26,12 +26,18 @@ from examples.style import (  # noqa: E402
     homepage_title,
 )
 
-METHODS = ("TCD-PM", "TCD-LM", "SED", "MWCM+TCD")
+METHODS = ("TCD-PM", "TCD-LM", "SED", "MWCM+TCD", "ECP-SWT", "ECP-FS")
 TITLE = {
     "TCD-PM": "TCD, Point Method",
     "TCD-LM": "TCD, Line Method",
     "SED": "Averaged SED",
     "MWCM+TCD": "MWCM + TCD",
+    "ECP-SWT": "ECP, SWT",
+    "ECP-FS": "ECP, Fatemi-Socie",
+}
+NOTE = {  # method limits shown in the panel (README "Notched specimens")
+    "MWCM+TCD": "EN-GJS-600: method limit (triaxial root\nat L_M/2, rho_lim = 0.96 < 1)",
+    "ECP-FS": "EN-GJS-600: k_FS at its bound (3);\nFS scale open (factor 1/2)",
 }
 DATASETS = {  # dataset -> (label, colour, marker)
     "En3B_SusmelTaylor2007": ("En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0], "o"),
@@ -58,8 +64,8 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     apply_homepage_style()
     rows = read_csv("predictions.csv")
     stats = headline()
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 9.4), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.14, wspace=0.08, hspace=0.16)
+    fig, axes = plt.subplots(3, 2, figsize=(8.6, 13.4), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.905, bottom=0.1, wspace=0.08, hspace=0.14)
     lo, hi = 1e3, 1e8
     for ax, method in zip(axes.flat, METHODS):
         x = np.array([lo, hi])
@@ -80,6 +86,19 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
                 ax.scatter(N_exp, N_pred, s=24, marker=marker, linewidths=1.1,
                            facecolors=colour if role == "assessed" else "white",
                            edgecolors=colour, alpha=0.85, zorder=3, clip_on=False)  # fmt: skip
+        if method in NOTE:
+            ax.text(
+                0.97,
+                0.03,
+                NOTE[method],
+                transform=ax.transAxes,
+                ha="right",
+                va="bottom",
+                fontsize=8,
+                color=INK["secondary"],
+                zorder=5,
+                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9),
+            )
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xlim(lo, hi)
@@ -94,7 +113,7 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
                 transform=ax.transAxes, ha="left", va="top", fontsize=9, zorder=5,
                 color=INK["secondary"],
                 bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
-    for ax in axes[1]:
+    for ax in axes[-1]:
         ax.set_xlabel("observed life $N_f$ (cycles)")
     for ax in axes[:, 0]:
         ax.set_ylabel("predicted life (cycles)")
@@ -112,10 +131,10 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.5, bbox_to_anchor=(0.5, 0.0))
     homepage_title(
         fig,
-        "Notched specimens: four notch methods on our data",
-        "Each method calibrated on the dataset's own plain and sharpest-notch curves; "
-        "linear-elastic FE\nof tools/fe_notched. Mode I methods see the axial tests only; "
-        "points on the frame lie beyond it.",
+        "Notched specimens: five notch methods on our data",
+        "Each method calibrated on the dataset's own plain and notch curves; linear-elastic FE "
+        "of\ntools/fe_notched. TCD and SED see the axial tests only; points on the frame lie "
+        "beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)

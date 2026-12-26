@@ -143,11 +143,13 @@ def test_notched_summary_follows_the_predictions():
 def test_readme_notched_numbers_follow_the_data():
     """The numbers quoted in the README section are those of the committed summary."""
     from examples.plot_notched_methods import headline
+    from examples.notched_evaluation import read_csv
 
     readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
     s = headline()
     for method, label in (("TCD-LM", "TCD, Line Method"), ("TCD-PM", "TCD, Point Method"),
-                          ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD")):  # fmt: skip
+                          ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD"),
+                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie")):  # fmt: skip
         a = s[method]["assessed"]
         quoted = (
             f"**{label}**: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
@@ -160,3 +162,6 @@ def test_readme_notched_numbers_follow_the_data():
         if r["method"] == "MWCM+TCD" and r["group"] == "En3B 2008" and r["role"] == "assessed"
     )
     assert f"{float(en3b['e_L_rms']):.2f} on the multiaxial En3B bars" in readme
+    rc = {r["method"]: float(r["r_c"]) for r in read_csv("calibration.csv") if r.get("r_c")}
+    assert rc["ECP-SWT"] == rc["ECP-FS"] == 0.14  # quoted for SWT; FS within a grid step
+    assert "$r_c^\\star$ = 0.14 mm" in readme

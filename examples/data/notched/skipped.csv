@@ -6,12 +6,13 @@ all,42CrMo4_FABEST_notched,"hole_d2_D12, hole_d2_D12_tor","transverse hole in a 
 MWCM+TCD,42CrMo4_FABEST_notched,all,"no plain torsion curve of the lots of the axial notched curves (the only one, FAB017, is a tube of the February 2022 lot, which has no plain axial curve)"
 MWCM+TCD,En3B_SusmelTaylor2007,all,"no torsion data (flat bars, uniaxial only)"
 all,GJS600_Pedranz2023,sharp90_i,FE Kt 5.61 against 4.46 published (+26 %): geometry not accepted
-all,GJS600_Pedranz2023,sharp_e,"FE case to be rerun with the measured radius 0.23 mm (maintainer, PR #231); results pending"
 all,GJS600_Pedranz2023,blunt_h,no FE case (bar dimensions of Fig. 1h not transcribed)
 "TCD, SED",GJS600_Pedranz2023,"blunt_f (R = 0.5), sharp_d, blunt_g","no plain and calibration-notch curves at R = 0.5 (TCD), c_W undefined at R = 0.5 (SED); torsion outside the mode I scope"
 SED,En3B_SusmelTaylor2007,"R = 0.1; hole_8, hole_3.5","c_W is given for R = 0 and -1 only (Berto et al. 2011, p. 938); the node extraction covers edge notches, not central holes"
 all,AISI316L_Braun2024,"U_notch, V_notch","FE Kt (net) 2.36 and 7.53 against 1.87 and 5.75 published (+26 %, +31 %); the paper (p. 3) says only 'determined by finite element simulations', with no basis or reference: unresolvable from the literature"
-ECP,all,all,"the repository 3D meshes do not resolve the control sphere: 1 node within r_c = 0.2 mm at the En3B 8 mm hole (calibration geometry), V notch 2.1x the published unit factors (tests/methods/test_ecp.py); 2D axisymmetric results pending"
+ECP,"En3B_SusmelTaylor2007, 42CrMo4_FABEST_notched",all,"3D meshes only: they do not resolve the control sphere (1 node within r_c = 0.2 mm at the En3B 8 mm hole, V notch 2.1x the published unit factors, tests/methods/test_ecp.py); no 2D axisymmetric case"
+ECP,En3B_SusmelTaylor2008,all,"no axial notched per-test data to calibrate r_c on two notch geometries (Tables 1-3 hold multiaxial and torsion tests only); the ECP authors calibrated on the 2007 flat bars, whose 3D FE does not resolve the sphere"
+ECP,GJS600_Pedranz2023,"plain_a, plain_b",plain specimens: used for k_FS only
 TCD,42CrMo4_FABEST_notched,"V_r0.5_D20, V_r2_D20","42CrMo4 FABEST, May 2021 lot: no compatible plain curve: candidates plain_v01_d4 sheet FAB001, plain_v04_d8 sheet FAB004 incompatible (F-test p = 5.4e-07)"
 SED,42CrMo4_FABEST_notched,"V_r0.5_D20, V_r2_D20","42CrMo4 FABEST, May 2021 lot: no compatible plain curve: candidates plain_v01_d4 sheet FAB001, plain_v04_d8 sheet FAB004 incompatible (F-test p = 5.4e-07)"
 TCD,42CrMo4_FABEST_notched,"V_r0.375_D12, V_r1.2_D12","42CrMo4 FABEST, Nov 2021 lot: TCD calibration degenerate: the calibration notch is about as weak as its elastic peak predicts at N_2 = 7.26e+05 (plain/notched amplitude ratio 3.104, peak sigma_1 3.114), so L_M(N_2)/2 = 0.00071 mm lies below the first profile point (0.015 mm): no resolved critical distance"
