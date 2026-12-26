@@ -11,7 +11,8 @@
 - **Evaluation** (`examples/notched_evaluation.py`, about 7 min). Predicted tests, RMS e_L:
   TCD-LM 0.106 (55), TCD-PM 0.234 (55), SED 0.196 (16), MWCM + TCD 0.280 (167; En3B 0.177,
   GJS 0.367 with the method-limit note), ECP-SWT 0.117 (68), ECP-FS 0.459 (68; k_FS at its bound
-  3). ECP r_c* = 0.14 mm (FS and SWT; paper 0.12 and 0.14).
+  3). ECP r_c* = 0.14 mm (FS and SWT; paper 0.12 and 0.14); with the level-2 elements (0.01 mm)
+  r_c* is the same and the RMS changes by less than 0.001.
 - **Skipped.** FABEST (May lot: plain curves incompatible; Nov lot: degenerate calibration),
   Braun (Kt basis), GJS (i) (Kt +23-26 %), GJS (h) (no FE), holes (no bisector; focus path not
   implemented), ECP on 3D-only datasets and on En3B 2008 (no axial calibration tests).
