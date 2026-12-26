@@ -227,7 +227,12 @@ FINISH
 /FORMAT,9,G,16,7,,240
 ALLSEL,ALL
 NROOT = NODE(RN,0,0)
+! far-field check node: corner nodes only (PLANE183 midside nodes have no stored nodal stress;
+! the first run picked midside node 12014 and *GET returned nothing)
+ESEL,ALL
+NSLE,S,CORNER
 NFAR = NODE(RG,-LH/2,0)
+ALLSEL,ALL
 *DIM,KTV,ARRAY,2,6
 *DO,IS,1,2
   SET,IS

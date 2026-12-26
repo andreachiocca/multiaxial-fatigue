@@ -239,6 +239,22 @@ The macro now:
 
 These changes are untested: rerun with `run_all.bat FAB050_H20_L1 FAB050_H20_L2`.
 
+## First axisymmetric run (GJS_C_SHARP_AX_AXI_L1, ANSYS 2025 R2, December 2026)
+
+- 4752 PLANE183 elements (KEYOPT(3)=6), 0 errors. The 9 warnings are the deleted Boolean
+  components, 3 shape warnings, the PATH reissue note and the far-field check described below.
+- Net Kt: axial 4.892, torsion 2.490. The 3D level-1 values are 4.897 and 2.494, and the
+  published axial value is 4.95.
+- `CHECK_REACTION_RATIO FY 1.00000 MY 1.00000`: the torsion on ROTY with `F,MY` carries the full
+  torque.
+- `CHECK_VOLUME_RATIO VOLU 1.00000`: `ETABLE VOLU` is the 360 deg volume of revolution, so the
+  element area is VOLU/(2 pi x_c).
+- `CHECK_FAR_RATIO` printed 0: `NODE(RG,-LH/2,0)` picked a midside node (12014), and PLANE183
+  stores no nodal stress there. The check node is now chosen among corner nodes
+  (`NSLE,S,CORNER`).
+- GJS_E now uses the measured root radius 0.23 mm (Pedranz et al. 2023, Table 2) in both the 3D
+  and the axisymmetric cases. Rerun GJS_E_SHARP_COMB_L1/L2 and the `_AXI` jobs.
+
 ## Converting the results
 
 ```
