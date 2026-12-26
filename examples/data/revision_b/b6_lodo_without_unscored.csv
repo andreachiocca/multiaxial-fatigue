@@ -1,0 +1,26 @@
+kind,variant,Material,pick_primary,pick_variant,changed,Class,n,rms_primary,rms_variant
+pick,without 25CrMo4,30NCD16,BP,BP,False,,,,
+pick,without 25CrMo4,34Cr4,BP,BP,False,,,,
+pick,without 25CrMo4,34Cr4_FKM105,BP,BP,False,,,,
+pick,without 25CrMo4,34Cr4_Zenner1983,BP,BP,False,,,,
+pick,without 25CrMo4,34CrNiMo6_Pallares,BP,BP,False,,,,
+pick,without 25CrMo4,982FA,BP,BP,False,,,,
+pick,without 25CrMo4,S65A,BP,BP,False,,,,
+class_rms,without 25CrMo4,,,,,IP,10,0.032701,0.032701
+class_rms,without 25CrMo4,,,,,IPm,12,0.0572497,0.0572498
+class_rms,without 25CrMo4,,,,,OP,16,0.0632555,0.0632555
+class_rms,without 25CrMo4,,,,,OPm,16,0.104293,0.104293
+class_rms,without 25CrMo4,,,,,Tmean,9,0.0393483,0.0393483
+class_rms,without 25CrMo4,,,,,Umean,15,0.189221,0.189221
+pick,without 25CrMo4 and 34Cr4_FKM105,30NCD16,BP,BP,False,,,,
+pick,without 25CrMo4 and 34Cr4_FKM105,34Cr4,BP,BP,False,,,,
+pick,without 25CrMo4 and 34Cr4_FKM105,34Cr4_Zenner1983,BP,BP,False,,,,
+pick,without 25CrMo4 and 34Cr4_FKM105,34CrNiMo6_Pallares,BP,GAM,True,,,,
+pick,without 25CrMo4 and 34Cr4_FKM105,982FA,BP,CAIM,True,,,,
+pick,without 25CrMo4 and 34Cr4_FKM105,S65A,BP,BP,False,,,,
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,IP,10,0.032701,0.032701
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,IPm,12,0.0572497,0.0572498
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,OP,16,0.0632555,0.0637923
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,OPm,16,0.104293,0.104293
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,Tmean,8,0.0417352,0.0865091
+class_rms,without 25CrMo4 and 34Cr4_FKM105,,,,,Umean,12,0.21122,0.21563
