@@ -2,7 +2,7 @@
   "protocol": "docs/research/round3-design-protocol.md",
   "protocol_sha256": "4454fa3334e5b55068af8a40a81f0ec68c59ac89deb34c69d7e951b3ca9667df",
   "post_hoc": true,
-  "git_commit": "3a48ff47d59affe8c6918f6d6c25f9344ba2d919",
+  "git_commit": "1a0a30213e2b84dc9acc4ba961a483e349906410",
   "n_boot": 2000,
   "seed": 0,
   "run_files": 894,
