@@ -152,7 +152,7 @@ GEOMETRY = [
         opening_angle=90,
         nominal_section="net",
         source="Master Index (SP_V3 = 0.375)",
-        note="drawing 06_V03 prints R0.3 (FE case FAB055_V03): unresolved conflict",
+        note="0.375 mm by maintainer decision (2026-12-26); drawing 06_V03 prints R0.3",
     ),
     dict(
         specimen_type="V_r1.2_D12",

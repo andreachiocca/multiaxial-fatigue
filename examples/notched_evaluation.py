@@ -1,36 +1,63 @@
 """Evaluate the notch methods on the notched datasets of ``Experimental_Data/notched``.
 
-For every notched test with an accepted FE geometry the script predicts the life with each notch
-method that is on ``main`` and in scope for the test, calibrated on the same dataset, and writes:
+For every notched test with an accepted FE geometry, the script predicts the life with each notch
+method on ``main`` that is in scope for the test. Every method is calibrated on the same dataset
+(a user can recalibrate everything on their own data by adding a dataset and a group). It writes:
 
 - ``examples/data/notched/predictions.csv``: one row per test and method (role, N_exp, N_pred,
   load-equivalent error e_L, life error);
-- ``examples/data/notched/summary.csv``: per method, group and role, n, mean, SD and RMS of e_L,
+- ``examples/data/notched/summary.csv``: per method, group and role: n, mean, SD and RMS of e_L,
   the fraction within +-20 % of the load and within a factor 3 of the life;
-- ``examples/data/notched/calibration.csv``: the curves and constants each group was calibrated on;
-- ``examples/data/notched/skipped.csv``: every method, dataset and specimen type that was not
-  evaluated, with the reason.
+- ``examples/data/notched/calibration.csv``: the curves and constants of every method and group;
+- ``examples/data/notched/skipped.csv``: every method, dataset and series not evaluated, and why.
 
-Theory of Critical Distances (``multifat.notch.tcd``, Susmel & Taylor 2007), Point and Line
-Methods, medium-cycle form with ``L_M(N_f) = A N_f^B``, calibrated by strategy 2 (the PM argument
-on two calibration curves at N = 1e4 and 2e6) on the plain curve and on the sharpest notch of the
-same dataset (and production lot), both fitted here on the dataset's own failures
-(``N = N_A (sigma_A / S)^k``, least squares of log N on log S, run-outs excluded). Where a paper
-prints no plain per-test values, its published plain curve is used and marked in
-``calibration.csv``. Role ``design``: the tests of the calibration notch (their errors measure the
-fit); role ``assessed``: every other notched failure (prediction).
+Calibration data (shared by the methods of one group):
 
-Error measures, as on the homepage ranking (``multifat.eval.load_error``): the load-equivalent
-error ``e_L = ln(1/s*)``, with ``s*`` the load factor at which the method predicts the observed
-life. For the linear-elastic TCD it is closed form: ``L`` is fixed by ``N_exp`` and
-``e_L = ln(sigma_eff(L_M(N_exp)) / S_plain(N_exp))``, the stress error of Susmel & Taylor (2007)
-Eq. (18) written at the observed life; ``e_L > 0`` is conservative. The life error
-``log10(N_pred / N_exp)`` is reported next to it (the life equation of Fig. 4 solved by
-``tcd.predict_life``).
+- plain curve: the plain failures of the same dataset and production lot, fitted as
+  ``N = N_A (sigma_A / S)^k`` (least squares of log N on log S, run-outs and tests of unclear
+  status excluded). Several candidate plain curves are pooled only when an F-test of one common
+  line against separate lines does not reject at 5 %; otherwise the curve whose removal raises
+  the p-value most is dropped and the test repeated. If no compatible pool of at least one curve
+  remains among candidates that disagree, the group is skipped (no forced choice). Where a paper
+  prints no plain per-test values its published curve is used (``plain_curve = published``);
+- calibration notch: the sharpest notch of the group, fitted the same way;
+- calibration lives ``N_1 = 1e4`` and ``N_2 = min(2e6, longest failure life of each fitted
+  curve)``: Susmel & Taylor (2007) use 1e4 and 2e6, the knee of their En3B data; on data whose
+  failures end earlier (FABEST, knee and run-outs between 4e5 and 1e7) a Basquin line
+  extrapolated to 2e6 falls below the run-out levels, so the calibration stays inside the data.
 
-Methods not evaluated here, with the reason in ``skipped.csv``: ECP (the repository meshes do not
-resolve the control sphere of the calibration geometries; the 2D axisymmetric results are not yet
-available), SED and MWCM + TCD (not on ``main`` when this file was written: hooks below).
+Methods:
+
+- **TCD** (``multifat.notch.tcd``, Susmel & Taylor 2007), Point and Line Methods with
+  ``L_M(N_f) = A N_f^B`` from the PM argument on the plain and calibration-notch curves at
+  ``N_1`` and ``N_2`` (strategy 2); mode I only, any R with curves at that R.
+- **SED** (``multifat.notch.sed``, Lazzarin & Berto 2005, Berto et al. 2011): ``W_bar`` over the
+  exact control volume from the nodal FE stresses (``tests/data/notch/sed_nodes_evaluation.csv``).
+  ``R_0`` is calibrated so that the calibration notch at its amplitude of ``N_2`` carries the
+  plain energy at ``N_2`` (``W_bar = sigma_A^2 / 2E``), the condition behind Eq. (15a) of Berto et
+  al. (2011) written for a notch of finite radius, as in the inverse search of Pedranz et al.
+  (2023). The fatigue curve ``c_W Delta W_bar = W_A (N_A / N)^(1/k_W)`` is fitted on the design
+  failures (plain per-test failures where printed, and the calibration notch). ``c_W`` is defined
+  for R = 0 and -1 only (BLY p. 938); axial loading only (one ``R_0``).
+- **MWCM + TCD** (``multifat.notch.mwcm_tcd``, Susmel & Taylor 2008): constants from the plain
+  axial and torsional curves of the dataset at ``N_A`` (``m`` from the plain R = 0 curve by Eq. 10
+  where printed, otherwise 1, the paper's choice when no such limit is available), ``L_M`` from
+  the plain and calibration-notch axial curves (``calibrate_length_curve``, lives ``1e4`` and
+  ``N_A``), tensor histories from the unit load cases along the bisector, default plane rule.
+
+Error measures, as on the homepage ranking (``multifat.eval.load_error``): ``e_L = ln(1/s*)``,
+with ``s*`` the load factor at which the method predicts the observed life; ``e_L > 0`` is
+conservative. All three are closed form at fixed ``N_exp`` (the critical distance or the curve
+point is fixed by ``N_exp``, the local quantities scale with the load): TCD
+``e_L = ln(sigma_eff / S_plain(N_exp))`` (Susmel & Taylor 2007, Eq. 18, at the observed life);
+SED ``e_L = ln(W_bar / W_curve(N_exp)) / 2``; MWCM + TCD ``e_L = ln(N_exp / N_12) / k_tau`` with
+``N_12`` the Eq. (12) life at ``L_M(N_exp)/2``. The life error ``log10(N_pred / N_exp)`` is
+reported next to it. Role ``design``: the calibration-notch tests (their errors measure the fit);
+``assessed``: every other notched failure (prediction).
+
+Not evaluated (reasons in ``skipped.csv``): ECP (the 3D meshes do not resolve the control sphere;
+2D axisymmetric results pending), the Braun specimens (Kt basis unknown) and the series listed in
+``SKIPPED``.
 
 Usage::
 
@@ -45,26 +72,32 @@ import csv
 import io
 import math
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
+from scipy import optimize, stats
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from multifat.imp.notched import NOTCHED_DIR, load_notched_dataset  # noqa: E402
-from multifat.notch import tcd  # noqa: E402
+from multifat.notch import mwcm_tcd as mt  # noqa: E402
+from multifat.notch import sed, tcd  # noqa: E402
 
 OUT_DIR = REPO_ROOT / "examples" / "data" / "notched"
-PROFILES = (
-    REPO_ROOT / "tests" / "data" / "notch" / "en3b07_bisector.csv",
-    REPO_ROOT / "tests" / "data" / "notch" / "notched_bar_bisector.csv",
+NOTCH_DATA = REPO_ROOT / "tests" / "data" / "notch"
+FLAT_PROFILES = NOTCH_DATA / "en3b07_bisector.csv"
+TENSOR_PROFILES = (
+    NOTCH_DATA / "en3b08_bisector_tensors.csv",
+    NOTCH_DATA / "notched_bar_bisector_tensors.csv",
 )
-N_CAL = (1e4, 2e6)  # Susmel & Taylor (2007), strategy 2
-N_A = 2e6
+SED_NODES = NOTCH_DATA / "sed_nodes_evaluation.csv"
+FE_CASES = REPO_ROOT / "tools" / "fe_notched" / "cases.csv"
+N_1, N_A = 1e4, 2e6
 LIFE_BOUNDS = (1e2, 1e9)
+ALPHA = 0.05  # significance of the plain-curve compatibility test
 
 
 @dataclass(frozen=True)
@@ -74,73 +107,159 @@ class Group:
     name: str
     dataset: str
     R: float
-    plain: tuple[str, ...]  # specimen types of the plain curve (fitted) ...
+    plain: tuple[tuple[str, str], ...]  # candidate plain curves: (specimen type, source) pairs
     calibration: str  # specimen type of the calibration notch
     assessed: tuple[str, ...]
-    profile: dict[str, str]  # specimen type -> bisector profile case
-    rmax: dict[str, float]  # specimen type -> largest r of the profile (axis of a round bar)
-    plain_published: bool = False  # ... or the published plain curve of curves.csv
+    case: dict[str, str]  # specimen type -> FE case (profiles, SED nodes)
+    methods: tuple[str, ...] = ("TCD", "SED")
+    sed_types: tuple[str, ...] = ()  # specimen types with SED nodes (calibration first)
+    plain_published: bool = False
+
+
+@dataclass(frozen=True)
+class MWCMGroup:
+    """One MWCM + TCD group: plain axial and torsion curves, calibration notch, assessed series."""
+
+    name: str
+    dataset: str
+    calibration: str
+    assessed: tuple[str, ...]
+    case: dict[str, str]
+    published: bool = False  # constants from the paper's curves (curves.csv)
+    plain_axial: str = ""
+    plain_torsion: str = ""
+    N_ref: float = 2e6
+    notes: dict = field(default_factory=dict)
 
 
 GROUPS = (
-    Group("En3B 2007, R = -1", "En3B_SusmelTaylor2007", -1.0, ("plain",), "V_notch",
+    Group("En3B 2007, R = -1", "En3B_SusmelTaylor2007", -1.0, (), "V_notch",
           ("U_notch", "hole_8", "hole_3.5"),
           {"V_notch": "EN3B07_V", "U_notch": "EN3B07_U", "hole_8": "EN3B07_H80",
-           "hole_3.5": "EN3B07_H35"}, {}, plain_published=True),
-    Group("En3B 2007, R = 0.1", "En3B_SusmelTaylor2007", 0.1, ("plain",), "V_notch",
+           "hole_3.5": "EN3B07_H35"}, sed_types=("V_notch", "U_notch"), plain_published=True),
+    Group("En3B 2007, R = 0.1", "En3B_SusmelTaylor2007", 0.1, (), "V_notch",
           ("U_notch", "hole_8", "hole_3.5"),
           {"V_notch": "EN3B07_V", "U_notch": "EN3B07_U", "hole_8": "EN3B07_H80",
-           "hole_3.5": "EN3B07_H35"}, {}, plain_published=True),
+           "hole_3.5": "EN3B07_H35"}, methods=("TCD",), plain_published=True),
     Group("42CrMo4 FABEST, May 2021 lot", "42CrMo4_FABEST_notched", -1.0,
-          ("plain_v01_d4", "plain_v04_d8"), "V_r0.5_D20", ("V_r2_D20",),
-          {"V_r0.5_D20": "FAB051_V05_L2", "V_r2_D20": "FAB052_V20_L2"},
-          {"V_r0.5_D20": 5.0, "V_r2_D20": 5.0}),
-    Group("42CrMo4 FABEST, Nov 2021 lot", "42CrMo4_FABEST_notched", -1.0, ("plain_v03C_d8",),
-          "V_r0.375_D12", ("V_r1.2_D12",),
-          {"V_r0.375_D12": "FAB055_V0375_L2", "V_r1.2_D12": "FAB056_V12_L2"},
-          {"V_r0.375_D12": 3.0, "V_r1.2_D12": 3.0}),
-    Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, ("plain_a",), "sharp_c",
-          ("blunt_f",), {"sharp_c": "GJS_C_SHARP_AX_L2", "blunt_f": "GJS_F_BLUNT_AX_L2"},
-          {"sharp_c": 7.0, "blunt_f": 7.0}),
+          (("plain_v01_d4", "sheet FAB001"), ("plain_v04_d8", "sheet FAB004")), "V_r0.5_D20",
+          ("V_r2_D20",), {"V_r0.5_D20": "FAB051_V05", "V_r2_D20": "FAB052_V20"},
+          sed_types=("V_r0.5_D20", "V_r2_D20")),
+    Group("42CrMo4 FABEST, Nov 2021 lot", "42CrMo4_FABEST_notched", -1.0,
+          tuple(("plain_v03C_d8", f"sheet FAB02{i}") for i in range(5, 10)), "V_r0.375_D12",
+          ("V_r1.2_D12",), {"V_r0.375_D12": "FAB055_V0375", "V_r1.2_D12": "FAB056_V12"},
+          sed_types=("V_r0.375_D12", "V_r1.2_D12")),
+    Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, (("plain_a", ""),), "sharp_c",
+          ("blunt_f",), {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX"},
+          sed_types=("sharp_c", "blunt_f")),
 )  # fmt: skip
 
-#: Specimen series not evaluated, with the reason (method "all" = every notch method).
+MWCM_GROUPS = (
+    MWCMGroup("En3B 2008", "En3B_SusmelTaylor2008", "sharp_r0.2",
+              ("sharp_r0.2", "intermediate_r1.25", "blunt_r4"),
+              {"sharp_r0.2": "EN3B08_R020", "intermediate_r1.25": "EN3B08_R125",
+               "blunt_r4": "EN3B08_R400"}, published=True, N_ref=1e6),
+    MWCMGroup("EN-GJS-600", "GJS600_Pedranz2023", "sharp_c",
+              ("sharp_c", "blunt_f", "sharp_d", "blunt_g"),
+              {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX",
+               "sharp_d": "GJS_D_SHARP_TOR", "blunt_g": "GJS_G_BLUNT_TOR"},
+              plain_axial="plain_a", plain_torsion="plain_b"),
+)  # fmt: skip
+
+#: Series not evaluated, with the reason ("all" = every notch method or every series).
 SKIPPED = (
-    ("TCD", "En3B_SusmelTaylor2008", "all", "multiaxial and torsion tests only (Tables 1-3): "
-     "outside the mode I scope of the TCD of Susmel & Taylor (2007); MWCM + TCD is the method"),
-    ("TCD", "42CrMo4_FABEST_notched", "hole_d2_D12", "transverse hole in a round bar: 3D hot "
-     "spot on the bore; the source and the macro define no notch bisector (mid-bore path only)"),
-    ("TCD", "42CrMo4_FABEST_notched", "hole_d2_D12_tor, V_r0.5_D20_tor",
-     "torsion: outside the mode I scope of the implemented TCD"),
-    ("TCD", "GJS600_Pedranz2023", "sharp90_i", "FE Kt 5.61 against 4.46 published (+26 %): "
+    ("TCD, SED", "En3B_SusmelTaylor2008", "all", "multiaxial and torsion tests only: outside the "
+     "mode I scope of the implemented TCD and SED (MWCM + TCD evaluates them)"),
+    ("all", "42CrMo4_FABEST_notched", "hole_d2_D12, hole_d2_D12_tor", "transverse hole in a "
+     "round bar: no notch bisector, and the hot spot on the bore moves with the load type "
+     "(axial, torsion); the general alternative is the focus path (stress along the normal to "
+     "the surface from the hot spot of each load case, Taylor 2007 book), not implemented"),
+    ("TCD, SED", "42CrMo4_FABEST_notched", "V_r0.5_D20_tor", "torsion: outside the mode I scope"),
+    ("MWCM+TCD", "42CrMo4_FABEST_notched", "all", "no plain torsion curve of the lots of the "
+     "axial notched curves (the only one, FAB017, is a tube of the February 2022 lot, which has "
+     "no plain axial curve)"),
+    ("MWCM+TCD", "En3B_SusmelTaylor2007", "all", "no torsion data (flat bars, uniaxial only)"),
+    ("all", "GJS600_Pedranz2023", "sharp90_i", "FE Kt 5.61 against 4.46 published (+26 %): "
      "geometry not accepted"),
-    ("TCD", "GJS600_Pedranz2023", "blunt_f (R = 0.5), sharp90_i (R = 0.1)",
-     "no plain or calibration-notch curve at the same load ratio (L_M depends on R)"),
-    ("TCD", "GJS600_Pedranz2023", "sharp_d, sharp_e, blunt_g, blunt_h",
-     "torsion and multiaxial: outside the mode I scope of the implemented TCD"),
-    ("all", "AISI316L_Braun2024", "U_notch, V_notch", "FE Kt (net) 2.36 and 7.53 against "
-     "1.87 and 5.75 published (+26 %, +31 %), basis unresolved: geometry not accepted"),
+    ("all", "GJS600_Pedranz2023", "sharp_e", "FE case to be rerun with the measured radius "
+     "0.23 mm (maintainer, PR #231); results pending"),
+    ("all", "GJS600_Pedranz2023", "blunt_h", "no FE case (bar dimensions of Fig. 1h not "
+     "transcribed)"),
+    ("TCD, SED", "GJS600_Pedranz2023", "blunt_f (R = 0.5), sharp_d, blunt_g",
+     "no plain and calibration-notch curves at R = 0.5 (TCD), c_W undefined at R = 0.5 (SED); "
+     "torsion outside the mode I scope"),
+    ("SED", "En3B_SusmelTaylor2007", "R = 0.1; hole_8, hole_3.5", "c_W is given for R = 0 and "
+     "-1 only (Berto et al. 2011, p. 938); the node extraction covers edge notches, not central "
+     "holes"),
+    ("all", "AISI316L_Braun2024", "U_notch, V_notch", "FE Kt (net) 2.36 and 7.53 against 1.87 "
+     "and 5.75 published (+26 %, +31 %); the paper (p. 3) says only 'determined by finite "
+     "element simulations', with no basis or reference: unresolvable from the literature"),
     ("ECP", "all", "all", "the repository 3D meshes do not resolve the control sphere: 1 node "
      "within r_c = 0.2 mm at the En3B 8 mm hole (calibration geometry), V notch 2.1x the "
-     "published unit factors (tests/methods/test_ecp.py); 2D axisymmetric results pending (#228)"),
-    ("SED", "all", "all", "not on main when this file was generated (PR #229): hook "
-     "evaluate_sed"),
-    ("MWCM+TCD", "all", "all", "not on main when this file was generated (branch "
-     "feat/mwcm-tcd-susmel-taylor): hook evaluate_mwcm_tcd"),
+     "published unit factors (tests/methods/test_ecp.py); 2D axisymmetric results pending"),
 )  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------- inputs
+
+
+def _rows(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8") as fh:
+        return list(csv.DictReader(line for line in fh if not line.startswith("#")))
+
+
+def fe_cases() -> dict[str, dict]:
+    """Rows of ``tools/fe_notched/cases.csv`` by case name."""
+    return {r["case"]: r for r in _rows(FE_CASES)}
+
+
+def load_tensor_profiles() -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Bisector tensors of the round bars: case -> (r, unit tensors (n, 2, 3, 3))."""
+    out = {}
+    for path in TENSOR_PROFILES:
+        rows = _rows(path)
+        for case in dict.fromkeys(r["case"] for r in rows):
+            steps = []
+            for step in ("1", "2"):
+                sel = [x for x in rows if x["case"] == case and x["step"] == step]
+                steps.append(np.array([[[float(x["S_xx"]), float(x["S_xy"]), float(x["S_xz"])],
+                                        [float(x["S_xy"]), float(x["S_yy"]), float(x["S_yz"])],
+                                        [float(x["S_xz"]), float(x["S_yz"]), float(x["S_zz"])]]
+                                       for x in sel]))  # fmt: skip
+                r = np.array([float(x["r"]) for x in sel])
+            out[case] = (r, np.stack(steps, axis=1))
+    return out
 
 
 def load_profiles() -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Bisector profiles (r, sigma_1 per unit nominal stress) of every committed case."""
-    out: dict[str, list[tuple[float, float]]] = {}
-    for path in PROFILES:
-        with open(path, encoding="utf-8") as fh:
-            for row in csv.DictReader(line for line in fh if not line.startswith("#")):
-                out.setdefault(row["case"], []).append((float(row["r"]), float(row["sigma_1"])))
+    """sigma_1 profiles per unit nominal stress: flat bars (gross) and round bars (net, axial)."""
+    out: dict[str, list] = {}
+    for row in _rows(FLAT_PROFILES):
+        out.setdefault(row["case"], []).append((float(row["r"]), float(row["sigma_1"])))
+    prof = {c: (np.array([r for r, _ in v]), np.array([s for _, s in v])) for c, v in out.items()}
+    for case, (r, U) in load_tensor_profiles().items():
+        prof[case] = (r, np.linalg.eigvalsh(U[:, 0])[:, -1])
+    return prof
+
+
+def load_sed_nodes() -> dict[str, dict[str, np.ndarray]]:
+    """SED nodes of step 1 (axial) per case."""
+    out: dict[str, list] = {}
+    for r in _rows(SED_NODES):
+        if r["step"] == "1":
+            out.setdefault(r["case"], []).append(r)
+    keys = ("S_xx", "S_yy", "S_zz", "S_xy", "S_yz", "S_xz")
     return {
-        case: (np.array([abs(r) for r, _ in v]), np.array([s for _, s in v]))
+        case: dict(
+            s=np.array([float(x["s"]) for x in v]), t=np.array([float(x["t"]) for x in v]),
+            w=np.array([float(x["w"]) if x["w"] else np.nan for x in v]),
+            S=np.array([[float(x[k]) for k in keys] for x in v]),
+        )
         for case, v in out.items()
-    }
+    }  # fmt: skip
+
+
+# ------------------------------------------------------------------------------ curve fits
 
 
 def fit_basquin(S, N, N_ref: float = N_A) -> tuple[float, float]:
@@ -152,72 +271,143 @@ def fit_basquin(S, N, N_ref: float = N_A) -> tuple[float, float]:
     return float(10 ** ((math.log10(N_ref) - a) / b)), float(-b)
 
 
-def _published_curve(ds, specimen_type: str, R: float) -> tuple[float, float]:
+def common_line_test(curves: dict[str, list]) -> float:
+    """p-value of the F-test of one line (log N on log S) against one line per curve."""
+    X, Y, G = [], [], []
+    for i, pts in enumerate(curves.values()):
+        X += [math.log10(t.sigma_a or t.tau_a) for t in pts]
+        Y += [math.log10(t.N_f) for t in pts]
+        G += [i] * len(pts)
+    X, Y, G = np.array(X), np.array(Y), np.array(G)
+    b, a = np.polyfit(X, Y, 1)
+    rss0 = float(np.sum((Y - a - b * X) ** 2))
+    rss1 = 0.0
+    for i in set(G.tolist()):
+        m = G == i
+        bi, ai = np.polyfit(X[m], Y[m], 1)
+        rss1 += float(np.sum((Y[m] - ai - bi * X[m]) ** 2))
+    k, n = len(curves), len(Y)
+    df1, df2 = 2 * (k - 1), n - 2 * k
+    F = ((rss0 - rss1) / df1) / (rss1 / df2)
+    return float(stats.f.sf(F, df1, df2))
+
+
+def select_plain(candidates: dict[str, list]) -> tuple[list[str], float, str]:
+    """Pool the compatible plain curves (see the module docstring); return names, p and a note."""
+    names = list(candidates)
+    if len(names) == 1:
+        return names, math.nan, "single curve"
+    p = common_line_test(candidates)
+    dropped = []
+    while p < ALPHA and len(names) > 2:
+        trials = {n: common_line_test({k: candidates[k] for k in names if k != n}) for n in names}
+        worst = max(trials, key=trials.get)
+        names.remove(worst)
+        dropped.append(worst)
+        p = trials[worst]
+    if p < ALPHA:
+        return [], p, f"candidates {', '.join(candidates)} incompatible (F-test p = {p:.2g})"
+    note = f"F-test p = {p:.2g}" + (f"; dropped {', '.join(dropped)}" if dropped else "")
+    return names, p, note
+
+
+def _published_curve(ds, specimen_type: str, R: float, load: str = "axial"):
     for c in ds.curves:
-        if c["specimen_type"] == specimen_type and float(c["R"]) == R and c["load"] == "axial":
-            sA, k, NA = float(c["amplitude_A"]), float(c["k"]), float(c["N_A"])
-            return sA * (NA / N_A) ** (1 / k), k  # moved to N_A on the same curve
-    raise KeyError((specimen_type, R))
+        if c["specimen_type"] == specimen_type and float(c["R"]) == R and c["load"] == load:
+            return float(c["amplitude_A"]), float(c["k"]), float(c["N_A"])
+    raise KeyError((specimen_type, R, load))
 
 
-def _cut(profile, rmax):
-    r, s = profile
-    keep = r <= rmax + 1e-9 if rmax else np.ones_like(r, bool)
-    return r[keep], s[keep]
+@dataclass
+class Calibration:
+    """Shared calibration data of one group."""
+
+    plain: tuple[float, float]  # (sigma_A at N_A, k)
+    notched: tuple[float, float]
+    N_2: float
+    record: dict
+    reason: str = ""
+    plain_tests: list = field(default_factory=list)
+    cal_tests: list = field(default_factory=list)
 
 
-def evaluate_tcd(group: Group, profiles) -> tuple[list[dict], dict]:
-    """Calibrate the TCD on one group and evaluate its design and assessed tests."""
-    ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
+def calibrate_group(group: Group, ds) -> Calibration:
+    """Plain and calibration-notch curves and the calibration lives of one group."""
 
-    def failures(st):
-        return [t for t in ds.failures(st) if t.R == group.R and t.load == "axial"]
+    def axial_failures(st, source=""):
+        return [
+            t
+            for t in ds.failures(st)
+            if t.R == group.R and t.load == "axial" and (not source or t.source == source)
+        ]
 
+    rec = dict(group=group.name, dataset=group.dataset, R=group.R)
+    n_max = [math.inf]
     if group.plain_published:
-        plain, plain_src, n_plain = _published_curve(ds, "plain", group.R), "published", 0
+        sA, k, NA = _published_curve(ds, "plain", group.R)
+        plain, ptests = (sA * (NA / N_A) ** (1 / k), k), []
+        rec.update(plain_curve="published", plain_curves="curves.csv", plain_test="")
     else:
-        pts = [t for st in group.plain for t in failures(st)]
-        plain = fit_basquin([t.sigma_a for t in pts], [t.N_f for t in pts])
-        plain_src, n_plain = "fitted", len(pts)
-    cal = failures(group.calibration)
+        cand = {f"{st} {src}".strip(): axial_failures(st, src) for st, src in group.plain}
+        names, p, note = select_plain(cand)
+        rec.update(plain_curve="fitted", plain_curves=" + ".join(names), plain_test=note)
+        if not names:
+            return Calibration((math.nan, math.nan), (math.nan, math.nan), math.nan, rec,
+                               reason=f"no compatible plain curve: {note}")  # fmt: skip
+        ptests = [t for n in names for t in cand[n]]
+        plain = fit_basquin([t.sigma_a for t in ptests], [t.N_f for t in ptests])
+        n_max.append(max(t.N_f for t in ptests))
+    cal = axial_failures(group.calibration)
     notched = fit_basquin([t.sigma_a for t in cal], [t.N_f for t in cal])
-    prof = {st: _cut(profiles[c], group.rmax.get(st)) for st, c in group.profile.items()}
-    r, s = prof[group.calibration]
+    n_max.append(max(t.N_f for t in cal))
+    N_2 = min(N_A, *n_max)
+    rec.update(plain_n=len(ptests), plain_sigma_A=plain[0], plain_k=plain[1],
+               calibration_type=group.calibration, notched_n=len(cal),
+               notched_sigma_A=notched[0], notched_k=notched[1], N_A=N_A, N_1=N_1, N_2=N_2)  # fmt: skip
+    return Calibration(plain, notched, N_2, rec, plain_tests=ptests, cal_tests=cal)
+
+
+# -------------------------------------------------------------------------------------- TCD
+
+
+def evaluate_tcd(group: Group, ds, cal: Calibration, profiles) -> tuple[list[dict], dict, str]:
+    """Calibrate the TCD on one group and evaluate its design and assessed tests."""
+    rec = dict(cal.record, method="TCD")
+    if cal.reason:
+        return [], dict(rec, skipped=cal.reason), cal.reason
+    r, s = profiles[group.case[group.calibration]]
     ratios = [
-        tcd.woehler_amplitude(N, *plain, N_A) / tcd.woehler_amplitude(N, *notched, N_A)
-        for N in N_CAL
+        tcd.woehler_amplitude(N, *cal.plain, N_A) / tcd.woehler_amplitude(N, *cal.notched, N_A)
+        for N in (N_1, cal.N_2)
     ]
+    rec.update(ratio_1=ratios[0], ratio_2=ratios[1], peak_sigma_1=float(s[0]),
+               profile=group.case[group.calibration])  # fmt: skip
     try:
-        const = tcd.two_curve_length_curve(r, s, plain, notched, N_cal=N_CAL, N_A=N_A)
+        c = tcd.two_curve_length_curve(r, s, cal.plain, cal.notched, N_cal=(N_1, cal.N_2), N_A=N_A)
     except ValueError as err:  # e.g. the notch weaker than its Kt: no PM critical distance
-        const = dict(L_1=math.nan, L_2=math.nan, A=math.nan, B=math.nan)
-        reason = (
-            f"calibration failed ({err}): plain/notched amplitude ratio "
-            f"{ratios[0]:.3g} at N = {N_CAL[0]:g} and {ratios[1]:.3g} at {N_CAL[1]:g}, "
-            f"peak sigma_1 per unit nominal stress {s[0]:.3g}"
-        )
-    else:
-        reason = ""
-    record = dict(
-        group=group.name, dataset=group.dataset, R=group.R, plain_types=" ".join(group.plain),
-        plain_curve=plain_src, plain_n=n_plain, plain_sigma_A=plain[0], plain_k=plain[1],
-        calibration_type=group.calibration, notched_n=len(cal), notched_sigma_A=notched[0],
-        notched_k=notched[1], N_A=N_A, L_1=const["L_1"], L_2=const["L_2"], A=const["A"],
-        B=const["B"], ratio_1=ratios[0], ratio_2=ratios[1], peak_sigma_1=float(s[0]),
-        profile=group.profile[group.calibration], skipped=reason,
-    )  # fmt: skip
+        why = (f"{group.name}: TCD calibration failed ({err}): plain/notched amplitude ratio "
+               f"{ratios[0]:.3g} at N = {N_1:g} and {ratios[1]:.3g} at {cal.N_2:.3g}, peak "
+               f"sigma_1 per unit nominal stress {s[0]:.3g}")  # fmt: skip
+        return [], dict(rec, skipped=why), why
+    rec.update(L_1=c["L_1"], L_2=c["L_2"], A=c["A"], B=c["B"], skipped="")
+    first = float(r[1])  # profile resolution next to the root
+    if c["L_2"] / 2 < first:
+        why = (f"{group.name}: TCD calibration degenerate: the calibration notch is about as weak "
+               f"as its elastic peak predicts at N_2 = {cal.N_2:.3g} (plain/notched amplitude "
+               f"ratio {ratios[1]:.4g}, peak sigma_1 {s[0]:.4g}), so L_M(N_2)/2 = "
+               f"{c['L_2'] / 2:.2g} mm lies below the first profile point ({first:.3g} mm): "
+               "no resolved critical distance")  # fmt: skip
+        return [], dict(rec, skipped=why), why
     rows = []
-    if reason:
-        return rows, record
     for role, types in (("design", (group.calibration,)), ("assessed", group.assessed)):
         for st in types:
-            r, s = prof[st]
-            for t in failures(st):
+            r, s = profiles[group.case[st]]
+            for t in ds.failures(st):
+                if t.R != group.R or t.load != "axial":
+                    continue
                 for method in tcd.METHODS:
-                    rows.append(
-                        _tcd_row(group, ds.name, role, t, method, r, s, const, plain)
-                    )  # fmt: skip
-    return rows, record
+                    rows.append(_tcd_row(group, ds.name, role, t, method, r, s, c, cal.plain))
+    return rows, rec, ""
 
 
 def _tcd_row(group, dataset, role, t, method, r, s, const, plain) -> dict:
@@ -236,21 +426,161 @@ def _tcd_row(group, dataset, role, t, method, r, s, const, plain) -> dict:
                                   N_bounds=(N_lo, LIFE_BOUNDS[1]))  # fmt: skip
     except ValueError:
         N_pred = math.nan
+    return _row(f"TCD-{method}", group.name, dataset, role, t, N_pred, e_L)
+
+
+def _row(method, group, dataset, role, t, N_pred, e_L) -> dict:
     return dict(
-        method=f"TCD-{method}", group=group.name, dataset=dataset, specimen_type=t.specimen_type,
-        test_id=t.test_id, role=role, R=t.R, sigma_a=t.sigma_a, N_exp=t.N_f, N_pred=N_pred,
-        e_L=e_L, life_error_log10=math.log10(N_pred / t.N_f) if N_pred == N_pred else math.nan,
+        method=method, group=group, dataset=dataset, specimen_type=t.specimen_type,
+        test_id=t.test_id, role=role, R=t.R, sigma_a=t.sigma_a, tau_a=t.tau_a, N_exp=t.N_f,
+        N_pred=N_pred, e_L=e_L,
+        life_error_log10=math.log10(N_pred / t.N_f) if N_pred == N_pred else math.nan,
     )  # fmt: skip
 
 
-def evaluate_sed(group: Group, profiles):  # pragma: no cover - hook
-    """Hook for the SED of ``multifat.notch.sed`` once it is on ``main`` (PR #229)."""
-    raise NotImplementedError("SED is not on main yet")
+# -------------------------------------------------------------------------------------- SED
 
 
-def evaluate_mwcm_tcd(group: Group, profiles):  # pragma: no cover - hook
-    """Hook for MWCM + TCD (Susmel & Taylor 2008) once it is on ``main``."""
-    raise NotImplementedError("MWCM + TCD is not on main yet")
+def _unit_sed(case: str, nodes, geo) -> callable:
+    """Return ``R_0 -> W_bar`` per unit nominal stress of the tests (gross for plates)."""
+    g = geo[case]
+    E, nu, rho, a = (float(g[k]) for k in ("EMOD", "PNU", "RHO", "OMEGA"))
+    n = nodes[case]
+    if g["macro"] == "notched_bar":
+        return lambda R_0: sed.average_sed_nodal(
+            n["s"], n["t"], n["S"], E, nu, rho, a, R_0, root_radius=float(g["DN"]) / 2
+        )
+    WG = float(g["WG"])
+    scale = (WG / (WG - float(g["HN"]) - float(g["HC"] or 0))) ** 2  # net unit -> gross unit
+    return lambda R_0: scale * sed.average_sed_nodal(
+        n["s"], n["t"], n["S"], E, nu, rho, a, R_0, layer=n["w"]
+    )
+
+
+def evaluate_sed(group: Group, ds, cal: Calibration, nodes, geo) -> tuple[list[dict], dict, str]:
+    """Calibrate R_0 and the SED curve on one group and evaluate its tests (R = 0 or -1)."""
+    rec = dict(cal.record, method="SED")
+    if cal.reason:
+        return [], dict(rec, skipped=cal.reason), cal.reason
+    E = float(geo[group.case[group.calibration]]["EMOD"])
+    cW = sed.c_W(group.R)
+    W_cal = _unit_sed(group.case[group.calibration], nodes, geo)
+    s_n = tcd.woehler_amplitude(cal.N_2, *cal.notched, N_A)
+    s_p = tcd.woehler_amplitude(cal.N_2, *cal.plain, N_A)
+    g = geo[group.case[group.calibration]]
+    r0 = sed.r_0(float(g["RHO"]), float(g["OMEGA"]))
+    hi = 0.8 * 3.0 - r0  # nodes kept within 3 mm of the tip (tools/fe_notched/extract_sed_nodes.py)
+
+    def gap(R_0):
+        return W_cal(R_0) * s_n**2 - s_p**2 / (2 * E)
+
+    try:
+        R_0 = optimize.brentq(gap, 1e-3, hi, xtol=1e-6)
+    except ValueError:
+        why = (f"{group.name}: no R_0 in (0.001, {hi:.2f}) mm gives the calibration notch the "
+               f"plain energy at N_2 = {cal.N_2:.3g} (W ratio {W_cal(1e-3) * s_n**2 * 2 * E / s_p**2:.3g}"
+               f" at 0.001 mm, {W_cal(hi) * s_n**2 * 2 * E / s_p**2:.3g} at {hi:.2f} mm)")  # fmt: skip
+        return [], dict(rec, skipped=why), why
+    unit = {st: _unit_sed(group.case[st], nodes, geo)(R_0) for st in group.sed_types}
+    rng = 2.0  # c_W Delta W_bar from the stress ranges (2 amplitudes; W ~ stress^2)
+
+    def energy(t):
+        return cW * (rng * t.sigma_a) ** 2 * unit[t.specimen_type]
+
+    design_W = [cW * (rng * t.sigma_a) ** 2 / (2 * E) for t in cal.plain_tests]
+    design_N = [t.N_f for t in cal.plain_tests]
+    design_W += [energy(t) for t in cal.cal_tests]
+    design_N += [t.N_f for t in cal.cal_tests]
+    W_A, k_W = fit_basquin(design_W, design_N)
+    rec.update(R_0=R_0, r_0=r0, W_A=W_A, k_W=k_W, design_n=len(design_N),
+               unit_W_calibration=unit[group.calibration], skipped="")  # fmt: skip
+    rows = []
+    for role, types in (("design", (group.calibration,)), ("assessed", group.assessed)):
+        for st in types:
+            if st not in unit:
+                continue
+            for t in ds.failures(st):
+                if t.R != group.R or t.load != "axial":
+                    continue
+                W = energy(t)
+                W_curve = W_A * (N_A / t.N_f) ** (1 / k_W)
+                N_pred = sed.life(W, W_A, k_W, N_A)
+                rows.append(_row("SED", group.name, ds.name, role, t, N_pred,
+                                 0.5 * math.log(W / W_curve)))  # fmt: skip
+    return rows, rec, ""
+
+
+# -------------------------------------------------------------------------------- MWCM + TCD
+
+
+def mwcm_constants(group: MWCMGroup, ds) -> tuple[mt.MWCMConstants, tuple, tuple, dict]:
+    """Return the MWCM constants, plain and notched axial curves at N_ref, and a record."""
+    N = group.N_ref
+    if group.published:
+        sA, k1, n1 = _published_curve(ds, "plain", -1, "axial")
+        tA, k0, n0 = _published_curve(ds, "plain", -1, "torsion")
+        nA, kn, nn = _published_curve(ds, group.calibration, -1, "axial")
+        if not n1 == n0 == nn == N:
+            raise ValueError("published curves at different N_A")
+        s0, _, _ = _published_curve(ds, "plain", 0, "axial")  # R = 0 limit for m (Eq. 10)
+        q = mt.critical_plane(np.diag([0.0, s0, 0.0]), np.diag([0.0, s0, 0.0]), np.zeros((3, 3)),
+                              plane_rule="strict")  # fmt: skip
+        m = mt.mean_stress_sensitivity(q.tau_a, q.sigma_n_m, q.sigma_n_a, sA, tA)
+        src, m_src = "published (curves.csv)", "Eq. 10 on the plain R = 0 curve"
+        counts = (0, 0, 0)
+    else:
+
+        def fit(st, load):
+            pts = [t for t in ds.failures(st) if t.R == -1 and t.load == load]
+            amp = [t.sigma_a if load == "axial" else t.tau_a for t in pts]
+            return (*fit_basquin(amp, [t.N_f for t in pts], N), len(pts))
+
+        sA, k1, c1 = fit(group.plain_axial, "axial")
+        tA, k0, c0 = fit(group.plain_torsion, "torsion")
+        nA, kn, cn = fit(group.calibration, "axial")
+        m, src, m_src = 1.0, "fitted", "1 (no plain limit at R > -1)"
+        counts = (c1, c0, cn)
+    c = mt.MWCMConstants(sigma_A=sA, tau_A=tA, k_tau_1=k1, k_tau_0=k0, N_A=N, m_MWCM=m)
+    rec = dict(group=group.name, dataset=group.dataset, method="MWCM+TCD", plain_curve=src,
+               sigma_A=sA, k_tau_1=k1, tau_A=tA, k_tau_0=k0, N_A=N, m_MWCM=m, m_source=m_src,
+               rho_lim=c.rho_lim, calibration_type=group.calibration, notched_sigma_A=nA,
+               notched_k=kn, n_plain_axial=counts[0], n_plain_torsion=counts[1],
+               n_notched=counts[2])  # fmt: skip
+    return c, (sA, k1), (nA, kn), rec
+
+
+def evaluate_mwcm(group: MWCMGroup, tensors) -> tuple[list[dict], dict]:
+    """Calibrate MWCM + TCD on one group and evaluate its tests."""
+    ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
+    c, plain, notched, rec = mwcm_constants(group, ds)
+    r, U = tensors[group.case[group.calibration]]
+    L = mt.calibrate_length_curve(r, U, plain, notched, c.N_A)
+    A, B = L["A"], L["B"]
+    rec.update(L_1=L["L_1"], L_2=L["L_2"], A=A, B=B, skipped="")
+    rows = []
+    for st in group.assessed:
+        r, U = tensors[group.case[st]]
+        for t in ds.failures(st):
+            if t.sigma_b_a:
+                continue
+            role = "design" if (st == group.calibration and t.load == "axial" and t.R == -1
+                                and not group.published) else "assessed"  # fmt: skip
+            mean, amp = [t.sigma_m, t.tau_m], [t.sigma_a, t.tau_a]
+            phase = [0.0, -t.phase_deg]  # module convention: torsion lags by delta
+            try:
+                q = mt.assess_at(r, U, 0.5 * A * t.N_f**B, mean, amp, phase, c)
+                e_L = math.log(t.N_f / q["N_f"]) / q["k_tau"]
+            except ValueError:
+                e_L = math.nan
+            try:
+                N_pred = mt.predict_life(r, U, mean, amp, phase, c, A, B, tol=1e-5)["N_f_e"]
+            except ValueError:
+                N_pred = math.nan
+            rows.append(_row("MWCM+TCD", group.name, ds.name, role, t, N_pred, e_L))
+    return rows, rec
+
+
+# ---------------------------------------------------------------------------------- outputs
 
 
 def summarise(rows: list[dict]) -> list[dict]:
@@ -266,8 +596,7 @@ def summarise(rows: list[dict]) -> list[dict]:
         ]
         e = np.array([r["e_L"] for r in sel], float)
         life = np.array([r["life_error_log10"] for r in sel], float)
-        fin = e[np.isfinite(e)]
-        lf = life[np.isfinite(life)]
+        fin, lf = e[np.isfinite(e)], life[np.isfinite(life)]
         out.append(
             dict(
                 method=method, group=group, role=role, n=len(sel), n_finite=int(fin.size),
@@ -283,19 +612,37 @@ def summarise(rows: list[dict]) -> list[dict]:
 
 def build() -> dict[str, str]:
     """Return the four CSV texts (file name -> content)."""
-    profiles = load_profiles()
+    profiles, tensors, nodes, geo = (
+        load_profiles(),
+        load_tensor_profiles(),
+        load_sed_nodes(),
+        fe_cases(),
+    )
     rows, records = [], []
-    for group in GROUPS:
-        g_rows, record = evaluate_tcd(group, profiles)
-        rows += g_rows
-        records.append(record)
     skipped = [dict(method=m, dataset=d, specimen_types=s, reason=why) for m, d, s, why in SKIPPED]
-    for g, rec in zip(GROUPS, records):
-        if rec["skipped"]:
-            types = ", ".join((g.calibration,) + g.assessed)
-            skipped.append(dict(method="TCD", dataset=g.dataset, specimen_types=types,
-                                reason=f"{g.name}: {rec['skipped']}"))  # fmt: skip
+    for group in GROUPS:
+        ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
+        cal = calibrate_group(group, ds)
+        evaluators = dict(
+            TCD=lambda: evaluate_tcd(group, ds, cal, profiles),
+            SED=lambda: evaluate_sed(group, ds, cal, nodes, geo),
+        )
+        for method in group.methods:
+            g_rows, rec, why = evaluators[method]()
+            rows += g_rows
+            records.append(rec)
+            if why:
+                types = ", ".join((group.calibration,) + group.assessed)
+                skipped.append(dict(method=method, dataset=group.dataset, specimen_types=types,
+                                    reason=why if why.startswith(group.name) else
+                                    f"{group.name}: {why}"))  # fmt: skip
+    for group in MWCM_GROUPS:
+        g_rows, rec = evaluate_mwcm(group, tensors)
+        rows += g_rows
+        records.append(rec)
     head = ["Generated by examples/notched_evaluation.py; do not edit by hand."]
+    columns = list(dict.fromkeys(k for rec in records for k in rec))
+    records = [{k: rec.get(k, "") for k in columns} for rec in records]
     return {
         "predictions.csv": _csv(head, rows),
         "summary.csv": _csv(head, summarise(rows)),
@@ -323,8 +670,7 @@ def _csv(head: list[str], rows: list[dict]) -> str:
 
 def read_csv(name: str) -> list[dict]:
     """Rows of a committed output file."""
-    with open(OUT_DIR / name, encoding="utf-8") as fh:
-        return list(csv.DictReader(line for line in fh if not line.startswith("#")))
+    return _rows(OUT_DIR / name)
 
 
 def main() -> None:

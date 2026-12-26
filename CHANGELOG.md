@@ -20,15 +20,22 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   FABEST FAB050-FAB056 with the plain curves of the same lots (`tools/convert_fabest_notched.py`).
   `tests/test_notched_data.py` checks counts, spot values against the PDFs and the supplied
   workbooks `10_En3B.xlsx` and `11_GJS600.xlsx`.
-- **Evaluation and figure.** `examples/notched_evaluation.py` calibrates the TCD (Point and Line
-  Methods, Susmel & Taylor 2007 strategy 2) on each dataset's own plain and sharpest-notch curves
-  and predicts the other notches (load-equivalent and life errors, design and assessed tests
-  apart, skipped series with reasons in `examples/data/notched/`); homepage figure
-  `docs/images/notched_tcd.png` (`examples/plot_notched_tcd.py`, in `generate_gallery.py`) and
-  README section "Notched specimens". ECP, SED and MWCM + TCD are listed as skipped (meshes not
-  resolving the ECP sphere; SED and MWCM + TCD not on `main` yet).
-- `tools/fe_notched/extract_bisector.py` reads the radial bisector of the round bars
-  (`direction = -1`); profiles in `tests/data/notch/notched_bar_bisector.csv`.
+- **Evaluation and figure.** `examples/notched_evaluation.py` calibrates TCD (Point and Line
+  Methods, Susmel & Taylor 2007 strategy 2), the averaged SED (R_0 by the equal-energy condition
+  on the calibration notch) and MWCM + TCD (Susmel & Taylor 2008) on each dataset's own plain and
+  sharpest-notch curves and predicts the other notches: load-equivalent and life errors, design
+  and assessed tests apart, calibration record and skipped series with reasons in
+  `examples/data/notched/`. Plain curves of one lot are pooled only when an F-test does not
+  reject a common line; calibration lives stay inside the fitted failures. Homepage figure
+  `docs/images/notched_methods.png` (`examples/plot_notched_methods.py`, in
+  `generate_gallery.py`) and README section "Notched specimens". ECP is listed as skipped
+  (meshes not resolving the control sphere). Bisector tensors and SED nodes of the round bars in
+  `tests/data/notch/notched_bar_bisector_tensors.csv` and `sed_nodes_evaluation.csv`.
+- **Maintainer decisions (26 December 2026).** GJS run-outs by the rule of Benedetti et al.
+  2022 (terminated at 5e6 cycles); the 15 rows at 2e6 and 3e6 cycles are marked `unclear` and
+  left out of the analyses (`NotchedDataset.failures`). The five En3B 2007 points from
+  `10_En3B.xlsx` were located in Figs. 6a-6b and kept. FAB055 radius 0.375 mm. Braun stays out
+  (no Kt basis in the paper). GJS (e) waits for the FE rerun with the measured radius.
 
 ### MWCM with the Theory of Critical Distances (multifat.notch.mwcm_tcd)
 

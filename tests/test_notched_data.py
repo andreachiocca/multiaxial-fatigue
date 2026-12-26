@@ -24,9 +24,7 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
                               "blunt_r4": (33, 3)},
     "En3B_SusmelTaylor2007": {"V_notch": (27, 0), "U_notch": (15, 0), "hole_8": (16, 0),
                               "hole_3.5": (16, 0)},
-    "GJS600_Pedranz2023": {"plain_a": (15, 3), "plain_b": (40, 6), "sharp_c": (12, 3),
-                           "sharp_d": (16, 4), "sharp_e": (33, 5), "blunt_f": (21, 5),
-                           "blunt_g": (23, 3), "blunt_h": (49, 7), "sharp90_i": (24, 4)},
+    "GJS600_Pedranz2023": {"plain_a": (15, 3), "plain_b": (40, 0), "sharp_c": (12, 3), "sharp_d": (16, 0), "sharp_e": (33, 2), "blunt_f": (21, 5), "blunt_g": (23, 1), "blunt_h": (49, 7), "sharp90_i": (24, 4)},
     "AISI316L_Braun2024": {"V_notch": (22, 8), "U_notch": (20, 7)},
     "42CrMo4_FABEST_notched": {"hole_d2_D12": (13, 3), "V_r0.5_D20": (12, 2),
                                "V_r2_D20": (14, 4), "hole_d2_D12_tor": (9, 1),
@@ -126,10 +124,17 @@ def test_pedranz_2023_spot_values():
     assert t.sigma_m == pytest.approx(35 * 1.1 / 0.9, rel=1e-6)
     t = _test(ds, "plain_a_axi_R-1_3")
     assert (t.N_f, t.runout) == (5_000_012, True)
+    unclear = [t for t in ds.tests if t.runout_basis.startswith("unclear")]
+    assert len(unclear) == 15 and {t.N_f for t in unclear} == {2_000_000, 3_000_000}
+    assert not any(t.runout for t in unclear)
+    assert all(t.N_f >= 5_000_000 for t in ds.tests if t.runout)
 
 
-def test_pedranz_run_outs_agree_with_the_ecp_zenodo_failures():
-    """The inferred run-outs are exactly the tests missing from the Zenodo files of Chiocca 2025."""
+def test_pedranz_failures_agree_with_the_ecp_zenodo_failures():
+    """Without the unclear rows (2e6, 3e6 cycles), the failures are the Zenodo tests of Chiocca 2025.
+
+    Run-outs follow the rule of Benedetti et al. (2022, p. 4): terminated at 5e6 cycles.
+    """
     import csv
 
     path = ROOT / "tests" / "data" / "papers" / "chiocca_2025_ecp_gjs_zenodo.csv"

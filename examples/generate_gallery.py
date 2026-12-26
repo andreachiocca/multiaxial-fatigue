@@ -4,7 +4,7 @@
 2. Biaxial fatigue limit envelopes in normalized stress space
 3. Method ranking by the load-equivalent error across materials
 4. Cross-batch transfer of the constants (42CrMo4)
-5. Notched specimens: Theory of Critical Distances (examples/data/notched)
+5. Notched specimens: the notch methods (examples/data/notched)
 """
 
 import sys
@@ -20,7 +20,7 @@ from examples.plot_batch_transfer import plot_batch_transfer  # noqa: E402
 from examples.plot_damage_sphere import plot_damage_sphere  # noqa: E402
 from examples.plot_fatigue_limit import plot_fatigue_limit_envelopes  # noqa: E402
 from examples.plot_load_error_ranking import plot_load_error_ranking  # noqa: E402
-from examples.plot_notched_tcd import plot_notched_tcd  # noqa: E402
+from examples.plot_notched_methods import plot_notched_methods  # noqa: E402
 
 DOCS_IMG_DIR = REPO_ROOT / "docs" / "images"
 FIGURES = (
@@ -28,7 +28,7 @@ FIGURES = (
     ("fatigue_limit_envelopes.png", plot_fatigue_limit_envelopes, "Fatigue limit envelopes"),
     ("load_error_ranking.png", plot_load_error_ranking, "Load-equivalent error ranking"),
     ("batch_transfer.png", plot_batch_transfer, "Cross-batch transfer"),
-    ("notched_tcd.png", plot_notched_tcd, "Notched specimens: TCD"),
+    ("notched_methods.png", plot_notched_methods, "Notched specimens: notch methods"),
 )
 
 

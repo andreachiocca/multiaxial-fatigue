@@ -20,7 +20,9 @@ Repository choices:
     ``tau(t) = tau_m + tau_a sin(w t + phase_deg)``. Means are written explicitly; for every
     loaded channel they must agree with ``R`` (``mean = amplitude (1 + R)/(1 - R)``). ``runout``
     is 1 for a test stopped without failure, and ``runout_basis`` says whether the source marks
-    it or the flag is inferred (e.g. a round test-end count), so an inferred flag stays visible.
+    it or the flag follows a stated rule; a test whose status the source leaves open keeps
+    ``runout = 0`` with a ``runout_basis`` starting with ``unclear`` and is left out of
+    ``NotchedDataset.failures`` by default.
 """
 
 from __future__ import annotations
@@ -95,12 +97,20 @@ class NotchedDataset:
         """Return a numeric summary value."""
         return float(self.summary[quantity]["value"])
 
-    def failures(self, specimen_type: str | None = None) -> list[NotchedTest]:
-        """Return the failed tests, of one specimen type if given."""
+    def failures(
+        self, specimen_type: str | None = None, include_unclear: bool = False
+    ) -> list[NotchedTest]:
+        """Return the failed tests, of one specimen type if given.
+
+        Tests whose ``runout_basis`` starts with ``unclear`` (a status the source leaves open)
+        are left out unless ``include_unclear``.
+        """
         return [
             t
             for t in self.tests
-            if not t.runout and (specimen_type is None or t.specimen_type == specimen_type)
+            if not t.runout
+            and (include_unclear or not t.runout_basis.startswith("unclear"))
+            and (specimen_type is None or t.specimen_type == specimen_type)
         ]
 
 

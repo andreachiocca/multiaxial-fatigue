@@ -1,9 +1,9 @@
-"""Homepage figure: predicted against observed life of notched specimens, Theory of Critical Distances.
+"""Homepage figure: predicted against observed life of notched specimens, one panel per notch method.
 
 Data: ``examples/data/notched/predictions.csv`` and ``summary.csv`` (``examples/notched_evaluation.py``).
-Each panel is one method (Point and Line Method, Susmel & Taylor 2007), calibrated on each dataset's
-own plain curve and sharpest-notch curve. Open markers: the calibration notch (fit); filled markers:
-the other notches (prediction). Dashed lines: a factor 3 on life.
+Every method is calibrated on each dataset's own plain and calibration-notch curves. Open markers:
+the calibration notch (fit); filled markers: the other notches (prediction). Dashed lines: a factor
+3 on life. Predictions beyond the axes are drawn on the frame.
 """
 
 from __future__ import annotations
@@ -26,18 +26,23 @@ from examples.style import (  # noqa: E402
     homepage_title,
 )
 
-METHODS = ("TCD-PM", "TCD-LM")
-TITLE = {"TCD-PM": "Point Method", "TCD-LM": "Line Method"}
+METHODS = ("TCD-PM", "TCD-LM", "SED", "MWCM+TCD")
+TITLE = {
+    "TCD-PM": "TCD, Point Method",
+    "TCD-LM": "TCD, Line Method",
+    "SED": "Averaged SED",
+    "MWCM+TCD": "MWCM + TCD",
+}
 DATASETS = {  # dataset -> (label, colour, marker)
-    "En3B_SusmelTaylor2007": ("En3B flat (Susmel & Taylor 2007)", SERIES[0], "o"),
-    "42CrMo4_FABEST_notched": ("42CrMo4 round (FABEST)", SERIES[1], "s"),
-    "GJS600_Pedranz2023": ("EN-GJS-600 round (Pedranz 2023)", SERIES[3], "^"),
+    "En3B_SusmelTaylor2007": ("En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0], "o"),
+    "En3B_SusmelTaylor2008": ("En3B round bars, multiaxial (Susmel & Taylor 2008)", SERIES[1], "s"),
+    "GJS600_Pedranz2023": ("EN-GJS-600 round bars (Pedranz et al. 2023)", SERIES[3], "^"),
 }
 
 
-def headline() -> dict[str, dict[str, float]]:
-    """RMS e_L and the fraction within a factor 3 of the assessed tests, per method (all groups)."""
-    out = {}
+def headline() -> dict[str, dict[str, dict]]:
+    """n, mean and RMS of e_L and the fraction within a factor 3, per method and role (all groups)."""
+    out: dict[str, dict[str, dict]] = {}
     for r in read_csv("summary.csv"):
         if r["group"] == "all":
             out.setdefault(r["method"], {})[r["role"]] = dict(
@@ -47,21 +52,21 @@ def headline() -> dict[str, dict[str, float]]:
     return out
 
 
-def plot_notched_tcd(out_path: Path = DOCS_IMG_DIR / "notched_tcd.png") -> Path:
+def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") -> Path:
     import matplotlib.pyplot as plt
 
     apply_homepage_style()
     rows = read_csv("predictions.csv")
     stats = headline()
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 5.7), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.76, bottom=0.22, wspace=0.1)
-    lo, hi = 1e3, 1e7
-    for ax, method in zip(axes, METHODS):
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 9.4), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.14, wspace=0.08, hspace=0.16)
+    lo, hi = 1e3, 1e8
+    for ax, method in zip(axes.flat, METHODS):
         x = np.array([lo, hi])
         ax.plot(x, x, color=INK["secondary"], lw=1.0)
         for f in (3.0, 1 / 3.0):
             ax.plot(x, x * f, color=INK["muted"], lw=0.9, ls="--")
-        for ds, (label, colour, marker) in DATASETS.items():
+        for ds, (_, colour, marker) in DATASETS.items():
             for role in ("design", "assessed"):
                 sel = [
                     r for r in rows
@@ -72,9 +77,9 @@ def plot_notched_tcd(out_path: Path = DOCS_IMG_DIR / "notched_tcd.png") -> Path:
                     continue
                 N_exp = np.array([float(r["N_exp"]) for r in sel])
                 N_pred = np.clip([float(r["N_pred"]) for r in sel], lo, hi)
-                ax.scatter(N_exp, N_pred, s=30, marker=marker, linewidths=1.2,
+                ax.scatter(N_exp, N_pred, s=24, marker=marker, linewidths=1.1,
                            facecolors=colour if role == "assessed" else "white",
-                           edgecolors=colour, alpha=0.9, zorder=3)  # fmt: skip
+                           edgecolors=colour, alpha=0.85, zorder=3, clip_on=False)  # fmt: skip
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xlim(lo, hi)
@@ -84,12 +89,15 @@ def plot_notched_tcd(out_path: Path = DOCS_IMG_DIR / "notched_tcd.png") -> Path:
         ax.set_title(TITLE[method], loc="left", fontsize=11.5, fontweight="bold",
                      color=INK["primary"])  # fmt: skip
         ax.text(0.03, 0.97,
-                f"predicted notches (n = {s['n']}):\nRMS $e_L$ = {s['rms']:.2f}, "
-                f"{100 * s['f3']:.0f} % within ×3",
-                transform=ax.transAxes, ha="left", va="top", fontsize=9.3,
-                color=INK["secondary"])  # fmt: skip
+                f"predicted (n = {s['n']}): RMS $e_L$ = {s['rms']:.2f}\n"
+                f"mean {s['mean']:+.2f}, {100 * s['f3']:.0f} % within ×3",
+                transform=ax.transAxes, ha="left", va="top", fontsize=9, zorder=5,
+                color=INK["secondary"],
+                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
+    for ax in axes[1]:
         ax.set_xlabel("observed life $N_f$ (cycles)")
-    axes[0].set_ylabel("predicted life (cycles)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("predicted life (cycles)")
     handles = [
         plt.Line2D([], [], ls="", marker=m, color=c, markersize=6.5, label=label)
         for label, c, m in DATASETS.values()
@@ -101,14 +109,13 @@ def plot_notched_tcd(out_path: Path = DOCS_IMG_DIR / "notched_tcd.png") -> Path:
                    label="other notches (prediction)"),
         plt.Line2D([], [], color=INK["muted"], ls="--", label="factor 3 on life"),
     ]  # fmt: skip
-    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.8, bbox_to_anchor=(0.5, 0.0))
-    s = stats[METHODS[0]]
+    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.5, bbox_to_anchor=(0.5, 0.0))
     homepage_title(
         fig,
-        "Notched specimens: Theory of Critical Distances",
-        f"{s['design']['n'] + s['assessed']['n']} notched failures of 3 materials "
-        f"({s['design']['n']} calibration, {s['assessed']['n']} predicted); L_M(N_f) from each\n"
-        "dataset's own plain and sharpest-notch curves (Susmel & Taylor 2007), linear-elastic FE.",
+        "Notched specimens: four notch methods on our data",
+        "Each method calibrated on the dataset's own plain and sharpest-notch curves; "
+        "linear-elastic FE\nof tools/fe_notched. Mode I methods see the axial tests only; "
+        "points on the frame lie beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)
@@ -116,7 +123,6 @@ def plot_notched_tcd(out_path: Path = DOCS_IMG_DIR / "notched_tcd.png") -> Path:
 
 
 if __name__ == "__main__":
-    print(plot_notched_tcd())
+    print(plot_notched_methods())
     for m, s in headline().items():
-        print(m, {k: {q: round(v, 3) if isinstance(v, float) else v for q, v in d.items()}
-                  for k, d in s.items()})  # fmt: skip
+        print(m, s)

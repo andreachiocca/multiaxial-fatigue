@@ -4,7 +4,8 @@
 # The paper prints these tests only in Figs. 6a-b and 7a-b (gross nominal amplitude sigma_g,a, uniaxial, 50 % stiffness drop):
 # the values are digitised points, not tabulated values. Run-outs are not in the files. Counts against Table 2 (failures +
 # run-outs), with the workbook points: V R=-1 9/12, V R=0.1 18/24, U 8/9 and 7/9, hole 8 8/8 and 8/9, hole 3.5 8/8 and 8/8.
-# Five R = -1 points (V notch 3, hole 8 2) are only in the supplied workbook 10_En3B.xlsx (source column).
+# Five R = -1 points (V notch 3 at 1.7e4-2.6e4 cycles, hole 8 2 at 1.4e4-2.1e4) are not in the ECP files but are in
+# Figs. 6a-6b of the paper (checked on a 300 dpi render, 2026-12-26); their values come from 10_En3B.xlsx (source column).
 # Means derived from R. The third column checks the gross section: load / stress = 150 mm^2 (25 x 6) at R = -1
 # and 150 x 2/(1-R) at R = 0.1 (maximum load).
 test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note
@@ -77,8 +78,8 @@ hole_3.5_R0.1_5,hole_3.5,axial,0.1,110.8232105,0,0,135.450591,0,0,0,,300824.137,
 hole_3.5_R0.1_6,hole_3.5,axial,0.1,110.8459872,0,0,135.478429,0,0,0,,364964.5162,0,,ecp PREVISION/2_Exp_Axial_Hole_3_5_R_0.1.txt row 6,digitised from Figs. 6-7 by the ECP authors (not tabulated in the paper)
 hole_3.5_R0.1_7,hole_3.5,axial,0.1,91.6157912,0,0,111.974856,0,0,0,,544772.6299,0,,ecp PREVISION/2_Exp_Axial_Hole_3_5_R_0.1.txt row 7,digitised from Figs. 6-7 by the ECP authors (not tabulated in the paper)
 hole_3.5_R0.1_8,hole_3.5,axial,0.1,91.0243035,0,0,111.251927,0,0,0,,1232012.325,0,,ecp PREVISION/2_Exp_Axial_Hole_3_5_R_0.1.txt row 8,digitised from Figs. 6-7 by the ECP authors (not tabulated in the paper)
-V_notch_R-1_wb1,V_notch,axial,-1,178.073593717643,0,0,0,0,0,0,,17273.9979423441,0,,Experimental_Data/10_En3B.xlsx Dataset row 10 (V_notch_1),"in the supplied workbook only, not in the ECP files; digitised point (origin not documented)"
-V_notch_R-1_wb2,V_notch,axial,-1,167.170579982548,0,0,0,0,0,0,,17379.3962561722,0,,Experimental_Data/10_En3B.xlsx Dataset row 11 (V_notch_2),"in the supplied workbook only, not in the ECP files; digitised point (origin not documented)"
-V_notch_R-1_wb3,V_notch,axial,-1,164.952671626373,0,0,0,0,0,0,,25790.2462156269,0,,Experimental_Data/10_En3B.xlsx Dataset row 12 (V_notch_3),"in the supplied workbook only, not in the ECP files; digitised point (origin not documented)"
-hole_8_R-1_wb4,hole_8,axial,-1,169.44370316179,0,0,0,0,0,0,,14354.998751607,0,,Experimental_Data/10_En3B.xlsx Dataset row 19 (Hole_8mm_1),"in the supplied workbook only, not in the ECP files; digitised point (origin not documented)"
-hole_8_R-1_wb5,hole_8,axial,-1,170.567468797732,0,0,0,0,0,0,,20783.6246055455,0,,Experimental_Data/10_En3B.xlsx Dataset row 20 (Hole_8mm_2),"in the supplied workbook only, not in the ECP files; digitised point (origin not documented)"
+V_notch_R-1_wb1,V_notch,axial,-1,178.073593717643,0,0,0,0,0,0,,17273.9979423441,0,,Experimental_Data/10_En3B.xlsx Dataset row 10 (V_notch_1),not in the ECP files; located in Fig. 6a (V) or 6b (hole 8) of the paper on 2026-12-26; values as digitised in 10_En3B.xlsx
+V_notch_R-1_wb2,V_notch,axial,-1,167.170579982548,0,0,0,0,0,0,,17379.3962561722,0,,Experimental_Data/10_En3B.xlsx Dataset row 11 (V_notch_2),not in the ECP files; located in Fig. 6a (V) or 6b (hole 8) of the paper on 2026-12-26; values as digitised in 10_En3B.xlsx
+V_notch_R-1_wb3,V_notch,axial,-1,164.952671626373,0,0,0,0,0,0,,25790.2462156269,0,,Experimental_Data/10_En3B.xlsx Dataset row 12 (V_notch_3),not in the ECP files; located in Fig. 6a (V) or 6b (hole 8) of the paper on 2026-12-26; values as digitised in 10_En3B.xlsx
+hole_8_R-1_wb4,hole_8,axial,-1,169.44370316179,0,0,0,0,0,0,,14354.998751607,0,,Experimental_Data/10_En3B.xlsx Dataset row 19 (Hole_8mm_1),not in the ECP files; located in Fig. 6a (V) or 6b (hole 8) of the paper on 2026-12-26; values as digitised in 10_En3B.xlsx
+hole_8_R-1_wb5,hole_8,axial,-1,170.567468797732,0,0,0,0,0,0,,20783.6246055455,0,,Experimental_Data/10_En3B.xlsx Dataset row 20 (Hole_8mm_2),not in the ECP files; located in Fig. 6a (V) or 6b (hole 8) of the paper on 2026-12-26; values as digitised in 10_En3B.xlsx

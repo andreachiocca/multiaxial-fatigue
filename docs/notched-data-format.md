@@ -38,8 +38,9 @@ Rules:
   torsional channel relative to the axial one, positive when the torsion leads:
   `tau(t) = tau_m + tau_a sin(w t + phase_deg)`. `N_f` is the number of cycles to failure, or
   to the stop for a run-out (`runout = 1`). `runout_basis` says how the run-out is known: marked
-  by the source, or inferred (for example a round test-end count), which is then explained in
-  the header.
+  by the source, or by a rule the source states (explained in the header). A test whose status
+  the source leaves open keeps `runout = 0` with a `runout_basis` starting with `unclear`;
+  `NotchedDataset.failures` leaves it out unless `include_unclear=True`.
 - `curves.csv` holds published curves `N_f = N_A (amplitude_A / amplitude)^k` where the per-test
   values are not printed, so that a calibration can still be traced to a printed number.
 
@@ -57,7 +58,7 @@ print(ds.constant("E"), len(sharp), ds.geometry["sharp_c"]["fe_case"])
 | --- | --- | --- | --- | --- |
 | `En3B_SusmelTaylor2008` | Susmel & Taylor 2008, FFEMS 31:1047, Tables 1-3 (pp. 1058-1059) | 101 (10) | tension-torsion in and 90° out of phase, torsion; R = -1, 0 | `EN3B08_R020`, `_R125`, `_R400` |
 | `En3B_SusmelTaylor2007` | Susmel & Taylor 2007, FFEMS 30:567, Figs. 6-7: points digitised by the ECP authors (github.com/andreachiocca/ecp, relicensed MIT by A. Chiocca, 2026-12-23) and 5 points of `10_En3B.xlsx` | 74 (0) | axial, R = -1, 0.1 | `EN3B07_V`, `_U`, `_H80`, `_H35` |
-| `GJS600_Pedranz2023` | Pedranz et al. 2023, IJF 175:107824, Appendix A (pp. 19-24) | 233 (40, inferred) | axial, torsion, tension-torsion (λ = 1, 2; φ = 0, 45, 90°); R = -1, 0.1, 0.5 | `GJS_C`, `_D`, `_E`, `_F`, `_G`, `_I` (`(h)` has none) |
+| `GJS600_Pedranz2023` | Pedranz et al. 2023, IJF 175:107824, Appendix A (pp. 19-24) | 233 (25; 15 unclear) | axial, torsion, tension-torsion (λ = 1, 2; φ = 0, 45, 90°); R = -1, 0.1, 0.5 | `GJS_C`, `_D`, `_E`, `_F`, `_G`, `_I` (`(h)` has none) |
 | `AISI316L_Braun2024` | Braun et al. 2024, Mater Des 244:113122, Tables 5-6 (p. 13), wrought | 42 (15) | axial, R = 0 | `BRAUN_U`, `BRAUN_V` |
 | `42CrMo4_FABEST_notched` | FABEST database FAB_v20261014 (doi:10.5281/zenodo.23359038), FAB050-FAB056 and the plain curves of the same lots, by `tools/convert_fabest_notched.py` | 169 (21) | axial or torsion, R = -1 | `FAB050_H20`, `FAB051_V05`, `FAB052_V20`, `FAB055_V0375`, `FAB056_V12` |
 
@@ -67,14 +68,19 @@ Known limits of the data, all in the file headers:
   `curves.csv`); Table 1 prints Ktt = 2.0, Table 4 2.1; the out-of-phase R = 0 rows of Table 3
   repeat the in-phase codes (kept with the suffix `@90`).
 - Susmel & Taylor 2007 tabulate no test: the values are digitised points, and run-outs are
-  missing (see the counts in the header). The three-point-bending series have no data.
-- Pedranz et al. 2023 do not mark run-outs: tests at exactly 2, 3 or 5 million cycles are
-  flagged by inference; every series agrees with the failures of the Zenodo files of Chiocca
-  et al. 2025 (`tests/test_notched_data.py`).
+  missing (see the counts in the header). Five points come from `10_En3B.xlsx`; they were located
+  in Figs. 6a-6b of the paper before being kept. The three-point-bending series have no data.
+- Pedranz et al. 2023 do not mark run-outs. The rule of the original article (Benedetti et al.
+  2022, p. 4: run-outs terminated at 5 x 10^6 cycles) flags the 5,000,000-5,000,012 rows. The
+  15 rows at exactly 2 or 3 million cycles are `unclear`: Benedetti's Fig. 2 draws some of them
+  as run-outs at 5 x 10^6, the others cannot be identified, and the Zenodo files of Chiocca et
+  al. 2025 omit them all. Without them every series equals the Zenodo failures
+  (`tests/test_notched_data.py`).
 - Braun et al. 2024 print stress ranges (halved here), no static properties (E and nu assumed),
-  and a Kt whose basis does not match the FE models (+26 % and +31 %).
-- FABEST publishes no Kt; FAB055 has a radius conflict (0.3 on the drawing, 0.375 in the
-  database); FAB053 is on the gross section.
+  and a Kt "determined by finite element simulations" (p. 3) with no basis or reference, which
+  the FE models miss by 26 % and 31 %.
+- FABEST publishes no Kt; FAB055 is modelled with the database radius 0.375 mm (maintainer
+  decision; the drawing prints 0.3); FAB053 is on the gross section.
 - Not transcribed: the plain per-test data of Susmel & Taylor 2007 and 2008 (not printed); the
   WAAM and PBF-LB/M rows of Braun and the HSi grade of Pedranz 2023 (other materials).
 
@@ -83,7 +89,34 @@ and are not modified; a test checks that each of their rows is a test of the mat
 
 ## Evaluation and homepage figure
 
-`examples/notched_evaluation.py` calibrates and evaluates the notch methods on these datasets
-and writes `examples/data/notched/` (predictions, summary, calibration record, skipped series with
-their reasons); `examples/plot_notched_tcd.py` draws `docs/images/notched_tcd.png`. See the
-docstring of the script for the calibration and the error measures.
+`examples/notched_evaluation.py` calibrates the notch methods on these datasets and writes
+`examples/data/notched/` (predictions, summary, calibration record, skipped series with their
+reasons); `examples/plot_notched_methods.py` draws `docs/images/notched_methods.png`. The
+calibration rules, all in the script docstring:
+
+- **Plain curve.** The plain failures of the same dataset and production lot. Candidate curves
+  (for FABEST, one per curve sheet) are pooled only if an F-test of one common line against
+  separate lines does not reject at 5 %; otherwise the most discordant curve is dropped and the
+  test repeated. If the candidates disagree and no pool remains, the lot is skipped: the May 2021
+  FABEST lot (FAB001, hourglass d4, against FAB004, dog-bone d8: p = 5e-7) is skipped; for the
+  November 2021 lot FAB028 is dropped and FAB025-027 and FAB029 pooled (p = 0.32). Specimen
+  geometries are never mixed silently: a pool of different geometries would need the same test
+  to pass.
+- **Calibration lives.** 1e4 and min(2e6, the longest failure life of each fitted curve), so
+  that no Basquin line is extrapolated beyond its failures (FABEST knees and run-outs lie between
+  4e5 and 1e7 cycles).
+- **TCD** (Point and Line Methods, strategy 2 of Susmel & Taylor 2007); **SED** with `R_0` from
+  the equal-energy condition at the second calibration life on the calibration notch and the
+  fatigue curve fitted on the design failures; **MWCM + TCD** with the plain axial and torsion
+  curves at `N_A` (`m` by Eq. 10 where a plain R = 0 curve exists, else 1). A calibration whose
+  critical distance falls below the first profile point, or whose `R_0` cannot be found, is
+  reported as skipped (the November 2021 FABEST lot: its sharpest notch is as weak as its Kt
+  predicts at long life).
+- **Transverse holes** (FAB050, FAB053) are skipped: a hole in a round bar has no notch bisector,
+  and the hot spot on the bore moves with the load type. The general alternative is the focus
+  path (the stress along the normal to the surface from the hot spot of each load case, Taylor
+  2007), not yet implemented.
+- **Braun** stays out: the paper states only that its Kt was "determined by finite element
+  simulations" (p. 3), with no basis or reference, and the FE differs by 26-31 %.
+- **Errors**: the load-equivalent error `e_L` of the homepage ranking, closed form for the three
+  methods, and the life error; design (calibration notch) and assessed tests are kept apart.

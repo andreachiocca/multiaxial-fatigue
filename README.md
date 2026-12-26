@@ -167,24 +167,24 @@ covers Ti6Al4V (two batches) in the [cross-batch comparison](docs/batch-comparis
 
 The notch methods are calibrated and assessed on notched datasets taken test by test from their
 primary sources ([notched data format](docs/notched-data-format.md)), with linear-elastic stress
-fields from the repository FE models (`tools/fe_notched`). So far one method is evaluated: the
-Theory of Critical Distances of Susmel & Taylor (2007), with the critical distance $L_M(N_f)$
-calibrated on each dataset's **own** plain curve and its sharpest notch. The other notches of the
-same dataset are then predicted:
+fields from the repository FE models (`tools/fe_notched`). Every method is calibrated on the
+dataset's **own** plain curve and its sharpest notch; the other notches are then predicted:
 
-- **Line Method**: RMS $e_L$ = 0.11 on the 65 predicted failures, 95 % within a factor 3 on life;
-- **Point Method**: RMS $e_L$ = 0.22, conservative on average (mean $e_L$ = +0.19, 52 % within a
-  factor 3), as Susmel & Taylor found on their own data.
+- **TCD, Line Method**: RMS $e_L$ = 0.11 on 55 predicted failures (mean +0.07, 98 % within a factor 3 on life);
+- **TCD, Point Method**: RMS $e_L$ = 0.23 on 55 predicted failures (mean +0.22, 51 % within a factor 3 on life), conservative as Susmel & Taylor found;
+- **averaged SED**: RMS $e_L$ = 0.20 on 16 predicted failures (mean +0.08, 50 % within a factor 3 on life);
+- **MWCM + TCD**: RMS $e_L$ = 0.29 on 139 predicted failures (mean +0.02, 46 % within a factor 3 on life): 0.18 on the multiaxial En3B bars, but strongly non-conservative on EN-GJS-600, where the deep critical distance meets a triaxial stress state.
 
-Caveats: only uniaxial (mode I) tests are in scope, on three materials (flat En3B at R = -1 and
-0.1, round 42CrMo4 FABEST bars of the May 2021 lot, EN-GJS-600 at R = -1); the En3B points are
-digitised from the paper's figures. The FABEST November 2021 lot cannot be calibrated (its
-sharpest notch is weaker than its Kt predicts), the Braun specimens are left out because the FE
-and the published Kt disagree by 26-31 %, and the multiaxial datasets wait for MWCM + TCD, SED and
-the 2D axisymmetric ECP models. Every skipped series and its reason is in
+Caveats: TCD and SED see only the axial tests (flat En3B at R = -1 and 0.1, EN-GJS-600 at
+R = -1), and the En3B 2007 points are digitised from the paper's figures; the En3B 2008
+constants come from the paper's printed curves. No FABEST lot enters: the May 2021 plain curves
+are statistically incompatible with each other, and the November 2021 calibration notch is as
+weak as its Kt predicts (no resolved critical distance or control volume). The Braun specimens
+are left out because the paper gives no basis for its Kt, which the FE misses by 26-31 %. ECP
+waits for the 2D axisymmetric models. Every skipped series and its reason is in
 `examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evaluation.py`.
 
-![Notched specimens: Theory of Critical Distances](docs/images/notched_tcd.png)
+![Notched specimens: four notch methods](docs/images/notched_methods.png)
 
 ## Method coverage
 
