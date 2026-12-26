@@ -6,6 +6,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Round 3: mean-stress hypothesis (I3) and IIW out-of-phase rule (post hoc, P1)
+
+- `examples/round3_meanstress.py` under `docs/research/round3-meanstress-protocol.md`
+  (registered before the run): the GP rule plus a Walker exponent fitted on the axial
+  mean-stress tests of each dataset, scored on its combined tests with means against the von
+  Mises control, both Goodman controls, LODO, panel median and oracle; and the IIW comparison
+  value for non-proportional loading, transferred from welded joints, scored on OP and OPm.
+  Outputs in `examples/data/round3_meanstress/`, reading in
+  `docs/research/round3-meanstress-results.md`. No model output changes.
+
 ### Revision analyses R1-R3 (post hoc, review of 22 December 2026)
 
 - `examples/revision_analyses.py` under `docs/research/revision-protocol.md` (registered before
