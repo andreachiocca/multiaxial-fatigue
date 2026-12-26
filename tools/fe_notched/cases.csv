@@ -1,5 +1,5 @@
 # Notched specimen cases for the APDL macros (mm, MPa). One row per geometry; each runs at mesh levels 1 and 2.
-# macro: notched_bar (circumferential notch in a round bar), flat_notch (flat specimen), bar_hole (transverse hole).
+# macro: notched_bar (circumferential notch in a round bar, 3D), notched_bar_axi (the same, 2D axisymmetric with torsion; case suffix _AXI), flat_notch (flat specimen), bar_hole (transverse hole).
 # Published Kt: value and basis as printed by the source (net/gross section); empty when the source gives none.
 # Assumed values are flagged in the note column; every geometry value cites its source.
 case,macro,DG,DN,RHO,OMEGA,WG,TH,HN,HC,RC,RH,DH,EMOD,PNU,kt_axial,kt_torsion,kt_basis,source,note
@@ -24,3 +24,12 @@ EN3B07_V,flat_notch,,,0.12,60,25,6,4,0,0,0,,197400,0.3,16.2,,gross,Susmel & Tayl
 EN3B07_U,flat_notch,,,1.5,0,25,6,5,0,0,0,,197400,0.3,6.1,,gross,Susmel & Taylor 2007 Fig.5 (single-edge U notch depth 5 R1.5),single edge as drawn; nu assumed 0.3
 EN3B07_H80,flat_notch,,,,0,25,6,0,0,0,4.0,,197400,0.3,3.4,,gross,Susmel & Taylor 2007 Fig.5 (central hole d 8),nu assumed 0.3
 EN3B07_H35,flat_notch,,,,0,25,6,0,0,0,1.75,,197400,0.3,3.1,,gross,Susmel & Taylor 2007 Fig.5 (central hole d 3.5),nu assumed 0.3
+EN3B08_R020_AXI,notched_bar_axi,8,5,0.2,60,,,,,,,,208500,0.3,3.8,2.1,net,Susmel & Taylor 2008 FFEMS 31:1047 Fig.8a Tables 4-5 (sharp notch),2D axisymmetric variant (axial and torsion) for averages around the root; nu assumed 0.3 (not given)
+EN3B08_R125_AXI,notched_bar_axi,8,5,1.25,60,,,,,,,,208500,0.3,1.8,1.3,net,Susmel & Taylor 2008 Fig.8a Tables 4-5 (intermediate notch; 60deg from the text p.1055),2D axisymmetric variant (axial and torsion) for averages around the root; nu assumed 0.3
+EN3B08_R400_AXI,notched_bar_axi,8,5,4.0,0,,,,,,,,208500,0.3,1.3,1.1,net,Susmel & Taylor 2008 Fig.8a Tables 4-5 (blunt R4 groove),2D axisymmetric variant (axial and torsion) for averages around the root; depth 1.5 < radius: circular groove without flanks
+GJS_C_SHARP_AX_AXI,notched_bar_axi,20,14,0.30,60,,,,,,,,174000,0.270,4.95,,net (INFERRED),Benedetti et al. 2022 IJF 156:106703 Fig.1c Table 2 (measured radius 0.30),2D axisymmetric variant (axial and torsion) for averages around the root; nu = E/(2G)-1 from Table 1
+GJS_D_SHARP_TOR_AXI,notched_bar_axi,18.6,14,0.23,60,,,,,,,,174000,0.270,,2.69,net (INFERRED),Benedetti et al. 2022 Fig.1d Table 2 and Appendix A (measured radius 0.23),2D axisymmetric variant (axial and torsion) for averages around the root
+GJS_E_SHARP_COMB_AXI,notched_bar_axi,20,14,0.2,60,,,,,,,,174000,0.270,5.61,2.74,net (INFERRED),Benedetti et al. 2022 Fig.1e Table 2 (nominal radius 0.2),2D axisymmetric variant (axial and torsion) for averages around the root
+GJS_F_BLUNT_AX_AXI,notched_bar_axi,20,14,1.0,60,,,,,,,,174000,0.270,2.87,,net (INFERRED),Benedetti et al. 2022 Fig.1f Table 2 (bar dimensions as 1c: INFERRED),2D axisymmetric variant (axial and torsion) for averages around the root
+GJS_G_BLUNT_TOR_AXI,notched_bar_axi,18.6,14,1.0,60,,,,,,,,174000,0.270,,1.68,net (INFERRED),Benedetti et al. 2022 Fig.1g Table 2 and Appendix A Eq. A.4 (1.675),2D axisymmetric variant (axial and torsion) for averages around the root
+GJS_I_90_AX_AXI,notched_bar_axi,20,14,0.22,90,,,,,,,,174000,0.270,4.46,,net (INFERRED),Benedetti et al. 2022 Fig.1i Table 2 (measured radius 0.22),2D axisymmetric variant (axial and torsion) for averages around the root

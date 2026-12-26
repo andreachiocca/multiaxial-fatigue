@@ -1,0 +1,19 @@
+# Susmel L., Taylor D. (2003), Two methods for predicting the multiaxial fatigue limits of sharp
+# notches, Fatigue Fract Engng Mater Struct 26:821-833, doi:10.1046/j.1460-2695.2003.00683.x.
+# Table 4 p.831: MWCM at r = a0/2 = 0.1 mm, BS 040A12 steel, sigma_0 = 273 MPa, tau_0 = 171 MPa
+# (p.825), tau_A,Ref = tau_0 - (tau_0 - sigma_0/2) rho (nomenclature p.822, Eq. 5),
+# rho = sigma_n,max / tau_a (Eq. 4). Error in %: (tau_a - tau_A,Ref) / tau_A,Ref (the equation is
+# not printed; this definition reproduces every row).
+series,rn,sigma_n_max,tau_a,rho,tau_A_Ref,error
+90_5,0,229.1,190.9,1.200,129.6,47.3
+90_3,0,169.2,151.4,1.118,132.4,14.3
+60_5,0,237.7,86.3,2.754,76.0,13.6
+60_3,0,233.7,81.7,2.862,72.2,13.0
+45_5,0,265.7,81.7,3.252,58.8,39.0
+45_3,0,229.9,48.0,4.791,5.7,739.0
+90_5,0.074,201.9,137.5,1.468,120.4,14.3
+90_3,0.074,149.1,107.4,1.389,123.1,-12.8
+60_5,0.074,209.5,87.8,2.386,88.7,-1.0
+60_3,0.074,206.0,85.1,2.421,87.5,-2.7
+45_5,0.074,234.1,92.6,2.527,83.8,10.5
+45_3,0.074,202.6,73.2,2.769,75.5,-3.1

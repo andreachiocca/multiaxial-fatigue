@@ -1,0 +1,100 @@
+# Berto F., Lazzarin P., Yates J.R. (2011), Multiaxial fatigue of V-notched steel specimens: a
+# non-conventional application of the local energy method, Fatigue Fract Engng Mater Struct
+# 34:921-943, doi:10.1111/j.1460-2695.2011.01585.x. 39NiCrMo3, circumferential V-notch
+# 2alpha = 90 deg, rho = 0.1 mm, depth p = 4 mm, net diameter 12 mm.
+# Table 1 p.925 (E); Eqs. (6)-(7) p.926 (k1, k3, K1 = 2.223 sigma, K3 = 2.072 tau); Table 3
+# p.928 (plain, amplitudes at 2e6, R = -1); Table 4 p.928 (notched, nominal net amplitudes, PS 50%)
+# and Table 5 p.928 (NSIF ranges, K1A in MPa mm^0.455, K3A in MPa mm^0.333) at N = 1e6, 2e6;
+# p.938: lambda, e1, e3, Delta K1A, Delta sigma1A, Delta K3A, Delta tau3A and Eqs. (15a)-(15b)
+# R1C = 0.327, R3C = 1.426 mm; FE values W at sigma_nom = 181 (R1C = 0.325) and tau_nom = 274
+# (R3C = 1.425); Table 6 p.941 (W3 of non-propagating cracks with Eq. 16 of Yu et al. 1998,
+# crack, e3 = 0.4138); Figs. 14-17 p.939-940 (labels of the SED scatter bands).
+table,case,quantity,value
+T1,39NiCrMo3,E,206000
+Eq6,notch,k1,1.183
+Eq6,notch,k3,1.306
+Eq6,notch,p,4.0
+Eq7,notch,K1_per_sigma,2.223
+Eq7,notch,K3_per_tau,2.072
+T3,A_tension,sigma_A_2e6,315.10
+T3,B_torsion,tau_A_2e6,265.30
+T4,D,sigma_A_1e6,180.97
+T4,D,sigma_A_2e6,157.14
+T4,E,tau_A_1e6,309.17
+T4,E,tau_A_2e6,293.55
+T4,F,sigma_A_1e6,163.87
+T4,F,sigma_A_2e6,149.63
+T4,G,sigma_A_1e6,128.27
+T4,G,sigma_A_2e6,117.07
+T4,H,sigma_A_1e6,95.02
+T4,H,sigma_A_2e6,83.79
+T4,I,sigma_A_1e6,95.89
+T4,I,sigma_A_2e6,88.98
+T4,L,sigma_A_1e6,197.97
+T4,L,sigma_A_2e6,179.73
+T4,M,sigma_A_1e6,130.79
+T4,M,sigma_A_2e6,123.17
+T5,D,K_A_1e6,806.78
+T5,D,K_A_2e6,700.6
+T5,E,K_A_1e6,1281.2
+T5,E,K_A_2e6,1217
+T5,F,K_A_1e6,729.18
+T5,F,K_A_2e6,665.78
+T5,G,K_A_1e6,570.74
+T5,G,K_A_2e6,520.93
+T5,H,K_A_1e6,422.90
+T5,H,K_A_2e6,372.91
+T5,I,K_A_1e6,426.69
+T5,I,K_A_2e6,395.96
+T5,L,K_A_1e6,880.99
+T5,L,K_A_2e6,799.81
+T5,M,K_A_1e6,582.00
+T5,M,K_A_2e6,548.07
+p938,notch,lambda_1,0.5445
+p938,notch,lambda_3,0.6667
+p938,notch,e1,0.1462
+p938,notch,e3,0.3103
+p938,notch,Delta_K1A,700
+p938,notch,Delta_sigma1A,630
+p938,notch,Delta_K3A,1217
+p938,notch,Delta_tau3A,530
+p938,notch,R1C,0.327
+p938,notch,R3C,1.426
+p938,fe_tension,W,0.323
+p938,fe_torsion,W,0.286
+T6,0.2,K3_d18,8.85
+T6,0.2,K3_d0,9.20
+T6,0.2,W3_d18,0.787
+T6,0.2,W3_d0,0.850
+T6,0.3,K3_d18,10.55
+T6,0.3,K3_d0,10.81
+T6,0.3,W3_d18,0.745
+T6,0.3,W3_d0,0.781
+T6,0.4,K3_d18,11.82
+T6,0.4,K3_d0,12.02
+T6,0.4,W3_d18,0.702
+T6,0.4,W3_d0,0.725
+T6,0.5,K3_d18,12.83
+T6,0.5,K3_d0,12.99
+T6,0.5,W3_d18,0.662
+T6,0.5,W3_d0,0.678
+T6,0.6,K3_d18,13.65
+T6,0.6,K3_d0,13.79
+T6,0.6,W3_d18,0.624
+T6,0.6,W3_d0,0.636
+T6,0.7,K3_d18,14.34
+T6,0.7,K3_d0,14.45
+T6,0.7,W3_d18,0.590
+T6,0.7,W3_d0,0.599
+T6,0.8,K3_d18,14.91
+T6,0.8,K3_d0,15.01
+T6,0.8,W3_d18,0.559
+T6,0.8,W3_d0,0.565
+T6,0.9,K3_d18,15.40
+T6,0.9,K3_d0,15.48
+T6,0.9,W3_d18,0.523
+T6,0.9,W3_d0,0.535
+T6,1.0,K3_d18,15.81
+T6,1.0,K3_d0,15.88
+T6,1.0,W3_d18,0.503
+T6,1.0,W3_d0,0.506

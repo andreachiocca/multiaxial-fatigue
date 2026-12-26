@@ -13,13 +13,16 @@ with ``fe_result.txt``, ``path_result.txt`` and ``kt_result.txt``). For every jo
   centroid and element-average stresses per unit case, for volume-weighted averages (Effective
   Critical Plane, strain energy density);
 - the factors of ``kt_result.txt`` go into ``<out_dir>/kt_summary.csv`` next to the published value
-  of ``cases.csv`` and the change between mesh levels 1 and 2 (convergence check).
+  of ``cases.csv`` and the change between mesh levels 1 and 2 (convergence check);
+- the ``CHECK_`` lines of the axisymmetric jobs (far-field stresses, reactions, ETABLE VOLU against
+  the analytic volume) are printed as warnings when a ratio is not 1 (``check_messages``).
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import math
 import re
 import sys
 from pathlib import Path
@@ -29,9 +32,11 @@ sys.path.insert(0, str(HERE))
 from build_package import read_cases  # noqa: E402
 
 KT_LINE = re.compile(r"^(KT_[A-Z_]+)\s+(.*)$")
+CHECK_LINE = re.compile(r"^(CHECK_[A-Z_]+)\s+(.*)$")
 PAIR = re.compile(r"([A-Za-z0-9_()^/=+\-]+)\s+(-?\d+\.\d+(?:[Ee][+-]?\d+)?)")
 UNIT_CASES = {
     "notched_bar": ("axial FY", "torsion MY", "bending MZ"),
+    "notched_bar_axi": ("axial FY", "torsion"),
     "flat_notch": ("axial FY",),
     "bar_hole": ("axial FZ", "torsion MZ", "bending MX", "bending MY"),
 }
@@ -49,11 +54,45 @@ def parse_kt(path: Path) -> dict[str, float]:
     return out
 
 
+def parse_checks(path: Path) -> dict[str, float]:
+    """``{"CHECK_FAR_RATIO:SY": 1.0, ...}`` from a kt_result.txt (notched_bar_axi only)."""
+    out = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = CHECK_LINE.match(line.strip())
+        if m:
+            for label, num in PAIR.findall(m.group(2)):
+                out[f"{m.group(1)}:{label}"] = float(num)
+    return out
+
+
+def check_messages(checks: dict[str, float], tol: float = 0.01) -> list[str]:
+    """Readable verdicts on the checks of notched_bar_axi.
+
+    Every ratio should be 1. The volume ratio tells what ETABLE VOLU is: about 1 means the volume
+    of revolution over 360 deg (the meridional area of an element is then VOLU / (2 pi x_c)),
+    about 1/(2 pi) = 0.159 a volume per radian, and a much smaller value the meridional area.
+    """
+    msgs = []
+    for key, val in sorted(checks.items()):
+        if key == "CHECK_VOLUME_RATIO:SUM":
+            continue
+        if abs(val - 1) <= tol:
+            continue
+        if key == "CHECK_VOLUME_RATIO:VOLU":
+            if abs(val * 2 * math.pi - 1) <= tol:
+                msgs.append(f"{key} = {val:.5f}: ETABLE VOLU is per radian (multiply by 2 pi)")
+            else:
+                msgs.append(f"{key} = {val:.5f}: ETABLE VOLU is not the 360 deg volume")
+        else:
+            msgs.append(f"{key} = {val:.5f}: not 1, check the axisymmetric loads")
+    return msgs
+
+
 def headline(
     macro: str, kt: dict[str, float], basis: str = ""
 ) -> tuple[float | None, float | None]:
     """Axial and torsion factors on the basis of the published ones (net unless ``gross``)."""
-    if macro == "notched_bar":
+    if macro in ("notched_bar", "notched_bar_axi"):
         return kt.get("KT_AXIAL_NET:SY"), (
             abs(kt["KT_TORSION_NET:SYZ"]) if "KT_TORSION_NET:SYZ" in kt else None
         )
@@ -179,6 +218,8 @@ def main(argv: list[str] | None = None) -> None:
             if not (jd / "kt_result.txt").is_file():
                 continue
             kt = parse_kt(jd / "kt_result.txt")
+            for msg in check_messages(parse_checks(jd / "kt_result.txt")):
+                print(f"{job}: WARNING {msg}")
             levels[level] = headline(row["macro"], kt, row.get("kt_basis") or "")
             if (jd / "fe_result.txt").is_file():
                 header = convert_job(jd, args.out_dir / f"{job}.csv", material=case)

@@ -1,0 +1,19 @@
+# Susmel L. (2008), Multiaxial fatigue limits and material sensitivity to non-zero mean stresses
+# normal to the critical planes, Fatigue Fract Engng Mater Struct 31:295-309,
+# doi:10.1111/j.1460-2695.2008.01228.x. Table 1 p.301 (a = sigma_0/2 - tau_0, b = tau_0, Eq. 11;
+# rho_lim Eq. 7; m from the test marked * in Tables 2, 4 and 5, p.301-304; empty: not given).
+# The calibration test is in-phase, on the surface of a plain bar (sigma_z = 0): amplitudes and means
+# of sigma_x, sigma_y, tau_xy (MPa). S65A: Table 2 row sigma_x,a = 552.8, sigma_x,m = 266.3 (the only
+# uniaxial limit with sigma_x,m = 266.3, p.302).
+material,sigma_0,tau_0,a,b,rho_lim,m,sx_a,sx_m,sy_a,sy_m,txy_a,txy_m
+S65A,583.6,370.6,-78.8,370.6,2.35,0.41,552.8,266.3,0,0,0,0
+0.51C,338.5,213.4,-44.2,213.4,2.42,,,,,,,
+0.1C,235.4,137.3,-19.6,137.3,3.50,,,,,,,
+25CrMo4,340.0,228.0,-58.0,228.0,1.97,,,,,,,
+42CrMo4,398.0,260.0,-61.0,260.0,2.13,0.35,280,280,0,0,134,0
+34Cr4,410.0,256.0,-51.0,256.0,2.51,0.36,279,279,0,0,140,0
+30NCD16,660.0,410.0,-80.0,410.0,2.56,0.16,590,300,0,0,148,0
+CK45,423.0,287.0,-75.5,287.0,1.90,0.31,277,277,0,0,159,0
+25CrMo4_2,361.0,230.0,-49.5,230.0,2.32,0.43,261,340,261,170,0,0
+St35,206.0,123.0,-20.0,123.0,3.08,1.00,77,92,154,169,0,0
+34Cr4_2,343.0,204.0,-32.5,204.0,3.14,1.00,181,221,181,221,85,85

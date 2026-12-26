@@ -30,6 +30,71 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 - `tools/fe_notched/extract_bisector.py` reads the radial bisector of the round bars
   (`direction = -1`); profiles in `tests/data/notch/notched_bar_bisector.csv`.
 
+### MWCM with the Theory of Critical Distances (multifat.notch.mwcm_tcd)
+
+- **New notch module.** The MWCM applied at the Point Method distance of the TCD (Susmel & Taylor
+  2003, 2008): tensor history from unit load cases, critical plane of maximum $\tau_a$ (ties:
+  largest $\sigma_{n,\max}$), $\rho_\mathrm{eff}$ with the mean stress sensitivity index $m$
+  (Susmel 2008), $k_\tau$ and $\tau_{A,\mathrm{Ref}}$ linear in $\rho_\mathrm{eff}$ and held at
+  $\rho_\mathrm{lim}$, life of Eq. (12) and the $L_M(N_f)/2 = r$ condition of Fig. 7. The plane
+  search and reference shear of the plain MWCM are reused; its outputs are unchanged. Not a
+  registered model.
+- **Evidence.** Reproduced: Susmel & Taylor (2003) Table 4, Susmel & Taylor (2008) Table 6,
+  Susmel (2008) Table 1 ($m$ of 6 of 8 materials), Lazzarin & Susmel (2003) $\rho_\mathrm{lim}$.
+  Strict `xfail`s: two $m$ values of Susmel (2008) Table 1, a sign misprint in his Eq. (4), and two
+  FE-consistency gaps on the repository En3B bars ($L_M(10^4)$, the 4 mm out-of-phase plane).
+- **Maintainer decisions (23 December 2026).** Near-tied critical planes: default
+  `plane_rule="band"`, the most damaging of the strict plane and the separate local maxima of
+  $\tau_a$ within 95 % of the maximum that open the plane ($\sigma_{n,\max} \ge 0$); off-peak
+  planes excluded; `strict` keeps the papers' rule. $L_M = A N_f^B$ calibrated on the user's FE
+  (`calibrate_length_curve`); the published A, B only test the formula. Default stress error
+  relative to $\tau_{A,\mathrm{Ref}}$ (Susmel & Taylor 2003), $\tau_0$ form kept (`E_tau_0`).
+- **Data and tools.** `tests/data/notch/en3b08_bisector_tensors.csv` (unit-case tensors along the
+  bisector of EN3B08_R020/R125/R400, mesh level 2) from
+  `tools/fe_notched/extract_bisector_tensors.py`; `tools/fe_notched/mwcm_tcd_lives.py` estimates
+  the lives of Tables 1-3.
+- **Docs.** Guide `docs/method-guides/notch/MWCM_TCD.md` (executed example), audit row,
+  bibliography and notation rows.
+
+### Averaged strain energy density (multifat.notch.sed)
+
+- **New notch module.** The SED method of Lazzarin & Zambardi (2001) and Lazzarin & Berto (2005):
+  closed forms for sharp V-notches (modes I, II, III, plane strain or stress, deviatoric variant)
+  and blunt V-notches (mode I, crescent volume), control radii, and the numerical average over an
+  FE element table (sector or crescent, revolved for round bars). Fatigue: $c_W\Delta\overline W$
+  and the scatter bands of Berto, Lazzarin & Yates (2011), with separate mode I and mode III
+  radii. Not a registered model: no notched dataset is imported yet.
+- **Evidence.** The angular integrals, $e_1$-$e_3$, radii and worked numbers of the four papers
+  are reproduced to the printed digit; $H$ of the blunt notches for U and 30-60 deg notches before
+  the flanks. Open, strict `xfail`: $H$ once the crescent reaches the flanks and at 90-135 deg,
+  BLY $R_{3C}$, and five printed values that do not follow from their own equations. Two
+  repository adaptations: Eq. (2b) of LZ corrected to the Williams mode II field, and $e_3$
+  derived from the mode III field.
+- **FE route: exact control volume.** `average_sed_nodal` interpolates the nodal FE stresses onto
+  Gauss points of the exact sector or crescent (revolved for round bars, full thickness for
+  plates). On the EN3B07_V plate it agrees within 0.3 % with an independent blind integration,
+  and mesh levels 1 and 2 agree within 1.2 % for R_0 = 0.1 and 0.28 mm (2.2 % at 0.5 mm, strict
+  `xfail`). Data: `tests/data/notch/sed_nodes.csv` from `tools/fe_notched/extract_sed_nodes.py`.
+  The element-centroid average is kept only as a diagnostic (its volume error reached 25 %).
+  `sed_blunt` warns when the crescent reaches the flanks.
+- **Docs.** Guide `docs/method-guides/notch/SED.md` (executed example), audit row, bibliography
+  and notation rows.
+
+### Notched round bars: 2D axisymmetric APDL model (tools/fe_notched)
+
+- **Macro.** `macros/notched_bar_axi.mac`: PLANE183 axisymmetric with torsion (`KEYOPT(3)=6`,
+  DOFs UX, UY, ROTY), full length, axial and torsion unit cases. It is for the circle averages of
+  the Effective Critical Plane method, which the 48-sector 3D model cannot resolve.
+  - A square of about 1 mm around the notch root has elements of 0.02 mm (0.01 mm at level 2).
+  - The square is mapped on the material side and free-meshed in the curved strip along the
+    notch surface.
+  - Its size keeps 2 elements from the flanks (`build_package.axi_half_side`).
+- **Cases.** Nine `_AXI` twins of the GJS and En3B 2008 bars (60 jobs in all). `convert_results.py`
+  reads their factors; tests cover a synthetic axisymmetric listing and the macro safeguards.
+- **Not run.** The macro has not run on ANSYS. `kt_result.txt` prints far-field and reaction
+  far-field, reaction and volume checks for the unverified points: ROTY, the 360° basis of MY,
+  and the meaning of `VOLU` against the analytic volume. No model output changes.
+
 ### Effective Critical Plane (multifat.notch.ecp)
 
 - **New notch module.** Effective Critical Plane of Chiocca & Frendo (2024): FS or SWT on the
@@ -766,7 +831,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - Enforced strict identifiability guards: Palmgren requires $\ge 2p = 8$ tests and low-cycle data to identify the offset $B$; on datasets without low-cycle observations (e.g. AISI 316L HCF data) the fit is rejected with singular covariance or parameter on bound, never silently falling back to Basquin.
 - Added comprehensive unit tests in `tests/test_sn_curves.py` covering parameter recovery, asymptotic limits, round-trip inverses, survival shifts, unidentifiability diagnostics, and pipeline integration.
 
-
 ### Relative RMS load error ranking, complexity axis and family selection (issue #57, decision d116)
 
 - Established the relative RMS load error against the material median as the cross-material accuracy KPI
@@ -786,7 +850,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
   exporting `summary_ranking.csv`, `family_selection.csv`, and `ranking_cell_stats.csv`.
 - Added unit tests in `tests/test_ranking.py` covering complexity counts, cell statistics, 1-SE selection,
   equivalence classes, and CLI workflows.
-
 
 ### Master-curve DP_inf refactor and censored S–N fitting with run-outs (issue #38, decision d115)
 
@@ -1246,7 +1309,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - `eval/load_error.py`: the secant search in ln s stops beyond |ln s| = 10 and falls back to the
   bisection, as documented, instead of overflowing (SSF extrapolated on FABEST). Regression
   snapshot: no existing output changes.
-
 
 - Homepage data provenance manifests (issue #80): `examples/homepage_data.py` writes paired
   `.manifest.json` files alongside `examples/data/load_error_ranking.csv` and
