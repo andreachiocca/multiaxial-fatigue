@@ -1,0 +1,19 @@
+Material,Assessment,material_class,n_calibration,calibration_source,calibration_points,max_mean_ratio,n_target,target_classes,gp_defined,gamma_walker,slope_haigh_M,slope_at_bound,Su,eligible,reason
+42CrMo4_FABEST,fatigue_life,steel,0,,,,0,,True,,,False,1110.85,False,no axial mean-stress test and no Sig0; no combined test with a mean
+42CrMo4_FABEST_bar,fatigue_life,steel,38,axial mean-stress test,600.0/600.0;515.0/515.0;500.0/500.0;500.0/500.0;485.0/485.0;485.0/485.0;450.0/450.0;475.0/475.0;440.0/440.0;475.0/475.0;360.0/668.5;354.0/657.4;360.0/668.5;350.0/650.0;340.0/631.4;354.0/657.4;360.0/668.5;345.0/640.7;725.0/-241.4;690.0/-229.8;690.0/-229.8;665.0/-221.4;650.0/-216.4;600.0/-199.8;600.0/-199.8;550.0/-183.2;555.0/-184.8;550.0/-183.2;705.0/-470.2;705.0/-470.2;675.0/-450.2;675.0/-450.2;625.0/-416.9;600.0/-400.2;625.0/-416.9;600.0/-400.2;585.0/-390.2;585.0/-390.2,1.857,0,,False,0.799551,0.201559,False,1110.85,False,no combined test with a mean; GP rule undefined (no torsion reference tests)
+Al7075_T651_Wang,fatigue_life,aluminium alloy,8,axial mean-stress test,203.0/228.9;183.5/207.0;183.3/206.7;183.3/206.7;183.3/206.7;181.4/204.6;178.6/201.4;169.2/190.8,1.12761,31,IPm;OPm;Tmean,True,0.577994,0.332759,False,561,True,
+42CrMo4_Santus,fatigue_life,steel,0,,,,9,Tmean,True,,,False,875,False,no axial mean-stress test and no Sig0
+42CrMo4_Reis,fatigue_life,steel,0,,,,0,,True,,,False,1100,False,no axial mean-stress test and no Sig0; no combined test with a mean
+Al7075_T6,fatigue_life,aluminium alloy,11,axial mean-stress test,120.0/146.7;120.0/146.7;140.0/171.1;140.0/171.1;110.0/134.4;140.0/171.1;160.0/195.6;120.0/146.7;160.0/195.6;110.0/134.4;160.0/195.6,1.22222,22,IPm;OPm;Tmean,True,0.496852,0.404561,False,595,True,
+Ti6Al4V_Berto,fatigue_life,titanium alloy,0,,,,31,Tmean,True,,,False,978,False,no axial mean-stress test and no Sig0
+Al2024_T3_Gates,fatigue_life,aluminium alloy,3,axial mean-stress test,472.0/-9.1;460.0/-10.8;386.0/-14.9,0.038601,8,Tmean,True,,,False,495,False,max |sigma_m|/sigma_a = 0.039 < 0.25
+Al6082_T6_Susmel,fatigue_life,aluminium alloy,0,,,,15,IPm;OPm,True,,,False,343,False,no axial mean-stress test and no Sig0
+Al7075_T651_Karolczuk,fatigue_life,aluminium alloy,0,,,,0,,True,,,False,560,False,no axial mean-stress test and no Sig0; no combined test with a mean
+Cr5_WorkRoll_Kim,fatigue_life,steel,13,axial mean-stress test,600.0/300.0;500.0/300.0;400.0/300.0;350.0/300.0;900.0/-100.0;850.0/-100.0;800.0/-100.0;750.0/-100.0;720.0/-100.0;900.0/-300.0;850.0/-300.0;820.0/-300.0;800.0/-300.0,0.857143,0,,True,0.337204,0.661668,False,1400,False,no combined test with a mean
+30NCD16,fatigue_limit,steel,4,axial mean-stress test,630.0/300.0;550.0/450.0;525.0/510.0;535.0/600.0,1.1215,19,IPm;OPm;Tmean,True,0.654654,0.274154,False,1160,True,
+34Cr4,fatigue_limit,steel,1,Summary Sig0 (R = 0 limit),320.0/320.0,1,8,IPm;OPm;Umean,True,0.642448,0.281251,False,795,True,
+34Cr4_Zenner1983,fatigue_limit,steel,0,,,,5,IPm;OPm,True,,,False,858,False,no axial mean-stress test and no Sig0
+34Cr4_FKM105,fatigue_limit,steel,3,axial mean-stress test,249.0/303.8;253.0/308.7;245.0/298.9,1.22016,1,Tmean,True,0.598312,0.309511,False,710,True,
+982FA,fatigue_limit,steel,0,,,,0,,True,,,False,681.1,False,no axial mean-stress test and no Sig0; no combined test with a mean
+S65A,fatigue_limit,steel,4,axial mean-stress test,503.0/614.7;437.0/1019.7;417.0/1251.0;372.0/1488.0,4,1,OPm,True,0.449885,0.384246,False,2467,True,
+34CrNiMo6_Pallares,fatigue_limit,steel,3,axial mean-stress test,647.0/-216.0;542.0/181.0;472.0/522.0,1.10593,4,Tmean,True,0.683439,0.269037,False,1210,True,

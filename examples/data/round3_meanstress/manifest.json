@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/research/round3-meanstress-protocol.md",
+  "status": "post hoc (registered before the first run)",
+  "inputs": {
+    "examples/data/accuracy_ceiling/ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "examples/data/value_of_information/voi_tests.csv": "b76959135cf0191569c116aeb4e2b5b52db2d6b50104454e9ed2820e86cc9fbe",
+    "examples/data/v15b_cohort/cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a",
+    "docs/research/round3-meanstress-protocol.md": "0350e571b080c9463ec386bf55bef4bc2ebdb2a3ea1690315a789e35746613a1"
+  },
+  "pipeline_results_dir": "v15b_run",
+  "pipeline_result_files": 894,
+  "git_commit": "fac507ceae6c9bd2d9e29319dc1dc5648f8f9198",
+  "implementation_revision": "2026-12-22",
+  "n_boot": 2000,
+  "seed": 0,
+  "checks": {
+    "vm_reproduces_ceiling": {
+      "max_abs": 4.985371100940661e-07,
+      "tol": 1e-05,
+      "ok": true,
+      "n": 175
+    },
+    "gp_reproduces_voi_L2": {
+      "max_abs": 4.943612081503845e-07,
+      "tol": 1e-05,
+      "ok": true,
+      "n": 124
+    }
+  },
+  "outputs": {
+    "ms_datasets.csv": "638dd97d4cbd95d794eff9878fe9c68f91d5fec4d65a224fb350f36eaca36bc4",
+    "ms_tests.csv": "4c290afddc339e178b8b37c5309e3fca39d59782a5d319d541dae77d649a7317",
+    "ms_summary.csv": "60a202ef3b68f60d693c80480115ba073ae48fe8e2c117d5cc8e3b59be12257e",
+    "ms_by_dataset.csv": "319a178fec094c4ce568c3ba73f4c1084b9b7b758a79b9ba8d0d8d25af89b446",
+    "iiw_tests.csv": "455a14f4d96fb853a7d2025aa3007f9345e8520b121b1982d25babc27905a37b",
+    "iiw_summary.csv": "92c47114ed3f49deb7650552e9bc9c10e41d9a09dac0ba859c962c3750f2c636"
+  }
+}

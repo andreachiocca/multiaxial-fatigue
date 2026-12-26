@@ -1,0 +1,9 @@
+Material,Assessment,n,gamma_walker,rms_GP_MEAN,rms_VM,rms_GM_VM,rms_GM_AX,rms_GP,rms_LODO,rms_PANEL_MED,rms_ORACLE,rms_GP_MEAN_VMM,rms_GP_HAIGH,rms_GP_SU,gp_mean_beats_VM,gp_mean_beats_GM_VM,gp_mean_beats_GM_AX,gp_mean_beats_GP,gp_mean_beats_LODO,gp_mean_beats_PANEL_MED,gp_mean_beats_ORACLE,wins_vs_VM,wins_vs_GM_VM,wins_vs_GM_AX,wins_vs_GP,wins_vs_LODO,wins_vs_PANEL_MED,wins_vs_ORACLE
+Al7075_T651_Wang,fatigue_life,31,0.577994,0.130795,0.284212,0.317322,0.09631,0.305824,0.0890374,0.167194,0.0890374,0.10371,0.136215,0.110354,True,True,False,True,False,True,False,,,,,,,
+Al7075_T6,fatigue_life,22,0.496852,0.132138,0.213577,0.38766,0.109623,0.296158,0.0915993,0.152974,0.084014,0.240616,0.141798,0.192994,True,True,False,True,False,True,False,,,,,,,
+30NCD16,fatigue_limit,19,0.654654,0.0534826,0.112782,0.359141,0.337632,0.148228,0.0411096,0.0480866,0.0417534,0.0606694,0.0463015,0.288945,True,True,True,True,False,False,False,,,,,,,
+34Cr4,fatigue_limit,8,0.642448,0.0836976,0.0751991,0.391317,0.217266,0.0869479,0.0492502,0.0553446,0.0475488,0.132341,0.079468,0.19396,False,True,True,True,False,False,False,,,,,,,
+34Cr4_FKM105,fatigue_limit,1,0.598312,0.153334,0.123638,0.433081,0.123638,0.153334,0,0.131511,3.93019e-14,0.131103,0.153334,0.153334,False,True,False,False,False,False,False,,,,,,,
+S65A,fatigue_limit,1,0.449885,0.11468,0.450991,0.219554,0.219554,0.48327,0.384741,0.368291,0.175534,0.11468,0.170886,0.251833,True,True,True,True,True,True,True,,,,,,,
+34CrNiMo6_Pallares,fatigue_limit,4,0.683439,0.135857,0.131496,0.80942,0.131496,0.135857,0.0460148,0.0535656,0.0460148,0.112564,0.135857,0.135857,False,True,False,False,False,False,False,,,,,,,
+all,,,,,,,,,,,,,,,,,,,,,,4 of 7,7 of 7,3 of 7,5 of 7,1 of 7,3 of 7,1 of 7
