@@ -1,0 +1,46 @@
+{
+  "note": "docs/research/round3-classic-export.md",
+  "kind": "descriptive export (no new statistics, no protocol)",
+  "git_commit": "2cf60729e12c232dce18641513f88adc800eaa1d",
+  "pipeline_results": "/tmp/claude-0/s/055875880634/scratchpad/v15b_run",
+  "design_numbers": {
+    "path": "/home/user/mf-r2b/examples/data/round3_design/d3_design_numbers.csv",
+    "sha256": "6f03795114a4f9cb52de0f0730d3f057d9649622ea5c7c1d0767e90569974628"
+  },
+  "n_tests": 339,
+  "n_datasets": 11,
+  "n_runouts": 0,
+  "life_from_load_error": {
+    "LODO": 70,
+    "ORACLE": 14
+  },
+  "life_from_load_error_datasets": {
+    "LODO": [
+      "42CrMo4_FABEST",
+      "Ti6Al4V_Berto"
+    ],
+    "ORACLE": [
+      "42CrMo4_Reis"
+    ]
+  },
+  "share_tolerance": 0.05,
+  "check_all_ok": false,
+  "check_all_life_ok": true,
+  "check_outside_tolerance": [
+    "mean_stress:ORACLE: F2 +0.0172, F3 +0.0690"
+  ],
+  "inputs": {
+    "ceiling_tests.csv": "f448c3da76bcec8d97dcef61315b043cb05db66189bc8cc5c8578654758b285d",
+    "ceiling_by_material.csv": "05399be65650a9b5e98310573fcb2548e488e067e141a4cbcf05376cff325d20",
+    "voi_tests.csv": "b76959135cf0191569c116aeb4e2b5b52db2d6b50104454e9ed2820e86cc9fbe",
+    "cv_oracle_tests.csv": "6ae6c533daa7f552eb1ddaaa74a6a3d17bde854bcfd06664b73c9ec4265e1559",
+    "cohort_manifest.json": "57ae73e5d7afaa2125590baac99eb222eef4b89da196ee00eda32f89ab811d4a"
+  },
+  "outputs": {
+    "classic_life_pairs.csv": "32c4abca528ce502ff8c3e736385b6b3f2919d99408330bd7e913ce8d2fd4c8e",
+    "classic_life_check.csv": "110eff4a3a4d735671d6d8455cd9ce970fe3858eb188de4e257277d2155ea4d3",
+    "classic_sn_reference_tests.csv": "e9a67a3a6ecbffa8748b1bff47b46f3d4b0e4962a894e0ed8d902d458a56f4ad",
+    "classic_sn_curves.csv": "d571ff3fdb81ea11351b0e55d4755af5e0d8d9c51e7b1c1d03e5661a131aa951",
+    "classic_sn_multiaxial.csv": "0bdbfc75474e222079ddcc8a24f5cf57e87b2e65a64689bc919134da8462837d"
+  }
+}
