@@ -1,7 +1,7 @@
 {
   "note": "docs/research/round3-classic-export.md",
   "kind": "descriptive export (no new statistics, no protocol)",
-  "git_commit": "2cf60729e12c232dce18641513f88adc800eaa1d",
+  "git_commit": "c7f4a31691555fdaa17c71d185005ad11c3d9e02",
   "pipeline_results": "/tmp/claude-0/s/055875880634/scratchpad/v15b_run",
   "design_numbers": {
     "path": "/home/user/mf-r2b/examples/data/round3_design/d3_design_numbers.csv",
