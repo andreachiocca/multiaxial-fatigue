@@ -506,3 +506,81 @@ def test_axisymmetric_circle_average_of_a_linear_field():
         ecp.cp_factor(S_bar, criterion="SWT", E=174000.0, nu=0.27, **load), rel=1e-12
     )
     assert value < ecp.cp_factor(T[np.argmin(depth)], criterion="SWT", E=174000.0, nu=0.27, **load)
+
+
+# ------------------------------------------------- ECP-Findley (repository extension) and joint fit
+
+FI_KW = dict(k_FI=0.3)
+
+
+@pytest.mark.parametrize("r_c", [0.0, 0.05, 0.3])
+def test_findley_uniform_field_ecp_equals_local(r_c):
+    """A uniform field: the ECP-Findley equals the local Findley value for any r_c."""
+    x = _lattice(0.05)
+    T = np.broadcast_to(np.stack([_uniaxial(1.0), _torsion(0.6)]), (len(x), 2, 3, 3))
+    load = dict(F_a=[150.0, 100.0], phi=[0.0, 90.0])
+    local = ecp.cp_factor(T[0], criterion="FIN", E=E_EN3B, nu=NU_EN3B, **load, **FI_KW)
+    value = ecp.ecp_factor(
+        x, T, np.zeros(3), r_c, criterion="FIN", E=E_EN3B, nu=NU_EN3B, **load, **FI_KW
+    )
+    assert value == pytest.approx(local, rel=1e-12)
+
+
+def test_findley_rc_zero_is_the_local_value_of_the_centre_node():
+    rng = np.random.default_rng(3)
+    x = rng.uniform(-1, 1, (40, 3))
+    A = rng.normal(size=(40, 1, 3, 3))
+    T = 0.5 * (A + np.swapaxes(A, -1, -2))
+    value = ecp.ecp_factor(x, T, x[5], 0.0, [100.0], "FIN", E_EN3B, NU_EN3B, **FI_KW)
+    local = ecp.cp_factor(T[5], [100.0], "FIN", E_EN3B, NU_EN3B, **FI_KW)
+    assert value == pytest.approx(local, rel=1e-12)
+
+
+def test_findley_equals_the_fin_plane_method_on_the_averaged_tensor():
+    """In-phase loading: ECP-Findley on averaged tensors = the repository FIN model on them."""
+    from multifat.eval.evaluator import best_cp_for_case
+    from multifat.models.cp_methods.fin import Findley
+    from multifat.planes.sampling import build_R_list
+
+    rng = np.random.default_rng(5)
+    x = rng.uniform(-0.2, 0.2, (30, 3))
+    A = rng.normal(size=(30, 2, 3, 3))
+    T = 0.5 * (A + np.swapaxes(A, -1, -2))
+    F = [120.0, 80.0]
+    value = ecp.ecp_factor(x, T, np.zeros(3), 0.25, F, "FIN", E_EN3B, NU_EN3B, **FI_KW)
+    S_bar = ecp.nodal_average(x, T, np.zeros(3), 0.25)
+    S_a = np.tensordot(F, S_bar, axes=(0, 0))
+    zero = np.zeros((3, 3))
+    best = best_cp_for_case(
+        S0=S_a, E0=zero, S1=-S_a, E1=zero, R_list=build_R_list(), method=Findley(),
+        params=FI_KW, S_sin=S_a, S_cos=zero,
+    )  # fmt: skip
+    assert value == pytest.approx(best.by_metric, rel=1e-9)
+
+
+def test_findley_closed_forms():
+    """R = -1: torsion tau_a; tension (sqrt(1 + k^2) + k) sigma_a / 2 on the Findley plane."""
+    k, s, tau = FI_KW["k_FI"], 200.0, 150.0
+    assert ecp.cp_factor(_torsion(1.0)[None], [tau], "FIN", E_EN3B, NU_EN3B, **FI_KW) == (
+        pytest.approx(tau * math.sqrt(1 + k**2), rel=1e-6)
+    )
+    assert ecp.cp_factor(_uniaxial(1.0)[None], [s], "FIN", E_EN3B, NU_EN3B, **FI_KW) == (
+        pytest.approx(s / 2 * (math.sqrt(1 + k**2) + k), rel=1e-6)
+    )
+
+
+def test_joint_calibration_recovers_a_constructed_pair():
+    """S(k, r_c) built with one exact pair: the joint search returns it, inside both grids."""
+    rng = np.random.default_rng(2)
+    N = np.exp(rng.uniform(np.log(1e4), np.log(1e6), 12))
+    r_grid, k_grid = np.linspace(0.05, 0.3, 6), np.linspace(0.0, 1.0, 5)
+    exact = 0.02 * N**-0.2
+    M = np.empty((5, 6, 12))
+    for i, k in enumerate(k_grid):
+        for j, r in enumerate(r_grid):
+            noise = 0.1 * (abs(k - 0.5) + abs(r - 0.15)) * rng.normal(size=12)
+            M[i, j] = exact * np.exp(noise)
+    cal = ecp.calibrate_radius_and_constant(r_grid, k_grid, M, N)
+    assert (cal.constant, cal.r_c) == pytest.approx((0.5, 0.15))
+    assert cal.on_bound == (False, False)
+    assert cal.curve.S == pytest.approx(0.0, abs=1e-12)

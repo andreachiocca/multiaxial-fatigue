@@ -26,22 +26,29 @@ from examples.style import (  # noqa: E402
     homepage_title,
 )
 
-METHODS = ("TCD-PM", "TCD-LM", "SED", "MWCM+TCD", "ECP-SWT", "ECP-FS")
-TITLE = {
-    "TCD-PM": "TCD, Point Method",
-    "TCD-LM": "TCD, Line Method",
-    "SED": "Averaged SED",
-    "MWCM+TCD": "MWCM + TCD",
-    "ECP-SWT": "ECP, SWT",
-    "ECP-FS": "ECP, Fatemi-Socie",
-}
+#: panels: (title, methods). The ECP criteria share the GJS data, so they are told apart by
+#: colour and marker in their panels.
+PANELS = (
+    ("TCD, Point Method", ("TCD-PM",)),
+    ("TCD, Line Method", ("TCD-LM",)),
+    ("Averaged SED", ("SED",)),
+    ("MWCM + TCD", ("MWCM+TCD",)),
+    ("ECP: SWT and Findley", ("ECP-SWT", "ECP-FIN")),
+    ("ECP: Fatemi-Socie", ("ECP-FS",)),
+)
+METHODS = tuple(m for _, ms in PANELS for m in ms)
+LABEL = {"ECP-SWT": "SWT", "ECP-FIN": "Findley", "ECP-FS": "FS"}
+ECP_STYLE = {"ECP-SWT": (SERIES[3], "^"), "ECP-FIN": (SERIES[1], "D"), "ECP-FS": (SERIES[3], "^")}
 NOTE = {  # method limits shown in the panel (README "Notched specimens")
     "MWCM+TCD": "EN-GJS-600: method limit (triaxial root\nat L_M/2, rho_lim = 0.96 < 1)",
-    "ECP-FS": "EN-GJS-600: k_FS at its bound (3);\nFS scale open (factor 1/2)",
+    "ECP-FS": "k_FS not identifiable from the axial\ncalibration sets; optimum at k_FS = 0;\n"
+    "FS scale open (factor 1/2)",
+    "ECP-FIN": "Findley: repository extension",
 }
 DATASETS = {  # dataset -> (label, colour, marker)
     "En3B_SusmelTaylor2007": ("En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0], "o"),
     "En3B_SusmelTaylor2008": ("En3B round bars, multiaxial (Susmel & Taylor 2008)", SERIES[1], "s"),
+    "42CrMo4_FABEST_notched": ("42CrMo4 round bars, axial (FABEST)", SERIES[2], "D"),
     "GJS600_Pedranz2023": ("EN-GJS-600 round bars (Pedranz et al. 2023)", SERIES[3], "^"),
 }
 
@@ -64,55 +71,55 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     apply_homepage_style()
     rows = read_csv("predictions.csv")
     stats = headline()
-    fig, axes = plt.subplots(3, 2, figsize=(8.6, 13.4), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.905, bottom=0.1, wspace=0.08, hspace=0.14)
+    fig, axes = plt.subplots(3, 2, figsize=(8.6, 13.8), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.88, bottom=0.115, wspace=0.08, hspace=0.14)
     lo, hi = 1e3, 1e8
-    for ax, method in zip(axes.flat, METHODS):
+    for ax, (title, methods) in zip(axes.flat, PANELS):
         x = np.array([lo, hi])
         ax.plot(x, x, color=INK["secondary"], lw=1.0)
         for f in (3.0, 1 / 3.0):
             ax.plot(x, x * f, color=INK["muted"], lw=0.9, ls="--")
-        for ds, (_, colour, marker) in DATASETS.items():
-            for role in ("design", "assessed"):
-                sel = [
-                    r for r in rows
-                    if r["method"] == method and r["dataset"] == ds and r["role"] == role
-                    and r["N_pred"]
-                ]  # fmt: skip
-                if not sel:
-                    continue
-                N_exp = np.array([float(r["N_exp"]) for r in sel])
-                N_pred = np.clip([float(r["N_pred"]) for r in sel], lo, hi)
-                ax.scatter(N_exp, N_pred, s=24, marker=marker, linewidths=1.1,
-                           facecolors=colour if role == "assessed" else "white",
-                           edgecolors=colour, alpha=0.85, zorder=3, clip_on=False)  # fmt: skip
-        if method in NOTE:
-            ax.text(
-                0.97,
-                0.03,
-                NOTE[method],
-                transform=ax.transAxes,
-                ha="right",
-                va="bottom",
-                fontsize=8,
-                color=INK["secondary"],
-                zorder=5,
-                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9),
-            )
+        for method in methods:
+            for ds, (_, colour, marker) in DATASETS.items():
+                if len(methods) > 1:
+                    colour, marker = ECP_STYLE[method]
+                for role in ("design", "assessed"):
+                    sel = [
+                        r for r in rows
+                        if r["method"] == method and r["dataset"] == ds and r["role"] == role
+                        and r["N_pred"]
+                    ]  # fmt: skip
+                    if not sel:
+                        continue
+                    N_exp = np.array([float(r["N_exp"]) for r in sel])
+                    N_pred = np.clip([float(r["N_pred"]) for r in sel], lo, hi)
+                    ax.scatter(N_exp, N_pred, s=24, marker=marker, linewidths=1.1,
+                               facecolors=colour if role == "assessed" else "white",
+                               edgecolors=colour, alpha=0.85, zorder=3, clip_on=False)  # fmt: skip
+        notes = [NOTE[m] for m in methods if m in NOTE]
+        if notes:
+            ax.text(0.97, 0.03, "\n".join(notes), transform=ax.transAxes, ha="right",
+                    va="bottom", fontsize=8, color=INK["secondary"], zorder=5,
+                    bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xlim(lo, hi)
         ax.set_ylim(lo, hi)
         ax.set_aspect("equal")
-        s = stats[method]["assessed"]
-        ax.set_title(TITLE[method], loc="left", fontsize=11.5, fontweight="bold",
-                     color=INK["primary"])  # fmt: skip
-        ax.text(0.03, 0.97,
-                f"predicted (n = {s['n']}): RMS $e_L$ = {s['rms']:.2f}\n"
-                f"mean {s['mean']:+.2f}, {100 * s['f3']:.0f} % within ×3",
-                transform=ax.transAxes, ha="left", va="top", fontsize=9, zorder=5,
-                color=INK["secondary"],
+        ax.set_title(title, loc="left", fontsize=11.5, fontweight="bold", color=INK["primary"])
+        lines = []
+        for method in methods:
+            st = stats[method]["assessed"]
+            head = f"{LABEL[method]}: " if len(methods) > 1 else ""
+            lines.append(f"{head}predicted (n = {st['n']}): RMS $e_L$ = {st['rms']:.2f}")
+            lines.append(f"mean {st['mean']:+.2f}, {100 * st['f3']:.0f} % within ×3")
+        ax.text(0.03, 0.97, "\n".join(lines), transform=ax.transAxes, ha="left", va="top",
+                fontsize=8.6, zorder=5, color=INK["secondary"],
                 bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
+        if len(methods) > 1:
+            ax.legend(handles=[plt.Line2D([], [], ls="", marker=ECP_STYLE[m][1],
+                                          color=ECP_STYLE[m][0], markersize=6, label=LABEL[m])
+                               for m in methods], loc="center right", fontsize=8.5)  # fmt: skip
     for ax in axes[-1]:
         ax.set_xlabel("observed life $N_f$ (cycles)")
     for ax in axes[:, 0]:
@@ -132,9 +139,9 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     homepage_title(
         fig,
         "Notched specimens: five notch methods on our data",
-        "Each method calibrated on the dataset's own plain and notch curves; linear-elastic FE "
-        "of\ntools/fe_notched. TCD and SED see the axial tests only; points on the frame lie "
-        "beyond it.",
+        "Each method calibrated on the dataset's own plain and notch tests; linear-elastic FE of\n"
+        "tools/fe_notched. TCD and SED see the axial tests only, ECP the EN-GJS-600 bars; points "
+        "on\nthe frame lie beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)

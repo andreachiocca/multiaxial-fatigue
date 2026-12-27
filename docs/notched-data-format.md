@@ -93,14 +93,17 @@ and are not modified; a test checks that each of their rows is a test of the mat
 reasons); `examples/plot_notched_methods.py` draws `docs/images/notched_methods.png`. The
 calibration rules, all in the script docstring:
 
-- **Plain curve.** The plain failures of the same dataset and production lot. Candidate curves
-  (for FABEST, one per curve sheet) are pooled only if an F-test of one common line against
-  separate lines does not reject at 5 %; otherwise the most discordant curve is dropped and the
-  test repeated. If the candidates disagree and no pool remains, the lot is skipped: the May 2021
-  FABEST lot (FAB001, hourglass d4, against FAB004, dog-bone d8: p = 5e-7) is skipped; for the
-  November 2021 lot FAB028 is dropped and FAB025-027 and FAB029 pooled (p = 0.32). Specimen
-  geometries are never mixed silently: a pool of different geometries would need the same test
-  to pass.
+- **Plain curve.** The plain failures of the same dataset. Candidate curves are pooled only if
+  an F-test of one common line against separate lines does not reject at 5 %; otherwise the most
+  discordant curve is dropped and the test repeated; if the candidates disagree and no pool
+  remains, the group is skipped. For FABEST the candidates are every solid plain batch turned at
+  VSB and tested axially at R = -1 at CTU, the laboratory of the axial notched curves (one heat
+  for the whole database): FAB001, FAB004, FAB014, FAB025-FAB029, FAB035-FAB037 and FAB038.
+  The test keeps FAB001, FAB027, FAB029, FAB035-FAB037 and FAB038 (p = 0.06; FAB004, FAB014,
+  FAB025, FAB026 and FAB028 dropped): two geometries (hourglass d 4 and d 8) whose curves the
+  test cannot tell apart. Ground, hollow and CNC-Invest series are not candidates. With this
+  pool the May 2021 notched lot (FAB051, FAB052) is calibrated; the November 2021 lot is not:
+  its sharpest notch is weaker than its Kt predicts at long life.
 - **Calibration lives.** 1e4 and min(2e6, the longest failure life of each fitted curve), so
   that no Basquin line is extrapolated beyond its failures (FABEST knees and run-outs lie between
   4e5 and 1e7 cycles).
@@ -114,12 +117,20 @@ calibration rules, all in the script docstring:
 - **ECP** on the 2D axisymmetric models (`tests/data/notch/ecp_axi_elements.csv`, written by
   `tools/fe_notched/extract_axi_elements.py`; level 1, 0.02 mm around the root): the tensors are
   averaged over the circle of radius `r_c` with element areas as weights; the centre follows
-  the iterative search of Chiocca et al. (2025); `r_c* = arg min S(r_c)` on the axial R = -1
-  failures of two notch geometries (EN-GJS-600: sharp (c) and blunt (f), the calibration sets
-  of the paper); FS with `k_FS` fitted on the plain axial and torsion failures within the bounds
-  of `multifat-calibrate` (0-3) and `Sy` = 363 MPa (Pedranz et al. 2023, Table 1), and SWT. The
-  En3B round bars have no axial notched tests to calibrate on, and the flat and FABEST models
-  are 3D only.
+  the iterative search of Chiocca et al. (2025). Calibration on the axial R = -1 failures of two
+  notch geometries (EN-GJS-600: sharp (c) and blunt (f), the calibration sets of the paper):
+  SWT `r_c* = arg min S(r_c)`; FS and Findley (repository extension) `(k*, r_c*) = arg min
+  S(k, r_c)` on a grid (r_c 0.04-0.30 mm, k_FS 0-20, k_FI 0-1), with the scatter surface in
+  `examples/data/notched/ecp_scatter_surface.csv` and grid edges flagged in
+  `calibration.csv`. The authors' calibration polynomials are not used. `Sy` = 363 MPa
+  (Pedranz et al. 2023, Table 1). The En3B round bars have no axial notched tests to calibrate
+  on, and the flat and FABEST models are 3D only.
+- **GJS (i).** The published Kt = 4.46 (Benedetti et al. 2022, Table 2) is kept as published but
+  flagged as a probable misprint: the notch stress intensity factor of exactly this geometry
+  (Santus, Taylor & Benedetti 2018, IJF 106:208, K_N,UU = 0.3210 at 90 deg) gives Kt,net = 5.45
+  at rho = 0.22 mm by the Lazzarin-Filippi blunt relation, and the axisymmetric FE 5.47 (L1/L2
+  within 0.2 %). The series is evaluated with the axisymmetric field (MWCM + TCD and ECP; its
+  R = 0.1 has no TCD or SED calibration curve).
 - **Transverse holes** (FAB050, FAB053) are skipped: a hole in a round bar has no notch bisector,
   and the hot spot on the bore moves with the load type. The general alternative is the focus
   path (the stress along the normal to the surface from the hot spot of each load case, Taylor

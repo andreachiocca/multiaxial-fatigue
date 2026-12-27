@@ -149,10 +149,15 @@ def test_readme_notched_numbers_follow_the_data():
     s = headline()
     for method, label in (("TCD-LM", "TCD, Line Method"), ("TCD-PM", "TCD, Point Method"),
                           ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD"),
-                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie")):  # fmt: skip
+                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie"),
+                          ("ECP-FIN", "ECP, Findley")):  # fmt: skip
         a = s[method]["assessed"]
+        label = (
+            "ECP, Findley** (a repository extension of the ECP)" if method == "ECP-FIN" else label
+        )
+        label = label if method == "ECP-FIN" else label + "**"
         quoted = (
-            f"**{label}**: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
+            f"**{label}: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
             f"(mean {a['mean']:+.2f}, {100 * a['f3']:.0f} % within a factor 3 on life)"
         )
         assert quoted in readme, quoted
@@ -162,6 +167,11 @@ def test_readme_notched_numbers_follow_the_data():
         if r["method"] == "MWCM+TCD" and r["group"] == "En3B 2008" and r["role"] == "assessed"
     )
     assert f"{float(en3b['e_L_rms']):.2f} on the multiaxial En3B bars" in readme
-    rc = {r["method"]: float(r["r_c"]) for r in read_csv("calibration.csv") if r.get("r_c")}
-    assert rc["ECP-SWT"] == rc["ECP-FS"] == 0.14  # quoted for SWT; FS within a grid step
-    assert "$r_c^\\star$ = 0.14 mm" in readme
+    cal = {r["method"]: r for r in read_csv("calibration.csv") if r.get("r_c")}
+    assert float(cal["ECP-SWT"]["r_c"]) == 0.14 and "$r_c^\\star$ = 0.14 mm (the paper" in readme
+    fin = cal["ECP-FIN"]
+    assert (
+        f"$r_c^\\star$ = {float(fin['r_c']):.2f} mm with $k$ = {float(fin['constant']):g}" in readme
+    )
+    fs = cal["ECP-FS"]
+    assert float(fs["constant"]) == 0 and fs["constant_on_bound"] == "True"

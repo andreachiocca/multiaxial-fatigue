@@ -13,7 +13,8 @@ method on ``main`` that is in scope for the test. Every method is calibrated on 
 
 Calibration data (shared by the methods of one group):
 
-- plain curve: the plain failures of the same dataset and production lot, fitted as
+- plain curve: the plain failures of the same dataset (for FABEST: every solid plain batch turned
+  at VSB and tested at R = -1 at CTU, the laboratory of the axial notched curves), fitted as
   ``N = N_A (sigma_A / S)^k`` (least squares of log N on log S, run-outs and tests of unclear
   status excluded). Several candidate plain curves are pooled only when an F-test of one common
   line against separate lines does not reject at 5 %; otherwise the curve whose removal raises
@@ -59,16 +60,20 @@ reported next to it. Role ``design``: the calibration-notch tests (their errors 
 
 - **ECP** (``multifat.notch.ecp``, Chiocca & Frendo 2024, Chiocca et al. 2025), on the 2D
   axisymmetric models (``tests/data/notch/ecp_axi_elements.csv``, mesh level 1, uniform 0.02 mm
-  around the root): FS and SWT on the tensors averaged over the circle of radius ``r_c`` in the
-  meridional plane, element areas as weights (FFEMS 2026, p. 3, for non-uniform meshes); the
-  critical centre by the iterative search of the 2025 paper (Eqs. 12-13) over the element
-  centroids within ``ECP_CANDIDATES`` of the root, screened on the 522-plane grid, the factor at
-  the selected centre on the refined plane search; ``r_c* = arg min S(r_c)`` on the axial R = -1
-  failures of two notch geometries (the papers' calibration sets) and the design curve
-  ``ECP = A N_f^b`` at ``r_c*``. FS: ``k_FS`` calibrated on the plain axial and torsion failures
-  (minimum life scatter, as ``multifat-calibrate``), ``Sy`` from the dataset summary; the
-  repository FS scale (engineering shear strain) may be twice the authors' (open, ECP guide):
-  ``A`` changes, ``r_c*`` and the lives do not.
+  around the root): FS, SWT and Findley (repository extension) on the tensors averaged over the
+  circle of radius ``r_c`` in the meridional plane, element areas as weights (FFEMS 2026, p. 3);
+  the critical centre by the iterative search of the 2025 paper (Eqs. 12-13) over the element
+  centroids within ``ECP_CANDIDATES`` of the root, screened on the 522-plane grid. Calibration on
+  the axial R = -1 failures of two notch geometries (the papers' calibration sets): SWT
+  ``r_c* = arg min S(r_c)``; FS and Findley ``(k*, r_c*) = arg min S(k, r_c)`` jointly on the
+  grids ``ECP_RC_GRID`` x ``ECP_CONSTANT_GRID`` (``ecp.calibrate_radius_and_constant``; no
+  plain-specimen bound; the surface is written to ``ecp_scatter_surface.csv`` and its edges are
+  flagged). The surface uses the 522-plane grid, the centre of each calibration series at its
+  median amplitude and the exact polynomial dependence of the factor on the amplitude; the
+  design curve and the predictions use the refined plane search at the optimum. ``Sy`` from the
+  dataset summary. The repository FS scale (engineering shear strain) may be twice the authors'
+  (open, ECP guide): ``A`` changes, ``r_c*`` and the lives do not. The authors' calibration
+  polynomials (``tests/data/ecp/``) are never used here.
 
 Not evaluated (reasons in ``skipped.csv``): the Braun specimens (Kt basis unknown) and the series
 listed in ``SKIPPED``.
@@ -112,6 +117,11 @@ ECP_ELEMENTS = NOTCH_DATA / "ecp_axi_elements.csv"
 ECP_CANDIDATES = 0.2  # mm: critical-centre candidates (centroids within this distance of the root)
 ECP_RC_GRID = tuple(round(0.04 + 0.02 * i, 2) for i in range(14))  # 0.04 ... 0.30 mm
 ECP_MIN_COUNT = 5
+#: grids of the constants calibrated with r_c (no plain-specimen bound): FS k_FS, Findley k_FI
+ECP_CONSTANT_GRID = {
+    "FS": tuple(float(i) for i in range(21)),  # 0 ... 20
+    "FIN": tuple(round(0.05 * i, 2) for i in range(21)),  # 0 ... 1
+}
 FE_CASES = REPO_ROOT / "tools" / "fe_notched" / "cases.csv"
 N_1, N_A = 1e4, 2e6
 LIFE_BOUNDS = (1e2, 1e9)
@@ -150,6 +160,16 @@ class MWCMGroup:
     notes: dict = field(default_factory=dict)
 
 
+#: Plain FABEST candidates: every solid plain bar turned at VSB and tested axially at R = -1 at
+#: CTU (the laboratory of the axial notched curves; one heat for the whole database). Pooled
+#: only as far as the F-test accepts a common line (``select_plain``).
+FABEST_CTU_PLAIN = (
+    ("plain_v01_d4", "sheet FAB014"), ("plain_v01_d4", "sheet FAB001"),
+    ("plain_v04_d8", "sheet FAB004"),
+    *(("plain_v03C_d8", f"sheet FAB0{i}") for i in (25, 26, 27, 28, 29, 35, 36, 37)),
+    ("plain_v03D_d8", "sheet FAB038"),
+)  # fmt: skip
+
 GROUPS = (
     Group("En3B 2007, R = -1", "En3B_SusmelTaylor2007", -1.0, (), "V_notch",
           ("U_notch", "hole_8", "hole_3.5"),
@@ -160,11 +180,11 @@ GROUPS = (
           {"V_notch": "EN3B07_V", "U_notch": "EN3B07_U", "hole_8": "EN3B07_H80",
            "hole_3.5": "EN3B07_H35"}, methods=("TCD",), plain_published=True),
     Group("42CrMo4 FABEST, May 2021 lot", "42CrMo4_FABEST_notched", -1.0,
-          (("plain_v01_d4", "sheet FAB001"), ("plain_v04_d8", "sheet FAB004")), "V_r0.5_D20",
+          FABEST_CTU_PLAIN, "V_r0.5_D20",
           ("V_r2_D20",), {"V_r0.5_D20": "FAB051_V05", "V_r2_D20": "FAB052_V20"},
           sed_types=("V_r0.5_D20", "V_r2_D20")),
     Group("42CrMo4 FABEST, Nov 2021 lot", "42CrMo4_FABEST_notched", -1.0,
-          tuple(("plain_v03C_d8", f"sheet FAB02{i}") for i in range(5, 10)), "V_r0.375_D12",
+          FABEST_CTU_PLAIN, "V_r0.375_D12",
           ("V_r1.2_D12",), {"V_r0.375_D12": "FAB055_V0375", "V_r1.2_D12": "FAB056_V12"},
           sed_types=("V_r0.375_D12", "V_r1.2_D12")),
     Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, (("plain_a", ""),), "sharp_c",
@@ -178,10 +198,10 @@ MWCM_GROUPS = (
               {"sharp_r0.2": "EN3B08_R020", "intermediate_r1.25": "EN3B08_R125",
                "blunt_r4": "EN3B08_R400"}, published=True, N_ref=1e6),
     MWCMGroup("EN-GJS-600", "GJS600_Pedranz2023", "sharp_c",
-              ("sharp_c", "blunt_f", "sharp_d", "blunt_g", "sharp_e"),
+              ("sharp_c", "blunt_f", "sharp_d", "blunt_g", "sharp_e", "sharp90_i"),
               {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX",
                "sharp_d": "GJS_D_SHARP_TOR", "blunt_g": "GJS_G_BLUNT_TOR",
-               "sharp_e": "GJS_E_SHARP_COMB"},
+               "sharp_e": "GJS_E_SHARP_COMB", "sharp90_i": "GJS_I_90_AX_AXI"},
               plain_axial="plain_a", plain_torsion="plain_b"),
 )  # fmt: skip
 
@@ -198,13 +218,11 @@ SKIPPED = (
      "axial notched curves (the only one, FAB017, is a tube of the February 2022 lot, which has "
      "no plain axial curve)"),
     ("MWCM+TCD", "En3B_SusmelTaylor2007", "all", "no torsion data (flat bars, uniaxial only)"),
-    ("all", "GJS600_Pedranz2023", "sharp90_i", "FE Kt 5.61 against 4.46 published (+26 %): "
-     "geometry not accepted"),
     ("all", "GJS600_Pedranz2023", "blunt_h", "no FE case (bar dimensions of Fig. 1h not "
      "transcribed)"),
-    ("TCD, SED", "GJS600_Pedranz2023", "blunt_f (R = 0.5), sharp_d, blunt_g",
-     "no plain and calibration-notch curves at R = 0.5 (TCD), c_W undefined at R = 0.5 (SED); "
-     "torsion outside the mode I scope"),
+    ("TCD, SED", "GJS600_Pedranz2023", "blunt_f (R = 0.5), sharp90_i (R = 0.1), sharp_d, blunt_g",
+     "no plain and calibration-notch curves at R = 0.5 or 0.1 (TCD), c_W undefined at R = 0.5 "
+     "and 0.1 (SED); torsion outside the mode I scope"),
     ("SED", "En3B_SusmelTaylor2007", "R = 0.1; hole_8, hole_3.5", "c_W is given for R = 0 and "
      "-1 only (Berto et al. 2011, p. 938); the node extraction covers edge notches, not central "
      "holes"),
@@ -217,7 +235,7 @@ SKIPPED = (
     ("ECP", "En3B_SusmelTaylor2008", "all", "no axial notched per-test data to calibrate r_c on "
      "two notch geometries (Tables 1-3 hold multiaxial and torsion tests only); the ECP authors "
      "calibrated on the 2007 flat bars, whose 3D FE does not resolve the sphere"),
-    ("ECP", "GJS600_Pedranz2023", "plain_a, plain_b", "plain specimens: used for k_FS only"),
+    ("ECP", "GJS600_Pedranz2023", "plain_a, plain_b", "plain specimens: not used by the ECP (constants from the notched calibration sets)"),
 )  # fmt: skip
 
 
@@ -619,10 +637,11 @@ class ECPGroup:
 
 ECP_GROUPS = (
     ECPGroup("EN-GJS-600", "GJS600_Pedranz2023", ("sharp_c", "blunt_f"),
-             ("blunt_f", "sharp_d", "blunt_g", "sharp_e"),
+             ("blunt_f", "sharp_d", "blunt_g", "sharp_e", "sharp90_i"),
              {"sharp_c": "GJS_C_SHARP_AX_AXI", "blunt_f": "GJS_F_BLUNT_AX_AXI",
               "sharp_d": "GJS_D_SHARP_TOR_AXI", "blunt_g": "GJS_G_BLUNT_TOR_AXI",
-              "sharp_e": "GJS_E_SHARP_COMB_AXI"}, "plain_a", "plain_b"),
+              "sharp_e": "GJS_E_SHARP_COMB_AXI", "sharp90_i": "GJS_I_90_AX_AXI"},
+             "plain_a", "plain_b"),
 )  # fmt: skip
 
 
@@ -649,32 +668,6 @@ def _loads(t):
     return [t.sigma_a, t.tau_a], [t.sigma_m, t.tau_m], [0.0, -t.phase_deg]
 
 
-def ecp_k_FS(ds, group: ECPGroup, E: float, nu: float, Sy: float) -> tuple[float, float, int]:
-    """``k_FS`` of least life scatter on the plain R = -1 axial and torsion failures."""
-    from multifat.notch import ecp
-
-    axial = np.zeros((1, 3, 3))
-    axial[0, 1, 1] = 1.0
-    shear = np.zeros((1, 3, 3))
-    shear[0, 1, 2] = shear[0, 2, 1] = 1.0
-    tests = [
-        (axial, t.sigma_a, t.N_f)
-        for t in ds.failures(group.plain_axial)
-        if t.load == "axial" and t.R == -1
-    ]
-    tests += [(shear, t.tau_a, t.N_f) for t in ds.failures(group.plain_torsion)
-              if t.load == "torsion" and t.R == -1]  # fmt: skip
-
-    def scatter(k, refine=False):
-        fs = [ecp.cp_factor(U, [a], "FS", E, nu, k_FS=k, Sy=Sy, refine=refine) for U, a, _ in tests]
-        return ecp.fit_design_curve(fs, [N for *_, N in tests]).S
-
-    grid = np.round(np.arange(0.0, 3.0001, 0.05), 2)  # bounds of multifat-calibrate
-    S = [scatter(k) for k in grid]
-    k = float(grid[int(np.argmin(S))])
-    return k, scatter(k, refine=True), len(tests)
-
-
 def _ecp_search(d, F, criterion, E, nu, r_c, kw, cand):
     """Iterative search (2025, Eqs. 12-13) over the candidate centroids; refined factor at the end."""
     from multifat.notch import ecp
@@ -694,22 +687,32 @@ def _ecp_search(d, F, criterion, E, nu, r_c, kw, cand):
     return best_i
 
 
-def _ecp_value(d, centre, F, scale, criterion, E, nu, r_c, kw):
+def _ecp_value(d, centre, F, scale, criterion, E, nu, r_c, kw, refine=True):
     from multifat.notch import ecp
 
     a, m, phi = F
     return ecp.ecp_factor(d["x"], d["T"], d["x"][centre], r_c, [scale * v for v in a], criterion,
                           E, nu, volume=d["area"], min_count=ECP_MIN_COUNT,
-                          F_m=[scale * v for v in m], phi=phi, **kw)  # fmt: skip
+                          F_m=[scale * v for v in m], phi=phi, refine=refine, **kw)  # fmt: skip
 
 
-def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]]:
-    """Calibrate r_c* and the design curve per criterion, then evaluate the assessed series."""
+def _ecp_kw(criterion: str, k: float | None, Sy: float) -> dict:
+    if criterion == "FS":
+        return dict(k_FS=k, Sy=Sy)
+    if criterion == "FIN":
+        return dict(k_FI=k)
+    return {}
+
+
+def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict], list[dict]]:
+    """Calibrate (r_c, k) per criterion on the calibration sets, then evaluate the assessed series.
+
+    Returns the prediction rows, the calibration records and the scatter surfaces.
+    """
     from multifat.notch import ecp
 
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
     E, nu, Sy = ds.constant("E"), ds.constant("nu"), ds.constant("sigma_y")
-    k_FS, S_k, n_k = ecp_k_FS(ds, group, E, nu, Sy)
     cand = {}
     for st, case in group.case.items():
         d = elements[case]
@@ -717,32 +720,73 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
         cand[case] = np.nonzero(np.hypot(d["x"][:, 0] - x0, d["x"][:, 1]) <= ECP_CANDIDATES)[0]
     cal_tests = [t for st in group.calibration for t in ds.failures(st)
                  if t.load == "axial" and t.R == -1]  # fmt: skip
-    rows, records = [], []
+    N_cal = [t.N_f for t in cal_tests]
+    rows, records, surfaces = [], [], []
     for criterion in ecp.CRITERIA:
-        kw = dict(k_FS=k_FS, Sy=Sy) if criterion == "FS" else {}
         name = f"ECP-{criterion}"
+        k_grid = ECP_CONSTANT_GRID.get(criterion, (None,))
 
-        def centre_and_value(t, r_c):
+        def centre(t, r_c, kw, refine_search=False):
             d = elements[group.case[t.specimen_type]]
             F = _loads(t)
-            c = _ecp_search(d, F, criterion, E, nu, r_c, kw, cand[group.case[t.specimen_type]])
-            return d, c, F
+            return (
+                d,
+                _ecp_search(d, F, criterion, E, nu, r_c, kw, cand[group.case[t.specimen_type]]),
+                F,
+            )
 
-        M = []
-        for r_c in ECP_RC_GRID:
-            row = []
-            for t in cal_tests:
-                d, c, F = centre_and_value(t, r_c)
-                row.append(_ecp_value(d, c, F, 1.0, criterion, E, nu, r_c, kw))
-            M.append(row)
-        cal = ecp.calibrate_control_radius(ECP_RC_GRID, M, [t.N_f for t in cal_tests])
-        curve, r_c = cal.curve, cal.r_c
+        # scatter surface on the 522-plane grid (screening). The calibration tests of one series
+        # (specimen type, axial, R = -1) differ only by the amplitude s: the centre is searched
+        # at the series' median amplitude and ECP(s) = lin s + quad s^2 (exact: SWT quad only,
+        # Findley lin only, FS both) is read from the factors at s = 1 and 2 of that load.
+        series: dict[str, list] = {}
+        for n, t in enumerate(cal_tests):
+            series.setdefault(t.specimen_type, []).append(n)
+        M = np.empty((len(k_grid), len(ECP_RC_GRID), len(cal_tests)))
+        for i, k in enumerate(k_grid):
+            kw = _ecp_kw(criterion, k, Sy)
+            for j, r_c in enumerate(ECP_RC_GRID):
+                for st, idx in series.items():
+                    ref = sorted(idx, key=lambda n: cal_tests[n].sigma_a)[len(idx) // 2]
+                    d, c, F = centre(cal_tests[ref], r_c, kw)
+                    unit = cal_tests[ref].sigma_a
+                    F1 = ([1.0, 0.0], [0.0, 0.0], [0.0, 0.0])
+                    e1 = _ecp_value(d, c, F1, unit, criterion, E, nu, r_c, kw, refine=False)
+                    e2 = _ecp_value(d, c, F1, 2 * unit, criterion, E, nu, r_c, kw, refine=False)
+                    lin, quad = (2 * e1 - e2 / 2) / unit, (e2 / 2 - e1) / unit**2
+                    for n in idx:
+                        a = cal_tests[n].sigma_a
+                        M[i, j, n] = lin * a + quad * a**2
+        if k_grid == (None,):
+            cal = ecp.calibrate_control_radius(ECP_RC_GRID, M[0], N_cal)
+            k, on_bound, S_grid = (
+                None,
+                (cal.index in (0, len(ECP_RC_GRID) - 1), False),
+                cal.S_curve[None],
+            )
+        else:
+            cal = ecp.calibrate_radius_and_constant(ECP_RC_GRID, k_grid, M, N_cal)
+            k, on_bound, S_grid = cal.constant, cal.on_bound, cal.S_surface
+        r_c = cal.r_c
+        for i, kk in enumerate(k_grid):
+            for j, rr in enumerate(ECP_RC_GRID):
+                surfaces.append(dict(group=group.name, method=name,
+                                     constant="" if kk is None else kk, r_c=rr, S=S_grid[i, j]))  # fmt: skip
+        # design curve at the optimum with the refined plane search
+        kw = _ecp_kw(criterion, k, Sy)
+        values = []
+        for t in cal_tests:
+            d, c, F = centre(t, r_c, kw)
+            values.append(_ecp_value(d, c, F, 1.0, criterion, E, nu, r_c, kw))
+        curve = ecp.fit_design_curve(values, N_cal)
         records.append(dict(
-            group=group.name, dataset=group.dataset, method=name, r_c=r_c, A=curve.A, b=curve.b,
-            S=curve.S, T_ECP=curve.T_ECP, n=curve.n, k_FS=k_FS if kw else "",
-            k_FS_scatter=S_k if kw else "", k_FS_n=n_k if kw else "", Sy=Sy if kw else "", E=E,
-            nu=nu, calibration_type=" + ".join(group.calibration),
-            S_curve=" ".join(f"{v:.4g}" for v in cal.S_curve), skipped="",
+            group=group.name, dataset=group.dataset, method=name, r_c=r_c,
+            constant_name={"FS": "k_FS", "FIN": "k_FI"}.get(criterion, ""),
+            constant="" if k is None else k, A=curve.A, b=curve.b, S=curve.S,
+            S_screening=float(S_grid.min()), T_ECP=curve.T_ECP, n=curve.n,
+            r_c_on_bound=on_bound[0], constant_on_bound=on_bound[1] if k is not None else "",
+            Sy=Sy if criterion == "FS" else "", E=E, nu=nu,
+            calibration_type=" + ".join(group.calibration), skipped="",
         ))  # fmt: skip
         done = set()
         for role, types in (("design", group.calibration), ("assessed", group.assessed)):
@@ -752,7 +796,7 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
                     if (role == "design") != cal_test or t.test_id in done:
                         continue
                     done.add(t.test_id)
-                    d, c, F = centre_and_value(t, r_c)
+                    d, c, F = centre(t, r_c, kw)
                     e1 = _ecp_value(d, c, F, 1.0, criterion, E, nu, r_c, kw)
                     e2 = _ecp_value(d, c, F, 2.0, criterion, E, nu, r_c, kw)
                     lin, quad = 2 * e1 - e2 / 2, e2 / 2 - e1  # ECP(s) = lin s + quad s^2
@@ -764,7 +808,7 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
                     N_pred = float(curve.life(e1))
                     rows.append(_row(name, group.name, ds.name, role, t, N_pred,
                                      -math.log(s_star)))  # fmt: skip
-    return rows, records
+    return rows, records, surfaces
 
 
 # ---------------------------------------------------------------------------------- outputs
@@ -805,7 +849,7 @@ def build() -> dict[str, str]:
         load_sed_nodes(),
         fe_cases(),
     )
-    rows, records = [], []
+    rows, records, surfaces = [], [], []
     skipped = [dict(method=m, dataset=d, specimen_types=s, reason=why) for m, d, s, why in SKIPPED]
     for group in GROUPS:
         ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
@@ -829,9 +873,10 @@ def build() -> dict[str, str]:
         records.append(rec)
     elements = load_axi_elements()
     for group in ECP_GROUPS:
-        g_rows, recs = evaluate_ecp(group, elements, geo)
+        g_rows, recs, surf = evaluate_ecp(group, elements, geo)
         rows += g_rows
         records += recs
+        surfaces += surf
     head = ["Generated by examples/notched_evaluation.py; do not edit by hand."]
     columns = list(dict.fromkeys(k for rec in records for k in rec))
     records = [{k: rec.get(k, "") for k in columns} for rec in records]
@@ -840,6 +885,7 @@ def build() -> dict[str, str]:
         "summary.csv": _csv(head, summarise(rows)),
         "calibration.csv": _csv(head, records),
         "skipped.csv": _csv(head, skipped),
+        "ecp_scatter_surface.csv": _csv(head, surfaces),
     }
 
 

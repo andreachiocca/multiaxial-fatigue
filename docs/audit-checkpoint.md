@@ -1,5 +1,22 @@
 # Development continuation checkpoint
 
+## Notched evaluation: ECP-Findley, joint (k, r_c), FABEST CTU pool (branch `feat/notched-ecp-fs-findley-fabest`, 27 December 2026)
+
+- **ECP.** Findley criterion and `calibrate_radius_and_constant` in `multifat.notch.ecp`;
+  the evaluation calibrates r_c (SWT) or (k, r_c) (FS, Findley) on the GJS sharp (c) + blunt (f)
+  axial tests; the authors' polynomials are never used. Results: SWT r_c* = 0.14 (S 0.329);
+  Findley (0.6, 0.14) S 0.325, tied with (0.3, 0.12); FS (0, 0.10) S 0.326 on the k = 0 edge,
+  valley flat to k = 20 (S 0.327): k_FS not identifiable from axial calibration sets.
+- **Predicted RMS e_L.** TCD-LM 0.105 (65), TCD-PM 0.220 (65), SED 0.162 (26), MWCM + TCD 0.455
+  (187; GJS 0.612, the 90 deg notch at R = 0.1 -1.13), ECP-SWT 0.119 (88), ECP-FIN 0.182 (88),
+  ECP-FS 0.520 (88).
+- **FABEST.** CTU plain batches pooled by F-test (7 of 12, p = 0.06); May 2021 lot calibrated
+  (TCD-LM 0.103, TCD-PM 0.115, SED 0.083 on FAB052); November 2021 lot still degenerate.
+- **GJS (i).** Back in (axisymmetric field); published Kt 4.46 flagged as a probable misprint.
+- **Next action.** Maintainer: identifiability of k_FS (add a torsion or mean-stress notch series
+  to the ECP calibration set?), MWCM + TCD on GJS.
+
+
 ## Notched datasets and the notch-method homepage figure (branch `feat/notched-dataset-figure`, 26 December 2026)
 
 - **Format and data.** `Experimental_Data/notched/<dataset>/`, reader `src/multifat/imp/notched.py`,
