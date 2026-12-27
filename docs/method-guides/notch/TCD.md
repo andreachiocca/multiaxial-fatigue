@@ -151,8 +151,12 @@ imported yet. Integration waits for the notched-data format.
   - **Holes.** The repository gross factors are 3.57 and 3.19 against 3.4 and 3.1. 3.4 matches
     Heywood's plane-stress value, so the authors probably used a 2D model. The mid-thickness
     of a 6 mm plate raises the peak by 3-5 %, which explains the hole rows.
-  - **V notch.** The same profile reproduces Eq. (17) within 0.35 %, so the −8.4 % of the V row
-    is not explained by the FE model. It is recorded as open.
+  - **V notch.** The V row is internally inconsistent with Eq. (17) of the same paper, whatever
+    the FE: Eq. (17) with Table 2 implies $\sigma_1(0.236\ \text{mm}) = 4.115$ per unit gross
+    stress, while the Table 5 error implies $\sigma_1(0.2425\ \text{mm}) = 3.655$. That is an
+    11 % drop over 6.5 µm, where a notch profile drops about 0.4 %. Unless the two parts used
+    different FE models (the paper does not say), the V row is a likely error. It is a strict
+    `xfail`, as is Eq. (22), by the maintainer's decision; confirming it needs the authors.
 - **Scope.** Uniaxial Mode I loading, linear elasticity, small-scale yielding. Torsion needs the
   Mode III length $L_T$ (Santus et al. 2021), and multiaxial loading needs MWCM + TCD (Susmel &
   Taylor 2003, 2008). Neither is implemented here.
