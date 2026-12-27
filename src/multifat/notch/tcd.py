@@ -20,7 +20,9 @@ In the high-cycle regime ``sigma_eff`` is compared with ``sigma_0``; in the medi
 the life is the ``N_f`` at which Eq. (13), evaluated with ``sigma_eff`` from ``L_M(N_f)``,
 returns ``N_f`` itself (Susmel & Taylor 2007, Fig. 4). ``L_M(N_f)`` is calibrated either from the
 static and fatigue-limit lengths at ``N_S`` and ``N_0`` (strategy 1, Eqs. 8-9) or, with the PM
-argument, from a plain and a notched calibration curve at two lives (strategy 2, Fig. 3).
+argument, from a plain and a notched calibration curve at two lives (strategy 2, Fig. 3), or from
+two notched curves where their stress-distance curves cross (``two_notch_length``; Fig. 2 and
+the two-notch calibration used when plain specimens fail from defects).
 
 Repository choices:
     The life equation of Fig. 4 is solved by bisection on ``ln N_f``, not by the published
@@ -221,6 +223,43 @@ def two_curve_length_curve(
         lengths.append(pm_length(r, sigma_1, amp_ratio))
     A, B = length_curve(N_cal[0], lengths[0], N_cal[1], lengths[1])
     return dict(L_1=lengths[0], L_2=lengths[1], A=A, B=B)
+
+
+def two_notch_length(
+    r_1: Sequence[float],
+    sigma_1_1: Sequence[float],
+    S_1: float,
+    r_2: Sequence[float],
+    sigma_1_2: Sequence[float],
+    S_2: float,
+) -> tuple[float, float]:
+    """Return ``(L, sigma_ref)`` where the stress-distance curves of two notches cross (PM argument).
+
+    At one life the two notches carry the nominal amplitudes ``S_1`` and ``S_2``; their
+    linear-elastic profiles ``S_i sigma_1_i(r)`` cross at ``r* = L/2``, where both equal the
+    reference strength ``sigma_ref`` of the material at that life (Susmel & Taylor 2007, Fig. 2,
+    PM argument; the two-notch calibration used for materials whose plain specimens fail from
+    defects). Notch 1 must be the sharper: its profile starts higher and falls below notch 2.
+
+    Returns
+    -------
+    tuple of float
+        ``L = 2 r*`` (mm) and ``sigma_ref`` (MPa).
+    """
+    ra, sa = _profile(r_1, sigma_1_1)
+    rb, sb = _profile(r_2, sigma_1_2)
+    grid = np.union1d(ra, rb)
+    grid = grid[grid <= min(ra[-1], rb[-1])]
+    diff = S_1 * np.interp(grid, ra, sa) - S_2 * np.interp(grid, rb, sb)
+    if diff[0] <= 0:
+        raise ValueError("notch 1 does not carry the higher peak stress: no crossing")
+    below = np.nonzero(diff <= 0)[0]
+    if below.size == 0:
+        raise ValueError("the two stress-distance curves do not cross within the profiles")
+    j = int(below[0])
+    t = diff[j - 1] / (diff[j - 1] - diff[j])
+    r_star = float(grid[j - 1] + t * (grid[j] - grid[j - 1]))
+    return 2 * r_star, float(S_1 * np.interp(r_star, ra, sa))
 
 
 def predict_life(

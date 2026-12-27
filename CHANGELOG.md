@@ -13,9 +13,23 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   `r_c` with `k_FS` or `k_FI` (minimum life scatter on the calibration sets; no plain-specimen
   bound). Tests: uniform field, `r_c -> 0`, equivalence with the FIN plane method, closed forms,
   constructed pair.
-- **Evaluation.** EN-GJS-600: SWT r_c* = 0.14 mm; Findley (k_FI, r_c*) = (0.6, 0.14 mm), nearly
-  tied with (0.3, 0.12 mm); FS (k_FS, r_c*) = (0, 0.10 mm), on the k = 0 edge, with a flat
-  valley up to k = 20: k_FS is not identifiable from the axial calibration sets. GJS (i) back in
+- **Notched-only calibration.** Dataset summary key `calibration_basis` (`notched_only` for
+  EN-GJS-600, status `decision`: the plain specimens fail from shrinkage pores, Benedetti et al.
+  2022, Pedranz et al. 2023). TCD by the two-notch crossing (`tcd.two_notch_length`), SED with
+  `R_0` from equal energies of two notches, MWCM + TCD with the torsion curve from the sharp-notch
+  torsion tests at `L_M/2`, ECP with (d) torsion added to the FS and Findley calibration sets,
+  ECP-CAIM limits from the notched reference strengths. GJS plain series calibrate nothing and
+  enter no statistic. `calibrate_radius_and_constant` treats pairs without a decreasing design
+  curve as inadmissible.
+- **ECP-CAIM.** CAIM as a fourth criterion of `multifat.notch.ecp` (repository extension:
+  coefficients from the plain limits, only `r_c` calibrated, design curve on the CAIM index).
+  On EN-GJS-600 it is outside the CAIM scope (notched reference strengths: f_-1/t_-1 = 0.90 < 1)
+  and is listed as skipped. New comparison figure `docs/images/notched_methods_comparison.png`
+  (`examples/plot_notched_comparison.py`, in `generate_gallery.py`).
+- **Evaluation.** EN-GJS-600: SWT r_c* = 0.14 mm on (c) + (f) axial; on (c) + (f) axial alone
+  the FS and Findley constants are not identifiable (FS optimum on k = 0, flat valley to k = 20;
+  Findley near-tie (0.6, 0.14) and (0.3, 0.12)); with the (d) torsion tests added the pairs are
+  interior: FS (k_FS, r_c*) = (1, 0.10 mm), Findley (k_FI, r_c*) = (1.95, 0.18 mm). GJS (i) back in
   the evaluation with the axisymmetric field (published Kt 4.46 flagged as a probable misprint).
   FABEST: CTU plain batches pooled by F-test; the May 2021 notched lot is now calibrated (TCD,
   SED), the November 2021 lot still is not. Scatter surface in

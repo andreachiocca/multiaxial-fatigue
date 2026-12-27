@@ -147,3 +147,18 @@ def test_inputs_are_checked():
         tcd.effective_stress(r[1:], s[1:], 1.0, "PM")
     with pytest.raises(ValueError):
         tcd.effective_stress(r, s, 1e3, "LM")
+
+
+def test_two_notch_length_finds_the_crossing_of_two_profiles():
+    """Synthetic profiles S_i Kt_i / (1 + r/a_i): the crossing solves the equation in closed form."""
+    r = np.linspace(0.0, 2.0, 2001)
+    S1, K1, a1 = 100.0, 5.0, 0.1
+    S2, K2, a2 = 150.0, 2.0, 1.0
+    L, s_ref = tcd.two_notch_length(r, K1 / (1 + r / a1), S1, r, K2 / (1 + r / a2), S2)
+    # S1 K1 / (1 + x/a1) = S2 K2 / (1 + x/a2)
+    p, q = S1 * K1, S2 * K2
+    x = (p - q) / (q / a1 - p / a2)
+    assert L == pytest.approx(2 * x, rel=1e-6)
+    assert s_ref == pytest.approx(p / (1 + x / a1), rel=1e-6)
+    with pytest.raises(ValueError):
+        tcd.two_notch_length(r, K2 / (1 + r / a2), S2, r, K1 / (1 + r / a1), S1)

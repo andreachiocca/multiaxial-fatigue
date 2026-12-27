@@ -26,6 +26,10 @@ Rules:
 - `summary.csv` must hold `material`, `reference`, `E` and `nu` (MPa and -). Other quantities
   (`sigma_UTS`, `sigma_y`, `K_Ic`, thresholds, fatigue limits) are added when the source prints
   them.
+- `summary.csv` may hold `calibration_basis`: `plain_and_notched` (default) or `notched_only`,
+  with status `decision`, its reason and its sources. `notched_only` (EN-GJS-600) means that
+  the plain specimens fail from defects the notch methods do not model, so they calibrate no
+  method (see the evaluation below).
 - `geometry.csv` links each specimen type to its FE case in `tools/fe_notched/cases.csv`
   (`fe_case`, checked by the reader) and to the 2D axisymmetric case (`fe_case_axi`, suffix
   `_AXI`). Plain reference specimens are specimen types without an FE case. `kt_*` are the
@@ -104,6 +108,13 @@ calibration rules, all in the script docstring:
   test cannot tell apart. Ground, hollow and CNC-Invest series are not candidates. With this
   pool the May 2021 notched lot (FAB051, FAB052) is calibrated; the November 2021 lot is not:
   its sharpest notch is weaker than its Kt predicts at long life.
+- **notched_only datasets** (EN-GJS-600: the plain specimens fail from shrinkage pores,
+  Benedetti et al. 2022 and Pedranz et al. 2023; maintainer decision). The calibrating series:
+  TCD and SED, sharp (c) and blunt (f) axial at R = -1 (two-notch crossing of the stress-distance
+  curves; equal averaged energy for `R_0`); MWCM + TCD, (c) and (f) axial plus sharp (d) torsion
+  (local shear at `L_M/2`); ECP, (c) and (f) axial for SWT, plus (d) torsion for FS and
+  Findley, whose constant the axial tests alone do not identify; ECP-CAIM limits from the notched
+  reference strengths. The plain series stay in the dataset and enter no statistic.
 - **Calibration lives.** 1e4 and min(2e6, the longest failure life of each fitted curve), so
   that no Basquin line is extrapolated beyond its failures (FABEST knees and run-outs lie between
   4e5 and 1e7 cycles).
@@ -120,7 +131,7 @@ calibration rules, all in the script docstring:
   the iterative search of Chiocca et al. (2025). Calibration on the axial R = -1 failures of two
   notch geometries (EN-GJS-600: sharp (c) and blunt (f), the calibration sets of the paper):
   SWT `r_c* = arg min S(r_c)`; FS and Findley (repository extension) `(k*, r_c*) = arg min
-  S(k, r_c)` on a grid (r_c 0.04-0.30 mm, k_FS 0-20, k_FI 0-1), with the scatter surface in
+  S(k, r_c)` on a grid (r_c 0.04-0.30 mm, k_FS 0-20, k_FI 0-3), with the scatter surface in
   `examples/data/notched/ecp_scatter_surface.csv` and grid edges flagged in
   `calibration.csv`. The authors' calibration polynomials are not used. `Sy` = 363 MPa
   (Pedranz et al. 2023, Table 1). The En3B round bars have no axial notched tests to calibrate

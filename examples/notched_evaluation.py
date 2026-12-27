@@ -27,6 +27,18 @@ Calibration data (shared by the methods of one group):
   failures end earlier (FABEST, knee and run-outs between 4e5 and 1e7) a Basquin line
   extrapolated to 2e6 falls below the run-out levels, so the calibration stays inside the data.
 
+Calibration basis (dataset summary ``calibration_basis``): ``plain_and_notched`` (default) as
+above, or ``notched_only`` for materials whose plain specimens fail from defects the notch
+methods do not model (EN-GJS-600: shrinkage pores, maintainer decision 2026-12-27; Benedetti et
+al. 2022, Pedranz et al. 2023). Then no plain specimen calibrates any method and every constant
+comes from notched specimens: TCD ``L_M(N_f)`` and the reference strength curve from the
+crossing of the stress-distance curves of two axial notches at ``N_1`` and ``N_2``
+(``tcd.two_notch_length``, the PM argument of Susmel & Taylor 2007 Fig. 2); SED ``R_0`` from the
+equal averaged energy of the two notches at ``N_2`` (the inverse search of Pedranz et al. 2023)
+and the energy curve on their failures; MWCM + TCD the uniaxial curve from the two-notch
+reference curve and the torsional curve from the local shear amplitude at ``L_M(N_f)/2`` of the
+torsion tests of one notch; ECP-CAIM the same reference strengths as limits.
+
 Methods:
 
 - **TCD** (``multifat.notch.tcd``, Susmel & Taylor 2007), Point and Line Methods with
@@ -120,7 +132,7 @@ ECP_MIN_COUNT = 5
 #: grids of the constants calibrated with r_c (no plain-specimen bound): FS k_FS, Findley k_FI
 ECP_CONSTANT_GRID = {
     "FS": tuple(float(i) for i in range(21)),  # 0 ... 20
-    "FIN": tuple(round(0.05 * i, 2) for i in range(21)),  # 0 ... 1
+    "FIN": tuple(round(0.15 * i, 2) for i in range(21)),  # 0 ... 3
 }
 FE_CASES = REPO_ROOT / "tools" / "fe_notched" / "cases.csv"
 N_1, N_A = 1e4, 2e6
@@ -142,6 +154,7 @@ class Group:
     methods: tuple[str, ...] = ("TCD", "SED")
     sed_types: tuple[str, ...] = ()  # specimen types with SED nodes (calibration first)
     plain_published: bool = False
+    calibration2: str = ""  # second calibration notch (notched_only datasets)
 
 
 @dataclass(frozen=True)
@@ -158,6 +171,8 @@ class MWCMGroup:
     plain_torsion: str = ""
     N_ref: float = 2e6
     notes: dict = field(default_factory=dict)
+    calibration2: str = ""  # notched_only: second axial notch (L_M and the axial curve)
+    torsion_notch: str = ""  # notched_only: notch whose torsion tests give the torsion curve
 
 
 #: Plain FABEST candidates: every solid plain bar turned at VSB and tested axially at R = -1 at
@@ -187,9 +202,9 @@ GROUPS = (
           FABEST_CTU_PLAIN, "V_r0.375_D12",
           ("V_r1.2_D12",), {"V_r0.375_D12": "FAB055_V0375", "V_r1.2_D12": "FAB056_V12"},
           sed_types=("V_r0.375_D12", "V_r1.2_D12")),
-    Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, (("plain_a", ""),), "sharp_c",
-          ("blunt_f",), {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX"},
-          sed_types=("sharp_c", "blunt_f")),
+    Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, (), "sharp_c", (),
+          {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX"},
+          sed_types=("sharp_c", "blunt_f"), calibration2="blunt_f"),
 )  # fmt: skip
 
 MWCM_GROUPS = (
@@ -202,7 +217,7 @@ MWCM_GROUPS = (
               {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX",
                "sharp_d": "GJS_D_SHARP_TOR", "blunt_g": "GJS_G_BLUNT_TOR",
                "sharp_e": "GJS_E_SHARP_COMB", "sharp90_i": "GJS_I_90_AX_AXI"},
-              plain_axial="plain_a", plain_torsion="plain_b"),
+              calibration2="blunt_f", torsion_notch="sharp_d"),
 )  # fmt: skip
 
 #: Series not evaluated, with the reason ("all" = every notch method or every series).
@@ -235,7 +250,10 @@ SKIPPED = (
     ("ECP", "En3B_SusmelTaylor2008", "all", "no axial notched per-test data to calibrate r_c on "
      "two notch geometries (Tables 1-3 hold multiaxial and torsion tests only); the ECP authors "
      "calibrated on the 2007 flat bars, whose 3D FE does not resolve the sphere"),
-    ("ECP", "GJS600_Pedranz2023", "plain_a, plain_b", "plain specimens: not used by the ECP (constants from the notched calibration sets)"),
+    ("all", "GJS600_Pedranz2023", "plain_a, plain_b", "calibration_basis = notched_only "
+     "(maintainer, 2026-12-27): the plain specimens fail from internal shrinkage pores, which the "
+     "notch methods do not model (Benedetti et al. 2022; Pedranz et al. 2023); they calibrate no "
+     "method and enter no statistic"),
 )  # fmt: skip
 
 
@@ -368,6 +386,7 @@ class Calibration:
     reason: str = ""
     plain_tests: list = field(default_factory=list)
     cal_tests: list = field(default_factory=list)
+    two_notch: dict = field(default_factory=dict)  # notched_only: L_M constants, second notch
 
 
 def calibrate_group(group: Group, ds) -> Calibration:
@@ -381,6 +400,8 @@ def calibrate_group(group: Group, ds) -> Calibration:
         ]
 
     rec = dict(group=group.name, dataset=group.dataset, R=group.R)
+    if calibration_basis(ds) == "notched_only":
+        return _two_notch_calibration(group, ds, rec, axial_failures)
     n_max = [math.inf]
     if group.plain_published:
         sA, k, NA = _published_curve(ds, "plain", group.R)
@@ -406,6 +427,48 @@ def calibrate_group(group: Group, ds) -> Calibration:
     return Calibration(plain, notched, N_2, rec, plain_tests=ptests, cal_tests=cal)
 
 
+def calibration_basis(ds) -> str:
+    """``notched_only`` or ``plain_and_notched`` (default), from the dataset summary."""
+    row = ds.summary.get("calibration_basis")
+    return row["value"] if row else "plain_and_notched"
+
+
+def two_notch_constants(prof_1, curve_1, prof_2, curve_2, N_2) -> dict:
+    """L_M(N_f) and the reference strength curve from two notched curves (notched_only).
+
+    At ``N_1`` and ``N_2`` the stress-distance curves of the two notches at their nominal
+    amplitudes cross at ``L/2`` (``tcd.two_notch_length``); the crossing stress is the reference
+    strength of the material at that life. Both laws are power laws through the two points.
+    """
+    L, ref = [], []
+    for N in (N_1, N_2):
+        Li, si = tcd.two_notch_length(*prof_1, tcd.woehler_amplitude(N, *curve_1, N_A),
+                                      *prof_2, tcd.woehler_amplitude(N, *curve_2, N_A))  # fmt: skip
+        L.append(Li)
+        ref.append(si)
+    A, B = tcd.length_curve(N_1, L[0], N_2, L[1])
+    k = math.log(N_2 / N_1) / math.log(ref[0] / ref[1])
+    sigma_A = ref[1] * (N_2 / N_A) ** (1 / k)
+    return dict(A=A, B=B, L_1=L[0], L_2=L[1], ref_1=ref[0], ref_2=ref[1], plain=(sigma_A, k))
+
+
+def _two_notch_calibration(group: Group, ds, rec: dict, failures) -> Calibration:
+    """notched_only datasets: no plain curve; two notched curves calibrate every method."""
+    if not group.calibration2:
+        why = "notched_only dataset without a second calibration notch"
+        return Calibration((math.nan, math.nan), (math.nan, math.nan), math.nan, rec, reason=why)
+    c1, c2 = failures(group.calibration), failures(group.calibration2)
+    curve_1 = fit_basquin([t.sigma_a for t in c1], [t.N_f for t in c1])
+    curve_2 = fit_basquin([t.sigma_a for t in c2], [t.N_f for t in c2])
+    N_2 = min(N_A, max(t.N_f for t in c1), max(t.N_f for t in c2))
+    rec.update(plain_curve="none (calibration_basis = notched_only)", plain_n=0,
+               calibration_type=f"{group.calibration} + {group.calibration2}",
+               notched_n=len(c1) + len(c2), notched_sigma_A=curve_1[0], notched_k=curve_1[1],
+               notched2_sigma_A=curve_2[0], notched2_k=curve_2[1], N_A=N_A, N_1=N_1, N_2=N_2)  # fmt: skip
+    return Calibration((math.nan, math.nan), curve_1, N_2, rec, cal_tests=c1 + c2,
+                       two_notch=dict(curve_2=curve_2, tests_2=c2))  # fmt: skip
+
+
 # -------------------------------------------------------------------------------------- TCD
 
 
@@ -415,6 +478,8 @@ def evaluate_tcd(group: Group, ds, cal: Calibration, profiles) -> tuple[list[dic
     if cal.reason:
         return [], dict(rec, skipped=cal.reason), cal.reason
     r, s = profiles[group.case[group.calibration]]
+    if cal.two_notch:
+        return _evaluate_tcd_two_notch(group, ds, cal, profiles, rec)
     ratios = [
         tcd.woehler_amplitude(N, *cal.plain, N_A) / tcd.woehler_amplitude(N, *cal.notched, N_A)
         for N in (N_1, cal.N_2)
@@ -446,6 +511,30 @@ def evaluate_tcd(group: Group, ds, cal: Calibration, profiles) -> tuple[list[dic
                     continue
                 for method in tcd.METHODS:
                     rows.append(_tcd_row(group, ds.name, role, t, method, r, s, c, cal.plain))
+    return rows, rec, ""
+
+
+def _evaluate_tcd_two_notch(group, ds, cal, profiles, rec):
+    """TCD of a notched_only group: L_M and the reference curve from the two calibration notches."""
+    p1, p2 = profiles[group.case[group.calibration]], profiles[group.case[group.calibration2]]
+    try:
+        c = two_notch_constants(p1, cal.notched, p2, cal.two_notch["curve_2"], cal.N_2)
+    except ValueError as err:
+        why = f"{group.name}: two-notch TCD calibration failed ({err})"
+        return [], dict(rec, skipped=why), why
+    rec.update(L_1=c["L_1"], L_2=c["L_2"], A=c["A"], B=c["B"], reference_sigma_A=c["plain"][0],
+               reference_k=c["plain"][1], profile=f"{group.case[group.calibration]} + "
+               f"{group.case[group.calibration2]}", skipped="")  # fmt: skip
+    rows = []
+    types = ((group.calibration, "design"), (group.calibration2, "design"))
+    types += tuple((st, "assessed") for st in group.assessed)
+    for st, role in types:
+        r, s = profiles[group.case[st]]
+        for t in ds.failures(st):
+            if t.R != group.R or t.load != "axial":
+                continue
+            for method in tcd.METHODS:
+                rows.append(_tcd_row(group, ds.name, role, t, method, r, s, c, c["plain"]))
     return rows, rec, ""
 
 
@@ -505,20 +594,30 @@ def evaluate_sed(group: Group, ds, cal: Calibration, nodes, geo) -> tuple[list[d
     cW = sed.c_W(group.R)
     W_cal = _unit_sed(group.case[group.calibration], nodes, geo)
     s_n = tcd.woehler_amplitude(cal.N_2, *cal.notched, N_A)
-    s_p = tcd.woehler_amplitude(cal.N_2, *cal.plain, N_A)
     g = geo[group.case[group.calibration]]
     r0 = sed.r_0(float(g["RHO"]), float(g["OMEGA"]))
     hi = 0.8 * 3.0 - r0  # nodes kept within 3 mm of the tip (tools/fe_notched/extract_sed_nodes.py)
+    if cal.two_notch:  # notched_only: both notches carry the same W_bar at N_2 (inverse search)
+        W_2 = _unit_sed(group.case[group.calibration2], nodes, geo)
+        g2 = geo[group.case[group.calibration2]]
+        hi = min(hi, 0.8 * 3.0 - sed.r_0(float(g2["RHO"]), float(g2["OMEGA"])))
+        s_2 = tcd.woehler_amplitude(cal.N_2, *cal.two_notch["curve_2"], N_A)
 
-    def gap(R_0):
-        return W_cal(R_0) * s_n**2 - s_p**2 / (2 * E)
+        def gap(R_0):
+            return W_cal(R_0) * s_n**2 - W_2(R_0) * s_2**2
+
+    else:
+        s_p = tcd.woehler_amplitude(cal.N_2, *cal.plain, N_A)
+
+        def gap(R_0):
+            return W_cal(R_0) * s_n**2 - s_p**2 / (2 * E)
 
     try:
         R_0 = optimize.brentq(gap, 1e-3, hi, xtol=1e-6)
     except ValueError:
-        why = (f"{group.name}: no R_0 in (0.001, {hi:.2f}) mm gives the calibration notch the "
-               f"plain energy at N_2 = {cal.N_2:.3g} (W ratio {W_cal(1e-3) * s_n**2 * 2 * E / s_p**2:.3g}"
-               f" at 0.001 mm, {W_cal(hi) * s_n**2 * 2 * E / s_p**2:.3g} at {hi:.2f} mm)")  # fmt: skip
+        why = (f"{group.name}: no R_0 in (0.001, {hi:.2f}) mm equalises the calibration energies "
+               f"at N_2 = {cal.N_2:.3g} (gap {gap(1e-3):.3g} at 0.001 mm, {gap(hi):.3g} at "
+               f"{hi:.2f} mm)")  # fmt: skip
         return [], dict(rec, skipped=why), why
     unit = {st: _unit_sed(group.case[st], nodes, geo)(R_0) for st in group.sed_types}
     rng = 2.0  # c_W Delta W_bar from the stress ranges (2 amplitudes; W ~ stress^2)
@@ -534,7 +633,8 @@ def evaluate_sed(group: Group, ds, cal: Calibration, nodes, geo) -> tuple[list[d
     rec.update(R_0=R_0, r_0=r0, W_A=W_A, k_W=k_W, design_n=len(design_N),
                unit_W_calibration=unit[group.calibration], skipped="")  # fmt: skip
     rows = []
-    for role, types in (("design", (group.calibration,)), ("assessed", group.assessed)):
+    design = (group.calibration, group.calibration2) if cal.two_notch else (group.calibration,)
+    for role, types in (("design", design), ("assessed", group.assessed)):
         for st in types:
             if st not in unit:
                 continue
@@ -550,6 +650,52 @@ def evaluate_sed(group: Group, ds, cal: Calibration, nodes, geo) -> tuple[list[d
 
 
 # -------------------------------------------------------------------------------- MWCM + TCD
+
+
+def mwcm_notched_constants(group: MWCMGroup, ds, tensors) -> tuple[mt.MWCMConstants, dict, dict]:
+    """notched_only: MWCM constants and L_M(N_f) from notched specimens only.
+
+    ``L_M`` and the uniaxial reference curve come from the two axial notches (``calibration``,
+    ``calibration2``) by the two-notch TCD argument; the torsional reference curve from the
+    torsion tests of ``torsion_notch``: the local shear amplitude ``(sigma_1 - sigma_3)/2`` at
+    ``L_M(N_f)/2`` on its bisector, fitted against ``N_f``; ``m = 1`` (no notched R > -1 limit
+    with a known reference strength).
+    """
+
+    def prof(case):
+        r, U = tensors[case]
+        return r, np.linalg.eigvalsh(U[:, 0])[:, -1]
+
+    def failures(st, load):
+        return [t for t in ds.failures(st) if t.R == -1 and t.load == load]
+
+    c1, c2 = failures(group.calibration, "axial"), failures(group.calibration2, "axial")
+    curve_1 = fit_basquin([t.sigma_a for t in c1], [t.N_f for t in c1])
+    curve_2 = fit_basquin([t.sigma_a for t in c2], [t.N_f for t in c2])
+    N_2 = min(N_A, max(t.N_f for t in c1), max(t.N_f for t in c2))
+    two = two_notch_constants(prof(group.case[group.calibration]), curve_1,
+                              prof(group.case[group.calibration2]), curve_2, N_2)  # fmt: skip
+    A, B = two["A"], two["B"]
+    r, U = tensors[group.case[group.torsion_notch]]
+    tor = failures(group.torsion_notch, "torsion")
+    local = []
+    for t in tor:
+        ev = np.linalg.eigvalsh(mt.tensors_at(r, U, 0.5 * A * t.N_f**B)[1])
+        local.append(t.tau_a * 0.5 * (ev[-1] - ev[0]))
+    tA, k0 = fit_basquin(local, [t.N_f for t in tor], group.N_ref)
+    sA, k1 = two["plain"][0] * (N_A / group.N_ref) ** (1 / two["plain"][1]), two["plain"][1]
+    c = mt.MWCMConstants(sigma_A=sA, tau_A=tA, k_tau_1=k1, k_tau_0=k0, N_A=group.N_ref, m_MWCM=1.0)
+    rec = dict(group=group.name, dataset=group.dataset, method="MWCM+TCD",
+               plain_curve="none (calibration_basis = notched_only)", sigma_A=sA, k_tau_1=k1,
+               tau_A=tA, k_tau_0=k0, N_A=group.N_ref, m_MWCM=1.0,
+               m_source="1 (no notched limit at R > -1 with a reference strength)",
+               rho_lim=c.rho_lim if 2 * tA > sA else "", n_notched=len(c1) + len(c2),
+               n_torsion=len(tor), calibration_type=f"{group.calibration} + {group.calibration2}"
+               f" (axial), {group.torsion_notch} (torsion)", L_1=two["L_1"], L_2=two["L_2"],
+               A=A, B=B, skipped="")  # fmt: skip
+    design = {(group.calibration, "axial"), (group.calibration2, "axial"),
+              (group.torsion_notch, "torsion")}  # fmt: skip
+    return c, rec, dict(A=A, B=B, design=design)
 
 
 def mwcm_constants(group: MWCMGroup, ds) -> tuple[mt.MWCMConstants, tuple, tuple, dict]:
@@ -591,19 +737,23 @@ def mwcm_constants(group: MWCMGroup, ds) -> tuple[mt.MWCMConstants, tuple, tuple
 def evaluate_mwcm(group: MWCMGroup, tensors) -> tuple[list[dict], dict]:
     """Calibrate MWCM + TCD on one group and evaluate its tests."""
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
-    c, plain, notched, rec = mwcm_constants(group, ds)
-    r, U = tensors[group.case[group.calibration]]
-    L = mt.calibrate_length_curve(r, U, plain, notched, c.N_A)
-    A, B = L["A"], L["B"]
-    rec.update(L_1=L["L_1"], L_2=L["L_2"], A=A, B=B, skipped="")
+    if calibration_basis(ds) == "notched_only":
+        c, rec, L = mwcm_notched_constants(group, ds, tensors)
+        A, B, design = L["A"], L["B"], L["design"]
+    else:
+        c, plain, notched, rec = mwcm_constants(group, ds)
+        r, U = tensors[group.case[group.calibration]]
+        L = mt.calibrate_length_curve(r, U, plain, notched, c.N_A)
+        A, B = L["A"], L["B"]
+        rec.update(L_1=L["L_1"], L_2=L["L_2"], A=A, B=B, skipped="")
+        design = set() if group.published else {(group.calibration, "axial")}
     rows = []
     for st in group.assessed:
         r, U = tensors[group.case[st]]
         for t in ds.failures(st):
             if t.sigma_b_a:
                 continue
-            role = "design" if (st == group.calibration and t.load == "axial" and t.R == -1
-                                and not group.published) else "assessed"  # fmt: skip
+            role = "design" if ((st, t.load) in design and t.R == -1) else "assessed"
             mean, amp = [t.sigma_m, t.tau_m], [t.sigma_a, t.tau_a]
             phase = [0.0, -t.phase_deg]  # module convention: torsion lags by delta
             try:
@@ -633,6 +783,7 @@ class ECPGroup:
     case: dict[str, str]
     plain_axial: str
     plain_torsion: str
+    calibration_torsion: tuple[str, ...] = ()  # torsion series added for FS and Findley
 
 
 ECP_GROUPS = (
@@ -641,7 +792,7 @@ ECP_GROUPS = (
              {"sharp_c": "GJS_C_SHARP_AX_AXI", "blunt_f": "GJS_F_BLUNT_AX_AXI",
               "sharp_d": "GJS_D_SHARP_TOR_AXI", "blunt_g": "GJS_G_BLUNT_TOR_AXI",
               "sharp_e": "GJS_E_SHARP_COMB_AXI", "sharp90_i": "GJS_I_90_AX_AXI"},
-             "plain_a", "plain_b"),
+             "plain_a", "plain_b", calibration_torsion=("sharp_d",)),
 )  # fmt: skip
 
 
@@ -696,19 +847,39 @@ def _ecp_value(d, centre, F, scale, criterion, E, nu, r_c, kw, refine=True):
                           F_m=[scale * v for v in m], phi=phi, refine=refine, **kw)  # fmt: skip
 
 
-def _ecp_kw(criterion: str, k: float | None, Sy: float) -> dict:
+def _ecp_kw(criterion: str, k: float | None, Sy: float, limits: dict | None = None) -> dict:
     if criterion == "FS":
         return dict(k_FS=k, Sy=Sy)
     if criterion == "FIN":
         return dict(k_FI=k)
+    if criterion == "CAIM":
+        return dict(limits or {})
     return {}
 
 
-def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict], list[dict]]:
-    """Calibrate (r_c, k) per criterion on the calibration sets, then evaluate the assessed series.
+def plain_limits(ds, group) -> dict:
+    """CAIM limits of the dataset: plain axial and torsion strengths at N_A (fitted), and Su."""
+    out = {}
+    for key, st, load in (("Sigm1", group.plain_axial, "axial"),
+                          ("Taum1", group.plain_torsion, "torsion")):  # fmt: skip
+        pts = [t for t in ds.failures(st) if t.R == -1 and t.load == load]
+        amp = [t.sigma_a if load == "axial" else t.tau_a for t in pts]
+        out[key] = fit_basquin(amp, [t.N_f for t in pts])[0]
+    out["Su"] = ds.constant("sigma_UTS")
+    return out
 
+
+def evaluate_ecp(
+    group: ECPGroup, elements, geo, tensors=None
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Calibrate (r_c, k) per criterion on the calibration sets, then evaluate the other series.
+
+    SWT and CAIM (no fitted constant) are calibrated on the axial R = -1 tests of
+    ``group.calibration`` (the papers' sets); FS and Findley, whose constant the axial tests
+    alone do not identify, also on the R = -1 torsion tests of ``group.calibration_torsion``.
     Returns the prediction rows, the calibration records and the scatter surfaces.
     """
+    from multifat.models.errors import MaterialScopeError
     from multifat.notch import ecp
 
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
@@ -718,52 +889,75 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
         d = elements[case]
         x0 = float(geo[case]["DN"]) / 2
         cand[case] = np.nonzero(np.hypot(d["x"][:, 0] - x0, d["x"][:, 1]) <= ECP_CANDIDATES)[0]
-    cal_tests = [t for st in group.calibration for t in ds.failures(st)
-                 if t.load == "axial" and t.R == -1]  # fmt: skip
-    N_cal = [t.N_f for t in cal_tests]
+    if calibration_basis(ds) == "notched_only":
+        mw = next(g for g in MWCM_GROUPS if g.dataset == group.dataset)
+        c_mw, _, _ = mwcm_notched_constants(mw, ds, tensors)
+        limits = dict(Sigm1=c_mw.sigma_A, Taum1=c_mw.tau_A, Su=ds.constant("sigma_UTS"))
+        limits_src = ("Sigm1, Taum1: reference strengths at N_A = 2e6 from the notched specimens "
+                      "(MWCM + TCD notched_only calibration); Su (summary)")  # fmt: skip
+    else:
+        limits = plain_limits(ds, group)
+        limits_src = "Sigm1, Taum1: plain curves at N_A = 2e6 (fitted); Su (summary)"
     rows, records, surfaces = [], [], []
     for criterion in ecp.CRITERIA:
         name = f"ECP-{criterion}"
         k_grid = ECP_CONSTANT_GRID.get(criterion, (None,))
+        sets = {(st, "axial") for st in group.calibration}
+        if k_grid != (None,):
+            sets |= {(st, "torsion") for st in group.calibration_torsion}
+        cal_tests = [t for st, load in sorted(sets) for t in ds.failures(st)
+                     if t.load == load and t.R == -1]  # fmt: skip
+        N_cal = [t.N_f for t in cal_tests]
+        calib_name = " + ".join(f"{st} ({load})" for st, load in sorted(sets))
+        if criterion == "CAIM":
+            try:
+                ecp.cp_factor(np.diag([0.0, 1.0, 0.0])[None], [1.0], "CAIM", E, nu, **limits)
+            except MaterialScopeError as err:
+                records.append(dict(
+                    group=group.name, dataset=group.dataset, method=name,
+                    constant_name=limits_src,
+                    constant=" ".join(f"{k}={v:.4g}" for k, v in limits.items()),
+                    skipped=f"{group.name}: CAIM out of its material scope ({err})",
+                ))  # fmt: skip
+                continue
 
-        def centre(t, r_c, kw, refine_search=False):
+        def centre(t, r_c, kw):
             d = elements[group.case[t.specimen_type]]
             F = _loads(t)
-            return (
-                d,
-                _ecp_search(d, F, criterion, E, nu, r_c, kw, cand[group.case[t.specimen_type]]),
-                F,
-            )
+            return d, _ecp_search(d, F, criterion, E, nu, r_c, kw,
+                                  cand[group.case[t.specimen_type]]), F  # fmt: skip
+
+        def amp(t):
+            return t.sigma_a if t.load == "axial" else t.tau_a
 
         # scatter surface on the 522-plane grid (screening). The calibration tests of one series
-        # (specimen type, axial, R = -1) differ only by the amplitude s: the centre is searched
+        # (specimen type and load, R = -1) differ only by the amplitude s: the centre is searched
         # at the series' median amplitude and ECP(s) = lin s + quad s^2 (exact: SWT quad only,
-        # Findley lin only, FS both) is read from the factors at s = 1 and 2 of that load.
-        series: dict[str, list] = {}
+        # Findley lin only, FS both; CAIM at R = -1: lin only) is read from the factors at s = 1
+        # and 2 of that load.
+        series: dict[tuple, list] = {}
         for n, t in enumerate(cal_tests):
-            series.setdefault(t.specimen_type, []).append(n)
+            series.setdefault((t.specimen_type, t.load), []).append(n)
         M = np.empty((len(k_grid), len(ECP_RC_GRID), len(cal_tests)))
         for i, k in enumerate(k_grid):
-            kw = _ecp_kw(criterion, k, Sy)
+            kw = _ecp_kw(criterion, k, Sy, limits)
             for j, r_c in enumerate(ECP_RC_GRID):
-                for st, idx in series.items():
-                    ref = sorted(idx, key=lambda n: cal_tests[n].sigma_a)[len(idx) // 2]
+                for (st, load), idx in series.items():
+                    ref = sorted(idx, key=lambda n: amp(cal_tests[n]))[len(idx) // 2]
                     d, c, F = centre(cal_tests[ref], r_c, kw)
-                    unit = cal_tests[ref].sigma_a
-                    F1 = ([1.0, 0.0], [0.0, 0.0], [0.0, 0.0])
+                    unit = amp(cal_tests[ref])
+                    F1 = ([1.0, 0.0] if load == "axial" else [0.0, 1.0], [0.0, 0.0], [0.0, 0.0])
                     e1 = _ecp_value(d, c, F1, unit, criterion, E, nu, r_c, kw, refine=False)
                     e2 = _ecp_value(d, c, F1, 2 * unit, criterion, E, nu, r_c, kw, refine=False)
                     lin, quad = (2 * e1 - e2 / 2) / unit, (e2 / 2 - e1) / unit**2
                     for n in idx:
-                        a = cal_tests[n].sigma_a
+                        a = amp(cal_tests[n])
                         M[i, j, n] = lin * a + quad * a**2
         if k_grid == (None,):
             cal = ecp.calibrate_control_radius(ECP_RC_GRID, M[0], N_cal)
-            k, on_bound, S_grid = (
-                None,
-                (cal.index in (0, len(ECP_RC_GRID) - 1), False),
-                cal.S_curve[None],
-            )
+            k = None
+            on_bound = (cal.index in (0, len(ECP_RC_GRID) - 1), False)
+            S_grid = cal.S_curve[None]
         else:
             cal = ecp.calibrate_radius_and_constant(ECP_RC_GRID, k_grid, M, N_cal)
             k, on_bound, S_grid = cal.constant, cal.on_bound, cal.S_surface
@@ -773,7 +967,7 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
                 surfaces.append(dict(group=group.name, method=name,
                                      constant="" if kk is None else kk, r_c=rr, S=S_grid[i, j]))  # fmt: skip
         # design curve at the optimum with the refined plane search
-        kw = _ecp_kw(criterion, k, Sy)
+        kw = _ecp_kw(criterion, k, Sy, limits)
         values = []
         for t in cal_tests:
             d, c, F = centre(t, r_c, kw)
@@ -781,33 +975,37 @@ def evaluate_ecp(group: ECPGroup, elements, geo) -> tuple[list[dict], list[dict]
         curve = ecp.fit_design_curve(values, N_cal)
         records.append(dict(
             group=group.name, dataset=group.dataset, method=name, r_c=r_c,
-            constant_name={"FS": "k_FS", "FIN": "k_FI"}.get(criterion, ""),
-            constant="" if k is None else k, A=curve.A, b=curve.b, S=curve.S,
-            S_screening=float(S_grid.min()), T_ECP=curve.T_ECP, n=curve.n,
-            r_c_on_bound=on_bound[0], constant_on_bound=on_bound[1] if k is not None else "",
-            Sy=Sy if criterion == "FS" else "", E=E, nu=nu,
-            calibration_type=" + ".join(group.calibration), skipped="",
+            constant_name={"FS": "k_FS", "FIN": "k_FI"}.get(criterion, limits_src
+                                                            if criterion == "CAIM" else ""),
+            constant=("" if k is None else k) if criterion != "CAIM" else
+            " ".join(f"{kk}={v:.4g}" for kk, v in limits.items()),
+            A=curve.A, b=curve.b, S=curve.S, S_screening=float(S_grid.min()),
+            T_ECP=curve.T_ECP, n=curve.n, r_c_on_bound=on_bound[0],
+            constant_on_bound=on_bound[1] if k is not None else "",
+            Sy=Sy if criterion == "FS" else "", E=E, nu=nu, calibration_type=calib_name,
+            skipped="",
         ))  # fmt: skip
         done = set()
-        for role, types in (("design", group.calibration), ("assessed", group.assessed)):
-            for st in types:
-                for t in ds.failures(st):
-                    cal_test = t.load == "axial" and t.R == -1 and st in group.calibration
-                    if (role == "design") != cal_test or t.test_id in done:
-                        continue
-                    done.add(t.test_id)
-                    d, c, F = centre(t, r_c, kw)
-                    e1 = _ecp_value(d, c, F, 1.0, criterion, E, nu, r_c, kw)
-                    e2 = _ecp_value(d, c, F, 2.0, criterion, E, nu, r_c, kw)
-                    lin, quad = 2 * e1 - e2 / 2, e2 / 2 - e1  # ECP(s) = lin s + quad s^2
-                    target = float(curve.ecp_at(t.N_f))
-                    if abs(quad) < 1e-12 * abs(lin):
-                        s_star = target / lin
-                    else:
-                        s_star = (-lin + math.sqrt(lin**2 + 4 * quad * target)) / (2 * quad)
-                    N_pred = float(curve.life(e1))
-                    rows.append(_row(name, group.name, ds.name, role, t, N_pred,
-                                     -math.log(s_star)))  # fmt: skip
+        types = dict.fromkeys(
+            list(group.calibration) + list(group.calibration_torsion) + list(group.assessed)
+        )
+        for st in types:
+            for t in ds.failures(st):
+                if t.test_id in done:
+                    continue
+                done.add(t.test_id)
+                role = "design" if ((st, t.load) in sets and t.R == -1) else "assessed"
+                d, c, F = centre(t, r_c, kw)
+                e1 = _ecp_value(d, c, F, 1.0, criterion, E, nu, r_c, kw)
+                e2 = _ecp_value(d, c, F, 2.0, criterion, E, nu, r_c, kw)
+                lin, quad = 2 * e1 - e2 / 2, e2 / 2 - e1  # ECP(s) = lin s + quad s^2
+                target = float(curve.ecp_at(t.N_f))
+                if abs(quad) < 1e-12 * abs(lin):
+                    s_star = target / lin
+                else:
+                    s_star = (-lin + math.sqrt(lin**2 + 4 * quad * target)) / (2 * quad)
+                N_pred = float(curve.life(e1))
+                rows.append(_row(name, group.name, ds.name, role, t, N_pred, -math.log(s_star)))
     return rows, records, surfaces
 
 
@@ -873,10 +1071,17 @@ def build() -> dict[str, str]:
         records.append(rec)
     elements = load_axi_elements()
     for group in ECP_GROUPS:
-        g_rows, recs, surf = evaluate_ecp(group, elements, geo)
+        g_rows, recs, surf = evaluate_ecp(group, elements, geo, tensors)
         rows += g_rows
         records += recs
         surfaces += surf
+        skipped += [
+            dict(
+                method=r["method"], dataset=r["dataset"], specimen_types="all", reason=r["skipped"]
+            )
+            for r in recs
+            if r.get("skipped")
+        ]
     head = ["Generated by examples/notched_evaluation.py; do not edit by hand."]
     columns = list(dict.fromkeys(k for rec in records for k in rec))
     records = [{k: rec.get(k, "") for k in columns} for rec in records]

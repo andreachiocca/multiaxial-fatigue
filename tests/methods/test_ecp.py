@@ -584,3 +584,44 @@ def test_joint_calibration_recovers_a_constructed_pair():
     assert (cal.constant, cal.r_c) == pytest.approx((0.5, 0.15))
     assert cal.on_bound == (False, False)
     assert cal.curve.S == pytest.approx(0.0, abs=1e-12)
+
+
+# ------------------------------------------------- ECP-CAIM (repository extension)
+
+CAIM_KW = dict(Sigm1=345.9, Taum1=268.3, Su=676.0)  # En3B 2008 plain limits (Table 4) and Su
+
+
+@pytest.mark.parametrize("r_c", [0.0, 0.05, 0.3])
+def test_caim_uniform_field_ecp_equals_local(r_c):
+    x = _lattice(0.05)
+    T = np.broadcast_to(np.stack([_uniaxial(1.0), _torsion(0.6)]), (len(x), 2, 3, 3))
+    load = dict(F_a=[150.0, 100.0], F_m=[50.0, 0.0], phi=[0.0, 90.0])
+    local = ecp.cp_factor(T[0], criterion="CAIM", E=E_EN3B, nu=NU_EN3B, **load, **CAIM_KW)
+    value = ecp.ecp_factor(
+        x, T, np.zeros(3), r_c, criterion="CAIM", E=E_EN3B, nu=NU_EN3B, **load, **CAIM_KW
+    )
+    assert value == pytest.approx(local, rel=1e-12)
+
+
+def test_caim_rc_zero_is_the_local_value_of_the_centre_node():
+    rng = np.random.default_rng(4)
+    x = rng.uniform(-1, 1, (40, 3))
+    A = rng.normal(size=(40, 1, 3, 3))
+    T = 0.5 * (A + np.swapaxes(A, -1, -2))
+    value = ecp.ecp_factor(x, T, x[9], 0.0, [100.0], "CAIM", E_EN3B, NU_EN3B, **CAIM_KW)
+    local = ecp.cp_factor(T[9], [100.0], "CAIM", E_EN3B, NU_EN3B, **CAIM_KW)
+    assert value == pytest.approx(local, rel=1e-12)
+
+
+def test_caim_reproduces_its_limits_and_scope():
+    """Index 1 at the reversed axial and torsion limits; Sigm1 < Taum1 is out of scope (d125)."""
+    from multifat.models.errors import MaterialScopeError
+
+    f, t = CAIM_KW["Sigm1"], CAIM_KW["Taum1"]
+    axial = ecp.cp_factor(_uniaxial(1.0)[None], [f], "CAIM", E_EN3B, NU_EN3B, **CAIM_KW)
+    torsion = ecp.cp_factor(_torsion(1.0)[None], [t], "CAIM", E_EN3B, NU_EN3B, **CAIM_KW)
+    assert axial == pytest.approx(1.0, rel=2e-3)
+    assert torsion == pytest.approx(1.0, rel=2e-3)
+    with pytest.raises(MaterialScopeError):
+        ecp.cp_factor(_uniaxial(1.0)[None], [100.0], "CAIM", E_EN3B, NU_EN3B,
+                      Sigm1=164.3, Taum1=170.9, Su=485.0)  # fmt: skip

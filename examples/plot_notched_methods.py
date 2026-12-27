@@ -40,10 +40,9 @@ METHODS = tuple(m for _, ms in PANELS for m in ms)
 LABEL = {"ECP-SWT": "SWT", "ECP-FIN": "Findley", "ECP-FS": "FS"}
 ECP_STYLE = {"ECP-SWT": (SERIES[3], "^"), "ECP-FIN": (SERIES[1], "D"), "ECP-FS": (SERIES[3], "^")}
 NOTE = {  # method limits shown in the panel (README "Notched specimens")
-    "MWCM+TCD": "EN-GJS-600: method limit (triaxial root\nat L_M/2, rho_lim = 0.96 < 1)",
-    "ECP-FS": "k_FS not identifiable from the axial\ncalibration sets; optimum at k_FS = 0;\n"
-    "FS scale open (factor 1/2)",
-    "ECP-FIN": "Findley: repository extension",
+    "MWCM+TCD": "EN-GJS-600: method limit (triaxial root\nat L_M/2, rho_lim < 1)",
+    "ECP-FS": "(k_FS, r_c) from (c), (f) axial and (d)\ntorsion; FS scale open (factor 1/2)",
+    "ECP-FIN": "Findley: repository extension,\n(k_FI, r_c) with (d) torsion",
 }
 DATASETS = {  # dataset -> (label, colour, marker)
     "En3B_SusmelTaylor2007": ("En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0], "o"),
@@ -140,8 +139,8 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
         fig,
         "Notched specimens: five notch methods on our data",
         "Each method calibrated on the dataset's own plain and notch tests; linear-elastic FE of\n"
-        "tools/fe_notched. TCD and SED see the axial tests only, ECP the EN-GJS-600 bars; points "
-        "on\nthe frame lie beyond it.",
+        "tools/fe_notched; EN-GJS-600 calibrated on notched specimens only. TCD and SED see the "
+        "axial\ntests only, ECP the EN-GJS-600 bars; points on the frame lie beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)

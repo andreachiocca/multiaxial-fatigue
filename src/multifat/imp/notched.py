@@ -10,7 +10,9 @@ importer schema (``imp/schema.py``) and dataset fingerprints it leaves untouched
     curves.csv     optional: published fitted curves where the per-test values are not printed
 
 Every value row names its source (table, page, sheet or file); ``status`` tells a published value
-from a derived or an assumed one. ``load_notched_dataset`` validates the files and raises
+from a derived or an assumed one, or a maintainer decision (``decision``). The optional summary
+quantity ``calibration_basis`` (``plain_and_notched``, default, or ``notched_only``) tells the
+evaluation which specimens may calibrate the notch methods. ``load_notched_dataset`` validates the files and raises
 ``NotchedDataError`` with every problem found.
 
 Repository choices:
@@ -48,7 +50,7 @@ TEST_COLUMNS = (
 CURVE_COLUMNS = (
     "specimen_type", "load", "R", "k", "amplitude_A", "N_A", "T", "n_data", "source", "note",
 )  # fmt: skip
-STATUS = ("published", "derived", "assumed")
+STATUS = ("published", "derived", "assumed", "decision")
 REQUIRED_SUMMARY = ("material", "reference", "E", "nu")
 CHANNELS = (("axial", "sigma_a", "sigma_m"), ("torsion", "tau_a", "tau_m"),
             ("bending", "sigma_b_a", "sigma_b_m"))  # fmt: skip

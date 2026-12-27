@@ -107,6 +107,11 @@ methods `FatemiSocie`, `SWT` and `Findley` through the refined plane search of `
   et al. 2025, Section 2). The shear amplitude is the minimum circumscribed circle of the papers
   (`longest_chord`), not the `rss` default of the plain FIN model; both agree under proportional
   loading.
+- **CAIM (repository extension).** `criterion="CAIM"` evaluates the repository CAIM criterion
+  (Böhme, Papuga & Lange 2026) on the averaged tensors. Its coefficients follow from the plain
+  limits (`Sigm1`, `Taum1`, and `Sig0`, `Tau0` or their estimates from `Su`) as CAIM prescribes;
+  only $r_c$ is calibrated. CAIM has no life law here, so its index $\sigma_{eq}/f_{-1}$ takes the
+  design curve $A N_f^b$ of the other factors. Its material scope ($f_{-1} \ge t_{-1}$) applies.
 - **Joint calibration of $r_c$ and the constant.** `calibrate_radius_and_constant` extends
   Eq. (7) of the 2026 paper to $(k^\star, r_c^\star) = \arg\min S(k, r_c)$ on a grid, for the
   constant of FS ($k_{FS}$) or Findley ($k_{FI}$); `JointCalibration.on_bound` flags a minimum on a
@@ -124,6 +129,7 @@ methods `FatemiSocie`, `SWT` and `Findley` through the refined plane search of `
 | $E$, $\nu$ | `E`, `nu` | MPa, – | elastic constants of the FE model | always |
 | $k$, $\sigma_y$ | `k_FS`, `Sy` | –, MPa | FS constant and monotonic yield strength | FS |
 | $k_{FI}$ | `k_FI` | – | Findley constant (repository extension) | FIN |
+| $f_{-1}$, $t_{-1}$, $f_0$, $t_0$, $S_u$ | `Sigm1`, `Taum1`, `Sig0`, `Tau0`, `Su` | MPa | plain limits (CAIM, repository extension) | CAIM |
 | $\mathbf{x}_i$, $\boldsymbol\sigma_i$ | `x_i`, `S_hist` | mm, MPa per unit load | linear-elastic FE, unit load cases | always |
 | $V_i$ | `volume` | mm$^3$ | element volumes (volume-weighted mean) | optional |
 | $F_{a,k}$, $F_{m,k}$, $\varphi_k$ | `F_a`, `F_m`, `phi` | load unit, degrees | loading of each unit case | always |

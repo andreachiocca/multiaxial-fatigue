@@ -1,21 +1,22 @@
 # Development continuation checkpoint
 
-## Notched evaluation: ECP-Findley, joint (k, r_c), FABEST CTU pool (branch `feat/notched-ecp-fs-findley-fabest`, 27 December 2026)
+## Notched evaluation: notched-only GJS, ECP-Findley/CAIM, joint (k, r_c), FABEST CTU pool (branch `feat/notched-ecp-fs-findley-fabest`, 27 December 2026)
 
-- **ECP.** Findley criterion and `calibrate_radius_and_constant` in `multifat.notch.ecp`;
-  the evaluation calibrates r_c (SWT) or (k, r_c) (FS, Findley) on the GJS sharp (c) + blunt (f)
-  axial tests; the authors' polynomials are never used. Results: SWT r_c* = 0.14 (S 0.329);
-  Findley (0.6, 0.14) S 0.325, tied with (0.3, 0.12); FS (0, 0.10) S 0.326 on the k = 0 edge,
-  valley flat to k = 20 (S 0.327): k_FS not identifiable from axial calibration sets.
-- **Predicted RMS e_L.** TCD-LM 0.105 (65), TCD-PM 0.220 (65), SED 0.162 (26), MWCM + TCD 0.455
-  (187; GJS 0.612, the 90 deg notch at R = 0.1 -1.13), ECP-SWT 0.119 (88), ECP-FIN 0.182 (88),
-  ECP-FS 0.520 (88).
-- **FABEST.** CTU plain batches pooled by F-test (7 of 12, p = 0.06); May 2021 lot calibrated
-  (TCD-LM 0.103, TCD-PM 0.115, SED 0.083 on FAB052); November 2021 lot still degenerate.
-- **GJS (i).** Back in (axisymmetric field); published Kt 4.46 flagged as a probable misprint.
-- **Next action.** Maintainer: identifiability of k_FS (add a torsion or mean-stress notch series
-  to the ECP calibration set?), MWCM + TCD on GJS.
-
+- **Notched-only calibration** (`calibration_basis = notched_only`, EN-GJS-600, maintainer):
+  TCD two-notch crossing (c, f): L_M = 0.338 N^-0.047 mm (L 0.22 -> 0.17 mm), reference
+  sigma_A = 317 MPa at 2e6 (plain 164); SED R_0 = 0.124 mm from equal energies of (c), (f);
+  MWCM + TCD tau_A = 352 MPa from (d) at L_M/2; ECP SWT on (c, f), FS and Findley on (c, f, d).
+- **ECP.** SWT r_c* = 0.14 (S 0.329); FS (k, r_c) = (1, 0.10) S 0.95; Findley (1.95, 0.18) S 0.54;
+  both interior (scatter surface in `examples/data/notched/ecp_scatter_surface.csv`); CAIM out
+  of scope (f/t = 0.90 from the notched reference strengths).
+- **Predicted RMS e_L.** TCD-LM 0.103 (57), TCD-PM 0.209 (57), SED 0.098 (18), MWCM + TCD 0.454
+  (167; GJS 0.644), ECP-SWT 0.119 (88), ECP-FIN 0.205 (76), ECP-FS 0.315 (76). GJS TCD and SED
+  have no predicted tests left (both axial notches calibrate them).
+- **FABEST.** CTU plain batches pooled by F-test (7 of 12, p = 0.06); May 2021 lot calibrated;
+  November 2021 lot degenerate. **GJS (i)** back with the axisymmetric field (Kt 4.46 flagged).
+- **Figures.** `docs/images/notched_methods.png` (six panels) and
+  `docs/images/notched_methods_comparison.png` (RMS e_L by method, per dataset, calibration apart).
+- **Next action.** Maintainer review; MWCM + TCD on GJS remains at its method limit.
 
 ## Notched datasets and the notch-method homepage figure (branch `feat/notched-dataset-figure`, 26 December 2026)
 
