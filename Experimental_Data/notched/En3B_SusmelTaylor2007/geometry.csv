@@ -1,0 +1,8 @@
+# Susmel L., Taylor D. (2007), Fatigue Fract Engng Mater Struct 30:567-581, doi:10.1111/j.1460-2695.2007.01122.x
+# Fig. 5 p.574: flat specimens W = 25, thickness 6 mm, tension; Kt on the gross section (Table 2). Three-point-bending specimens: no FE case, no per-test data.
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+plain,"flat dog-bone, neck 17 mm",,,,,1,,gross,gross,Fig. 5; Table 2 p.576,published,
+V_notch,"single-edge V notch depth 4, 60 deg",EN3B07_V,,0.12,60,16.2,,gross,gross,Fig. 5; text p.574; Table 2,published,single edge as drawn (the text does not say)
+U_notch,single-edge U notch depth 5,EN3B07_U,,1.5,0,6.1,,gross,gross,Fig. 5; Table 2,published,single edge as drawn
+hole_8,central hole d = 8,EN3B07_H80,,4,,3.4,,gross,gross,Fig. 5; Table 2,published,
+hole_3.5,central hole d = 3.5,EN3B07_H35,,1.75,,3.1,,gross,gross,Fig. 5; Table 2,published,

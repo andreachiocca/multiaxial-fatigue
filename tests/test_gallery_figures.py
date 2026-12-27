@@ -103,3 +103,65 @@ def test_readme_batch_transfer_numbers_follow_the_data():
     assert f"−{-pct('Reis', 'Santus')} % from Reis" in readme
     assert f"−{-pct('FABEST', 'Santus')} % from FABEST" in readme
     assert f"(−{-pct('FABEST', 'Reis')} % and +{pct('Reis', 'FABEST')} %)" in readme
+
+
+def test_notched_evaluation_tcd_rows_are_current():
+    """The TCD rows of examples/data/notched/predictions.csv equal a fresh run (SED and MWCM + TCD
+    take about two minutes: ``examples/notched_evaluation.py --check``)."""
+    from examples import notched_evaluation as ne
+
+    profiles, rows = ne.load_profiles(), []
+    for group in ne.GROUPS:
+        ds = ne.load_notched_dataset(ne.NOTCHED_DIR / group.dataset)
+        rows += ne.evaluate_tcd(group, ds, ne.calibrate_group(group, ds), profiles)[0]
+    fresh = ne._csv([], rows).splitlines()[1:]
+    committed = [
+        line
+        for line in (ne.OUT_DIR / "predictions.csv").read_text(encoding="utf-8").splitlines()
+        if line.startswith("TCD-")
+    ]
+    assert fresh == committed, "rerun examples/notched_evaluation.py"
+
+
+def test_notched_summary_follows_the_predictions():
+    from examples import notched_evaluation as ne
+
+    rows = ne.read_csv("predictions.csv")
+    for r in rows:
+        for k in ("e_L", "life_error_log10"):
+            r[k] = float(r[k]) if r[k] else float("nan")
+    fresh = {(r["method"], r["group"], r["role"]): r for r in ne.summarise(rows)}
+    committed = ne.read_csv("summary.csv")
+    assert len(fresh) == len(committed)
+    for c in committed:
+        f = fresh[c["method"], c["group"], c["role"]]
+        assert int(c["n"]) == f["n"]
+        for k in ("e_L_mean", "e_L_rms", "within_factor_3"):
+            assert float(c[k]) == pytest.approx(f[k], rel=1e-4, abs=1e-6), (c, k)
+
+
+def test_readme_notched_numbers_follow_the_data():
+    """The numbers quoted in the README section are those of the committed summary."""
+    from examples.plot_notched_methods import headline
+    from examples.notched_evaluation import read_csv
+
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    s = headline()
+    for method, label in (("TCD-LM", "TCD, Line Method"), ("TCD-PM", "TCD, Point Method"),
+                          ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD"),
+                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie")):  # fmt: skip
+        a = s[method]["assessed"]
+        quoted = (
+            f"**{label}**: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
+            f"(mean {a['mean']:+.2f}, {100 * a['f3']:.0f} % within a factor 3 on life)"
+        )
+        assert quoted in readme, quoted
+    en3b = next(
+        r
+        for r in __import__("examples.notched_evaluation", fromlist=["x"]).read_csv("summary.csv")
+        if r["method"] == "MWCM+TCD" and r["group"] == "En3B 2008" and r["role"] == "assessed"
+    )
+    assert f"{float(en3b['e_L_rms']):.2f} on the multiaxial En3B bars" in readme
+    rc = {r["method"]: float(r["r_c"]) for r in read_csv("calibration.csv") if r.get("r_c")}
+    assert rc["ECP-SWT"] == rc["ECP-FS"] == 0.14  # quoted for SWT; FS within a grid step
+    assert "$r_c^\\star$ = 0.14 mm" in readme

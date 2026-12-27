@@ -6,6 +6,44 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched-specimen datasets and the first notch-method figure
+
+- **Format and reader.** `Experimental_Data/notched/<dataset>/` holds `summary.csv`,
+  `geometry.csv`, `tests.csv` and optional `curves.csv`, with `#` provenance headers; read and
+  validated by `multifat.imp.notched.load_notched_dataset` ([notched data format](docs/notched-data-format.md)).
+  The plain-specimen importer schema and the dataset fingerprints are unchanged.
+- **Datasets.** En3B round bars of Susmel & Taylor 2008 (Tables 1-3, 101 tests); En3B flat bars
+  of Susmel & Taylor 2007 (74 digitised points: the ECP repository files, relicensed MIT by the
+  copyright holder A. Chiocca on 2026-12-23, and five points of `10_En3B.xlsx`); EN-GJS-600 of
+  Pedranz et al. 2023 (Appendix A, 233 tests, run-outs inferred and checked against the Zenodo
+  files of Chiocca et al. 2025); AISI 316L wrought of Braun et al. 2024 (Tables 5-6, 42 tests);
+  FABEST FAB050-FAB056 with the plain curves of the same lots (`tools/convert_fabest_notched.py`).
+  `tests/test_notched_data.py` checks counts, spot values against the PDFs and the supplied
+  workbooks `10_En3B.xlsx` and `11_GJS600.xlsx`.
+- **Evaluation and figure.** `examples/notched_evaluation.py` calibrates TCD (Point and Line
+  Methods, Susmel & Taylor 2007 strategy 2), the averaged SED (R_0 by the equal-energy condition
+  on the calibration notch) and MWCM + TCD (Susmel & Taylor 2008) on each dataset's own plain and
+  sharpest-notch curves and predicts the other notches: load-equivalent and life errors, design
+  and assessed tests apart, calibration record and skipped series with reasons in
+  `examples/data/notched/`. Plain curves of one lot are pooled only when an F-test does not
+  reject a common line; calibration lives stay inside the fitted failures. Homepage figure
+  `docs/images/notched_methods.png` (`examples/plot_notched_methods.py`, in
+  `generate_gallery.py`) and README section "Notched specimens". ECP is listed as skipped
+  (meshes not resolving the control sphere). Bisector tensors and SED nodes of the round bars in
+  `tests/data/notch/notched_bar_bisector_tensors.csv` and `sed_nodes_evaluation.csv`.
+- **ECP in the evaluation (26 December 2026).** On the 2D axisymmetric GJS models (FE results
+  res_v6, 60 jobs): circle of radius `r_c` with area weights, iterative centre search,
+  `r_c* = 0.14 mm` for FS and SWT on the sharp and blunt axial calibration sets (the paper:
+  0.12 and 0.14 mm); `k_FS` from the plain axial and torsion curves (at its bound 3). GJS (e)
+  back in the evaluation with the 0.23 mm FE (PR #231). Figure with six panels (five methods,
+  ECP with SWT and FS), README numbers and tests refreshed; GJS tests stopped at 2e6 or 3e6
+  cycles are run-outs (maintainer decision, final).
+- **Maintainer decisions (26 December 2026).** GJS run-outs by the rule of Benedetti et al.
+  2022 (terminated at 5e6 cycles); the 15 rows at 2e6 and 3e6 cycles are marked `unclear` and
+  left out of the analyses (`NotchedDataset.failures`). The five En3B 2007 points from
+  `10_En3B.xlsx` were located in Figs. 6a-6b and kept. FAB055 radius 0.375 mm. Braun stays out
+  (no Kt basis in the paper). GJS (e) waits for the FE rerun with the measured radius.
+
 ### MWCM with the Theory of Critical Distances (multifat.notch.mwcm_tcd)
 
 - **New notch module.** The MWCM applied at the Point Method distance of the TCD (Susmel & Taylor
@@ -807,7 +845,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - Enforced strict identifiability guards: Palmgren requires $\ge 2p = 8$ tests and low-cycle data to identify the offset $B$; on datasets without low-cycle observations (e.g. AISI 316L HCF data) the fit is rejected with singular covariance or parameter on bound, never silently falling back to Basquin.
 - Added comprehensive unit tests in `tests/test_sn_curves.py` covering parameter recovery, asymptotic limits, round-trip inverses, survival shifts, unidentifiability diagnostics, and pipeline integration.
 
-
 ### Relative RMS load error ranking, complexity axis and family selection (issue #57, decision d116)
 
 - Established the relative RMS load error against the material median as the cross-material accuracy KPI
@@ -827,7 +864,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
   exporting `summary_ranking.csv`, `family_selection.csv`, and `ranking_cell_stats.csv`.
 - Added unit tests in `tests/test_ranking.py` covering complexity counts, cell statistics, 1-SE selection,
   equivalence classes, and CLI workflows.
-
 
 ### Master-curve DP_inf refactor and censored S–N fitting with run-outs (issue #38, decision d115)
 
@@ -1287,7 +1323,6 @@ methods; calibration and statistics; data and import; documentation). Changes:
 - `eval/load_error.py`: the secant search in ln s stops beyond |ln s| = 10 and falls back to the
   bisection, as documented, instead of overflowing (SSF extrapolated on FABEST). Regression
   snapshot: no existing output changes.
-
 
 - Homepage data provenance manifests (issue #80): `examples/homepage_data.py` writes paired
   `.manifest.json` files alongside `examples/data/load_error_ranking.csv` and

@@ -1,0 +1,48 @@
+# Braun M. et al. (2024), Materials & Design 244:113122, doi:10.1016/j.matdes.2024.113122
+# Tables 5-6 p.13, wrought rows only (hot-rolled and annealed 4 mm sheet): flat notched specimens, axial, R = 0, 8 Hz (Section 5.1).
+# The tables print the nominal stress RANGE; sigma_a = sigma_m = range/2 (derived). Nominal section: net (24 mm^2, p.3; INFERRED).
+# N_f = cycles to failure (fracture); run-outs as printed. WAAM and PBF-LB/M rows not transcribed (other materials).
+# Checked against the rendered p.13 (the 10 cells of PROVENANCE.md d160 included).
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note
+V_notch_1,V_notch,axial,0,140,0,0,140,0,0,0,8,38505,0,,Table 5 p.13,printed range 280 MPa
+V_notch_2,V_notch,axial,0,125,0,0,125,0,0,0,8,89454,0,,Table 5 p.13,printed range 250 MPa
+V_notch_3,V_notch,axial,0,108.5,0,0,108.5,0,0,0,8,201484,0,,Table 5 p.13,printed range 217 MPa
+V_notch_4,V_notch,axial,0,120,0,0,120,0,0,0,8,247818,0,,Table 5 p.13,printed range 240 MPa
+V_notch_5,V_notch,axial,0,108.5,0,0,108.5,0,0,0,8,281733,0,,Table 5 p.13,printed range 217 MPa
+V_notch_6,V_notch,axial,0,100,0,0,100,0,0,0,8,347141,0,,Table 5 p.13,printed range 200 MPa
+V_notch_7,V_notch,axial,0,104,0,0,104,0,0,0,8,347221,0,,Table 5 p.13,printed range 208 MPa
+V_notch_8,V_notch,axial,0,100,0,0,100,0,0,0,8,369481,0,,Table 5 p.13,printed range 200 MPa
+V_notch_9,V_notch,axial,0,95,0,0,95,0,0,0,8,436200,0,,Table 5 p.13,printed range 190 MPa
+V_notch_10,V_notch,axial,0,96,0,0,96,0,0,0,8,515532,0,,Table 5 p.13,printed range 192 MPa
+V_notch_11,V_notch,axial,0,94,0,0,94,0,0,0,8,516299,0,,Table 5 p.13,printed range 188 MPa
+V_notch_12,V_notch,axial,0,90,0,0,90,0,0,0,8,603574,0,,Table 5 p.13,printed range 180 MPa
+V_notch_13,V_notch,axial,0,100,0,0,100,0,0,0,8,754651,0,,Table 5 p.13,printed range 200 MPa
+V_notch_14,V_notch,axial,0,104,0,0,104,0,0,0,8,1031849,0,,Table 5 p.13,printed range 208 MPa
+V_notch_15,V_notch,axial,0,91.5,0,0,91.5,0,0,0,8,2063734,1,printed (test result),Table 5 p.13,printed range 183 MPa
+V_notch_16,V_notch,axial,0,91.5,0,0,91.5,0,0,0,8,2571273,1,printed (test result),Table 5 p.13,printed range 183 MPa
+V_notch_17,V_notch,axial,0,95,0,0,95,0,0,0,8,2673288,1,printed (test result),Table 5 p.13,printed range 190 MPa
+V_notch_18,V_notch,axial,0,90,0,0,90,0,0,0,8,2700129,1,printed (test result),Table 5 p.13,printed range 180 MPa
+V_notch_19,V_notch,axial,0,85,0,0,85,0,0,0,8,10000000,1,printed (test result),Table 5 p.13,printed range 170 MPa
+V_notch_20,V_notch,axial,0,96,0,0,96,0,0,0,8,10000000,1,printed (test result),Table 5 p.13,printed range 192 MPa
+V_notch_21,V_notch,axial,0,100,0,0,100,0,0,0,8,10000000,1,printed (test result),Table 5 p.13,printed range 200 MPa
+V_notch_22,V_notch,axial,0,90,0,0,90,0,0,0,8,10248220,1,printed (test result),Table 5 p.13,printed range 180 MPa
+U_notch_1,U_notch,axial,0,158.5,0,0,158.5,0,0,0,8,91731,0,,Table 6 p.13,printed range 317 MPa
+U_notch_2,U_notch,axial,0,158.5,0,0,158.5,0,0,0,8,98171,0,,Table 6 p.13,printed range 317 MPa
+U_notch_3,U_notch,axial,0,150,0,0,150,0,0,0,8,111717,0,,Table 6 p.13,printed range 300 MPa
+U_notch_4,U_notch,axial,0,154,0,0,154,0,0,0,8,129814,0,,Table 6 p.13,printed range 308 MPa
+U_notch_5,U_notch,axial,0,146,0,0,146,0,0,0,8,220373,0,,Table 6 p.13,printed range 292 MPa
+U_notch_6,U_notch,axial,0,141.5,0,0,141.5,0,0,0,8,223607,0,,Table 6 p.13,printed range 283 MPa
+U_notch_7,U_notch,axial,0,137.5,0,0,137.5,0,0,0,8,249456,0,,Table 6 p.13,printed range 275 MPa
+U_notch_8,U_notch,axial,0,133.5,0,0,133.5,0,0,0,8,283473,0,,Table 6 p.13,printed range 267 MPa
+U_notch_9,U_notch,axial,0,141.5,0,0,141.5,0,0,0,8,337118,0,,Table 6 p.13,printed range 283 MPa
+U_notch_10,U_notch,axial,0,144,0,0,144,0,0,0,8,347909,0,,Table 6 p.13,printed range 288 MPa
+U_notch_11,U_notch,axial,0,125,0,0,125,0,0,0,8,415552,0,,Table 6 p.13,printed range 250 MPa
+U_notch_12,U_notch,axial,0,150,0,0,150,0,0,0,8,424117,0,,Table 6 p.13,printed range 300 MPa
+U_notch_13,U_notch,axial,0,129,0,0,129,0,0,0,8,660562,0,,Table 6 p.13,printed range 258 MPa
+U_notch_14,U_notch,axial,0,121,0,0,121,0,0,0,8,2134445,1,printed (test result),Table 6 p.13,printed range 242 MPa
+U_notch_15,U_notch,axial,0,137.5,0,0,137.5,0,0,0,8,2366590,1,printed (test result),Table 6 p.13,printed range 275 MPa
+U_notch_16,U_notch,axial,0,133.5,0,0,133.5,0,0,0,8,2400000,1,printed (test result),Table 6 p.13,printed range 267 MPa
+U_notch_17,U_notch,axial,0,129,0,0,129,0,0,0,8,2598329,1,printed (test result),Table 6 p.13,printed range 258 MPa
+U_notch_18,U_notch,axial,0,125,0,0,125,0,0,0,8,2676338,1,printed (test result),Table 6 p.13,printed range 250 MPa
+U_notch_19,U_notch,axial,0,125,0,0,125,0,0,0,8,3456187,1,printed (test result),Table 6 p.13,printed range 250 MPa
+U_notch_20,U_notch,axial,0,137.5,0,0,137.5,0,0,0,8,3955089,1,printed (test result),Table 6 p.13,printed range 275 MPa

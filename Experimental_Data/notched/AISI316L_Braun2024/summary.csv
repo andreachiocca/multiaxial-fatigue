@@ -1,0 +1,7 @@
+# Braun M. et al. (2024), Materials & Design 244:113122, doi:10.1016/j.matdes.2024.113122
+# Static properties are not printed (the paper cites its ref. [35]); the plain wrought tests are 27_AISI316L_Braun.xlsx (digitised).
+quantity,value,unit,source,status
+material,AISI 316L (1.4404) wrought,,p.3,published
+reference,doi:10.1016/j.matdes.2024.113122,,,published
+E,200000,MPa,not printed; tools/fe_notched/cases.csv,assumed
+nu,0.3,-,not printed; tools/fe_notched/cases.csv,assumed

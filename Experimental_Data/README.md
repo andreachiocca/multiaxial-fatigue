@@ -6,6 +6,9 @@ fatigue properties. The `Average` named-cell convention is supported; revised fi
 The strength ratio `K` remains a derived workbook quantity; the pipeline does not fit it.
 Missing properties remain unavailable. Existing empirical fatigue-property estimates are restricted to supported steel inputs and reported explicitly.
 
+Notched-specimen tests are kept separately, as CSV files in `notched/<dataset>/`, which this
+importer does not read; see the [notched data format](../docs/notched-data-format.md).
+
 `Dataset` retains all original measurements, loading conditions, specimen IDs,
 references and geometry information. Current analyses use plain specimens only.
 The `Run out (Yes/No)` column determines observation status independently of the

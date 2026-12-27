@@ -1,0 +1,9 @@
+# Susmel L., Taylor D. (2008), Fatigue Fract Engng Mater Struct 31:1047-1064, doi:10.1111/j.1460-2695.2008.01296.x
+# Material: En3B commercial cold-rolled low-carbon steel (p.1055); not the batch of Susmel & Taylor 2007.
+quantity,value,unit,source,status
+material,En3B,,p.1055,published
+reference,doi:10.1111/j.1460-2695.2008.01296.x,,,published
+E,208500,MPa,p.1055,published
+nu,0.3,-,not given; tools/fe_notched/cases.csv,assumed
+sigma_UTS,676,MPa,p.1055,published
+sigma_y,653,MPa,p.1055,published
