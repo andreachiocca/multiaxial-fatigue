@@ -6,6 +6,23 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched FE package v7: En8 and AM 316L round bars (tools/fe_notched, 28 December 2026)
+
+- **Cases.** Twelve new cases (24 jobs), 3D `notched_bar` and 2D `notched_bar_axi` each:
+  Faruq & Susmel 2019 En8 U notches (D38/D18, R1.5, R3, R6, depth 10; Fig. 5a p.29; published
+  net Kt 2.69/1.34, 2.12/1.24, 1.72/1.20 from analytical solutions) and Wang et al. 2021 AM 316L
+  (D12/D8; 90° V R0.07, semicircular R2, circular groove R5; Fig. 7 p.38; no Kt published).
+  En8 nu assumed 0.3 (E/(2G) - 1 = 0.2995 from Fig. 5d-e); the blunt R6 profile is flagged
+  (no flanks drawn, depth 10 > R6).
+- **Sharp roots.** `build_package.axi_suni` halves the uniform size of the axisymmetric mesh until
+  `SUNI <= RHO/4`; only AM316L_R007 changes (0.01 and 0.005 mm). Existing case macros unchanged.
+- **Package.** `build_package.py --new CASE ...` writes `run_new.bat` into the zip (only the jobs
+  of the new cases); `fe_notched_v7.zip` runs the 24 new jobs.
+- **Data.** The En8 and AM 316L `geometry.csv` link the new cases (`fe_case`, `fe_case_axi`);
+  En8 opening angle 0 (U notch as drawn) and page p.10 for E, UTS, yield and Kt (was p.9). With
+  no FE result the notch evaluation still skips them (outputs unchanged, `--check` passes).
+  Nesládek 2024 and Braun 2022 stay without FE case (geometry incomplete).
+
 ### ECP-Findley, joint (k, r_c) calibration, FABEST CTU plain pool (27 December 2026)
 
 - **ECP.** Findley as a third criterion of `multifat.notch.ecp` (`criterion="FIN"`, repository

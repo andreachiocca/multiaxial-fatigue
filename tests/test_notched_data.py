@@ -241,12 +241,32 @@ def test_fabest_dataset_is_the_conversion_of_the_database():
     assert ds.geometry["hole_d2_D12_tor"]["nominal_section"] == "gross"
 
 
+# FE cases of package v7 (tools/fe_notched), not yet run: linked, but outside the evaluation groups
+FE_V7 = {
+    "En8_FaruqSusmel2019": {"sharp_r1.5": "EN8_R150", "intermediate_r3": "EN8_R300",
+                            "blunt_r6": "EN8_R600"},
+    "AM316L_WangWangSusmel2021": {"plain": "", "sharp_r0.07": "AM316L_R007",
+                                  "intermediate_r2": "AM316L_R200", "blunt_r5": "AM316L_R500"},
+}  # fmt: skip
+
+
 @pytest.mark.parametrize("name", OPEN_DATASETS)
-def test_open_datasets_have_no_fe_case_yet(name):
-    """Data only: no FE model, so the notch evaluation (explicit groups) does not use them."""
+def test_open_datasets_are_outside_the_notch_evaluation(name):
+    """Data only for Nesladek and Braun (no FE case: geometry incomplete or unchecked); En8 and
+    AM 316L link the package-v7 FE cases, whose results do not exist yet, so the notch evaluation
+    (explicit groups) uses none of the four."""
+    sys.path.insert(0, str(ROOT / "examples"))
+    from notched_evaluation import ECP_GROUPS, GROUPS, MWCM_GROUPS
+
     ds = _load(name)
-    assert all(g["fe_case"] == "" and g["fe_case_axi"] == "" for g in ds.geometry.values())
-    assert "no FE model yet" in " ".join(ds.header["geometry"])
+    links = {k: (g["fe_case"], g["fe_case_axi"]) for k, g in ds.geometry.items()}
+    if name in FE_V7:
+        assert links == {k: (c, c + "_AXI" if c else "") for k, c in FE_V7[name].items()}
+        assert "package v7" in " ".join(ds.header["geometry"])
+    else:
+        assert all(v == ("", "") for v in links.values())
+        assert "no FE model yet" in " ".join(ds.header["geometry"])
+    assert name not in {g.dataset for g in (*GROUPS, *MWCM_GROUPS, *ECP_GROUPS)}
     assert all(t.source for t in ds.tests) and ds.summary["E"]["status"] in ("published", "assumed")
 
 

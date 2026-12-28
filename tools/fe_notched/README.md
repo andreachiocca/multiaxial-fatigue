@@ -1,6 +1,6 @@
 # Notched specimens: APDL models for the FE input of multifat
 
-Linear-elastic ANSYS MAPDL models of the notched specimens of five sources. They produce the
+Linear-elastic ANSYS MAPDL models of the notched specimens of seven sources. They produce the
 stress fields that notch-effect criteria (Theory of Critical Distances and others) need. No FE
 result is in the repository yet: this folder holds the models, a batch file to run them, and a
 converter for the results. Software checks only, not a scientific validation.
@@ -19,7 +19,9 @@ the root element size is halved), so every factor comes with a convergence check
 | Benedetti et al. 2022 (EN-GJS-600-3) | GJS_C … GJS_I (6) | round bar D20 or D18.6 / D14, 60° and 90° V notch | axial, torsion, bending | 1.68 to 5.61 (net, inferred) |
 | Braun et al. 2024 (AISI 316L) | BRAUN_U, BRAUN_V | flat 14 × 4, single-edge U (R2) or V (R0.05, 135°), opposite R30 cutout | axial | 1.87, 5.75 (basis not stated) |
 | Susmel & Taylor 2007 (En3B) | EN3B07_V, _U, _H80, _H35 | flat 25 × 6, single-edge V/U, central hole D8/D3.5 | axial | 16.2, 6.1, 3.4, 3.1 (gross) |
-| Axisymmetric twins of the GJS and En3B 2008 bars | `<case>_AXI` (9) | same geometry, source and published Kt as the 3D row | axial, torsion | as the 3D row |
+| Faruq & Susmel 2019 (En8) | EN8_R150, _R300, _R600 | round bar D38/D18, U notch R1.5, R3, R6 (depth 10, parallel flanks) | axial, torsion, bending | 2.69/1.34, 2.12/1.24, 1.72/1.20 (net, analytical) |
+| Wang et al. 2021 (AM 316L) | AM316L_R007, _R200, _R500 | round bar D12/D8, 90° V R0.07, semicircular R2, circular groove R5 | axial, torsion, bending | none |
+| Axisymmetric twins of the GJS, En3B 2008, En8 and AM 316L bars | `<case>_AXI` (15) | same geometry, source and published Kt as the 3D row | axial, torsion | as the 3D row |
 
 Open points:
 - **FAB052:** its radius of 2 mm comes from the database only; the drawing shows R0.5.
@@ -28,7 +30,14 @@ Open points:
 - **Not modelled:** the R50 transitions of the FABEST bars, and the grips and 3-point-bending
   spans of Susmel & Taylor 2007, which are not dimensioned.
 - **Assumed constants:** Poisson's ratio of En3B is assumed 0.3, and the modulus of Braun's 316L
-  200 GPa. Neither changes a stress concentration factor appreciably.
+  200 GPa. Poisson's ratio of En8 is not printed: 0.3, which E/(2G) - 1 = 0.2995 with E and G of
+  Faruq & Susmel's Fig. 5d-e confirms. None changes a stress concentration factor appreciably.
+- **En8 profile:** the text of Faruq & Susmel says V-notched, but Fig. 5a draws U notches
+  (semicircular root, parallel flanks) and is not to scale. The blunt notch shows no flanks, yet
+  its depth of 10 mm exceeds R6, so it is modelled as a U notch too; its published factor (1.72)
+  checks that reading.
+- **AM 316L sharp radius:** 0.07 mm is in the Table 2 caption (p.26) and the text (p.17), not in
+  Fig. 7.
 
 ## The models (`macros/`)
 
@@ -62,8 +71,8 @@ Each job writes four files in its folder:
 **What it is for.** The Effective Critical Plane method averages the stress tensors over a circle
 of radius r_c (0.05 to 0.3 mm) centred on the notch root in the meridional plane, and its authors
 used 2D axisymmetric models with a uniform fine mesh. The 48 sectors of the revolved 3D model
-cannot resolve such a circle. The `_AXI` cases are the GJS and En3B 2008 bars again, with the axial
-and torsion unit cases only (an axisymmetric model has no bending).
+cannot resolve such a circle. The `_AXI` cases are the GJS, En3B 2008, En8 and AM 316L bars again,
+with the axial and torsion unit cases only (an axisymmetric model has no bending).
 
 **Coordinates and stresses.**
 - x is the radius (0 to DG/2) and y the specimen axis; every node has z = 0. The element reference
@@ -93,7 +102,10 @@ and torsion unit cases only (an axisymmetric model has no bending).
   - The square of half-side `HSQ` around the root is a separate area: the bar is overlapped with
     the square, then the notch is subtracted.
   - The square is cut at y = 0 and at x = RN - 2 `SUNI`. `SUNI` is 0.02 mm at level 1 and
-    0.01 at level 2.
+    0.01 at level 2, except where the root radius is below 4 `SUNI`: `build_package.axi_suni`
+    halves it until `SUNI` <= RHO/4, so that at least four elements span the root radius (eight
+    at level 2). Only AM316L_R007 (RHO 0.07 mm) changes: 0.01 and 0.005 mm. Its 90° flank runs
+    parallel to the square diagonal, 0.0205 mm from the corner, above the 2 `SUNI` clearance.
   - The two rectangles on the material side are **mapped** with exactly uniform divisions:
     `HSQ / SUNI` along the axis and `HSQ / SUNI - 2` across.
   - The strip between them and the notch surface is bounded by the curved root and the flanks,
@@ -255,6 +267,38 @@ These changes are untested: rerun with `run_all.bat FAB050_H20_L1 FAB050_H20_L2`
 - GJS_E now uses the measured root radius 0.23 mm (Pedranz et al. 2023, Table 2) in both the 3D
   and the axisymmetric cases. Rerun GJS_E_SHARP_COMB_L1/L2 and the `_AXI` jobs.
 
+## Package v7: En8 and AM 316L round bars (28 December 2026)
+
+`fe_notched_v7.zip` holds every case, but only the 24 new jobs need to run. `run_new.bat` (in the
+zip only, written by `build_package.py --new`) calls `run_all.bat` with exactly these jobs:
+
+```
+run_new.bat
+```
+
+| Case | Geometry (mm) | Source | Published Kt (net) |
+| --- | --- | --- | --- |
+| EN8_R150 | D38/D18, U notch R1.5, depth 10 | Faruq & Susmel 2019, Fig. 5a p.29 | 2.69 axial, 1.34 torsion |
+| EN8_R300 | D38/D18, U notch R3, depth 10 | same | 2.12, 1.24 |
+| EN8_R600 | D38/D18, U notch R6, depth 10 | same | 1.72, 1.20 |
+| AM316L_R007 | D12/D8, 90° V notch R0.07, depth 2 | Wang et al. 2021, Fig. 7 p.38, Table 2 caption | none |
+| AM316L_R200 | D12/D8, semicircular groove R2, depth 2 | same, Table 3 | none |
+| AM316L_R500 | D12/D8, circular groove R5, depth 2 | same, Table 4 | none |
+
+Each case runs as `_L1`, `_L2`, `_AXI_L1` and `_AXI_L2`.
+
+- **Constants.** En8: E = 210 GPa (p.10), nu 0.3 assumed. AM 316L: E = 190.8 GPa and nu = 0.3 (p.13).
+- **Checks.** The En8 published factors come from analytical solutions (Peterson; Zappalorto et
+  al. 2010), so a few per cent of difference is expected. The `_AXI` runs must print every
+  `CHECK_` ratio within 0.5 % of 1, and their factors must agree with the 3D level-1 values.
+- **Listing size.** The En8 bars export the nodes with |y| <= max(1.5 depth, 4 RHO), that is 15 to
+  24 mm of a D38 bar, so their `fe_result.txt` can reach about 100 MB; zip the results folder before
+  sending it.
+- **Not modelled.** Nesládek et al. 2024 (CSN 41 1523): its dimensions are not in the dataset
+  (J Constr Steel Res 2024, doi:10.1016/j.jcsr.2024.108789, needed). Braun et al. 2022 (weld-like
+  notches): Tables 1-2 give radius, angle, depth, width and thickness, but not the length,
+  the shape of the second notch or the grips, and its R and Kt columns are still to be checked.
+
 ## Converting the results
 
 ```
@@ -292,7 +336,10 @@ uv run python tools/fe_notched/mwcm_tcd_lives.py OUT.csv
 
 ```
 uv run python tools/fe_notched/build_package.py --zip fe_notched.zip
+uv run python tools/fe_notched/build_package.py --zip fe_notched_v7.zip --new EN8_R150 ...
 ```
+
+`--new` adds `run_new.bat`, which runs only the jobs of the named cases.
 
 The case macros and `run_all.bat` are generated from `cases.csv`; `tests/test_fe_notched.py` checks
 that the committed files are the generated ones.
