@@ -1,4 +1,12 @@
 material,kind,mean_ax,mean_tor,N_lim,N_ref,lam,lam_IP,delta,n_IP,n_OP,sigma_vM_a_IP,sigma_vM_a_OP,eta_NP,eta_low,eta_high,n_boot_valid,status,reason,Rm_MPa,Rp02_MPa,sigma_m1_MPa,tau_m1_MPa,beta_s,alpha_BS,tau_sigma_ratio,material_class
+18Ni300_LPBF_Karolczuk,finite_life,0,0,,1e+06,0.494,0.494,90,17,13,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0,0,,1e+06,0.988,0.988,90,15,16,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0,0.33,,1e+06,0.371,0.371,90,10,10,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0,0.33,,1e+06,0.741,0.741,90,12,10,408.074,492.089,1.20588,0.854734,2.34858,2000,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0.33,0,,1e+06,0.659,0.659,90,12,10,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0.33,0,,1e+06,1.318,1.318,90,10,10,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0.33,0.33,,1e+06,0.494,0.494,90,9,8,,,,,,,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
+18Ni300_LPBF_Karolczuk,finite_life,0.33,0.33,,1e+06,0.988,0.988,90,10,10,399.486,553.695,1.38602,0.947913,2.28049,2000,skipped,production route additive: not pooled with wrought base material (d166),2004,1928,,,0.0394191,0.0642378,,
 30NCD16,fatigue_limit,0,0,1e+06,,0.577,0.577,90,1,1,685.875,678.666,0.989488,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
 30NCD16,fatigue_limit,300,0,1e+06,,0.25,0.251,45,1,1,643.282,613.687,0.953994,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel
 30NCD16,fatigue_limit,300,0,1e+06,,0.25,0.251,90,1,1,643.282,588.451,0.914764,,,,ok,,1160,1020,685,430,0.137255,0.0752948,0.627737,low-alloy steel

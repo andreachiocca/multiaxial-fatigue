@@ -1,0 +1,44 @@
+# Dantas R, Correia J, Lesiuk G, Rozumek D, Zhu S-P, de Jesus A, Susmel L, Berto F. Evaluation of multiaxial high-cycle fatigue criteria under proportional loading for S355 steel. Eng Fail Anal 120 (2021) 105037, doi:10.1016/j.engfailanal.2020.105037.
+# Read from the author accepted manuscript (White Rose eprint 167455, CC BY-NC-ND 4.0; PDF SHA-256 758564482808d3c61ffda1174a09e9e7c8250ba0bd885a494c2e30d344c1f3d9), text layer checked against the page.
+# Table 3 (p. 16 of the manuscript): 37 tests, nineteen uniaxial and eighteen biaxial as the text states (16 at tau_a/sigma_a = 1/2, 2 at 1), hourglass specimens, minimum section 44.18 mm2, force/torque control, 10 Hz, in phase; originally from the thesis of R. Dantas (University of Porto, 2019), their ref. [42].
+# "5000000 (inf)" = run-out (tests stopped at 5e6 cycles, Section 3). sigma_a and tau_a are amplitudes; the mean follows from R (not printed): m = a (1 + R) / (1 - R).
+# Properties (Table 1): E = 211.60 GPa, fy = 367 MPa, fu = 579 MPa, HV10 151.28. Fatigue limits at 2e6 cycles (Table 8): uniaxial R = -1 sigma_a = 232 MPa; torsional R = -1 tau_a = 183 MPa, which Table 8 credits to [42], [43] (Rozumek & Pawliczek, Opole 2004: another S355 batch, Table 4 lists its bending and torsion tests).
+# Transcribed 28 December 2026 (multifat).
+loading,R,sigma_a_MPa,tau_a_MPa,N_cycles,runout
+Axial,0.01,168,0,5000000,yes
+Axial,0.01,182,0,5000000,yes
+Axial,0.01,188,0,5000000,yes
+Axial,0.01,190,0,5000000,yes
+Axial,0.01,193,0,5000000,yes
+Axial,0.01,196,0,324373,no
+Axial,0.01,196,0,281589,no
+Axial,0.01,202,0,621182,no
+Axial,0.01,202,0,131064,no
+Axial,0.01,207,0,247161,no
+Axial,0.01,207,0,315639,no
+Axial,0.01,216,0,122047,no
+Axial,0.01,216,0,76082,no
+Axial,-1,232,0,5000000,yes
+Axial,-1,232,0,2147377,no
+Axial,-1,249,0,561786,no
+Axial,-1,249,0,406826,no
+Axial,-1,272,0,157983,no
+Axial,-1,272,0,98626,no
+Axial+Torsional,0.01,151,75,5000000,yes
+Axial+Torsional,0.01,160,79,5000000,yes
+Axial+Torsional,0.01,165,82,5000000,yes
+Axial+Torsional,0.01,168,84,332151,no
+Axial+Torsional,0.01,168,84,256955,no
+Axial+Torsional,0.01,174,87,313815,no
+Axial+Torsional,0.01,174,87,656534,no
+Axial+Torsional,0.01,174,87,181536,no
+Axial+Torsional,-1,164,82,5000000,yes
+Axial+Torsional,-1,181,90,5000000,yes
+Axial+Torsional,-1,194,99,2546156,no
+Axial+Torsional,-1,194,99,2040566,no
+Axial+Torsional,-1,204,104,133962,no
+Axial+Torsional,-1,204,104,835602,no
+Axial+Torsional,-1,204,104,390101,no
+Axial+Torsional,-1,204,104,383422,no
+Axial+Torsional,-1,164,164,88165,no
+Axial+Torsional,-1,164,164,44152,no

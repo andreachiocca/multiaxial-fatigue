@@ -240,3 +240,17 @@ def test_committed_v15b_cohort_integrity_and_settings() -> None:
     status = {m["material"]: m for m in manifest["materials"]}
     assert status["CX18"]["cohort_status"] == "excluded"
     assert "insufficient_shared_tests: 3 < 5" in status["CX18"]["exclusion_reason"]
+
+
+V16_DIR = DEFAULT_OUT_DIR.parent / "v16_cohort"
+
+
+def test_committed_v16_cohort_integrity_and_settings() -> None:
+    """v16 (d168): v15b settings on the 25 ranking workbooks, with the two S355 batches."""
+    assert check_frozen_cohort(V16_DIR) == []
+    manifest = json.loads((V16_DIR / "cohort_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["cohort_id"] == "v16"
+    assert manifest["min_tests"] == 5
+    status = {m["material"]: m for m in manifest["materials"]}
+    assert {"S355_Kluger", "S355_Dantas", "Al7075_T651_Karolczuk"} <= set(status)
+    assert "18Ni300_LPBF_Karolczuk" not in status

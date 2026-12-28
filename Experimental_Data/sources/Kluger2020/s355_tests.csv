@@ -1,0 +1,153 @@
+# Kluger K, Karolczuk A, Derda S. Application of life-dependent material parameters to fatigue life prediction under multiaxial and non-zero mean loading. Materials 2020;13:1587, doi:10.3390/ma13071587 (CC BY 4.0).
+# Tests: Mendeley Data deposit 'fatigue_data.xlsx', doi:10.17632/spcvbphfdn.2 (CC BY 4.0), sheet S355, columns Sm Tm Sa Ta Nexp crack; SHA-256 of the downloaded file d582aca0ec357b5be26274f70aa81a8f04dae99cb279d96fd8a3c1532bf33b4b.
+# Values copied at full precision (python -I, openpyxl read-only, 28 December 2026). Bending = plane bending (lever, angle beta), nominal surface stresses; crack = 0 means run-out.
+# R = -1 rows are the constant-amplitude tests of Karolczuk & Kluger, Int J Fatigue 136 (2020) 105625, doi:10.1016/j.ijfatigue.2020.105625, deposit doi:10.17632/4tkphyg457.1 (CC0), ResultsS355.xlsx SHA-256 d5d994e44da79353d29f3e0353b7103b36726d04831b06a23183e665200a66fc: matched by N (86 of 87); karolczuk2020_no and d_mm from that file.
+# Not imported: Karolczuk 2020 No. 28 (sigma_a = 674.5 MPa > Su = 541 MPa, N = 2908), absent from the Kluger 2020 deposit. The torsion test tau_a = 231.26 MPa, N = 179000 is in the Kluger deposit only.
+# in_paper_table: whether the life is printed in Table A2 of the paper (mean-stress tests only; the paper lists no R = -1 test).
+# imported: a deposit row enters the workbook when a second source confirms it (Table A2, or the Karolczuk 2020 deposit for R = -1); run-outs are kept (the paper tables list failures only).
+series,R,sigma_m_MPa,tau_m_MPa,sigma_a_MPa,tau_a_MPa,N_cycles,runout,in_paper_table,karolczuk2020_no,d_mm,imported,note
+bending,-1.0,0,0,426.5026989941951,0,77730,no,n/a (R = -1 not in Table A2),1,8.17,yes,deposit row 2
+bending,-1.0,0,0,484.3352538169825,0,28045,no,n/a (R = -1 not in Table A2),2,8.05,yes,deposit row 3
+bending,-1.0,0,0,504.7139180535924,0,20595,no,n/a (R = -1 not in Table A2),3,8.14,yes,deposit row 4
+bending,-1.0,0,0,557.9808809619431,0,8115,no,n/a (R = -1 not in Table A2),4,8.14,yes,deposit row 5
+bending,-1.0,0,0,342.2628958403846,0,1252208,no,n/a (R = -1 not in Table A2),5,10.04,yes,deposit row 6
+bending,-1.0,0,0,379.1204637023324,0,243816,no,n/a (R = -1 not in Table A2),6,10.07,yes,deposit row 7
+bending,-1.0,0,0,403.05280637275104,0,144264,no,n/a (R = -1 not in Table A2),7,10.02,yes,deposit row 8
+bending,-1.0,0,0,368.9313700316849,0,396987,no,n/a (R = -1 not in Table A2),8,10,yes,deposit row 9
+bending,-1.0,0,0,390.98003895889525,0,198992,no,n/a (R = -1 not in Table A2),9,10.1,yes,deposit row 10
+bending,-1.0,0,0,309.93886962767016,0,4274493,yes,n/a (R = -1 not in Table A2),10,10.1,yes,deposit row 11
+bending,-1.0,0,0,309.07974816997876,0,9000971,yes,n/a (R = -1 not in Table A2),11,10.11,yes,deposit row 12
+bending,-1.0,0,0,335.1810356263277,0,1528487,no,n/a (R = -1 not in Table A2),13,10.08,yes,deposit row 13
+bending,-1.0,0,0,335.4730890067007,0,1444998,no,n/a (R = -1 not in Table A2),14,10.08,yes,deposit row 14
+bending,-1.0,0,0,410.66249343427603,0,117275,no,n/a (R = -1 not in Table A2),15,10.17,yes,deposit row 15
+bending,-1.0,0,0,474.06341403289923,0,51430,no,n/a (R = -1 not in Table A2),16,10.09,yes,deposit row 16
+bending,-1.0,0,0,365.88372045494185,0,376815,no,n/a (R = -1 not in Table A2),17,10.19,yes,deposit row 17
+bending,-1.0,0,0,390.27098395927754,0,192920,no,n/a (R = -1 not in Table A2),18,7.99,yes,deposit row 18
+bending,-1.0,0,0,468.7645851343011,0,52000,no,n/a (R = -1 not in Table A2),19,7.99,yes,deposit row 19
+bending,-1.0,0,0,498.4479465138491,0,23780,no,n/a (R = -1 not in Table A2),20,8,yes,deposit row 20
+bending,-1.0,0,0,474.5495065265839,0,66200,no,n/a (R = -1 not in Table A2),21,10,yes,deposit row 21
+bending,-1.0,0,0,483.43346980853556,0,19955,no,n/a (R = -1 not in Table A2),22,10.08,yes,deposit row 22
+bending,-1.0,0,0,507.2047297221262,0,17012,no,n/a (R = -1 not in Table A2),23,9.92,yes,deposit row 23
+bending,-1.0,0,0,489.6264687917246,0,25912.8,no,n/a (R = -1 not in Table A2),24,9.94,yes,deposit row 24
+bending,-1.0,0,0,399.8961943203598,0,113900,no,n/a (R = -1 not in Table A2),25,9.94,yes,deposit row 25
+bending,-1.0,0,0,344.916951002645,0,406800,no,n/a (R = -1 not in Table A2),27,9.94,yes,deposit row 26
+bending,-1.0,0,0,556.4656965353169,0,10035,no,n/a (R = -1 not in Table A2),29,11,yes,deposit row 27
+torsion,-1.0,0,0,0,279.00209624347957,8536,no,n/a (R = -1 not in Table A2),30,11.01,yes,deposit row 28
+torsion,-1.0,0,0,0,232.0341102666954,194605,no,n/a (R = -1 not in Table A2),31,10.04,yes,deposit row 29
+torsion,-1.0,0,0,0,245.7824412958272,95630,no,n/a (R = -1 not in Table A2),32,10.11,yes,deposit row 30
+torsion,-1.0,0,0,0,289.62583057735924,12975,no,n/a (R = -1 not in Table A2),33,10.1,yes,deposit row 31
+torsion,-1.0,0,0,0,240.83043130820175,140675,no,n/a (R = -1 not in Table A2),34,10.01,yes,deposit row 32
+torsion,-1.0,0,0,0,285.0614581427094,15500,no,n/a (R = -1 not in Table A2),35,10.12,yes,deposit row 33
+torsion,-1.0,0,0,0,185.75253599751716,6703466,yes,n/a (R = -1 not in Table A2),36,10.03,yes,deposit row 34
+torsion,-1.0,0,0,0,197.28980781050603,6503979,yes,n/a (R = -1 not in Table A2),37,10,yes,deposit row 35
+torsion,-1.0,0,0,0,224.8050545424234,1007493,no,n/a (R = -1 not in Table A2),38,10.02,yes,deposit row 36
+torsion,-1.0,0,0,0,222.52393601657937,863489,no,n/a (R = -1 not in Table A2),39,10.06,yes,deposit row 37
+torsion,-1.0,0,0,0,219.44358267207622,1588997,no,n/a (R = -1 not in Table A2),40,10.12,yes,deposit row 38
+torsion,-1.0,0,0,0,237.63455473031746,397990,no,n/a (R = -1 not in Table A2),41,10.01,yes,deposit row 39
+torsion,-1.0,0,0,0,232.85348520101525,311488,no,n/a (R = -1 not in Table A2),42,10.04,yes,deposit row 40
+torsion,-1.0,0,0,0,229.2662894106676,399999,no,n/a (R = -1 not in Table A2),43,10.1,yes,deposit row 41
+torsion,-1.0,0,0,0,244.92067578808238,301499,no,n/a (R = -1 not in Table A2),44,10.06,yes,deposit row 42
+torsion,-1.0,0,0,0,243.81055875269973,163493,no,n/a (R = -1 not in Table A2),45,10.04,yes,deposit row 43
+torsion,-1.0,0,0,0,245.49889016787256,217989,no,n/a (R = -1 not in Table A2),46,10.08,yes,deposit row 44
+torsion,-1.0,0,0,0,246.45825115076255,223989,no,n/a (R = -1 not in Table A2),47,10.09,yes,deposit row 45
+torsion,-1.0,0,0,0,256.7186024371437,143488,no,n/a (R = -1 not in Table A2),48,10.05,yes,deposit row 46
+torsion,-1.0,0,0,0,251.28104552263895,91496,no,n/a (R = -1 not in Table A2),49,10.07,yes,deposit row 47
+torsion,-1.0,0,0,0,257.75157511578243,109989,no,n/a (R = -1 not in Table A2),50,10.05,yes,deposit row 48
+torsion,-1.0,0,0,0,263.60145089347003,57890,no,n/a (R = -1 not in Table A2),51,10.12,yes,deposit row 49
+torsion,-1.0,0,0,0,264.96305208640246,29499,no,n/a (R = -1 not in Table A2),52,10,yes,deposit row 50
+torsion,-1.0,0,0,0,241.91563580893512,197190,no,n/a (R = -1 not in Table A2),53,8.03,yes,deposit row 51
+torsion,-1.0,0,0,0,250.47232085342156,211900,no,n/a (R = -1 not in Table A2),54,8.01,yes,deposit row 52
+torsion,-1.0,0,0,0,269.36356683402374,17760,no,n/a (R = -1 not in Table A2),55,8.03,yes,deposit row 53
+torsion,-1.0,0,0,0,230.537256547953,547680,no,n/a (R = -1 not in Table A2),56,7.95,yes,deposit row 54
+torsion,-1.0,0,0,0,231.26392868357198,179000,no,n/a (R = -1 not in Table A2),,,no: failure confirmed neither by Table A2 nor by the Karolczuk 2020 deposit,deposit row 55
+ratio 0.5,-1.0,0,0,303.3334272150132,151.66727071147622,364395,no,n/a (R = -1 not in Table A2),58,10.07,yes,deposit row 56
+ratio 0.5,-1.0,0,0,310.88448705054094,155.4428144975613,165191,no,n/a (R = -1 not in Table A2),59,10.08,yes,deposit row 57
+ratio 0.5,-1.0,0,0,318.55357248912776,159.27737130194245,197098,no,n/a (R = -1 not in Table A2),60,10,yes,deposit row 58
+ratio 0.5,-1.0,0,0,296.3411395220825,148.17111402293384,497892,no,n/a (R = -1 not in Table A2),61,10.07,yes,deposit row 59
+ratio 0.5,-1.0,0,0,321.1085686771937,160.55487408849655,169996,no,n/a (R = -1 not in Table A2),62,10,yes,deposit row 60
+ratio 0.5,-1.0,0,0,269.39099470236937,134.69599211628162,1842994,no,n/a (R = -1 not in Table A2),63,10.08,yes,deposit row 61
+ratio 0.5,-1.0,0,0,277.639230218121,138.82012502291565,1001695,no,n/a (R = -1 not in Table A2),64,10.02,yes,deposit row 62
+ratio 0.5,-1.0,0,0,278.4010555767034,139.2010391013798,1040895,no,n/a (R = -1 not in Table A2),65,10.02,yes,deposit row 63
+ratio 0.5,-1.0,0,0,314.945568927293,157.47336289454435,169494,no,n/a (R = -1 not in Table A2),66,10.04,yes,deposit row 64
+ratio 0.5,-1.0,0,0,302.7593730655589,151.38024258243777,519697,no,n/a (R = -1 not in Table A2),67,10.05,yes,deposit row 65
+ratio 0.5,-1.0,0,0,288.4230931324444,144.21207628578387,341298,no,n/a (R = -1 not in Table A2),68,10.08,yes,deposit row 66
+ratio 0.5,-1.0,0,0,281.0609685599637,140.53100047822196,439099,no,n/a (R = -1 not in Table A2),69,10.11,yes,deposit row 67
+ratio 0.5,-1.0,0,0,284.87288858226134,142.43696749036565,597091,no,n/a (R = -1 not in Table A2),70,10.07,yes,deposit row 68
+ratio 0.5,-1.0,0,0,287.4157899203198,143.70842282970253,789795,no,n/a (R = -1 not in Table A2),71,10.05,yes,deposit row 69
+ratio 0.5,-1.0,0,0,284.86825598144827,142.43465118145082,600692,no,n/a (R = -1 not in Table A2),72,10.08,yes,deposit row 70
+ratio 0.5,-1.0,0,0,282.7212729408011,141.33995623680826,697000,no,n/a (R = -1 not in Table A2),73,10.05,yes,"deposit row 71; tau_a corrected from 146.3838 (deposit) to 141.3400 (Karolczuk & Kluger 2020 No. 73, Mt = Mb at beta = 45 deg)"
+ratio 0.5,-1.0,0,0,328.6838712579711,164.34253929173084,106099,no,n/a (R = -1 not in Table A2),74,10.19,yes,deposit row 72
+ratio 0.5,-1.0,0,0,352.2516413338198,176.12646761436136,94397,no,n/a (R = -1 not in Table A2),75,10.11,yes,deposit row 73
+ratio 0.5,-1.0,0,0,360.51468406002823,180.25800415341882,63795,no,n/a (R = -1 not in Table A2),76,10.17,yes,deposit row 74
+ratio 0.5,-1.0,0,0,401.1904653971905,200.59596952738093,14904,no,n/a (R = -1 not in Table A2),77,11.05,yes,deposit row 75
+ratio 1.0,-1.0,0,0,215.17631436985235,217.689518711841,214493,no,n/a (R = -1 not in Table A2),78,10.17,yes,deposit row 76
+ratio 1.0,-1.0,0,0,218.57741330198638,221.130341610011,121396,no,n/a (R = -1 not in Table A2),79,10.11,yes,deposit row 77
+ratio 1.0,-1.0,0,0,186.01969320179566,188.19235566243515,1003798,no,n/a (R = -1 not in Table A2),80,10.02,yes,deposit row 78
+ratio 1.0,-1.0,0,0,177.8633655469231,179.94076418571987,2276598,no,n/a (R = -1 not in Table A2),81,10.13,yes,deposit row 79
+ratio 1.0,-1.0,0,0,234.68075306894008,237.42176426862184,57989,no,n/a (R = -1 not in Table A2),82,10.14,yes,deposit row 80
+ratio 1.0,-1.0,0,0,235.81597479624156,238.5702450954787,60592,no,n/a (R = -1 not in Table A2),83,10.11,yes,deposit row 81
+ratio 1.0,-1.0,0,0,193.20670854012377,195.46331350255358,339795,no,n/a (R = -1 not in Table A2),84,10.17,yes,deposit row 82
+ratio 1.0,-1.0,0,0,191.5301254958684,193.76714839695998,681998,no,n/a (R = -1 not in Table A2),85,10.16,yes,deposit row 83
+ratio 1.0,-1.0,0,0,194.0814489571217,196.34827066399453,942588,no,n/a (R = -1 not in Table A2),86,10.09,yes,deposit row 84
+ratio 1.0,-1.0,0,0,196.35187906384047,198.64521881392406,516995,no,n/a (R = -1 not in Table A2),87,10.16,yes,deposit row 85
+ratio 1.0,-1.0,0,0,185.5367829084547,187.70380510032408,1287997,no,n/a (R = -1 not in Table A2),88,10.17,yes,deposit row 86
+ratio 1.0,-1.0,0,0,177.91032845986723,179.9882756134811,1111792,no,n/a (R = -1 not in Table A2),89,10.14,yes,deposit row 87
+ratio 1.0,-1.0,0,0,179.4057228694919,181.50113584751242,10000000,yes,n/a (R = -1 not in Table A2),90,10.18,yes,deposit row 88
+bending,-0.5,123,0,369,0,242798,no,yes,,,yes,deposit row 89
+bending,-0.5,124,0,372,0,311898,no,yes,,,yes,deposit row 90
+bending,-0.5,136.33333333333334,0,409,0,122893,no,yes,,,yes,deposit row 91
+bending,-0.5,133,0,399,0,99995,no,yes,,,yes,deposit row 92
+bending,-0.5,111,0,333,0,1801499,no,yes,,,yes,deposit row 93
+bending,-0.5,114,0,342,0,1542186,no,yes,,,yes,deposit row 94
+bending,-0.5,117.66666666666667,0,353,0,866891,no,yes,,,yes,deposit row 95
+bending,-0.5,118,0,354,0,626788,no,yes,,,yes,deposit row 96
+bending,0.0,353,0,353,0,79693,no,yes,,,yes,deposit row 97
+bending,0.0,356,0,356,0,84397,no,yes,,,yes,deposit row 98
+bending,0.0,358,0,358,0,72058,no,yes,,,yes,deposit row 99
+bending,0.0,335,0,335,0,128400,no,yes,,,yes,deposit row 100
+bending,0.0,332,0,332,0,143087,no,yes,,,yes,deposit row 101
+bending,0.0,313,0,313,0,316499,no,yes,,,yes,deposit row 102
+bending,0.0,316,0,316,0,156590,no,yes,,,yes,deposit row 103
+bending,0.0,300,0,300,0,1587403,no,yes,,,yes,deposit row 104
+bending,0.0,316,0,316,0,717396,no,yes,,,yes,deposit row 105
+bending,0.0,294,0,294,0,2235000,no,yes,,,yes,deposit row 106
+bending,0.0,299,0,299,0,1601000,no,yes,,,yes,deposit row 107
+torsion,-0.5,0,76.66666666666667,0,230,99000,no,yes,,,yes,deposit row 108
+torsion,-0.5,0,68.33333333333333,0,205,1422090,no,yes,,,yes,deposit row 109
+torsion,-0.5,0,69,0,207,757790,no,yes,,,yes,deposit row 110
+torsion,-0.5,0,72.66666666666667,0,218,564086,no,yes,,,yes,deposit row 111
+torsion,-0.5,0,72.66666666666667,0,218,320685,no,yes,,,yes,deposit row 112
+torsion,-0.5,0,75.33333333333333,0,226,202991,no,yes,,,yes,deposit row 113
+torsion,-0.5,0,67,0,201,996086,no,yes,,,yes,deposit row 114
+torsion,-0.5,0,67.66666666666667,0,203,1685203,no,yes,,,yes,deposit row 115
+ratio 0.5,-0.5,91,45.333333333333336,273,136,765871,no,yes,,,yes,deposit row 116
+ratio 0.5,-0.5,94.33333333333333,47,283,141,523793,no,yes,,,yes,deposit row 117
+ratio 0.5,-0.5,87.66666666666667,43.666666666666664,263,131,1270000,no,yes,,,yes,deposit row 118
+ratio 0.5,-0.5,84.66666666666667,42.333333333333336,254,127,4656299,no,yes,,,yes,deposit row 119
+ratio 0.5,-0.5,101,50.333333333333336,303,151,96505,no,yes,,,yes,deposit row 120
+ratio 0.5,-0.5,101,50.666666666666664,303,152,68100,no,yes,,,yes,deposit row 121
+ratio 0.5,-0.5,87.33333333333333,43.666666666666664,262,131,2599907,no,yes,,,yes,deposit row 122
+ratio 0.5,-0.5,93.33333333333333,46.666666666666664,280,140,335509,no,yes,,,yes,deposit row 123
+ratio 0.5,-0.5,97,48.666666666666664,291,146,302520,no,yes,,,yes,deposit row 124
+ratio 0.5,-0.5,100,50,300,150,242823,no,yes,,,yes,deposit row 125
+ratio 0.5,0.0,224,112,224,112,721904,no,yes,,,yes,deposit row 126
+ratio 0.5,0.0,223,112,223,112,564573,no,yes,,,yes,deposit row 127
+ratio 0.5,0.0,238,119,238,119,371704,no,yes,,,yes,deposit row 128
+ratio 0.5,0.0,230,115,230,115,624804,no,yes,,,yes,deposit row 129
+ratio 0.5,0.0,231,115,231,115,600007,no,yes,,,yes,deposit row 130
+ratio 0.5,0.0,238,119,238,119,394501,no,yes,,,yes,deposit row 131
+ratio 0.5,0.0,223,112,223,112,1144008,no,yes,,,yes,deposit row 132
+ratio 0.5,0.0,222,111,222,111,2043504,no,yes,,,yes,deposit row 133
+ratio 1.0,-0.5,58.333333333333336,59.666666666666664,178,179,818518,no,yes,,,yes,deposit row 134
+ratio 1.0,-0.5,55,56.666666666666664,169,170,3841512,no,yes,,,yes,deposit row 135
+ratio 1.0,-0.5,56.333333333333336,58,173,174,3105012,no,yes,,,yes,deposit row 136
+ratio 1.0,-0.5,61,62.666666666666664,187,188,192004,no,yes,,,yes,deposit row 137
+ratio 1.0,-0.5,61.666666666666664,63,188,189,207013,no,yes,,,yes,deposit row 138
+ratio 1.0,-0.5,58,59.666666666666664,178,179,965013,no,yes,,,yes,deposit row 139
+ratio 1.0,0.0,166,167,166,167,194006,no,yes,,,yes,deposit row 140
+ratio 1.0,0.0,161,162,161,162,397702,no,yes,,,yes,deposit row 141
+ratio 1.0,0.0,154,155,154,155,632115,no,yes,,,yes,deposit row 142
+ratio 1.0,0.0,144,145,144,145,7919304,no,yes,,,yes,deposit row 143
+ratio 1.0,0.0,148,150,148,150,1030312,no,yes,,,yes,deposit row 144
+ratio 1.0,0.0,149,150,149,150,444310,no,yes,,,yes,deposit row 145
+ratio 1.0,0.0,160,161,160,161,382914,no,yes,,,yes,deposit row 146

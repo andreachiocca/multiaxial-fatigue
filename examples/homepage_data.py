@@ -32,6 +32,8 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "Al6082_T6_Susmel",  # d144
     "Al7075_T651_Karolczuk",  # d145
     "Cr5_WorkRoll_Kim",  # d153: triangular-wave paths
+    "S355_Kluger",  # d167
+    "S355_Dantas",  # d167 (no torsion test, no Taum1)
     # fatigue-limit datasets (d110; GGG60 left out until #24 resolves its data)
     "25CrMo4",
     "CX18",  # XC18 data of Lasserre & Froustey 1992 (d121)
@@ -44,6 +46,34 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "Ti6Al4V_Delahay",
     "34CrNiMo6_Pallares",  # d120
 )
+
+
+# Production route of every ranked dataset (maintainer rule, d166): base, additive and welded
+# material are never pooled. The homepage ranking, the cohort and the pooled statistics derived
+# from the same runs (NP errors, J2 comparison) hold wrought base material only; no cast dataset
+# is ranked (GGG60 is under review, GJS600 is notched-only, and plain cast-iron failures start at
+# casting defects, the notched-only rule). Additive (18Ni300_LPBF_Karolczuk) and welded datasets
+# are excluded from it, not pooled.
+RANKING_ROUTE = "wrought"
+
+
+def in_ranking_route(material: str) -> bool:
+    """Whether ``material`` has the production route of the homepage ranking (d166)."""
+    from multifat.imp.production_route import routes_by_material
+
+    return routes_by_material().get(str(material)) == RANKING_ROUTE
+
+
+def route_problems(materials: Sequence[str] = RANKING_MATERIALS) -> list[str]:
+    """Reasons ``materials`` do not all have the ranking's production route (empty: one route)."""
+    from multifat.imp.production_route import routes_by_material
+
+    routes = routes_by_material()
+    return [
+        f"{m}: production route {routes.get(m)!r}, the ranking holds {RANKING_ROUTE!r} only (d166)"
+        for m in materials
+        if routes.get(m) != RANKING_ROUTE
+    ]
 
 
 def manifest_path_for(csv_path: Path) -> Path:
@@ -172,6 +202,7 @@ def check() -> list[str]:
     models = registered_models()
     revision = _implementation_revision()
     return [
+        *route_problems(RANKING_MATERIALS),
         *check_manifest(
             RANKING_CSV,
             RANKING_MATERIALS,

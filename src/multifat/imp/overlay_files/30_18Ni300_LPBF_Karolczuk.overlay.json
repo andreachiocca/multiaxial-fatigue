@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "30_18Ni300_LPBF_Karolczuk.xlsx",
+ "base_sha256": "84836ed0ef3750fe95ddc80435d0e824e1e4cc8fe8bb25a09fa7b27076c3c574",
+ "expected_fingerprint": "29119fa094bc8a7e03f5f513e8e7596a94f32b47bc2f0f42d1b71eb52d0c3aae",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is 18Ni300 (EOS MS1) maraging steel (Karolczuk et al. 2024, Table 1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is 18Ni300 (EOS MS1) maraging steel (Karolczuk et al. 2024, Table 1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is 18Ni300 (EOS MS1) maraging steel (Karolczuk et al. 2024, Table 1); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}
