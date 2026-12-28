@@ -5,15 +5,13 @@ all,42CrMo4_FABEST_notched,"hole_d2_D12, hole_d2_D12_tor","transverse hole in a 
 "TCD, SED",42CrMo4_FABEST_notched,V_r0.5_D20_tor,torsion: outside the mode I scope
 MWCM+TCD,42CrMo4_FABEST_notched,all,"no plain torsion curve of the lots of the axial notched curves (the only one, FAB017, is a tube of the February 2022 lot, which has no plain axial curve)"
 MWCM+TCD,En3B_SusmelTaylor2007,all,"no torsion data (flat bars, uniaxial only)"
-all,GJS600_Pedranz2023,sharp90_i,FE Kt 5.61 against 4.46 published (+26 %): geometry not accepted
 all,GJS600_Pedranz2023,blunt_h,no FE case (bar dimensions of Fig. 1h not transcribed)
-"TCD, SED",GJS600_Pedranz2023,"blunt_f (R = 0.5), sharp_d, blunt_g","no plain and calibration-notch curves at R = 0.5 (TCD), c_W undefined at R = 0.5 (SED); torsion outside the mode I scope"
+"TCD, SED",GJS600_Pedranz2023,"blunt_f (R = 0.5), sharp90_i (R = 0.1), sharp_d, blunt_g","no plain and calibration-notch curves at R = 0.5 or 0.1 (TCD), c_W undefined at R = 0.5 and 0.1 (SED); torsion outside the mode I scope"
 SED,En3B_SusmelTaylor2007,"R = 0.1; hole_8, hole_3.5","c_W is given for R = 0 and -1 only (Berto et al. 2011, p. 938); the node extraction covers edge notches, not central holes"
 all,AISI316L_Braun2024,"U_notch, V_notch","FE Kt (net) 2.36 and 7.53 against 1.87 and 5.75 published (+26 %, +31 %); the paper (p. 3) says only 'determined by finite element simulations', with no basis or reference: unresolvable from the literature"
 ECP,"En3B_SusmelTaylor2007, 42CrMo4_FABEST_notched",all,"3D meshes only: they do not resolve the control sphere (1 node within r_c = 0.2 mm at the En3B 8 mm hole, V notch 2.1x the published unit factors, tests/methods/test_ecp.py); no 2D axisymmetric case"
 ECP,En3B_SusmelTaylor2008,all,"no axial notched per-test data to calibrate r_c on two notch geometries (Tables 1-3 hold multiaxial and torsion tests only); the ECP authors calibrated on the 2007 flat bars, whose 3D FE does not resolve the sphere"
-ECP,GJS600_Pedranz2023,"plain_a, plain_b",plain specimens: used for k_FS only
-TCD,42CrMo4_FABEST_notched,"V_r0.5_D20, V_r2_D20","42CrMo4 FABEST, May 2021 lot: no compatible plain curve: candidates plain_v01_d4 sheet FAB001, plain_v04_d8 sheet FAB004 incompatible (F-test p = 5.4e-07)"
-SED,42CrMo4_FABEST_notched,"V_r0.5_D20, V_r2_D20","42CrMo4 FABEST, May 2021 lot: no compatible plain curve: candidates plain_v01_d4 sheet FAB001, plain_v04_d8 sheet FAB004 incompatible (F-test p = 5.4e-07)"
-TCD,42CrMo4_FABEST_notched,"V_r0.375_D12, V_r1.2_D12","42CrMo4 FABEST, Nov 2021 lot: TCD calibration degenerate: the calibration notch is about as weak as its elastic peak predicts at N_2 = 7.26e+05 (plain/notched amplitude ratio 3.104, peak sigma_1 3.114), so L_M(N_2)/2 = 0.00071 mm lies below the first profile point (0.015 mm): no resolved critical distance"
-SED,42CrMo4_FABEST_notched,"V_r0.375_D12, V_r1.2_D12","42CrMo4 FABEST, Nov 2021 lot: no R_0 in (0.001, 2.28) mm gives the calibration notch the plain energy at N_2 = 7.26e+05 (W ratio 0.907 at 0.001 mm, 0.0415 at 2.28 mm)"
+all,GJS600_Pedranz2023,"plain_a, plain_b","calibration_basis = notched_only (maintainer, 2026-12-27): the plain specimens fail from internal shrinkage pores, which the notch methods do not model (Benedetti et al. 2022; Pedranz et al. 2023); they calibrate no method and enter no statistic"
+TCD,42CrMo4_FABEST_notched,"V_r0.375_D12, V_r1.2_D12","42CrMo4 FABEST, Nov 2021 lot: TCD calibration failed (the peak stress is below the plain-to-notched ratio: no critical distance): plain/notched amplitude ratio 1.56 at N = 10000 and 3.33 at 7.26e+05, peak sigma_1 per unit nominal stress 3.11"
+SED,42CrMo4_FABEST_notched,"V_r0.375_D12, V_r1.2_D12","42CrMo4 FABEST, Nov 2021 lot: no R_0 in (0.001, 2.28) mm equalises the calibration energies at N_2 = 7.26e+05 (gap -0.103 at 0.001 mm, -0.473 at 2.28 mm)"
+ECP-CAIM,GJS600_Pedranz2023,all,EN-GJS-600: CAIM out of its material scope (CAIM: f_-1/t_-1 = 0.900 < 1; the amplitude term does not reproduce the torsion limit (b = 1 > a = kappa^2))

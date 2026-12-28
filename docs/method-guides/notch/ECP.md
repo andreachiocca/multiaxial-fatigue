@@ -60,9 +60,9 @@ $CP_j \le \max_k \widetilde{CP}_k(r_c)$ (Eqs. 12-13).
 
 `in_sphere`, `sphere_count`, `nodal_average`, `volume_average`, `harmonic_tensors`,
 `cp_factor`, `local_cp_factors`, `critical_node`, `ecp_factor`, `max_ecp_search`,
-`fit_design_curve`, `scatter_curve` and `calibrate_control_radius` implement the steps above.
-`cp_factor` runs the repository plane methods `FatemiSocie` and `SWT` through the refined plane
-search of `multifat.eval`.
+`fit_design_curve`, `scatter_curve`, `calibrate_control_radius` and
+`calibrate_radius_and_constant` implement the steps above. `cp_factor` runs the repository plane
+methods `FatemiSocie`, `SWT` and `Findley` through the refined plane search of `multifat.eval`.
 
 **Repository choices**
 
@@ -100,6 +100,23 @@ search of `multifat.eval`.
   normal quantile (the authors' script rounds it to 1.282).
 - **Ties.** $r_c^\star$ is the grid value of least $S$, the smaller radius on a tie; the
   critical node is the lowest index among tied maxima.
+- **Findley (repository extension).** `criterion="FIN"` evaluates
+  $\tau_a + k_{FI}\,\sigma_{n,\max}$ on the averaged tensors with the repository Findley plane
+  method (signed $\sigma_{n,\max}$, plane of largest value). The papers apply FS and SWT only and
+  state that the approach "can be easily adapted to other critical plane formulations" (Chiocca
+  et al. 2025, Section 2). The shear amplitude is the minimum circumscribed circle of the papers
+  (`longest_chord`), not the `rss` default of the plain FIN model; both agree under proportional
+  loading.
+- **CAIM (repository extension).** `criterion="CAIM"` evaluates the repository CAIM criterion
+  (Böhme, Papuga & Lange 2026) on the averaged tensors. Its coefficients follow from the plain
+  limits (`Sigm1`, `Taum1`, and `Sig0`, `Tau0` or their estimates from `Su`) as CAIM prescribes;
+  only $r_c$ is calibrated. CAIM has no life law here, so its index $\sigma_{eq}/f_{-1}$ takes the
+  design curve $A N_f^b$ of the other factors. Its material scope ($f_{-1} \ge t_{-1}$) applies.
+- **Joint calibration of $r_c$ and the constant.** `calibrate_radius_and_constant` extends
+  Eq. (7) of the 2026 paper to $(k^\star, r_c^\star) = \arg\min S(k, r_c)$ on a grid, for the
+  constant of FS ($k_{FS}$) or Findley ($k_{FI}$); `JointCalibration.on_bound` flags a minimum on a
+  grid edge. The constant then enters through the notch calibration sets, not through plain
+  specimens.
 - **Not implemented.** The life-dependent control radius of the authors' script, which the papers
   do not describe.
 - Units: lengths in mm, stresses in MPa.
@@ -111,6 +128,8 @@ search of `multifat.eval`.
 | $r_c$ | `r_c` | mm | calibrated, Eq. (7) of the 2026 paper | always |
 | $E$, $\nu$ | `E`, `nu` | MPa, – | elastic constants of the FE model | always |
 | $k$, $\sigma_y$ | `k_FS`, `Sy` | –, MPa | FS constant and monotonic yield strength | FS |
+| $k_{FI}$ | `k_FI` | – | Findley constant (repository extension) | FIN |
+| $f_{-1}$, $t_{-1}$, $f_0$, $t_0$, $S_u$ | `Sigm1`, `Taum1`, `Sig0`, `Tau0`, `Su` | MPa | plain limits (CAIM, repository extension) | CAIM |
 | $\mathbf{x}_i$, $\boldsymbol\sigma_i$ | `x_i`, `S_hist` | mm, MPa per unit load | linear-elastic FE, unit load cases | always |
 | $V_i$ | `volume` | mm$^3$ | element volumes (volume-weighted mean) | optional |
 | $F_{a,k}$, $F_{m,k}$, $\varphi_k$ | `F_a`, `F_m`, `phi` | load unit, degrees | loading of each unit case | always |
@@ -123,8 +142,10 @@ search of `multifat.eval`.
    in 2024). Published values: En3B $r_c$ = 0.20 mm (FS) and 0.25 mm (SWT); EN-GJS-600-3 0.12 mm
    (FS) and 0.14 mm (SWT); S355 HAZ/WM 0.06 mm, base metal 0.10 mm (FS) and 0.13 mm (SWT).
 2. **Repository.** `calibrate_control_radius` takes the ECP factor of every calibration test at
-   every trial radius and returns $r_c^\star$, $S(r_c)$ and the design curve. Nothing is fitted
-   silently.
+   every trial radius and returns $r_c^\star$, $S(r_c)$ and the design curve;
+   `calibrate_radius_and_constant` does the same on a grid of $(k, r_c)$ pairs for FS and
+   Findley. Nothing is fitted silently. `examples/notched_evaluation.py` applies them to the
+   repository datasets and FE (the authors' polynomials are never used there).
 3. **Authors' inputs.** The unit-load polynomials of the 2024 FS calibration (V notch and 8 mm
    hole) from the authors' repository, relicensed MIT by the copyright holder, are in
    `tests/data/ecp/`. They reproduce the published $\widetilde{FS}$ at $r_c = 0.2004$ mm, but

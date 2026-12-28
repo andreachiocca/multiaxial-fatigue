@@ -173,3 +173,54 @@ FAB017_6,plain_v09B_tube,torsion,-1,0,372.7,0,0,0,0,0,25,1924448,0,,sheet FAB017
 FAB017_3,plain_v09B_tube,torsion,-1,0,361.4,0,0,0,0,0,25,2744253,0,,sheet FAB017,lot February 2022; related to net section
 FAB017_8,plain_v09B_tube,torsion,-1,0,350.1,0,0,0,0,0,25,2807444,0,,sheet FAB017,lot February 2022; related to net section
 FAB017_7,plain_v09B_tube,torsion,-1,0,340.2,0,0,0,0,0,25,10083200,1,interrupted (database),sheet FAB017,lot February 2022; related to net section
+FAB014_8B,plain_v01_d4,axial,-1,760,0,0,0,0,0,0,125,3165,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_5B,plain_v01_d4,axial,-1,820,0,0,0,0,0,0,125,3595,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_10B,plain_v01_d4,axial,-1,750,0,0,0,0,0,0,125,5122,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_7B,plain_v01_d4,axial,-1,700,0,0,0,0,0,0,125,18247,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_4,plain_v01_d4,axial,-1,650,0,0,0,0,0,0,125,40287,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_6,plain_v01_d4,axial,-1,600,0,0,0,0,0,0,125,138351,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_1,plain_v01_d4,axial,-1,565,0,0,0,0,0,0,125,249280,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_9,plain_v01_d4,axial,-1,538,0,0,0,0,0,0,125,337642,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_2,plain_v01_d4,axial,-1,543,0,0,0,0,0,0,125,750578,0,,sheet FAB014,lot December 2020; related to net section
+FAB014_10,plain_v01_d4,axial,-1,538,0,0,0,0,0,0,125,10000000,1,interrupted (database),sheet FAB014,lot December 2020; related to net section
+FAB014_8,plain_v01_d4,axial,-1,532,0,0,0,0,0,0,125,10000000,1,interrupted (database),sheet FAB014,lot December 2020; related to net section
+FAB014_5,plain_v01_d4,axial,-1,521,0,0,0,0,0,0,125,10000000,1,interrupted (database),sheet FAB014,lot December 2020; related to net section
+FAB014_7,plain_v01_d4,axial,-1,500,0,0,0,0,0,0,125,10000000,1,interrupted (database),sheet FAB014,lot December 2020; related to net section
+FAB035_3,plain_v03C_d8,axial,-1,610,0,0,0,0,0,0,152,28353,0,,sheet FAB035,lot July 2022; related to net section
+FAB035_4,plain_v03C_d8,axial,-1,580,0,0,0,0,0,0,152,141996,0,,sheet FAB035,lot July 2022; related to net section
+FAB035_6,plain_v03C_d8,axial,-1,550,0,0,0,0,0,0,152,230423,0,,sheet FAB035,lot July 2022; related to net section
+FAB035_7,plain_v03C_d8,axial,-1,450,0,0,0,0,0,0,152,647059,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB035_1,plain_v03C_d8,axial,-1,460,0,0,0,0,0,0,152,738539,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB035_5,plain_v03C_d8,axial,-1,520,0,0,0,0,0,0,152,1017278,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB035_8,plain_v03C_d8,axial,-1,430,0,0,0,0,0,0,152,1649124,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB035_11,plain_v03C_d8,axial,-1,480,0,0,0,0,0,0,152,1973019,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB035_9,plain_v03C_d8,axial,-1,410,0,0,0,0,0,0,152,3497006,1,interrupted (database),sheet FAB035,lot July 2022; related to net section
+FAB036_3,plain_v03C_d8,axial,-1,610,0,0,0,0,0,0,152,36714,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_2,plain_v03C_d8,axial,-1,580,0,0,0,0,0,0,152,90771,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_6,plain_v03C_d8,axial,-1,550,0,0,0,0,0,0,152,192391,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_8,plain_v03C_d8,axial,-1,430,0,0,0,0,0,0,152,400904,1,interrupted (database),sheet FAB036,lot July 2022; related to net section
+FAB036_1,plain_v03C_d8,axial,-1,450,0,0,0,0,0,0,152,439452,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_4,plain_v03C_d8,axial,-1,520,0,0,0,0,0,0,152,478255,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_10,plain_v03C_d8,axial,-1,480,0,0,0,0,0,0,152,814588,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_9,plain_v03C_d8,axial,-1,415,0,0,0,0,0,0,152,1868255,0,,sheet FAB036,lot July 2022; related to net section
+FAB036_7,plain_v03C_d8,axial,-1,460,0,0,0,0,0,0,152,2581659,1,interrupted (database),sheet FAB036,lot July 2022; related to net section
+FAB037_10,plain_v03C_d8,axial,-1,610,0,0,0,0,0,0,152,44483,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_6,plain_v03C_d8,axial,-1,580,0,0,0,0,0,0,152,115864,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_2,plain_v03C_d8,axial,-1,550,0,0,0,0,0,0,152,131619,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_5,plain_v03C_d8,axial,-1,510,0,0,0,0,0,0,152,244096,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_1,plain_v03C_d8,axial,-1,460,0,0,0,0,0,0,152,316274,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_3,plain_v03C_d8,axial,-1,480,0,0,0,0,0,0,152,342672,0,,sheet FAB037,lot July 2022; related to net section
+FAB037_4,plain_v03C_d8,axial,-1,430,0,0,0,0,0,0,152,663604,1,interrupted (database),sheet FAB037,lot July 2022; related to net section
+FAB037_11,plain_v03C_d8,axial,-1,415,0,0,0,0,0,0,152,3405723,1,interrupted (database),sheet FAB037,lot July 2022; related to net section
+FAB037_7,plain_v03C_d8,axial,-1,400,0,0,0,0,0,0,152,3698885,1,interrupted (database),sheet FAB037,lot July 2022; related to net section
+FAB037_8,plain_v03C_d8,axial,-1,400,0,0,0,0,0,0,152,9397210,0,,sheet FAB037,lot July 2022; related to net section
+FAB038_10,plain_v03D_d8,axial,-1,660,0,0,0,0,0,0,153,9681,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_6,plain_v03D_d8,axial,-1,630,0,0,0,0,0,0,153,25679,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_4,plain_v03D_d8,axial,-1,600,0,0,0,0,0,0,153,59601,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_1,plain_v03D_d8,axial,-1,575,0,0,0,0,0,0,153,63151,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_8,plain_v03D_d8,axial,-1,550,0,0,0,0,0,0,153,130446,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_12,plain_v03D_d8,axial,-1,500,0,0,0,0,0,0,153,200536,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_15,plain_v03D_d8,axial,-1,475,0,0,0,0,0,0,153,276553,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_9,plain_v03D_d8,axial,-1,525,0,0,0,0,0,0,153,330885,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_14,plain_v03D_d8,axial,-1,487.5,0,0,0,0,0,0,153,1213159,0,,sheet FAB038,lot August 2023; related to net section
+FAB038_13,plain_v03D_d8,axial,-1,500,0,0,0,0,0,0,153,9773035,0,,sheet FAB038,lot August 2023; related to net section

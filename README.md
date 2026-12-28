@@ -170,27 +170,41 @@ primary sources ([notched data format](docs/notched-data-format.md)), with linea
 fields from the repository FE models (`tools/fe_notched`: 3D models, and 2D axisymmetric models
 for ECP). Every method is calibrated on the dataset's **own** data: the plain curve and the
 sharpest notch (TCD, SED, MWCM + TCD), or the axial tests of two notch geometries (ECP, as its
-papers prescribe). Those calibration tests are reported apart; the numbers below are on the
-other notches only, which are predicted:
+papers prescribe, with $r_c$ and the criterion constant calibrated together). For EN-GJS-600 no
+method is calibrated on plain specimens, which fail from shrinkage pores that the notch methods
+do not model (dataset rule `calibration_basis = notched_only`): TCD and SED use the sharp (c) and
+blunt (f) axial notches, MWCM + TCD adds the sharp-notch torsion tests (d), ECP uses (c) and (f)
+for SWT and adds (d) for Fatemi-Socie and Findley, whose constant the axial tests alone cannot
+identify. Calibration tests are reported apart; the numbers below are on the other notches only,
+which are predicted:
 
-- **TCD, Line Method**: RMS $e_L$ = 0.11 on 55 predicted failures (mean +0.07, 98 % within a factor 3 on life);
-- **TCD, Point Method**: RMS $e_L$ = 0.23 on 55 predicted failures (mean +0.22, 51 % within a factor 3 on life), conservative as Susmel & Taylor found;
-- **averaged SED**: RMS $e_L$ = 0.20 on 16 predicted failures (mean +0.08, 50 % within a factor 3 on life);
-- **MWCM + TCD**: RMS $e_L$ = 0.28 on 167 predicted failures (mean +0.04, 48 % within a factor 3 on life): 0.18 on the multiaxial En3B bars. On EN-GJS-600 the method reaches its limit: at $L_M/2$ the sharp-notch root is strongly triaxial and $\rho_{lim}$ = 0.96 < 1, so it misses even its own calibration notch (non-conservative);
-- **ECP, SWT**: RMS $e_L$ = 0.12 on 68 predicted failures (mean -0.01, 76 % within a factor 3 on life), EN-GJS-600 only, $r_c^\star$ = 0.14 mm (the paper: 0.14 mm);
-- **ECP, Fatemi-Socie**: RMS $e_L$ = 0.46 on 68 predicted failures (mean -0.20, 32 % within a factor 3 on life): $k$ calibrated on the plain axial and torsion curves stops at the bound of `multifat-calibrate` (3) because this cast iron's torsion strength almost equals its axial strength; whether the repository FS is twice the authors' is still open (it changes $A$, not $r_c^\star$ or the lives).
+- **TCD, Line Method**: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life);
+- **TCD, Point Method**: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found;
+- **averaged SED**: RMS $e_L$ = 0.10 on 18 predicted failures (mean -0.03, 100 % within a factor 3 on life);
+- **MWCM + TCD**: RMS $e_L$ = 0.45 on 167 predicted failures (mean -0.15, 42 % within a factor 3 on life): 0.18 on the multiaxial En3B bars. On EN-GJS-600 the method reaches its limit: at $L_M/2$ the notch root is strongly triaxial and $\rho_{lim}$ < 1, so it misses even its own calibration tests, and most of all the 90° notch at R = 0.1 (non-conservative);
+- **ECP, SWT**: RMS $e_L$ = 0.12 on 88 predicted failures (mean -0.03, 76 % within a factor 3 on life), EN-GJS-600 only, $r_c^\star$ = 0.14 mm (the paper: 0.14 mm);
+- **ECP, Findley** (a repository extension of the ECP): RMS $e_L$ = 0.20 on 76 predicted failures (mean +0.14, 45 % within a factor 3 on life), $r_c^\star$ = 0.18 mm with $k$ = 1.95;
+- **ECP, Fatemi-Socie**: RMS $e_L$ = 0.32 on 76 predicted failures (mean -0.12, 37 % within a factor 3 on life), $r_c^\star$ = 0.10 mm with $k$ = 1; whether the repository FS is twice the authors' is still open;
+- **ECP, CAIM** (a repository extension of the ECP): not evaluated: the EN-GJS-600 reference strengths from the notched specimens give $f_{-1}/t_{-1}$ = 0.90 < 1, outside the CAIM scope.
 
-Caveats: TCD and SED see only the axial tests (flat En3B at R = -1 and 0.1, EN-GJS-600 at
-R = -1), and the En3B 2007 points are digitised from the paper's figures; the En3B 2008
-constants come from the paper's printed curves. No FABEST lot enters: the May 2021 plain curves
-are statistically incompatible with each other, and the November 2021 calibration notch is as
-weak as its Kt predicts (no resolved critical distance or control volume). The Braun specimens
-are left out because the paper gives no basis for its Kt, which the FE misses by 26-31 %. ECP
-runs where a 2D axisymmetric model resolves the control circle (EN-GJS-600; the En3B round bars
-have no axial notched tests to calibrate on). Every skipped series and its reason is in
-`examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evaluation.py`.
+Caveats: TCD and SED see only the axial tests (flat En3B at R = -1 and 0.1, the FABEST May
+2021 notched lot; the EN-GJS-600 axial notches all calibrate them), and the En3B 2007 points are
+digitised from the paper's figures; the En3B 2008 constants come from the paper's printed curves.
+FABEST enters with the plain batches tested at CTU, pooled as far as an F-test accepts a common
+line (seven of twelve batches); its November 2021 calibration notch is weaker than its Kt
+predicts and cannot be calibrated. The Braun specimens are left out because the paper gives no
+basis for its Kt, which the FE misses by 26-31 %. The published Kt of the EN-GJS-600 90° notch
+(4.46) is very probably a misprint: the authors' own notch stress intensity factor gives 5.45 and
+our FE 5.47. ECP runs where a 2D axisymmetric model resolves the control circle (EN-GJS-600; the
+En3B round bars have no axial notched tests to calibrate on). Every skipped series and its reason
+is in `examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evaluation.py`.
 
 ![Notched specimens: five notch methods](docs/images/notched_methods.png)
+
+The same results by method: RMS of $e_L$ on all predicted tests (large dot), per dataset (small
+markers) and on each method's own calibration tests (open marker, a fit, not a prediction).
+
+![Notched specimens: comparison of the notch methods](docs/images/notched_methods_comparison.png)
 
 ## Method coverage
 

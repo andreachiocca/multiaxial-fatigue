@@ -87,6 +87,11 @@ starts at the root and is given per unit nominal stress.
    predicted poorly at $R = 0.1$ (Susmel & Taylor 2007, p. 576-577).
 2. **Repository.** Both strategies are functions; nothing is fitted silently. The calibration
    notch's profile must come from the same FE modelling as the assessed notches.
+   `two_notch_length` gives $L$ and the reference strength where the stress-distance curves of
+   two notches at their amplitudes of equal life cross (PM argument of Fig. 2), for materials
+   whose plain specimens cannot calibrate the method (ductile cast iron: defect-driven plain
+   failures); `examples/notched_evaluation.py` uses it at two lives to obtain $L_M(N_f)$ and the
+   reference curve.
 3. **Records.** The calibration constants used in the tests are in
    `tests/data/papers/susmel_taylor_2007_en3b.csv`, and the V-notch profile in
    `tests/data/notch/en3b07_bisector.csv`.

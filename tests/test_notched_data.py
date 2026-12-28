@@ -29,9 +29,9 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
     "42CrMo4_FABEST_notched": {"hole_d2_D12": (13, 3), "V_r0.5_D20": (12, 2),
                                "V_r2_D20": (14, 4), "hole_d2_D12_tor": (9, 1),
                                "V_r0.5_D20_tor": (9, 1), "V_r0.375_D12": (11, 1),
-                               "V_r1.2_D12": (14, 4), "plain_v01_d4": (11, 2),
-                               "plain_v04_d8": (10, 1), "plain_v03C_d8": (57, 1),
-                               "plain_v09B_tube": (9, 1)},
+                               "V_r1.2_D12": (14, 4), "plain_v01_d4": (24, 6),
+                               "plain_v04_d8": (10, 1), "plain_v03C_d8": (85, 12),
+                               "plain_v09B_tube": (9, 1), "plain_v03D_d8": (10, 0)},
 }  # fmt: skip
 
 
