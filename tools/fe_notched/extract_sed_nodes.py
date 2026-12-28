@@ -71,6 +71,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cases-csv", type=Path, default=Path(__file__).with_name("cases.csv"))
     parser.add_argument("--radius", type=float, default=1.0, help="kept radius from the tip, mm")
     parser.add_argument("--check-radii", type=float, nargs="+", default=[0.1, 0.3, 0.5])
+    parser.add_argument(
+        "--run-date", default="23 December 2026", help="date of the ANSYS run, for the header"
+    )
     return parser
 
 
@@ -82,7 +85,7 @@ def main(argv: list[str] | None = None) -> None:
         }
     header = [
         "# Nodal stresses near the notch of repository FE models (tools/fe_notched, 3D SOLID186,",
-        "# linear elastic, ANSYS 2025 R2, run by the maintainer on 23 December 2026), per unit",
+        f"# linear elastic, ANSYS 2025 R2, run by the maintainer on {args.run_date}), per unit",
         "# nominal net stress (MPa/MPa), global frame, nodal averaging; s, t, w in mm (section",
         "# coordinates of multifat.notch.sed; w = thickness coordinate of plates, empty for bars).",
         "# Nodes within the radius given per source of the tip (plates: layers z <= TH/2); written",

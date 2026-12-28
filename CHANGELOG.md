@@ -20,6 +20,26 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   them. Gates & Fatemi 2014 print no notched test table: no notched 2024-T3 dataset.
 - Data only: no FE case, not in the notch evaluation; routes in `production_routes.json`.
 
+### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
+
+- **Runs.** The maintainer ran the 24 jobs of package v7 (ANSYS 2025 R2). All completed without
+  errors, every axisymmetric `CHECK_` ratio is within 0.2 % of 1, and the element counts are far
+  below the guards. Factors in `tools/fe_notched/kt_summary_2026-12-28.csv`.
+- **Agreement.** Mesh levels agree within 0.62 %. The 3D and axisymmetric models agree within
+  0.1 % for five notches, but not for AM316L_R007: the revolved 3D mesh does not resolve the 0.07 mm
+  root (+5.4 % axial, +2.8 % torsion), so the `_AXI` fields are the ones to use there.
+- **En8 against the published factors** (Faruq & Susmel 2019, analytical). Axial: +3.3, -2.6 and
+  -7.3 %. Torsion: +23.7, +11.5 and +1.1 %. The FE values are converged, and the R6 flank
+  assumption cannot explain the R6 gap. These gaps are open for the maintainer.
+- **Data.** Bisector tensors (3D and `_AXI`, level 2), SED nodes (3D, level 2) and axisymmetric
+  element tables (level 1) in `tests/data/notch/en8_*.csv` and `am316l_*.csv`. The datasets are
+  not yet in `examples/notched_evaluation.py`, whose outputs are unchanged.
+- **Tools.** `extract_sed_nodes.py --run-date` (the header date, default that of the v6 run), and
+  `extract_axi_elements.build_parser` (checked by `tools/check_docs.py`).
+- **Tests** (`tests/test_fe_notched.py`): the stored files against the factors, levels, 3D against
+  axisymmetric, the element table against the bisector, and En8 against the published factors.
+  The four gaps are strict `xfail`s.
+
 ### New plain datasets and the v16 ranking (28 December 2026)
 
 - **Datasets (d167).** `28_S355_Kluger` (144 bending-torsion tests, R = -1, -0.5 and 0; Mendeley

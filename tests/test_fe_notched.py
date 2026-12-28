@@ -538,3 +538,200 @@ def test_axisymmetric_kt_result_parsing(tmp_path):
     assert len(msgs) == 1 and "per radian" in msgs[0]
     assert check_messages({**checks, "CHECK_VOLUME_RATIO:VOLU": 1.0004}) == []
     assert "loads" in check_messages({**checks, "CHECK_FAR_RATIO:SYZ": 0.5})[0]
+
+
+# --- Stored FE results of package v7 (ANSYS 2025 R2, run by the maintainer, 28 December 2026) ----
+#
+# tools/fe_notched/kt_summary_2026-12-28.csv (convert_results.py) and the extracts in
+# tests/data/notch/{en8,am316l}_{bisector_tensors,sed_nodes,axi_elements}.csv. Software and
+# FE-consistency checks (mesh levels, 3D against axisymmetric, files against each other); the
+# comparison with the published factors of Faruq & Susmel 2019 is the only external check.
+
+NOTCH = ROOT / "tests" / "data" / "notch"
+KT_V7 = HERE / "kt_summary_2026-12-28.csv"
+V7 = ("EN8_R150", "EN8_R300", "EN8_R600", "AM316L_R007", "AM316L_R200", "AM316L_R500")
+
+
+def _csv_rows(path: Path) -> list[dict]:
+    import csv
+
+    with open(path, encoding="utf-8") as fh:
+        return list(csv.DictReader(line for line in fh if not line.startswith("#")))
+
+
+def _kt_v7() -> dict[str, dict]:
+    return {r["case"]: r for r in _csv_rows(KT_V7)}
+
+
+def _bisector(case: str) -> dict[int, list[tuple[float, float, float]]]:
+    """``{step: [(r, S_yy, |S_yz|), ...]}`` of a v7 case (3D or _AXI, mesh level 2)."""
+    name = "en8" if case.startswith("EN8") else "am316l"
+    out: dict[int, list] = {}
+    for r in _csv_rows(NOTCH / f"{name}_bisector_tensors.csv"):
+        if r["case"] == case:
+            out.setdefault(int(r["step"]), []).append(
+                (float(r["r"]), float(r["S_yy"]), abs(float(r["S_yz"])))
+            )
+    return out
+
+
+def _interp(points, r: float, k: int) -> float:
+    import bisect
+
+    xs = [p[0] for p in points]
+    i = min(max(bisect.bisect_left(xs, r), 1), len(xs) - 1)
+    a, b = points[i - 1], points[i]
+    return a[k] + (r - a[0]) / (b[0] - a[0]) * (b[k] - a[k])
+
+
+def test_v7_kt_summary_lists_every_case_at_both_levels():
+    """Twelve cases (six 3D, six _AXI), both mesh levels, the published En8 factors of cases.csv,
+    and a change from level 1 to 2 below 1 % everywhere (0.62 % at most, AM316L_R007 torsion)."""
+    kt = _kt_v7()
+    assert sorted(kt) == sorted([*V7, *(c + "_AXI" for c in V7)])
+    by_name = {r["case"]: r for r in CASES}
+    for case, r in kt.items():
+        assert r["macro"] == by_name[case]["macro"]
+        for load in ("axial", "torsion"):
+            assert r[f"{load}_published"] == by_name[case][f"kt_{load}"], case
+            l1, l2 = float(r[f"{load}_L1"]), float(r[f"{load}_L2"])
+            assert abs(l2 / l1 - 1) < 0.01, (case, load)
+            assert float(r[f"{load}_mesh_change_pct"]) == pytest.approx(
+                100 * (l2 / l1 - 1), abs=0.01
+            )
+
+
+@pytest.mark.parametrize("case", V7)
+@pytest.mark.parametrize("model", ["", "_AXI"])
+def test_v7_stored_files_agree_with_the_kt_summary(case, model):
+    """The bisector extract starts at the root with the factors of kt_result.txt (level 2): S_yy of
+    step 1 and |S_yz| of step 2 at r = 0. For the 3D cases, the SED node at the tip (s = t = 0)
+    carries the same S_yy."""
+    kt = _kt_v7()[case + model]
+    tensors = _bisector(case + model)
+    assert tensors[1][0][0] == 0 and tensors[2][0][0] == 0
+    assert tensors[1][0][1] == pytest.approx(float(kt["axial_L2"]), rel=1e-5)
+    assert tensors[2][0][2] == pytest.approx(float(kt["torsion_L2"]), rel=1e-5)
+    if not model:
+        name = "en8" if case.startswith("EN8") else "am316l"
+        tip = [
+            r
+            for r in _csv_rows(NOTCH / f"{name}_sed_nodes.csv")
+            if r["case"] == case and r["step"] == "1" and float(r["s"]) == 0 and float(r["t"]) == 0
+        ]
+        assert len(tip) == 1 and float(tip[0]["S_yy"]) == pytest.approx(float(kt["axial_L2"]))
+
+
+_R007_3D = pytest.mark.xfail(
+    strict=True,
+    reason="AM316L_R007 3D: 7.548/3.204 against 7.161/3.116 axisymmetric (+5.4 %, +2.8 %). The "
+    "revolved 3D mesh refines only the root lines (397 -> 426 meridional elements from level 1 "
+    "to 2) and its profile changes by 10 % at r = 0.05-0.1 mm between levels; the axisymmetric "
+    "model (uniform 0.01/0.005 mm square) is converged. Use the _AXI fields for this notch.",
+)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "EN8_R150",
+        "EN8_R300",
+        "EN8_R600",
+        pytest.param("AM316L_R007", marks=_R007_3D),
+        "AM316L_R200",
+        "AM316L_R500",
+    ],
+)
+def test_v7_3d_and_axisymmetric_factors_agree(case):
+    """3D (48 sectors, SOLID186) and 2D axisymmetric (PLANE183) net factors at level 2 within
+    0.3 %, and their bisector profiles within 1.5 % over the fine path segment (r <= LP1 =
+    min(max(10 RHO, 2), DN/4)); torsion beyond it, near the axis, is not compared."""
+    kt = _kt_v7()
+    for load in ("axial", "torsion"):
+        a, b = float(kt[case][f"{load}_L2"]), float(kt[case + "_AXI"][f"{load}_L2"])
+        assert abs(a / b - 1) < 0.003, (case, load, a, b)
+    row = next(r for r in CASES if r["case"] == case)
+    lp1 = min(max(10 * float(row["RHO"]), 2), float(row["DN"]) / 4)
+    solid, axi = _bisector(case), _bisector(case + "_AXI")
+    for step, k in ((1, 1), (2, 2)):
+        assert [p[0] for p in solid[step]] == [p[0] for p in axi[step]]
+        for p, q in zip(solid[step], axi[step]):
+            if p[0] <= lp1 + 1e-9:
+                assert abs(p[k] / q[k] - 1) < 0.015, (case, step, p[0])
+
+
+_EN8_GAP = (
+    "the FE factor is converged (levels within 0.2 %, 3D and axisymmetric within 0.1 %) and the "
+    "Peterson U-groove curve fit (coefficients from a secondary transcription of Pilkey) gives "
+    "{peterson}; the published value (analytical, "
+    "Faruq & Susmel 2019 refs. 56-57) is not reproduced: open for the maintainer"
+)
+
+
+@pytest.mark.parametrize(
+    "case, load",
+    [
+        ("EN8_R150", "axial"),
+        ("EN8_R300", "axial"),
+        pytest.param(
+            "EN8_R600",
+            "axial",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="FE 1.594 against 1.72 (-7.3 %); "
+                + _EN8_GAP.format(peterson="1.53, and 1.53 for a flankless R6 groove D30/D18"),
+            ),
+        ),
+        pytest.param(
+            "EN8_R150",
+            "torsion",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="FE 1.658 against 1.34 (+23.7 %); " + _EN8_GAP.format(peterson="1.60"),
+            ),
+        ),
+        pytest.param(
+            "EN8_R300",
+            "torsion",
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="FE 1.382 against 1.24 (+11.5 %); " + _EN8_GAP.format(peterson="1.36"),
+            ),
+        ),
+        ("EN8_R600", "torsion"),
+    ],
+)
+def test_v7_en8_factors_against_the_published_ones(case, load):
+    """Net factors of Fig. 5a (Faruq & Susmel 2019), from analytical solutions: within 4 %."""
+    for name in (case, case + "_AXI"):
+        r = _kt_v7()[name]
+        fe, pub = float(r[f"{load}_L2"]), float(r[f"{load}_published"])
+        assert abs(fe / pub - 1) < 0.04, (name, load, fe, pub)
+
+
+@pytest.mark.parametrize("case", [c + "_AXI" for c in V7])
+def test_v7_axisymmetric_elements_follow_the_bisector(case):
+    """Element-average stresses of the uniform square (level 1) next to the bisector (centroid at
+    |y| = SUNI/2) match the level-2 bisector profile within 0.2 %, from 3 SUNI (0.1 mm for the
+    0.07 mm root, where the path points are 0.02 mm apart) to the edge of the extract."""
+    name = "en8" if case.startswith("EN8") else "am316l"
+    row = next(r for r in CASES if r["case"] == case)
+    s, x0 = axi_suni(row, 1), float(row["DN"]) / 2
+    d_min = 0.1 if float(row["RHO"]) < 4 * AXI_SUNI else 3 * s
+    profile = _bisector(case)
+    rows = [
+        r
+        for r in _csv_rows(NOTCH / f"{name}_axi_elements.csv")
+        if r["case"] == case and abs(abs(float(r["y"])) - s / 2) < 1e-6 and float(r["x"]) < x0
+    ]
+    assert len(rows) >= 40
+    n = 0
+    for r in rows:
+        d = x0 - float(r["x"])
+        if d < d_min:
+            continue
+        assert float(r["S_yy"]) == pytest.approx(_interp(profile[1], d, 1), rel=2e-3), d
+        assert abs(float(r["T_yz"])) == pytest.approx(_interp(profile[2], d, 2), rel=2e-3), d
+        assert float(r["area"]) == pytest.approx(s * s, rel=1e-3)  # mapped square elements
+        n += 1
+    assert n >= 20

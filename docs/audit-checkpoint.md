@@ -20,6 +20,44 @@
   Susmel & Taylor three notched bars; Gates holed tube, 3D only).
 - **Exact next action.** Maintainer review; then push and PR (not pushed).
 
+## Notched FE v7 results: En8 and AM 316L (branch `feat/fe-notched-v7-results`, 28 December 2026)
+
+- **Runs.** The maintainer ran the 24 jobs; their zips were extracted under the scratchpad, not
+  committed. All completed: seven files per job, no `*** ERROR ***`. Every `_AXI` `CHECK_` ratio
+  is within 0.2 % of 1. Element counts are 19k-66k for 3D and 3.8k-38k for `_AXI` (`NELMAX`
+  300 000). The shape warnings are hoop aspect ratios of the revolved 3D mesh (17 % of the
+  elements in AM316L_R007 at level 2).
+- **Factors** (`tools/fe_notched/kt_summary_2026-12-28.csv`). Levels agree within 0.62 %, and 3D
+  and `_AXI` within 0.1 %, except AM316L_R007: 3D 7.548/3.204 against `_AXI` 7.161/3.116. The 3D
+  root is not resolved there (397 -> 426 meridional elements; the profile changes 10 % at r = 0.05
+  mm), so use `_AXI`. The R007 bisector path (0.02 mm spacing) is too coarse below 0.1 mm.
+- **En8 against the published factors** (Faruq & Susmel 2019): axial +3.3/-2.6/-7.3 %, torsion
+  +23.7/+11.5/+1.1 %. The Peterson U-groove fit gives 2.56/1.93/1.53 and 1.60/1.36/1.21. The R6
+  flanks do not matter (1.53 also without flanks). Strict `xfail`s record the gaps. The paper's
+  Fig. 5a (AAM p.29, PDF sha256 as in the dataset header) was re-read: flanks drawn for R1.5 and R3, and the
+  R6 arc almost to the surface.
+- **Stored.** `tests/data/notch/{en8,am316l}_{bisector_tensors,sed_nodes,axi_elements}.csv`;
+  `extract_sed_nodes.py --run-date`; `extract_axi_elements.build_parser`. The stale "not yet run"
+  notes in the two `geometry.csv`, `docs/notched-data-format.md` and README are updated.
+  `cases.csv` and the case macros are untouched (the macros as run): the EN8_R600 note "the
+  published Kt checks it" is now refuted. Rewording it changes four macro comment lines and needs
+  the maintainer's agreement.
+- **Checks.** `tests/test_fe_notched.py` and `tests/test_notched_data.py`: 87 passed, 4 xfailed.
+  black, ruff and `tools/check_docs.py` pass; `examples/notched_evaluation.py --check` passes (no
+  output change: the evaluation does not read the new files).
+- **Not done (waiting for the wrought/cast summary split on `examples/notched_evaluation.py`).**
+  The evaluation groups:
+  - En8 (wrought). There are no plain HCF tests (the plain tests are strain-controlled, not
+    imported) and the only uniaxial notched series is R1.5 axial (6 tests); the others are
+    tension-torsion. TCD therefore needs a notched-only calibration.
+  - AM 316L (additive, its own calibration, never pooled with wrought). It has a plain axial and
+    torsion series. R0.07 uses `AM316L_R007_AXI`.
+- **Open for the maintainer.** The En8 torsion values 1.34/1.24 and R6 axial 1.72 (needs
+  Zappalorto et al. 2010, Int J Fract 164:253). Whether to refine the 3D macro for sharp roots, or
+  a finer bisector for R007 (a nodal bisector from `_AXI` level 2).
+- **Exact next action.** After the summary-split branch lands, add the En8 and AM 316L groups to
+  `examples/notched_evaluation.py`, then push and PR on the maintainer's word.
+
 ## Plain datasets and the v16 ranking (branch `feat/plain-datasets-2026-12`, 28 December 2026)
 
 - **Added (d167).** `28_S355_Kluger` (144 tests, 5 run-outs), `29_S355_Dantas` (37, 11),

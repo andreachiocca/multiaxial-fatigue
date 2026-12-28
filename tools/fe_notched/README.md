@@ -1,9 +1,10 @@
 # Notched specimens: APDL models for the FE input of multifat
 
 Linear-elastic ANSYS MAPDL models of the notched specimens of seven sources. They produce the
-stress fields that notch-effect criteria (Theory of Critical Distances and others) need. No FE
-result is in the repository yet: this folder holds the models, a batch file to run them, and a
-converter for the results. Software checks only, not a scientific validation.
+stress fields that notch-effect criteria (Theory of Critical Distances and others) need. This
+folder holds the models, a batch file to run them, and a converter for the results. The FE CSV of
+a job is not committed; the factors (`kt_summary_<date>.csv`) and the extracts the notch methods
+read (`tests/data/notch/`) are. Software checks only, not a scientific validation.
 
 ## The cases (`cases.csv`)
 
@@ -33,9 +34,11 @@ Open points:
   200 GPa. Poisson's ratio of En8 is not printed: 0.3, which E/(2G) - 1 = 0.2995 with E and G of
   Faruq & Susmel's Fig. 5d-e confirms. None changes a stress concentration factor appreciably.
 - **En8 profile:** the text of Faruq & Susmel says V-notched, but Fig. 5a draws U notches
-  (semicircular root, parallel flanks) and is not to scale. The blunt notch shows no flanks, yet
-  its depth of 10 mm exceeds R6, so it is modelled as a U notch too; its published factor (1.72)
-  checks that reading.
+  (semicircular root, parallel flanks) and is not to scale. In the blunt notch the arc reaches
+  almost to the outer surface, yet its depth of 10 mm exceeds R6, so it is modelled as a U notch
+  with 4 mm flanks too. The FE factor is 7 % below the published 1.72, but the flanks are not the
+  cause: Peterson's U-groove fit gives 1.53 with them and without them (D30/D18). See the v7
+  results below.
 - **AM 316L sharp radius:** 0.07 mm is in the Table 2 caption (p.26) and the text (p.17), not in
   Fig. 7.
 
@@ -298,6 +301,89 @@ Each case runs as `_L1`, `_L2`, `_AXI_L1` and `_AXI_L2`.
   (J Constr Steel Res 2024, doi:10.1016/j.jcsr.2024.108789, needed). Braun et al. 2022 (weld-like
   notches): Tables 1-2 give radius, angle, depth, width and thickness, but not the length,
   the shape of the second notch or the grips, and its R and Kt columns are still to be checked.
+
+## Package v7 results (24 jobs, ANSYS 2025 R2, 28 December 2026)
+
+**Runs.** All 24 jobs completed:
+- each folder holds the seven expected files (`fe_result.txt`, `elem_result.txt`,
+  `path_result.txt`, `kt_result.txt`, `.out`, `.err`, case macro);
+- no `*** ERROR ***`;
+- the warnings are the Boolean notes, the PATH reissue note and shape warnings;
+- every `_AXI` `CHECK_` ratio is within 0.2 % of 1 (far field: SY 1.0006 to 1.0019, SYZ 0.9999 to
+  1.0000; reactions 1.00000; VOLU 1.00000);
+- element counts are far below the guards: 3D 19 297 to 66 241 SOLID186, `_AXI` 3825 to 38 111
+  PLANE183 against `NELMAX` 300 000.
+
+The shape warnings are aspect-ratio warnings of the revolved 3D mesh: a root element of
+0.0044 mm meridionally against 0.52 mm in the hoop direction (48 sectors). They concern
+2016/3552 of about 20 000 elements in AM316L_R007 (levels 1/2), and 0 to 576 in the other 3D
+jobs.
+
+**Factors** (`kt_summary_2026-12-28.csv`, net):
+
+| Case | Axial 3D L1 / L2 | Axial AXI L1 / L2 | Torsion 3D L1 / L2 | Torsion AXI L1 / L2 | Published |
+| --- | --- | --- | --- | --- | --- |
+| EN8_R150 | 2.783 / 2.779 | 2.780 / 2.780 | 1.659 / 1.658 | 1.658 / 1.658 | 2.69 / 1.34 |
+| EN8_R300 | 2.066 / 2.065 | 2.065 / 2.065 | 1.382 / 1.382 | 1.381 / 1.381 | 2.12 / 1.24 |
+| EN8_R600 | 1.595 / 1.594 | 1.594 / 1.594 | 1.213 / 1.213 | 1.212 / 1.212 | 1.72 / 1.20 |
+| AM316L_R007 | 7.522 / 7.548 | 7.133 / 7.161 | 3.184 / 3.204 | 3.112 / 3.116 | none |
+| AM316L_R200 | 1.781 / 1.774 | 1.774 / 1.774 | 1.267 / 1.267 | 1.267 / 1.267 | none |
+| AM316L_R500 | 1.351 / 1.351 | 1.350 / 1.350 | 1.121 / 1.121 | 1.120 / 1.120 | none |
+
+- **Mesh and model.** Levels 1 and 2 agree within 0.4 % (0.62 % for AM316L_R007 torsion).
+  The 3D and axisymmetric models agree within 0.1 % at level 2 for five of the six cases.
+  Their bisector profiles agree within 1.5 % up to r = LP1.
+- **En8 against Faruq & Susmel 2019.** Axial: R1.5 +3.3 %, R3 -2.6 %, R6 -7.3 %. Torsion:
+  R1.5 +23.7 %, R3 +11.5 %, R6 +1.1 %.
+  - The FE values are converged, so the gaps lie in the published values. These come from "ad
+    hoc analytical solutions" (p.10, refs. 56-57: Peterson's handbook, 3rd ed., and Zappalorto,
+    Lazzarin & Filippi 2010 for torsion), and no factor or equation is printed.
+  - Peterson's U-groove curve fits give 2.56/1.93/1.53 axial and 1.60/1.36/1.21 torsion. The
+    coefficients come from a secondary transcription, not checked against the book. These values
+    lie 4 to 8 % below the FE axially and are close to it in torsion.
+  - So the R1.5 and R3 torsion values (1.34, 1.24) and the R6 axial value (1.72) agree with
+    neither estimate.
+  - **The R6 flanks cannot explain the gap.** A flankless R6 groove (D30/D18) gives the same
+    Peterson value, 1.53, as the modelled U notch with 4 mm flanks. Changing the flank angle
+    lowers the factor, but 1.72 is higher. Zappalorto et al. 2010 is needed to trace the
+    torsion values.
+  - Strict `xfail`s in `tests/test_fe_notched.py` record the three gaps.
+- **AM316L_R007 (90° V, R0.07).** Both models converge between levels, to different values:
+  3D 7.548 / 3.204 against axisymmetric 7.161 / 3.116 (+5.4 % axial, +2.8 % torsion).
+  - The axisymmetric model resolves the root: a uniform 0.01/0.005 mm square, 7/14 elements per
+    root radius. Beyond the root its bisector profile changes by less than 0.1 % between levels,
+    and at the root by 0.4 %. The free surface stays traction-free (SX 0.007 at the root).
+  - The revolved 3D mesh refines only the root lines: 397 meridional elements at level 1, 426 at
+    level 2. Its profile changes by 10 % at r = 0.05-0.1 mm between the levels and approaches the
+    axisymmetric one at level 2. Its peak overshoots: SX 0.04 at the root, and the surface
+    stresses are not symmetric about the bisector.
+  - **Use the `_AXI` fields for this notch.** No test of the dataset uses bending.
+  - The bisector path has points 0.02 mm apart (LP1 = 2 mm, 100 divisions), only 3.5 per root
+    radius. Linear interpolation between them overestimates S_yy by 5 % at r = 0.01 mm and by
+    2.5 % at 0.03 mm. For lengths below 0.1 mm, use the axisymmetric nodes on y = 0 (0.005 mm
+    apart at level 2) or the element table.
+  - **Flank guard.** The 90° flank runs parallel to the square diagonal, 0.0205 mm from the
+    corner. That is above 2 `SUNI` = 0.02 mm at level 1 (0.0005 mm of margin) and 0.01 mm at
+    level 2. Only 9 and 10 elements carry shape warnings.
+
+**Stored** (extracts of the converted CSVs; the job folders and FE CSVs are not committed):
+
+| File | Content |
+| --- | --- |
+| `tests/data/notch/en8_bisector_tensors.csv`, `am316l_bisector_tensors.csv` | bisector tensors, level 2, steps 1+2, the 3D and the `_AXI` case of each notch |
+| `tests/data/notch/en8_sed_nodes.csv`, `am316l_sed_nodes.csv` | 3D level-2 nodes within 3 mm of the tip, checked for R_0 = 0.1, 0.5, 1.0 mm |
+| `tests/data/notch/en8_axi_elements.csv`, `am316l_axi_elements.csv` | `_AXI` level-1 elements within 0.5 mm of the root (ECP circle) |
+
+Commands (results unzipped into `results/`, converted into `conv/`):
+
+```
+uv run python tools/fe_notched/convert_results.py results conv
+uv run python tools/fe_notched/extract_bisector_tensors.py tests/data/notch/en8_bisector_tensors.csv EN8_R150=results/EN8_R150_L2/path_result.txt:1+2 ... EN8_R150_AXI=results/EN8_R150_AXI_L2/path_result.txt:1+2 ...
+uv run python tools/fe_notched/extract_sed_nodes.py tests/data/notch/en8_sed_nodes.csv EN8_R150_L2=conv/EN8_R150_L2.csv ... --radius 3.0 --check-radii 0.1 0.5 1.0 --run-date "28 December 2026"
+uv run python tools/fe_notched/extract_axi_elements.py tests/data/notch/en8_axi_elements.csv EN8_R150_AXI=conv/EN8_R150_AXI_L1_elements.csv ...
+```
+
+The same commands with `AM316L_*` write the `am316l_*` files.
 
 ## Converting the results
 
