@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "28_S355_Kluger.xlsx",
+ "base_sha256": "68afbe1265de9b74670041700a01dd108c7606a38ec8226834b2be56d9bb908b",
+ "expected_fingerprint": "0595ac0a19136caf71e1e01df8e3c2ceb57b547ac6f7ca3b34e99c92529d174b",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is S355 structural steel (Kluger et al. 2020, Table 2); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is S355 structural steel (Kluger et al. 2020, Table 2); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "steel",
+   "decision": "d147",
+   "source": "issue #176 (maintainer, 16 December 2026): material of the cited source is S355 structural steel (Kluger et al. 2020, Table 2); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

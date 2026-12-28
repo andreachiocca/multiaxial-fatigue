@@ -6,6 +6,7 @@ the load. Regenerate after any model or dataset change:
 
     uv run multifat-pipeline --material 42CrMo4_Santus --material 42CrMo4_Reis --material AISI316L \
         --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST --material 42CrMo4_FABEST_bar --material Al2024_T3_Gates --material Al6082_T6_Susmel --material Al7075_T651_Karolczuk --material Cr5_WorkRoll_Kim \
+        --material S355_Kluger --material S355_Dantas \
         --models all \
         --jobs 4 --results-dir <tmp_dir>
     uv run python examples/build_load_error_ranking.py <tmp_dir>
@@ -27,6 +28,9 @@ the pure R = -1 axial and torsion limit states of a limit dataset are its refere
 out: they are sigma_-1 and tau_-1, inputs of most limit criteria, which would reproduce them
 exactly (decision d118, revising d110). The column Assessment tells the two
 kinds apart (fatigue_life, fatigue_limit), since a limit dataset rests on 3-48 limit states.
+
+Only materials of the ranking's production route (wrought base material, decision d166) enter:
+additive, welded and cast datasets in the results folder are skipped, never pooled.
 
 Only base methods are kept (no _ext variants). Methods with fewer than 3 errors on a material,
 or with a non-finite error on any assessed test of it (decision d125), are left out for that
@@ -52,6 +56,8 @@ from examples.homepage_data import (  # noqa: E402
     RANKING_CSV,
     RANKING_MATERIALS,
     check_manifest,
+    in_ranking_route,
+    route_problems,
     write_manifest,
 )
 
@@ -116,6 +122,8 @@ def build(results_dir: Path) -> pd.DataFrame:
         method = str(frame["Method"].iloc[0])
         if method.endswith("_ext"):
             continue
+        if not in_ranking_route(str(frame["Material"].iloc[0])):
+            continue  # another production route (additive, welded, cast): never pooled (d166)
         if ranking_hold(method) is not None:
             continue  # held out of every ranking input while under review (RANKING_HOLD)
         if "Observation_id" in frame:
@@ -137,6 +145,8 @@ def build(results_dir: Path) -> pd.DataFrame:
         material, method = str(head["Material"].iloc[0]), str(head["Method"].iloc[0])
         if method.endswith("_ext") or material in UNDER_REVIEW or ranking_hold(method):
             continue
+        if not in_ranking_route(material):
+            continue  # another production route: never pooled (d166)
         if material not in states:
             states[material] = _limit_states(material)
         errors = limit_errors(path, *states[material])
@@ -168,6 +178,7 @@ def write_ranking(results_dir: Path, out_path: Path | None = None) -> tuple[Path
         }
         - set(UNDER_REVIEW)
     )
+    materials = [m for m in materials if in_ranking_route(m)]
     methods = sorted(table["Method"].astype(str).unique())
     manifest = write_manifest(target, materials, methods)
     return target, manifest
@@ -179,7 +190,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--check", action="store_true", help="check committed CSV and manifest")
     args = parser.parse_args(argv)
     if args.check:
-        problems = check_manifest(OUT, RANKING_MATERIALS)
+        problems = route_problems(RANKING_MATERIALS) + check_manifest(OUT, RANKING_MATERIALS)
         for problem in problems:
             print(problem)
         if problems:

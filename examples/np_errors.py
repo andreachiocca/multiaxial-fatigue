@@ -42,7 +42,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.build_load_error_ranking import UNDER_REVIEW, is_reference  # noqa: E402
-from examples.homepage_data import check_manifest, write_manifest  # noqa: E402
+from examples.homepage_data import check_manifest, in_ranking_route, write_manifest  # noqa: E402
 from examples.style import DOCS_IMG_DIR, apply_academic_style  # noqa: E402
 from multifat.history.np_factor import itoh_np_factor, kanazawa_rotation_factor  # noqa: E402
 from multifat.history.proportionality import proportionality  # noqa: E402
@@ -156,6 +156,8 @@ def tests(results_dir: Path) -> pd.DataFrame:
         material = str(frame["Material"].iloc[0])
         if "_from_" in material:  # cross-batch transfer runs (issue #71) are not assessed here
             continue
+        if not in_ranking_route(material):
+            continue  # one production route per pooled statistic (d166)
         by_obs, _ = described(material)
         assessed = frame[frame["Flag"] == 1]
         # polygonal-path tests some method cannot evaluate leave every method (d152)
@@ -171,6 +173,8 @@ def tests(results_dir: Path) -> pd.DataFrame:
         material, method = str(frame["Material"].iloc[0]), str(frame["Method"].iloc[0])
         if method.endswith("_ext") or material in UNDER_REVIEW or ranking_hold(method):
             continue
+        if not in_ranking_route(material):
+            continue  # one production route per pooled statistic (d166)
         _, limits = described(material)
         if len(limits) != len(frame):
             raise ValueError(f"{path.name}: rows do not match the limit states of the workbook")

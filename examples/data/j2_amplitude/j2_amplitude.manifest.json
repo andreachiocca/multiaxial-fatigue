@@ -1,8 +1,8 @@
 {
  "csv": "j2_amplitude.csv",
- "csv_sha256": "6551c3c0c71550663b8a9cf1e7324309debbbe4cffa8cc0e2d90996b38cad469",
- "created_utc": "2026-12-22T12:45:30+00:00",
- "git_commit": "1a389084b126c04eed8324fe4e79350ef96e2b6e",
+ "csv_sha256": "be5781650dc449f74160ad7e505d788c3a3fbf4919b32b25f2b0c4391f8b540d",
+ "created_utc": "2026-12-28T09:40:16+00:00",
+ "git_commit": "2ecc7f0be8b79ae3a8426462af2b0042c4e11830",
  "implementation_revision": "2026-12-22",
  "registered_models": [
   "BOLCHOUN",
@@ -79,6 +79,7 @@
   "Al7075_T651_Wang",
   "CX18",
   "Cr5_WorkRoll_Kim",
+  "S355_Kluger",
   "S65A",
   "Ti6Al4V_Berto",
   "Ti6Al4V_Delahay"
@@ -98,10 +99,11 @@
   "Al2024_T3_Gates": "1fccecb6747197a6193c4797b32e68beed963a075c569af7bc9ef8fc188944b8",
   "Al6082_T6_Susmel": "53cefded951a61364e5f82c852a578c8a3bee02cb74434d64e9bb1eb1fd2e22c",
   "Al7075_T6": "58eb61242119af959e7f9e0c08ecffe496a4773fdfb715db48a2135643aa57cc",
-  "Al7075_T651_Karolczuk": "f223300dac62d38c8d578c36622524d032bccd34d521294639f721ef997c6bb2",
+  "Al7075_T651_Karolczuk": "fdd4157ff88c95a6340762113d6fd1b360842050bee2d58270089ee6e6969f8b",
   "Al7075_T651_Wang": "7e9967177747c55422e4a04f268b310ec7f60035da610c868f382bf8b6ff6293",
   "CX18": "990783d827292f8a7dbc8afe9c9a822710c2925a712d13eecc2ca34adf9e2083",
   "Cr5_WorkRoll_Kim": "29b0ca2d928da530ea99e6c4ee9e2b60ad3c2f099b5e721eca66593b251417c8",
+  "S355_Kluger": "0595ac0a19136caf71e1e01df8e3c2ceb57b547ac6f7ca3b34e99c92529d174b",
   "S65A": "c77d35804267a34a88f87f748f38b729db550150ad478c390526cf5156766742",
   "Ti6Al4V_Berto": "29cba110e6eefd29234d6cd3d2bb10d29d55cd3c8cdf5e84d95e74ee0605f82d",
   "Ti6Al4V_Delahay": "918b2720786dd91309f4c58bb24d10754c4803d434b5081d8c71f0502c4c4175"

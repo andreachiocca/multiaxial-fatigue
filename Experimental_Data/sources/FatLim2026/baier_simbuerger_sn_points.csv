@@ -1,0 +1,634 @@
+# FatLim database of J. Papuga (www.pragtic.com/experiments.php, curve.php pages), accessed 27 December 2026; used and redistributed with the permission of J. Papuga (28 December 2026).
+# Groups: BaB (Ck 35) and Bai (34CrMo4): Baier F., PhD thesis, Universitaet Stuttgart 1970; SiB (XC48, longitudinal) and Sim (XC48, transverse): Simbuerger A., PhD thesis, TH Darmstadt 1975.
+# DIGITISED, not transcribed: FatLim states that Baier gives no numbers ('S-N curves derived from Baier's graphs ... some error in their retrieval has to be expected') and that Simbuerger's data 'are given only in graphs' and were read with g3data (error up to about 2 MPa).
+# Sim is not plain: FatLim gives Kt = 1.42 (bending) and 1.22 (torsion) for its specimens. No group holds a fully reversed uniaxial (or torsion) S-N series: not imported as workbooks (d167).
+# Columns as on the curve pages: N, completed (no = run-out), then per load channel A M F PS (amplitude, mean, frequency, phase) or M for a constant channel, in the channel order of the curve's #header row.
+# SHA-256 of the extraction this file was cut from: 2bcd97a7282b877b25eb66ab9c561e7b241eeb8bfa796e20c7b543a8a6e72e4e.
+group,curve,point,N,completed,loads_or_header
+BaB,BaB01,BaB0101,260,yes,520 245 20 0
+BaB,BaB01,BaB0102,370,yes,490 245 20 0
+BaB,BaB01,BaB0103,650,yes,485 245 20 0
+BaB,BaB01,BaB0104,1700,yes,451 245 20 0
+BaB,BaB01,BaB0105,2650,yes,422 245 20 0
+BaB,BaB01,BaB0106,9050,yes,397 245 20 0
+BaB,BaB01,BaB0107,78000,yes,346 245 20 0
+BaB,BaB01,BaB0108,250000,yes,329 245 20 0
+BaB,BaB01,BaB0109,1300000,yes,324 245 20 0
+BaB,BaB01,BaB0110,99900000,no,319 245 20 0
+BaB,BaB01,#header,"Ten - harmonic, constant amplitude | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 245 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB02,BaB0201,94,yes,255 451 20 0
+BaB,BaB02,BaB0202,22000,yes,245 451 20 0
+BaB,BaB02,BaB0203,30000,yes,235 451 20 0
+BaB,BaB02,BaB0204,45000,yes,226 451 20 0
+BaB,BaB02,BaB0205,60000,yes,221 451 20 0
+BaB,BaB02,BaB0206,110000,yes,211 451 20 0
+BaB,BaB02,BaB0207,140000,yes,196 451 20 0
+BaB,BaB02,BaB0208,400000,yes,186 451 20 0
+BaB,BaB02,BaB0209,99900000,no,177 451 20 0
+BaB,BaB02,#header,"Ten - harmonic, constant amplitude | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 451 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB03,BaB0301,200,yes,549 0 20 0 157
+BaB,BaB03,BaB0302,485,yes,520 0 20 0 157
+BaB,BaB03,BaB0303,950,yes,490 0 20 0 157
+BaB,BaB03,BaB0304,2000,yes,461 0 20 0 157
+BaB,BaB03,BaB0305,4700,yes,432 0 20 0 157
+BaB,BaB03,BaB0306,17500,yes,402 0 20 0 157
+BaB,BaB03,BaB0307,45000,yes,343 0 20 0 157
+BaB,BaB03,BaB0308,380000,yes,304 0 20 0 157
+BaB,BaB03,BaB0309,520000,yes,279 0 20 0 157
+BaB,BaB03,BaB0310,3100000,yes,270 0 20 0 157
+BaB,BaB03,BaB0311,13500000,no,265 0 20 0 157
+BaB,BaB03,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 157 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB04,BaB0401,200,yes,530 0 20 0 304
+BaB,BaB04,BaB0402,600,yes,471 0 20 0 304
+BaB,BaB04,BaB0403,2000,yes,441 0 20 0 304
+BaB,BaB04,BaB0404,4500,yes,412 0 20 0 304
+BaB,BaB04,BaB0405,12000,yes,378 0 20 0 304
+BaB,BaB04,BaB0406,77000,yes,324 0 20 0 304
+BaB,BaB04,BaB0407,95000,yes,343 0 20 0 304
+BaB,BaB04,BaB0408,300000,yes,314 0 20 0 304
+BaB,BaB04,BaB0409,5800000,no,275 0 20 0 304
+BaB,BaB04,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 304 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB05,BaB0501,19,yes,329 0 20 0 441
+BaB,BaB05,BaB0502,310,yes,265 0 20 0 441
+BaB,BaB05,BaB0503,1200,yes,245 0 20 0 441
+BaB,BaB05,BaB0504,12000,yes,230 0 20 0 441
+BaB,BaB05,BaB0505,14000000,no,211 0 20 0 441
+BaB,BaB05,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 441 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB06,BaB0601,40,yes,336 245 20 0 172
+BaB,BaB06,BaB0602,700,yes,319 245 20 0 172
+BaB,BaB06,BaB0603,800,yes,312 245 20 0 172
+BaB,BaB06,BaB0604,4000,yes,304 245 20 0 172
+BaB,BaB06,BaB0605,24000,yes,285 245 20 0 172
+BaB,BaB06,BaB0606,85000,yes,270 245 20 0 172
+BaB,BaB06,BaB0607,175000,yes,253 245 20 0 172
+BaB,BaB06,BaB0608,300000,yes,245 245 20 0 172
+BaB,BaB06,BaB0609,8010000,yes,233 245 20 0 172
+BaB,BaB06,BaB0610,10000000,no,204 245 20 0 172
+BaB,BaB06,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 245 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 172 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB07,BaB0701,7,yes,245 183 20 0 343
+BaB,BaB07,BaB0702,215,yes,233 183 20 0 343
+BaB,BaB07,BaB0703,440,yes,221 183 20 0 343
+BaB,BaB07,BaB0704,1500,yes,206 183 20 0 343
+BaB,BaB07,BaB0705,3800,yes,196 183 20 0 343
+BaB,BaB07,BaB0706,90000,yes,187 183 20 0 343
+BaB,BaB07,BaB0707,9900000,no,184 183 20 0 343
+BaB,BaB07,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 183 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 343 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB08,BaB0801,300,yes,387 204 20 0
+BaB,BaB08,BaB0802,390,yes,363 204 20 0
+BaB,BaB08,BaB0803,590,yes,333 204 20 0
+BaB,BaB08,BaB0804,2000,yes,304 204 20 0
+BaB,BaB08,BaB0805,2200,yes,299 204 20 0
+BaB,BaB08,BaB0806,10000,yes,260 204 20 0
+BaB,BaB08,BaB0807,30000,yes,235 204 20 0
+BaB,BaB08,BaB0808,170000,yes,216 204 20 0
+BaB,BaB08,BaB0809,14500000,no,211 204 20 0
+BaB,BaB08,#header,"To - harmonic, constant amplitude | A | M | F | PS",,"To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 204 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB09,BaB0901,17500,yes,-549 358 0 20 0
+BaB,BaB09,BaB0902,30000,yes,-549 324 0 20 0
+BaB,BaB09,BaB0903,99000,yes,-549 284 0 20 0
+BaB,BaB09,BaB0904,190000,yes,-549 265 0 20 0
+BaB,BaB09,BaB0905,300000,yes,-549 260 0 20 0
+BaB,BaB09,BaB0906,420000,yes,-549 255 0 20 0
+BaB,BaB09,BaB0907,1300000,yes,-549 250 0 20 0
+BaB,BaB09,BaB0908,1900000,yes,-549 240 0 20 0
+BaB,BaB09,BaB0909,19000000,no,-549 235 0 20 0
+BaB,BaB09,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | -549 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB10,BaB1001,11500,yes,-275 333 0 20 0
+BaB,BaB10,BaB1002,15500,yes,-275 304 0 20 0
+BaB,BaB10,BaB1003,30000,yes,-275 289 0 20 0
+BaB,BaB10,BaB1004,75000,yes,-275 265 0 20 0
+BaB,BaB10,BaB1005,93000,yes,-275 265 0 20 0
+BaB,BaB10,BaB1006,600000,yes,-275 235 0 20 0
+BaB,BaB10,BaB1007,850000,yes,-275 250 0 20 0
+BaB,BaB10,BaB1008,10000000,no,-275 230 0 20 0
+BaB,BaB10,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | -275 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB11,BaB1101,320,yes,294 279 0 20 0
+BaB,BaB11,BaB1102,780,yes,294 265 0 20 0
+BaB,BaB11,BaB1103,2500,yes,294 245 0 20 0
+BaB,BaB11,BaB1104,6500,yes,294 226 0 20 0
+BaB,BaB11,BaB1105,20000,yes,294 206 0 20 0
+BaB,BaB11,BaB1106,950000,yes,294 186 0 20 0
+BaB,BaB11,BaB1107,9990000,yes,294 181 0 20 0
+BaB,BaB11,BaB1108,10000000,yes,294 177 0 20 0
+BaB,BaB11,BaB1109,10000000,no,294 172 0 20 0
+BaB,BaB11,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 294 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB12,BaB1201,310,yes,441 255 0 20 0
+BaB,BaB12,BaB1202,1250,yes,441 221 0 20 0
+BaB,BaB12,BaB1203,3200,yes,441 206 0 20 0
+BaB,BaB12,BaB1204,19000,yes,441 177 0 20 0
+BaB,BaB12,BaB1205,80000,yes,441 172 0 20 0
+BaB,BaB12,BaB1206,500000,yes,441 162 0 20 0
+BaB,BaB12,BaB1207,700000,yes,441 162 0 20 0
+BaB,BaB12,BaB1208,950000,yes,441 162 0 20 0
+BaB,BaB12,BaB1209,1800000,yes,441 152 0 20 0
+BaB,BaB12,BaB1210,9990000,no,441 137 0 20 0
+BaB,BaB12,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 441 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+BaB,BaB13,BaB1301,11,yes,588 206 0 20 0
+BaB,BaB13,BaB1302,800,yes,588 196 0 20 0
+BaB,BaB13,BaB1303,3500,yes,588 196 0 20 0
+BaB,BaB13,BaB1304,19000,yes,588 177 0 20 0
+BaB,BaB13,BaB1305,58000,yes,588 162 0 20 0
+BaB,BaB13,BaB1306,1200000,yes,588 142 0 20 0
+BaB,BaB13,BaB1307,1400000,yes,588 137 0 20 0
+BaB,BaB13,BaB1308,3500000,yes,588 135 0 20 0
+BaB,BaB13,BaB1309,9990000,no,588 135 0 20 0
+BaB,BaB13,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 588 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai01,Bai0101,166.1864,yes,507.513 313.813 20 0
+Bai,Bai01,Bai0102,416.8166,yes,479.514 313.813 20 0
+Bai,Bai01,Bai0103,2174.95,yes,451.982 313.813 20 0
+Bai,Bai01,Bai0104,5315.737,yes,421.767 313.813 20 0
+Bai,Bai01,Bai0105,28464.47,yes,396.45 313.813 20 0
+Bai,Bai01,Bai0106,257592.4,yes,360.473 313.813 20 0
+Bai,Bai01,Bai0107,11222445,no,312.303 313.813 20 0
+Bai,Bai01,#header,"Ten - harmonic, constant amplitude | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 313.813 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai02,Bai0201,389.7848,yes,393.718 490 20 0
+Bai,Bai02,Bai0202,1302.512,yes,372.498 490 20 0
+Bai,Bai02,Bai0203,6790.532,yes,351.562 490 20 0
+Bai,Bai02,Bai0204,35401.85,yes,330.625 490 20 0
+Bai,Bai02,Bai0205,189401.5,yes,311.903 490 20 0
+Bai,Bai02,Bai0206,526525.3,yes,297.163 490 20 0
+Bai,Bai02,Bai0207,11880944,no,277.159 490 20 0
+Bai,Bai02,#header,"Ten - harmonic, constant amplitude | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 490 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai03,Bai0301,191412,yes,232.753 686 20 0
+Bai,Bai03,Bai0302,368483.6,yes,226.574 686 20 0
+Bai,Bai03,Bai0303,359389.2,yes,217.763 686 20 0
+Bai,Bai03,Bai0304,2628845,yes,208.035 686 20 0
+Bai,Bai03,Bai0305,10283772,no,182.518 686 20 0
+Bai,Bai03,Bai0306,13685168,no,198.092 686 20 0
+Bai,Bai03,#header,"Ten - harmonic, constant amplitude | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 686 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai04,Bai0401,99.25563,yes,747.182 0 20 0 107.873
+Bai,Bai04,Bai0402,406.5463,yes,686.557 0 20 0 107.873
+Bai,Bai04,Bai0403,936.457,yes,626.042 0 20 0 107.873
+Bai,Bai04,Bai0404,2200.71,yes,607.223 0 20 0 107.873
+Bai,Bai04,Bai0405,3945.482,yes,569.701 0 20 0 107.873
+Bai,Bai04,Bai0406,7633.914,yes,527.476 0 20 0 107.873
+Bai,Bai04,Bai0407,26347.83,yes,491.724 0 20 0 107.873
+Bai,Bai04,Bai0408,78719.58,yes,427.967 0 20 0 107.873
+Bai,Bai04,Bai0409,596632.9,yes,395.657 0 20 0 107.873
+Bai,Bai04,Bai0410,11399130,no,381.626 0 20 0 107.873
+Bai,Bai04,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 107.873 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai05,Bai0501,71.97344,yes,746.751 0 20 0 215.746
+Bai,Bai05,Bai0502,314.5104,yes,687.793 0 20 0 215.746
+Bai,Bai05,Bai0503,858.7797,yes,624.096 0 20 0 215.746
+Bai,Bai05,Bai0504,2599.929,yes,569.34 0 20 0 215.746
+Bai,Bai05,Bai0505,18736.96,yes,490.736 0 20 0 215.746
+Bai,Bai05,Bai0506,27198.82,yes,451.039 0 20 0 215.746
+Bai,Bai05,Bai0507,96134.48,yes,409.694 0 20 0 215.746
+Bai,Bai05,Bai0508,206324.2,yes,379.123 0 20 0 215.746
+Bai,Bai05,Bai0509,254631.8,yes,372.602 0 20 0 215.746
+Bai,Bai05,Bai0510,281721.5,yes,394.854 0 20 0 215.746
+Bai,Bai05,Bai0511,827932.4,yes,362.266 0 20 0 215.746
+Bai,Bai05,Bai0512,11651325,no,352.871 0 20 0 215.746
+Bai,Bai05,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 215.746 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai06,Bai0601,144.7017,yes,714.887 0 20 0 323.619
+Bai,Bai06,Bai0602,282.0493,yes,688.024 0 20 0 323.619
+Bai,Bai06,Bai0603,600.0946,yes,625.628 0 20 0 323.619
+Bai,Bai06,Bai0604,2051.623,yes,570.125 0 20 0 323.619
+Bai,Bai06,Bai0605,6194.595,yes,528.314 0 20 0 323.619
+Bai,Bai06,Bai0606,12989.76,yes,490.163 0 20 0 323.619
+Bai,Bai06,Bai0607,20956.24,yes,450.865 0 20 0 323.619
+Bai,Bai06,Bai0608,70390.07,yes,413.024 0 20 0 323.619
+Bai,Bai06,Bai0609,88946.69,yes,409.886 0 20 0 323.619
+Bai,Bai06,Bai0610,117551.3,yes,391.179 0 20 0 323.619
+Bai,Bai06,Bai0611,212533.2,yes,371.212 0 20 0 323.619
+Bai,Bai06,Bai0612,557387,yes,362.947 0 20 0 323.619
+Bai,Bai06,Bai0613,599013.3,yes,349.466 0 20 0 323.619
+Bai,Bai06,Bai0614,1655201,yes,340.992 0 20 0 323.619
+Bai,Bai06,Bai0615,11432552,no,333.241 0 20 0 323.619
+Bai,Bai06,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 323.619 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai07,Bai0701,206.9357,yes,687.524 0 20 0 431.493
+Bai,Bai07,Bai0702,1004.39,yes,626.416 0 20 0 431.493
+Bai,Bai07,Bai0703,1949.729,yes,569.155 0 20 0 431.493
+Bai,Bai07,Bai0704,4190.465,yes,529.71 0 20 0 431.493
+Bai,Bai07,Bai0705,11397.57,yes,490.417 0 20 0 431.493
+Bai,Bai07,Bai0706,22062.28,yes,450.904 0 20 0 431.493
+Bai,Bai07,Bai0707,74188.09,yes,393.997 0 20 0 431.493
+Bai,Bai07,Bai0708,132435.7,yes,369.964 0 20 0 431.493
+Bai,Bai07,Bai0709,518078.9,yes,348.653 0 20 0 431.493
+Bai,Bai07,Bai0710,710927.3,yes,333.325 0 20 0 431.493
+Bai,Bai07,Bai0711,12015530,no,324.048 0 20 0 431.493
+Bai,Bai07,Bai0712,5303.034,yes,529.862 0 20 0 431.493
+Bai,Bai07,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 431.493 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai08,Bai0801,150.1921,yes,628.985 0 20 0 647.239
+Bai,Bai08,Bai0802,199.9159,yes,570.669 0 20 0 647.239
+Bai,Bai08,Bai0803,1322.739,yes,527.91 0 20 0 647.239
+Bai,Bai08,Bai0804,1924.329,yes,491.225 0 20 0 647.239
+Bai,Bai08,Bai0805,14149.1,yes,450.242 0 20 0 647.239
+Bai,Bai08,Bai0806,69652.07,yes,391.078 0 20 0 647.239
+Bai,Bai08,Bai0807,101972.6,yes,367.561 0 20 0 647.239
+Bai,Bai08,Bai0808,210304.9,yes,349.266 0 20 0 647.239
+Bai,Bai08,Bai0809,300905.6,yes,332.438 0 20 0 647.239
+Bai,Bai08,Bai0810,918169.9,yes,312.572 0 20 0 647.239
+Bai,Bai08,Bai0811,11217701,no,293.739 0 20 0 647.239
+Bai,Bai08,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 647.239 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai09,Bai0901,140.8613,yes,148.133 0 20 0 794.339
+Bai,Bai09,Bai0902,286.3958,yes,128.621 0 20 0 794.339
+Bai,Bai09,Bai0903,628.7204,yes,120.251 0 20 0 794.339
+Bai,Bai09,Bai0904,10120286,no,88.7556 0 20 0 794.339
+Bai,Bai09,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 794.339 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai10,Bai1001,8357.336,yes,397.4685 397.4685 20 0 196.133
+Bai,Bai10,Bai1002,29550.3,yes,378.1275 378.1275 20 0 196.133
+Bai,Bai10,Bai1003,116204.1,yes,352.2505 352.2505 20 0 196.133
+Bai,Bai10,Bai1004,207781,yes,332.7155 332.7155 20 0 196.133
+Bai,Bai10,Bai1005,9858189,no,311.926 311.926 20 0 196.133
+Bai,Bai10,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 0.5 | x 0.5 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 196.133 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai11,Bai1101,148.6812,yes,352.5395 352.5395 20 0 490.333
+Bai,Bai11,Bai1102,89860.78,yes,328.0985 328.0985 20 0 490.333
+Bai,Bai11,Bai1103,164946.7,yes,308.5705 308.5705 20 0 490.333
+Bai,Bai11,Bai1104,214654.6,yes,303.1735 303.1735 20 0 490.333
+Bai,Bai11,Bai1105,449008.3,yes,285.872 285.872 20 0 490.333
+Bai,Bai11,Bai1106,9939308,no,273.6215 273.6215 20 0 490.333
+Bai,Bai11,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 0.5 | x 0.5 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | 490.333 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai13,Bai1301,4900,yes,-549 588 0 20 0
+Bai,Bai13,Bai1302,8800,yes,-549 568 0 20 0
+Bai,Bai13,Bai1303,16000,yes,-549 519 0 20 0
+Bai,Bai13,Bai1304,32500,yes,-549 475 0 20 0
+Bai,Bai13,Bai1305,49500,yes,-549 451 0 20 0
+Bai,Bai13,Bai1306,200000,yes,-549 407 0 20 0
+Bai,Bai13,Bai1307,590000,yes,-549 382 0 20 0
+Bai,Bai13,Bai1308,2650000,yes,-549 367 0 20 0
+Bai,Bai13,Bai1309,10000000,no,-549 353 0 20 0
+Bai,Bai13,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | -549 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai14,Bai1401,1400,yes,-181 524 0 20 0
+Bai,Bai14,Bai1402,1850,yes,-181 495 0 20 0
+Bai,Bai14,Bai1403,2000,yes,-181 490 0 20 0
+Bai,Bai14,Bai1404,3200,yes,-181 563 0 20 0
+Bai,Bai14,Bai1405,6000,yes,-181 448 0 20 0
+Bai,Bai14,Bai1406,10000,yes,-181 411 0 20 0
+Bai,Bai14,Bai1407,32000,yes,-181 372 0 20 0
+Bai,Bai14,Bai1408,40500,yes,-181 362 0 20 0
+Bai,Bai14,Bai1409,190000,yes,-181 323 0 20 0
+Bai,Bai14,Bai1410,990000,yes,-181 308 0 20 0
+Bai,Bai14,Bai1411,99800000,no,-181 284 0 20 0
+Bai,Bai14,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | -181 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai15,Bai1501,78,yes,181 549 0 20 0
+Bai,Bai15,Bai1502,380,yes,181 524 0 20 0
+Bai,Bai15,Bai1503,800,yes,181 490 0 20 0
+Bai,Bai15,Bai1504,1650,yes,181 460 0 20 0
+Bai,Bai15,Bai1505,2000,yes,181 456 0 20 0
+Bai,Bai15,Bai1506,2400,yes,181 426 0 20 0
+Bai,Bai15,Bai1507,7800,yes,181 402 0 20 0
+Bai,Bai15,Bai1508,9000,yes,181 400 0 20 0
+Bai,Bai15,Bai1509,11000,yes,181 400 0 20 0
+Bai,Bai15,Bai1510,80000,yes,181 343 0 20 0
+Bai,Bai15,Bai1511,115000,yes,181 333 0 20 0
+Bai,Bai15,Bai1512,195000,yes,181 313 0 20 0
+Bai,Bai15,Bai1513,1000000,yes,181 304 0 20 0
+Bai,Bai15,Bai1514,12500000,no,181 284 0 20 0
+Bai,Bai15,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 181 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai16,Bai1601,320,yes,353 488 0 20 0
+Bai,Bai16,Bai1602,870,yes,353 460 0 20 0
+Bai,Bai16,Bai1603,1600,yes,353 431 0 20 0
+Bai,Bai16,Bai1604,4200,yes,353 406 0 20 0
+Bai,Bai16,Bai1605,6000,yes,353 392 0 20 0
+Bai,Bai16,Bai1606,23500,yes,353 372 0 20 0
+Bai,Bai16,Bai1607,24000,yes,353 358 0 20 0
+Bai,Bai16,Bai1608,52000,yes,353 358 0 20 0
+Bai,Bai16,Bai1609,88000,yes,353 314 0 20 0
+Bai,Bai16,Bai1610,190000,yes,353 289 0 20 0
+Bai,Bai16,Bai1611,670000,yes,353 255 0 20 0
+Bai,Bai16,Bai1612,3200000,yes,353 245 0 20 0
+Bai,Bai16,Bai1613,3750000,yes,353 235 0 20 0
+Bai,Bai16,Bai1614,11500000,no,353 235 0 20 0
+Bai,Bai16,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 353 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai17,Bai1701,380,yes,510 461 0 20 0
+Bai,Bai17,Bai1702,900,yes,510 427 0 20 0
+Bai,Bai17,Bai1703,1650,yes,510 402 0 20 0
+Bai,Bai17,Bai1704,2100,yes,510 407 0 20 0
+Bai,Bai17,Bai1705,6700,yes,510 373 0 20 0
+Bai,Bai17,Bai1706,14000,yes,510 338 0 20 0
+Bai,Bai17,Bai1707,28500,yes,510 314 0 20 0
+Bai,Bai17,Bai1708,50000,yes,510 294 0 20 0
+Bai,Bai17,Bai1709,195000,yes,510 260 0 20 0
+Bai,Bai17,Bai1710,2850000,yes,510 235 0 20 0
+Bai,Bai17,Bai1711,10000000,no,510 211 0 20 0
+Bai,Bai17,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 510 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Bai,Bai18,Bai1801,400,yes,696 451 0 20 0
+Bai,Bai18,Bai1802,790,yes,696 412 0 20 0
+Bai,Bai18,Bai1803,2600,yes,696 373 0 20 0
+Bai,Bai18,Bai1804,9000,yes,696 317 0 20 0
+Bai,Bai18,Bai1805,17500,yes,696 289 0 20 0
+Bai,Bai18,Bai1806,21000,yes,696 265 0 20 0
+Bai,Bai18,Bai1807,100500,yes,696 216 0 20 0
+Bai,Bai18,Bai1808,650000,yes,696 191 0 20 0
+Bai,Bai18,Bai1809,950000,yes,696 172 0 20 0
+Bai,Bai18,Bai1810,3400000,yes,696 167 0 20 0
+Bai,Bai18,Bai1811,13000000,no,696 152 0 20 0
+Bai,Bai18,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | 696 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB01,SiB0101,76498,yes,215.6 -215.6 20 0 237.16 237.16 20 180
+SiB,SiB01,SiB0102,132680,yes,216 -216 20 0 237.6 237.6 20 180
+SiB,SiB01,SiB0103,261682,yes,205.6 -205.6 20 0 226.16 226.16 20 180
+SiB,SiB01,SiB0104,289233,yes,205.5 -205.5 20 0 226.05 226.05 20 180
+SiB,SiB01,SiB0105,301049,yes,205.5 -205.5 20 0 226.05 226.05 20 180
+SiB,SiB01,SiB0106,418938,yes,206 -206 20 0 226.6 226.6 20 180
+SiB,SiB01,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x -1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | x 1.1 | 20 | 180 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB02,SiB0201,21087,yes,243.5 0 20 0 267.85 267.85 20 180
+SiB,SiB02,SiB0202,51328,yes,235.9 0 20 0 259.49 259.49 20 180
+SiB,SiB02,SiB0203,59625,yes,236 0 20 0 259.6 259.6 20 180
+SiB,SiB02,SiB0204,67893,yes,236.1 0 20 0 259.71 259.71 20 180
+SiB,SiB02,SiB0205,97280,yes,235.5 0 20 0 259.05 259.05 20 180
+SiB,SiB02,SiB0206,98257,yes,235.5 0 20 0 259.05 259.05 20 180
+SiB,SiB02,SiB0207,197778,yes,231.1 0 20 0 254.21 254.21 20 180
+SiB,SiB02,SiB0208,218555,yes,231.2 0 20 0 254.32 254.32 20 180
+SiB,SiB02,SiB0209,229748,yes,231.2 0 20 0 254.32 254.32 20 180
+SiB,SiB02,SiB0210,859370,yes,222.7 0 20 0 244.97 244.97 20 180
+SiB,SiB02,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | x 1.1 | 20 | 180 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB03,SiB0301,76653,yes,306.5 -306.5 20 0 337.15 337.15 20 0
+SiB,SiB03,SiB0302,80597,yes,306.5 -306.5 20 0 337.15 337.15 20 0
+SiB,SiB03,SiB0303,85598,yes,306.5 -306.5 20 0 337.15 337.15 20 0
+SiB,SiB03,SiB0304,97523,yes,305.5 -305.5 20 0 336.05 336.05 20 0
+SiB,SiB03,SiB0305,106739,yes,306.6 -306.6 20 0 337.26 337.26 20 0
+SiB,SiB03,SiB0306,108902,yes,306.6 -306.6 20 0 337.26 337.26 20 0
+SiB,SiB03,SiB0307,97523,yes,295.4 -295.4 20 0 324.94 324.94 20 0
+SiB,SiB03,SiB0308,126589,yes,295.5 -295.5 20 0 325.05 325.05 20 0
+SiB,SiB03,SiB0309,138552,yes,295.5 -295.5 20 0 325.05 325.05 20 0
+SiB,SiB03,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x -1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | x 1.1 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB04,SiB0401,98551,yes,266.5 -1 20 0 293.15 266.5 20 90
+SiB,SiB04,SiB0402,124074,yes,265.7 -1 20 0 292.27 265.7 20 90
+SiB,SiB04,SiB0403,129143,yes,265.7 -1 20 0 292.27 265.7 20 90
+SiB,SiB04,SiB0404,135772,yes,265.7 -1 20 0 292.27 265.7 20 90
+SiB,SiB04,SiB0405,141449,yes,250.9 -1 20 0 275.99 250.9 20 90
+SiB,SiB04,SiB0406,169379,yes,251 -1 20 0 276.1 251 20 90
+SiB,SiB04,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | -1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | x 1 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB05,SiB0501,67447,yes,390.7 195.35 20 0 781.4 1 20 0
+SiB,SiB05,SiB0502,93910,yes,389.9 194.95 20 0 779.8 1 20 0
+SiB,SiB05,SiB0503,113875,yes,330 165 20 0 660 1 20 0
+SiB,SiB05,SiB0504,244089,yes,329.5 164.75 20 0 659 1 20 0
+SiB,SiB05,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 0.5 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 2 | 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB06,SiB0601,64756,yes,244.6 244.6 20 0 269.06 269.06 20 180
+SiB,SiB06,SiB0602,130307,yes,244.9 244.9 20 0 269.39 269.39 20 180
+SiB,SiB06,SiB0603,194314,yes,244.2 244.2 20 0 268.62 268.62 20 180
+SiB,SiB06,SiB0604,230280,yes,244.3 244.3 20 0 268.73 268.73 20 180
+SiB,SiB06,SiB0605,350323,yes,233.1 233.1 20 0 256.41 256.41 20 180
+SiB,SiB06,SiB0606,411039,yes,233.1 233.1 20 0 256.41 256.41 20 180
+SiB,SiB06,SiB0607,423544,yes,233.2 233.2 20 0 256.52 256.52 20 180
+SiB,SiB06,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | x 1.1 | 20 | 180 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB07,SiB0701,60200,yes,300 0 20 0 330 330 20 90
+SiB,SiB07,SiB0702,104000,yes,300 0 20 0 330 330 20 90
+SiB,SiB07,SiB0703,105000,yes,300 0 20 0 330 330 20 90
+SiB,SiB07,SiB0704,125000,yes,300 0 20 0 330 330 20 90
+SiB,SiB07,SiB0705,150000,yes,290 0 20 0 319 330 20 90
+SiB,SiB07,SiB0706,200000,yes,290 0 20 0 319 330 20 90
+SiB,SiB07,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.1 | 330 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB08,SiB0801,49000,yes,345 0 20 0 378.98595 368 20 0
+SiB,SiB08,SiB0802,64000,yes,345 0 20 0 378.98595 368 20 0
+SiB,SiB08,SiB0803,101500,yes,345 0 20 0 378.98595 368 20 0
+SiB,SiB08,SiB0804,105000,yes,345 0 20 0 378.98595 368 20 0
+SiB,SiB08,SiB0805,150000,yes,310 0 20 0 340.5381 368 20 0
+SiB,SiB08,SiB0806,155000,yes,310 0 20 0 340.5381 368 20 0
+SiB,SiB08,SiB0807,238000,yes,310 0 20 0 340.5381 368 20 0
+SiB,SiB08,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.09851 | 368 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB09,SiB0901,60050,yes,320 308 20 0 352.208 339 20 0
+SiB,SiB09,SiB0902,69000,yes,320 308 20 0 352.208 339 20 0
+SiB,SiB09,SiB0903,79500,yes,320 308 20 0 352.208 339 20 0
+SiB,SiB09,SiB0904,79700,yes,320 308 20 0 352.208 339 20 0
+SiB,SiB09,SiB0905,91000,yes,320 308 20 0 352.208 339 20 0
+SiB,SiB09,SiB0906,175000,yes,290 308 20 0 319.1885 339 20 0
+SiB,SiB09,SiB0907,178000,yes,290 308 20 0 319.1885 339 20 0
+SiB,SiB09,SiB0908,205000,yes,290 308 20 0 319.1885 339 20 0
+SiB,SiB09,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 308 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.10065 | 339 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB10,SiB1001,50000,yes,314 302 20 0 345.19276 332 20 90
+SiB,SiB10,SiB1002,50500,yes,314 302 20 0 345.19276 332 20 90
+SiB,SiB10,SiB1003,57500,yes,314 302 20 0 345.19276 332 20 90
+SiB,SiB10,SiB1004,62000,yes,314 302 20 0 345.19276 332 20 90
+SiB,SiB10,SiB1005,170000,yes,290 302 20 0 318.8086 332 20 90
+SiB,SiB10,SiB1006,175000,yes,290 302 20 0 318.8086 332 20 90
+SiB,SiB10,SiB1007,180000,yes,290 302 20 0 318.8086 332 20 90
+SiB,SiB10,#header,"Ten - harmonic, constant amplitude | TP - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 302 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | TP | tangential stress (pressurizing): harmonic, constant amplitude | A | M | F | PS | x 1.09934 | 332 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB11,SiB1101,26000,yes,344 0 20 0 197.170824 0 20 0
+SiB,SiB11,SiB1102,29500,yes,344 0 20 0 197.170824 0 20 0
+SiB,SiB11,SiB1103,35000,yes,344 0 20 0 197.170824 0 20 0
+SiB,SiB11,SiB1104,39500,yes,344 0 20 0 197.170824 0 20 0
+SiB,SiB11,SiB1105,180000,yes,314 0 20 0 179.975694 0 20 0
+SiB,SiB11,SiB1106,185000,yes,314 0 20 0 179.975694 0 20 0
+SiB,SiB11,SiB1107,210000,yes,314 0 20 0 179.975694 0 20 0
+SiB,SiB11,SiB1108,410000,yes,314 0 20 0 179.975694 0 20 0
+SiB,SiB11,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.573171 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB12,SiB1201,14500,yes,304 250 20 0 175.104 0 20 90
+SiB,SiB12,SiB1202,43000,yes,304 250 20 0 175.104 0 20 90
+SiB,SiB12,SiB1203,49000,yes,304 250 20 0 175.104 0 20 90
+SiB,SiB12,SiB1204,69000,yes,304 250 20 0 175.104 0 20 90
+SiB,SiB12,SiB1205,3320,yes,275 250 20 0 158.4 0 20 90
+SiB,SiB12,SiB1206,41000,yes,275 250 20 0 158.4 0 20 90
+SiB,SiB12,SiB1207,61500,yes,275 250 20 0 158.4 0 20 90
+SiB,SiB12,SiB1208,150000,yes,275 250 20 0 158.4 0 20 90
+SiB,SiB12,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 250 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.576 | 0 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB13,SiB1301,51640,yes,307.8 0 20 0 176.985 176.985 20 90
+SiB,SiB13,SiB1302,71805,yes,307.8 0 20 0 176.985 176.985 20 90
+SiB,SiB13,SiB1303,80145,yes,307.8 0 20 0 176.985 176.985 20 90
+SiB,SiB13,SiB1304,97869,yes,307.8 0 20 0 176.985 176.985 20 90
+SiB,SiB13,SiB1305,84194,yes,282.9 0 20 0 162.6675 162.6675 20 90
+SiB,SiB13,SiB1306,91201,yes,283.9 0 20 0 163.2425 163.2425 20 90
+SiB,SiB13,SiB1307,114758,yes,383.9 0 20 0 220.7425 220.7425 20 90
+SiB,SiB13,SiB1308,176332,yes,283.9 0 20 0 163.2425 163.2425 20 90
+SiB,SiB13,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | x 0.575 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB14,SiB1401,22996,yes,343.6 0 20 0 197.57 0 20 60
+SiB,SiB14,SiB1402,29257,yes,343.6 0 20 0 197.57 0 20 60
+SiB,SiB14,SiB1403,41985,yes,343.6 0 20 0 197.57 0 20 60
+SiB,SiB14,SiB1404,67959,yes,343.6 0 20 0 197.57 0 20 60
+SiB,SiB14,SiB1405,54498,yes,313.5 0 20 0 180.2625 0 20 60
+SiB,SiB14,SiB1406,56164,yes,313.5 0 20 0 180.2625 0 20 60
+SiB,SiB14,SiB1407,73638,yes,313.5 0 20 0 180.2625 0 20 60
+SiB,SiB14,SiB1408,76653,yes,313.5 0 20 0 180.2625 0 20 60
+SiB,SiB14,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 60 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB15,SiB1501,17694,yes,305.8 0 20 0 175.835 0.575 20 0
+SiB,SiB15,SiB1502,20768,yes,304.8 0 20 0 175.26 0.575 20 0
+SiB,SiB15,SiB1503,21188,yes,304.9 0 20 0 175.3175 0.575 20 0
+SiB,SiB15,SiB1504,22500,yes,305.9 0 20 0 175.8925 0.575 20 0
+SiB,SiB15,SiB1505,137762,yes,275.9 0 20 0 158.6425 0.575 20 0
+SiB,SiB15,SiB1506,137762,yes,275.9 0 20 0 158.6425 0.575 20 0
+SiB,SiB15,SiB1507,152268,yes,276 0 20 0 158.7 0.575 20 0
+SiB,SiB15,SiB1508,277637.6,yes,276 0 20 0 158.7 0.575 20 0
+SiB,SiB15,SiB1509,453442,yes,276.2 0 20 0 158.815 0.575 20 0
+SiB,SiB15,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0.575 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB16,SiB1601,26025,yes,345.2 0 20 0 198.49 0 20 90
+SiB,SiB16,SiB1602,30251,yes,345 0 20 0 198.375 0 20 90
+SiB,SiB16,SiB1603,41703,yes,344.8 0 20 0 198.26 0 20 90
+SiB,SiB16,SiB1604,54682,yes,345.8 0 20 0 198.835 0 20 90
+SiB,SiB16,SiB1605,64679,yes,309.1 0 20 0 177.7325 0 20 90
+SiB,SiB16,SiB1606,74433,yes,309 0 20 0 177.675 0 20 90
+SiB,SiB16,SiB1607,88274,yes,308.9 0 20 0 177.6175 0 20 90
+SiB,SiB16,SiB1608,191145,yes,309.4 0 20 0 177.905 0 20 90
+SiB,SiB16,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB17,SiB1701,18417,yes,429.1 0 20 0 214.55
+SiB,SiB17,SiB1702,24621,yes,429.1 0 20 0 214.55
+SiB,SiB17,SiB1703,28610,yes,429.1 0 20 0 214.55
+SiB,SiB17,SiB1704,106191,yes,391.7 0 20 0 195.85
+SiB,SiB17,SiB1705,153800,yes,393 0 20 0 196.5
+SiB,SiB17,SiB1706,184169,yes,393 0 20 0 196.5
+SiB,SiB17,#header,"Ten - harmonic, constant amplitude | To - constant load | A | M | F | PS | M",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: constant load | M | x 0.5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB18,SiB1801,10941,yes,305.4 305.4 20 0 175.605 0 20 0
+SiB,SiB18,SiB1802,12458,yes,305.4 305.4 20 0 175.605 0 20 0
+SiB,SiB18,SiB1803,15520,yes,305.4 305.4 20 0 175.605 0 20 0
+SiB,SiB18,SiB1804,17672,yes,305.4 305.4 20 0 175.605 0 20 0
+SiB,SiB18,SiB1805,96564,yes,274 274 20 0 157.55 0 20 0
+SiB,SiB18,SiB1806,103558,yes,274 274 20 0 157.55 0 20 0
+SiB,SiB18,SiB1807,108862,yes,274 274 20 0 157.55 0 20 0
+SiB,SiB18,SiB1808,159124,yes,274 274 20 0 157.55 0 20 0
+SiB,SiB18,#header,"Ten - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"Ten | tension-compression: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+SiB,SiB19,SiB1901,12973,yes,441.15 255 0 20 0
+SiB,SiB19,SiB1902,14055,yes,441.15 255 0 20 0
+SiB,SiB19,SiB1903,15075,yes,441.15 255 0 20 0
+SiB,SiB19,SiB1904,160084,yes,406.896 235.2 0 20 0
+SiB,SiB19,SiB1905,191694,yes,406.896 235.2 0 20 0
+SiB,SiB19,SiB1906,294826,yes,406.896 235.2 0 20 0
+SiB,SiB19,#header,"Ten - constant load | To - harmonic, constant amplitude | M | A | M | F | PS",,"Ten | tension-compression: constant load | M | x 1.73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim01,Sim0101,13696,yes,295.9 295.9 20 0
+Sim,Sim01,Sim0102,14184,yes,295.4 295.4 20 0
+Sim,Sim01,Sim0103,16725,yes,295.8 295.8 20 0
+Sim,Sim01,Sim0104,17407,yes,295.8 295.8 20 0
+Sim,Sim01,Sim0105,20940,yes,295.8 295.8 20 0
+Sim,Sim01,Sim0106,21793,yes,295.7 295.7 20 0
+Sim,Sim01,Sim0107,22682,yes,295.7 295.7 20 0
+Sim,Sim01,Sim0108,24324,yes,295.2 295.2 20 0
+Sim,Sim01,Sim0109,32824,yes,295.6 295.6 20 0
+Sim,Sim01,Sim0110,35026,yes,295.6 295.6 20 0
+Sim,Sim01,Sim0111,37940,yes,296.1 296.1 20 0
+Sim,Sim01,Sim0112,42135,yes,295.5 295.5 20 0
+Sim,Sim01,Sim0113,70054,yes,255.9 255.9 20 0
+Sim,Sim01,Sim0114,73274,yes,255.8 255.8 20 0
+Sim,Sim01,Sim0115,124414,yes,255.7 255.7 20 0
+Sim,Sim01,Sim0116,136798,yes,255.7 255.7 20 0
+Sim,Sim01,Sim0117,182761,yes,255.6 255.6 20 0
+Sim,Sim01,Sim0118,196979,yes,255.6 255.6 20 0
+Sim,Sim01,Sim0119,290807,yes,255.5 255.5 20 0
+Sim,Sim01,#header,"To - harmonic, constant amplitude | A | M | F | PS",,"To | torsion: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim02,Sim0201,7520,yes,446 0 20 0 256.45 0 20 0
+Sim,Sim02,Sim0202,11223,yes,446 0 20 0 256.45 0 20 0
+Sim,Sim02,Sim0203,11682,yes,446 0 20 0 256.45 0 20 0
+Sim,Sim02,Sim0204,13042,yes,444.5 0 20 0 255.5875 0 20 0
+Sim,Sim02,Sim0205,16255,yes,446 0 20 0 256.45 0 20 0
+Sim,Sim02,Sim0206,17788,yes,444.5 0 20 0 255.5875 0 20 0
+Sim,Sim02,Sim0207,21732,yes,444.5 0 20 0 255.5875 0 20 0
+Sim,Sim02,Sim0208,25001,yes,444.5 0 20 0 255.5875 0 20 0
+Sim,Sim02,Sim0209,94958,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0210,137531,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0211,143150,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0212,178420,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0213,185710,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0214,203219,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0215,229160,yes,344.7 0 20 0 198.2025 0 20 0
+Sim,Sim02,Sim0216,258423,yes,343.6 0 20 0 197.57 0 20 0
+Sim,Sim02,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim03,Sim0301,13537,yes,393.3 0 20 0 226.1475 0 20 30
+Sim,Sim03,Sim0302,17552,yes,393.1 0 20 0 226.0325 0 20 30
+Sim,Sim03,Sim0303,18086,yes,393.1 0 20 0 226.0325 0 20 30
+Sim,Sim03,Sim0304,19203,yes,393.1 0 20 0 226.0325 0 20 30
+Sim,Sim03,Sim0305,19591,yes,393 0 20 0 225.975 0 20 30
+Sim,Sim03,Sim0306,19986,yes,393 0 20 0 225.975 0 20 30
+Sim,Sim03,Sim0307,33599,yes,392.7 0 20 0 225.8025 0 20 30
+Sim,Sim03,Sim0308,29460,yes,343 0 20 0 197.225 0 20 30
+Sim,Sim03,Sim0309,31594,yes,343 0 20 0 197.225 0 20 30
+Sim,Sim03,Sim0310,64857,yes,342.6 0 20 0 196.995 0 20 30
+Sim,Sim03,Sim0311,67501,yes,342.6 0 20 0 196.995 0 20 30
+Sim,Sim03,Sim0312,73854,yes,343.7 0 20 0 197.6275 0 20 30
+Sim,Sim03,Sim0313,79203,yes,343.7 0 20 0 197.6275 0 20 30
+Sim,Sim03,Sim0314,97690,yes,343.6 0 20 0 197.57 0 20 30
+Sim,Sim03,Sim0315,107952,yes,343.5 0 20 0 197.5125 0 20 30
+Sim,Sim03,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 30 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim04,Sim0401,8750,yes,393.2 0 20 0 226.09 0 20 60
+Sim,Sim04,Sim0402,13854,yes,392.6 0 20 0 225.745 0 20 60
+Sim,Sim04,Sim0403,15157,yes,392.5 0 20 0 225.6875 0 20 60
+Sim,Sim04,Sim0404,17784,yes,392.3 0 20 0 225.5725 0 20 60
+Sim,Sim04,Sim0405,18325,yes,392.3 0 20 0 225.5725 0 20 60
+Sim,Sim04,Sim0406,19072,yes,392.3 0 20 0 225.5725 0 20 60
+Sim,Sim04,Sim0407,21285,yes,392.1 0 20 0 225.4575 0 20 60
+Sim,Sim04,Sim0408,22155,yes,392.1 0 20 0 225.4575 0 20 60
+Sim,Sim04,Sim0409,65497,yes,318.1 0 20 0 182.9075 0 20 60
+Sim,Sim04,Sim0410,68851,yes,318.1 0 20 0 182.9075 0 20 60
+Sim,Sim04,Sim0411,77319,yes,318 0 20 0 182.85 0 20 60
+Sim,Sim04,Sim0412,96695,yes,317.8 0 20 0 182.735 0 20 60
+Sim,Sim04,Sim0413,99637,yes,317.7 0 20 0 182.6775 0 20 60
+Sim,Sim04,Sim0414,134450,yes,317.4 0 20 0 182.505 0 20 60
+Sim,Sim04,Sim0415,150065,yes,317.3 0 20 0 182.4475 0 20 60
+Sim,Sim04,Sim0416,167494,yes,317.2 0 20 0 182.39 0 20 60
+Sim,Sim04,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 60 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim05,Sim0501,13151,yes,393.8 0 20 0 226.435 0 20 90
+Sim,Sim05,Sim0502,13965,yes,393.8 0 20 0 226.435 0 20 90
+Sim,Sim05,Sim0503,16066,yes,394 0 20 0 226.55 0 20 90
+Sim,Sim05,Sim0504,16890,yes,394 0 20 0 226.55 0 20 90
+Sim,Sim05,Sim0505,17232,yes,394.1 0 20 0 226.6075 0 20 90
+Sim,Sim05,Sim0506,17757,yes,394.1 0 20 0 226.6075 0 20 90
+Sim,Sim05,Sim0507,20225,yes,394.3 0 20 0 226.7225 0 20 90
+Sim,Sim05,Sim0508,27587,yes,393.3 0 20 0 226.1475 0 20 90
+Sim,Sim05,Sim0509,42991,yes,343.9 0 20 0 197.7425 0 20 90
+Sim,Sim05,Sim0510,48967,yes,344 0 20 0 197.8 0 20 90
+Sim,Sim05,Sim0511,51484,yes,342.9 0 20 0 197.1675 0 20 90
+Sim,Sim05,Sim0512,60427,yes,343 0 20 0 197.225 0 20 90
+Sim,Sim05,Sim0513,66789,yes,343.1 0 20 0 197.2825 0 20 90
+Sim,Sim05,Sim0514,68826,yes,343.2 0 20 0 197.34 0 20 90
+Sim,Sim05,Sim0515,95768,yes,343.5 0 20 0 197.5125 0 20 90
+Sim,Sim05,Sim0516,99680,yes,343.6 0 20 0 197.57 0 20 90
+Sim,Sim05,Sim0517,259162,yes,285 0 20 0 163.875 0 20 90
+Sim,Sim05,Sim0518,275205,yes,285 0 20 0 163.875 0 20 90
+Sim,Sim05,Sim0519,289330,yes,285.1 0 20 0 163.9325 0 20 90
+Sim,Sim05,Sim0520,1095681,yes,284.2 0 20 0 163.415 0 20 90
+Sim,Sim05,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim06,Sim0601,23186,yes,338.2 338.2 20 0 194.465 0 20 0
+Sim,Sim06,Sim0602,24133,yes,338.2 338.2 20 0 194.465 0 20 0
+Sim,Sim06,Sim0603,29483,yes,338.2 338.2 20 0 194.465 0 20 0
+Sim,Sim06,Sim0604,32587,yes,338.2 338.2 20 0 194.465 0 20 0
+Sim,Sim06,Sim0605,33918,yes,338.2 338.2 20 0 194.465 0 20 0
+Sim,Sim06,Sim0606,35659,yes,338.3 338.3 20 0 194.5225 0 20 0
+Sim,Sim06,Sim0607,37116,yes,338.3 338.3 20 0 194.5225 0 20 0
+Sim,Sim06,Sim0608,44445,yes,338.3 338.3 20 0 194.5225 0 20 0
+Sim,Sim06,Sim0609,77858,yes,293.4 293.4 20 0 168.705 0 20 0
+Sim,Sim06,Sim0610,98018,yes,293.4 293.4 20 0 168.705 0 20 0
+Sim,Sim06,Sim0611,108338,yes,293.5 293.5 20 0 168.7625 0 20 0
+Sim,Sim06,Sim0612,115045,yes,293.5 293.5 20 0 168.7625 0 20 0
+Sim,Sim06,Sim0613,132355,yes,293.5 293.5 20 0 168.7625 0 20 0
+Sim,Sim06,Sim0614,146291,yes,293.5 293.5 20 0 168.7625 0 20 0
+Sim,Sim06,Sim0615,153800,yes,293.5 293.5 20 0 168.7625 0 20 0
+Sim,Sim06,Sim0616,209768,yes,293.6 293.6 20 0 168.82 0 20 0
+Sim,Sim06,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim07,Sim0701,9678,yes,335.5 335.5 20 0 192.9125 0 20 90
+Sim,Sim07,Sim0702,10073,yes,335.5 335.5 20 0 192.9125 0 20 90
+Sim,Sim07,Sim0703,14301,yes,334.5 334.5 20 0 192.3375 0 20 90
+Sim,Sim07,Sim0704,14885,yes,334.6 334.6 20 0 192.395 0 20 90
+Sim,Sim07,Sim0705,17297,yes,334.6 334.6 20 0 192.395 0 20 90
+Sim,Sim07,Sim0706,19505,yes,334.7 334.7 20 0 192.4525 0 20 90
+Sim,Sim07,Sim0707,23124,yes,334.8 334.8 20 0 192.51 0 20 90
+Sim,Sim07,Sim0708,24311,yes,334.8 334.8 20 0 192.51 0 20 90
+Sim,Sim07,Sim0709,29496,yes,293.4 293.4 20 0 168.705 0 20 90
+Sim,Sim07,Sim0710,35317,yes,294.5 294.5 20 0 169.3375 0 20 90
+Sim,Sim07,Sim0711,40630,yes,294.6 294.6 20 0 169.395 0 20 90
+Sim,Sim07,Sim0712,43145,yes,294.6 294.6 20 0 169.395 0 20 90
+Sim,Sim07,Sim0713,48653,yes,294.6 294.6 20 0 169.395 0 20 90
+Sim,Sim07,Sim0714,50136,yes,294.7 294.7 20 0 169.4525 0 20 90
+Sim,Sim07,Sim0715,52709,yes,294.7 294.7 20 0 169.4525 0 20 90
+Sim,Sim07,Sim0716,92341,yes,293.9 293.9 20 0 168.9925 0 20 90
+Sim,Sim07,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | x 1 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | 0 | 20 | 90 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim08,Sim0801,21395,yes,337.2 0 20 0 193.89 193.89 20 0
+Sim,Sim08,Sim0802,29161,yes,337 0 20 0 193.775 193.775 20 0
+Sim,Sim08,Sim0803,33538,yes,336.9 0 20 0 193.7175 193.7175 20 0
+Sim,Sim08,Sim0804,40548,yes,336.7 0 20 0 193.6025 193.6025 20 0
+Sim,Sim08,Sim0805,46170,yes,336.6 0 20 0 193.545 193.545 20 0
+Sim,Sim08,Sim0806,48055,yes,337.8 0 20 0 194.235 194.235 20 0
+Sim,Sim08,Sim0807,53103,yes,337.7 0 20 0 194.1775 194.1775 20 0
+Sim,Sim08,Sim0808,57521,yes,337.6 0 20 0 194.12 194.12 20 0
+Sim,Sim08,Sim0809,157518,yes,296.2 0 20 0 170.315 170.315 20 0
+Sim,Sim08,Sim0810,174066,yes,296.1 0 20 0 170.2575 170.2575 20 0
+Sim,Sim08,Sim0811,208355,yes,296 0 20 0 170.2 170.2 20 0
+Sim,Sim08,Sim0812,242034,yes,295.9 0 20 0 170.1425 170.1425 20 0
+Sim,Sim08,Sim0813,343334,yes,295.7 0 20 0 170.0275 170.0275 20 0
+Sim,Sim08,Sim0814,379402,yes,295.6 0 20 0 169.97 169.97 20 0
+Sim,Sim08,Sim0815,517135,yes,296.4 0 20 0 170.43 170.43 20 0
+Sim,Sim08,Sim0816,670501,yes,296.2 0 20 0 170.315 170.315 20 0
+Sim,Sim08,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | x 0.575 | 20 | 0 | 0 | 0 | 0 | 0 | 0"
+Sim,Sim09,Sim0901,23623,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0902,25086,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0903,25593,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0904,28288,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0905,35971,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0906,50053,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0907,55323,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0908,65587,yes,334.4 0 20 0 192.28 192.28 20 90
+Sim,Sim09,Sim0909,38257,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0910,57099,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0911,65035,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0912,103074,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0913,136423,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0914,168342,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0915,197586,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,Sim0916,291959,yes,293 0 20 0 168.475 168.475 20 90
+Sim,Sim09,#header,"PB - harmonic, constant amplitude | To - harmonic, constant amplitude | A | M | F | PS | A | M | F | PS",,"PB | plane bending: harmonic, constant amplitude | Master - A | A | M | F | PS | x 1 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | To | torsion: harmonic, constant amplitude | A | M | F | PS | x 0.575 | x 0.575 | 20 | 90 | 0 | 0 | 0 | 0 | 0"

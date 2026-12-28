@@ -6,6 +6,40 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### New plain datasets and the v16 ranking (28 December 2026)
+
+- **Datasets (d167).** `28_S355_Kluger` (144 bending-torsion tests, R = -1, -0.5 and 0; Mendeley
+  deposit of Kluger et al. 2020, deduplicated against the constant-amplitude deposit of Karolczuk &
+  Kluger 2020), `29_S355_Dantas` (37 axial and axial-torsion tests, Table 3 of Dantas et al. 2021;
+  no Taum1: the paper's torsion limit is another batch) and `30_18Ni300_LPBF_Karolczuk` (313
+  axial-torsion tests on 22 paths, deposits of Karolczuk et al. 2024 and 2025; no Summary fatigue
+  limits; additively manufactured, kept out of the base ranking). `25_Al7075_T651_Karolczuk` gains the 66
+  mean-stress tests of Kluger et al. 2020 (same batch; 82 to 148 tests). Builders
+  `tools/build_kluger_s355.py`, `tools/build_dantas_s355.py`, `tools/build_karolczuk_18ni300.py`
+  and the extended `tools/build_karolczuk_al7075.py`; source copies under
+  `Experimental_Data/sources/`; tests reproduce Table 5 of Kluger et al. (R = 0 bending, both
+  materials). nu = 0.3 declared for the three new workbooks.
+- **Production route (d166, maintainer rule).** Every workbook and notched dataset has a route
+  (`wrought`, `cast`, `additive`, `welded`) with product form, process notes, evidence and source in
+  `Experimental_Data/production_routes.json`, read by the new `multifat.imp.production_route`.
+  Rankings, cohorts and pooled statistics hold one route: the homepage ranking is wrought base
+  material only (`RANKING_ROUTE`); additive (18Ni300 L-PBF; notched AM 316L), welded (notched Braun
+  2022 weld series) and cast datasets are never pooled with it. Audit: 27 wrought, 2 cast,
+  1 additive workbooks. Test `tests/test_production_route.py`.
+- **FatLim.** J. Papuga's permission recorded; the Baier 1970 and Simbürger 1975 S-N points are
+  digitised (FatLim's statement), have no fully reversed uniaxial series and, for XC48
+  transverse, are notched: kept in `Experimental_Data/sources/FatLim2026/`, not imported.
+- **Ranking (d168).** `S355_Kluger` and `S355_Dantas` join the homepage ranking; ranking CSV and
+  figure, NP errors, J2 comparison and gallery regenerated; new frozen cohort
+  `examples/data/v16_cohort/` (v15b settings), v15 and v15b unchanged. Life block: MSWT stays
+  first among the methods with full coverage (mean rank 10.1 -> 11.8), BP and CAIM move ahead of
+  FIN; limit block unchanged. On `Al7075_T651_Karolczuk` the fully-reversed-only criteria (GOLOS,
+  KHALIJ, MDC, WANG2022) are now out of scope. `np_sensitivity.py` lists non-wrought pairs as
+  skipped (d166).
+- **Regression snapshot.** Against `main` (script stage in full, pipeline stage on the changed
+  workbooks plus a control), only the outputs of the three new workbooks and of
+  `25_Al7075_T651_Karolczuk` differ, besides plot colours of the cross-material comparison.
+
 ### ECP-Findley, joint (k, r_c) calibration, FABEST CTU plain pool (27 December 2026)
 
 - **ECP.** Findley as a third criterion of `multifat.notch.ecp` (`criterion="FIN"`, repository

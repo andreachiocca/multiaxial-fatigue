@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "workbook": "25_Al7075_T651_Karolczuk.xlsx",
- "base_sha256": "3f9665cbfc2ffeb89cca45732885eba2622222739772e9ea6681a06233edd83f",
- "expected_fingerprint": "f223300dac62d38c8d578c36622524d032bccd34d521294639f721ef997c6bb2",
+ "base_sha256": "05858fc2daa7065a0f9cf8fdb5104c3ac04e508f9fc57fe0d71a5294d40c4fe3",
+ "expected_fingerprint": "fdd4157ff88c95a6340762113d6fd1b360842050bee2d58270089ee6e6969f8b",
  "operations": [
   {
    "op": "set_summary",

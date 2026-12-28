@@ -55,6 +55,11 @@ material identity. Unresolved Summary identities and inconsistent fatigue-streng
 reference conditions are reported before assessment. See the
 [dataset workflow](../docs/dataset-workflow.md) for the current restrictions.
 
+Workbooks `28_S355_Kluger`, `29_S355_Dantas` and `30_18Ni300_LPBF_Karolczuk` (and the mean-stress
+tests of `25_Al7075_T651_Karolczuk`) are built by scripts in `tools/` from copies of their sources in
+`sources/` (d167); the FatLim S-N points of Baier and Simbürger are kept in `sources/FatLim2026/`
+but not imported (digitised, no fully reversed uniaxial series). See [PROVENANCE.md](PROVENANCE.md).
+
 Two batch workbooks were added after the merge, `14_42CrMo4_Reis.xlsx` and
 `15_Ti6Al4V_Berto.xlsx`, and some cells of the revised files were corrected; every change
 is listed in [PROVENANCE.md](PROVENANCE.md) and carries an Excel comment.

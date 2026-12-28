@@ -1,4 +1,4 @@
-"""Al7075_T651_Karolczuk: life dataset from Karolczuk, Kluger & Palin-Luc (2021) (decision d145).
+"""Al7075_T651_Karolczuk: Karolczuk, Kluger & Palin-Luc (2021) (d145) and Kluger et al. (2020) (d167).
 
 Source: Int J Fatigue 147 (2021) 106174, doi:10.1016/j.ijfatigue.2021.106174, Tables 1-2,
 transcribed in Experimental_Data/sources/Karolczuk2021/al7075_t651_table1.csv;
@@ -8,6 +8,11 @@ The transcription is checked against Table 2: the Kohout-Vechet curves with the 
 coefficients give the printed coefficients of determination on the 19 failures of each series.
 The printed RMSE (16.8 and 6.5 MPa) is not reproduced by one consistent definition (SSE/m gives
 15.4 and 6.2 MPa, SSE/(m - 4) 17.3 and 7.0 MPa), so it is not tested.
+
+The mean-stress tests of Kluger, Karolczuk & Derda (2020), doi:10.3390/ma13071587, copied from
+their deposit in Experimental_Data/sources/Kluger2020/al7075_t651_mean_stress.csv, are checked
+against Table 5 of that paper: the R = 0 bending failures give the printed regression
+(A = 18.76, m = 5.11).
 """
 
 import sys
@@ -20,7 +25,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from build_karolczuk_al7075 import SOURCE, build, kohout_vechet, read_transcription  # noqa: E402
+from build_karolczuk_al7075 import (  # noqa: E402
+    SOURCE,
+    build,
+    kohout_vechet,
+    read_mean_stress_tests,
+    read_transcription,
+)
 
 from multifat.imp.experimental_data import (  # noqa: E402
     extract_pure_torsion,
@@ -30,6 +41,7 @@ from multifat.imp.experimental_data import (  # noqa: E402
 
 WORKBOOK = ROOT / "Experimental_Data" / "25_Al7075_T651_Karolczuk.xlsx"
 PROPS, CURVES, TESTS = read_transcription()
+MEAN_TESTS = read_mean_stress_tests()
 
 
 def _rows(path, sheet):
@@ -41,7 +53,7 @@ def test_committed_workbook_is_the_build(tmp_path):
     info = build(SOURCE, tmp_path / "karolczuk.xlsx")
     for sheet in ("Summary", "Dataset"):
         assert _rows(tmp_path / "karolczuk.xlsx", sheet) == _rows(WORKBOOK, sheet)
-    assert (info["Sigm1"], info["Taum1"], info["rows"], info["runouts"]) == (234.5, 127.4, 82, 4)
+    assert (info["Sigm1"], info["Taum1"], info["rows"], info["runouts"]) == (234.5, 127.4, 148, 9)
 
 
 def test_table1_counts():
@@ -77,7 +89,37 @@ def test_ratio_series_follow_their_nominal_ratio():
 def test_workbook_imports_with_both_design_sets():
     data = load_material_workbook(WORKBOOK)
     block = data["Al7075_T651_Karolczuk"]
-    assert (len(block["cases"]), len(block["runouts"])) == (78, 4)
+    assert (len(block["cases"]), len(block["runouts"])) == (78 + 61, 4 + 5)
     assert (block["material"]["E_MPa"], block["material"]["nu"]) == (72000.0, 0.33)
     assert len(extract_uniaxial_tension(data)["Al7075_T651_Karolczuk"]["points"]) == 19
     assert len(extract_pure_torsion(data)["Al7075_T651_Karolczuk"]["points"]) == 19
+
+
+def test_kluger2020_mean_stress_counts():
+    """Table A1 failures plus the deposit run-outs, by loading and stress ratio."""
+    counts: dict[tuple, list[int]] = {}
+    for t in MEAN_TESTS:
+        c = counts.setdefault((t["series"], t["R"]), [0, 0])
+        c[t["runout"] == "yes"] += 1
+    assert counts == {
+        ("bending", -0.5): [7, 4],
+        ("bending", 0.0): [11, 1],
+        ("torsion", -0.5): [9, 0],
+        ("torsion", 0.0): [3, 0],
+        ("ratio 0.5", -0.5): [12, 0],
+        ("ratio 0.5", 0.0): [6, 0],
+        ("ratio 1.0", -0.5): [6, 0],
+        ("ratio 1.0", 0.0): [7, 0],
+    }
+    assert all(t["in_paper_table"] == "yes" for t in MEAN_TESTS if t["runout"] == "no")
+
+
+def test_kluger2020_table5_zero_pulsating_bending():
+    """Table 5: log N = A - m log(sigma_max) on the R = 0 bending failures, A 18.76, m 5.11."""
+    pts = [
+        (t["sigma_m_MPa"] + t["sigma_a_MPa"], t["N_cycles"])
+        for t in MEAN_TESTS
+        if t["series"] == "bending" and t["R"] == 0.0 and t["runout"] == "no"
+    ]
+    slope, intercept = np.polyfit(np.log10([p[0] for p in pts]), np.log10([p[1] for p in pts]), 1)
+    assert (round(intercept, 2), round(-slope, 2)) == (18.76, 5.11)

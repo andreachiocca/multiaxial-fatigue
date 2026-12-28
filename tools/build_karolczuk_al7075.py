@@ -1,4 +1,4 @@
-"""Build the life workbook 25_Al7075_T651_Karolczuk from Karolczuk, Kluger & Palin-Luc (2021).
+"""Build the life workbook 25_Al7075_T651_Karolczuk from Karolczuk et al. (2021) and Kluger et al. (2020).
 
 Source: Karolczuk A, Kluger K, Palin-Luc T. Fatigue failure probability estimation of the
 7075-T651 aluminum alloy under multiaxial loading based on the life-dependent material
@@ -18,6 +18,15 @@ Kt 1.04 in bending and 1.02 in torsion), fully reversed sinusoidal loading, 82 t
     Sigm1 and Taum1 are the authors' Kohout-Vechet curves of Table 2 at 1e6 cycles (repository
     choice, d142: the paper gives no fatigue limits; the authors' own fit is used).
 
+Mean-stress tests (decision d167): Kluger K, Karolczuk A, Derda S. Materials 2020;13:1587,
+doi:10.3390/ma13071587, tested the same extruded bar in the same rig; the fully reversed tests of
+their Mendeley deposit (doi:10.17632/spcvbphfdn.2) are the Table 1 tests above (same lives), so
+the two papers report one batch. Their 66 tests at R = -0.5 and R = 0 (plane bending, torsion and
+in-phase bending-torsion at tau_a/sigma_a = 0.5 and 1.02, static and cyclic parts in phase; 5
+run-outs) are copied in Experimental_Data/sources/Kluger2020/al7075_t651_mean_stress.csv and
+appended after the Table 1 tests: failures printed in Table A1 of the paper and every run-out of
+the deposit (7 deposit failures not printed in Table A1 are left out).
+
 Usage: uv run python tools/build_karolczuk_al7075.py [transcription.csv] [output.xlsx]
 """
 
@@ -32,6 +41,10 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Experimental_Data" / "sources" / "Karolczuk2021" / "al7075_t651_table1.csv"
 OUTPUT = ROOT / "Experimental_Data" / "25_Al7075_T651_Karolczuk.xlsx"
+MEAN_SOURCE = ROOT / "Experimental_Data" / "sources" / "Kluger2020" / "al7075_t651_mean_stress.csv"
+MEAN_DOI = "10.3390/ma13071587"
+MEAN_AUTHORS = "Kluger K, Karolczuk A, Derda S."
+MEAN_YEAR = 2020
 DOI = "10.1016/j.ijfatigue.2021.106174"
 AUTHORS = "Karolczuk A, Kluger K, Palin-Luc T."
 YEAR = 2021
@@ -79,14 +92,23 @@ def read_transcription(path: Path = SOURCE) -> tuple[dict, dict, list[dict]]:
     return props, curves, tests
 
 
+def read_mean_stress_tests(path: Path = MEAN_SOURCE) -> list[dict]:
+    """Imported rows of the Kluger et al. (2020) deposit copy (R = -0.5 and R = 0)."""
+    with open(path, encoding="utf-8") as fh:
+        rows = list(csv.DictReader(line for line in fh if not line.startswith("#")))
+    keys = ("R", "sigma_m_MPa", "tau_m_MPa", "sigma_a_MPa", "tau_a_MPa", "N_cycles")
+    return [{**r, **{k: float(r[k]) for k in keys}} for r in rows if r["imported"] == "yes"]
+
+
 def kohout_vechet(curve: dict, n_cycles: float) -> float:
     """Eq. (5): S_f = beta1 (beta4 (N + beta3) / (N + beta4))^beta2."""
     b1, b2, b3, b4 = (curve[k] for k in ("beta1_MPa", "beta2", "beta3", "beta4"))
     return b1 * (b4 * (n_cycles + b3) / (n_cycles + b4)) ** b2
 
 
-def build(source: Path = SOURCE, output: Path = OUTPUT) -> dict:
+def build(source: Path = SOURCE, output: Path = OUTPUT, mean_source: Path = MEAN_SOURCE) -> dict:
     props, curves, tests = read_transcription(source)
+    mean_tests = read_mean_stress_tests(mean_source)
     sigm1 = round(kohout_vechet(curves["bending"], N_REF), 1)
     taum1 = round(kohout_vechet(curves["torsion"], N_REF), 1)
 
@@ -111,8 +133,26 @@ def build(source: Path = SOURCE, output: Path = OUTPUT) -> dict:
             0, 0, 0, t["sa"], "BENDING", 0, t["ta"],
             "run-out" if t["runout"] else "failure",
         ])  # fmt: skip
+    for t in mean_tests:
+        key = f"KLUGER2020_{t['series'].replace(' ', '').replace('.', 'p').upper()}_R{t['R']:g}"
+        count[key] = count.get(key, 0) + 1
+        bending = t["sigma_a_MPa"] != 0.0 or t["sigma_m_MPa"] != 0.0
+        shear = t["tau_a_MPa"] != 0.0 or t["tau_m_MPa"] != 0.0
+        runout = t["runout"] == "yes"
+        ds.append([
+            MEAN_AUTHORS, MEAN_YEAR, f"doi:{MEAN_DOI}", f"{key}_{count[key]}", t["N_cycles"],
+            "Yes" if runout else "No", "stiffness decrease", "cylindrical", "No", "Null",
+            "Null", 0 if bending else "Null", 0 if shear else "Null",
+            0, 0, t["sigma_m_MPa"], t["sigma_a_MPa"], "BENDING", t["tau_m_MPa"], t["tau_a_MPa"],
+            "run-out" if runout else "failure",
+        ])  # fmt: skip
     out.save(output)
-    return dict(Sigm1=sigm1, Taum1=taum1, rows=len(tests), runouts=sum(t["runout"] for t in tests))
+    return dict(
+        Sigm1=sigm1,
+        Taum1=taum1,
+        rows=len(tests) + len(mean_tests),
+        runouts=sum(t["runout"] for t in tests) + sum(t["runout"] == "yes" for t in mean_tests),
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:

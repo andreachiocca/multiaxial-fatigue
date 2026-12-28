@@ -122,7 +122,7 @@ so that family-specific empirical estimates are applied only where they hold (is
 
 | Class | Workbooks |
 |---|---|
-| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim`, `27_AISI316L_Braun` |
+| steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim`, `27_AISI316L_Braun`, `28_S355_Kluger`, `29_S355_Dantas`, `30_18Ni300_LPBF_Karolczuk` (d167) |
 | cast iron | `11_GJS600`, `12_GGG60` |
 | aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
 | titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
@@ -134,6 +134,195 @@ A workbook with an overlay is re-saved in memory before its Dataset sheet is rea
 the last binary digit of a formula cell. For `15_Ti6Al4V_Berto`, which had no overlay before, this
 moves a few stresses by less than 1e-12 (relative) and therefore changes their `Case_id` and
 `Observation_id` hashes; no reported number changes at the printed precision.
+
+## Production route of every dataset (d166, 28 December 2026)
+
+Maintainer rule: base material (wrought or cast), additively manufactured material and welded joints
+are never mixed in a calibration, ranking, cohort or pooled statistic. The machine-readable record is
+`production_routes.json` (read by `multifat.imp.production_route`); this table is its human-readable
+copy. "Inferred" entries rest on the material designation and need the source to be confirmed.
+
+| Workbook | Route | Product form and process | Evidence |
+|---|---|---|---|
+| `10_En3B` | wrought | En3B cold-rolled low-carbon steel (notched rows only) | stated in the source; Susmel & Taylor 2007, p. 573 |
+| `11_GJS600` | cast | EN-GJS-600 ductile cast iron, heavy section (notched rows only) | stated in the source; Pedranz et al. 2023; Benedetti et al. 2022 |
+| `12_GGG60` | cast | GGG-60 nodular cast iron | inferred from the material designation, to be confirmed; workbook Summary (Gough 1950 cited) |
+| `13_S65A` | wrought | SAE 52100 bainitically hardened bearing steel | stated in the source; Bomas et al. 2010 (d124) |
+| `14_42CrMo4_Reis` | wrought | 42CrMo4 quenched and tempered bar | inferred from the material designation, to be confirmed; Anes et al. 2014 |
+| `15_Ti6Al4V_Berto` | wrought | Ti-6Al-4V, conventionally produced (no AM process named) | inferred from the material designation, to be confirmed; Berto et al. 2015, doi:10.1111/ffe.12272 |
+| `16_42CrMo4_FABEST` | wrought | 42CrMo4+QT, tubes machined from bar stock | stated in the source; FABEST database, doi:10.5281/zenodo.23359038 |
+| `17_Ti6Al4V_Delahay` | wrought | annealed Ti-6Al-4V | stated in the source; Delahay & Palin-Luc 2006, Table 2 |
+| `18_Al7075_T651_Wang` | wrought | 7075-T651 thin-walled tubes (T651: stretched plate or bar) | stated in the source; Wang, Shang, Sun & Chen 2018 |
+| `19_42CrMo4_FABEST_bar` | wrought | 42CrMo4+QT solid hourglass bars, turned | stated in the source; FABEST database |
+| `1_Ti6Al4V_Meneghetti` | wrought | Ti-6Al-4V, conventionally produced (no AM process named) | inferred from the material designation, to be confirmed; Meneghetti et al. 2018, doi:10.1016/j.tafmec.2018.06.010 |
+| `20_34CrNiMo6_Pallares` | wrought | 34CrNiMo6 30 mm forged bars, quenched and tempered | stated in the source; Pallares-Santasmartas et al. 2018 |
+| `21_34Cr4_Zenner1983` | wrought | 34Cr4 solid bars, charge 2 (Rm 858 MPa) | stated in the source; Heidenreich, Richter & Zenner 1984, Table 2 (d149) |
+| `22_34Cr4_FKM105` | wrought | 34Cr4 hollow cylinders 34 x 32 mm, charge 3 | stated in the source; Heidenreich, Richter & Zenner 1984, Table 2 (d149) |
+| `23_Al2024_T3_Gates` | wrought | 2024-T3 thin-walled tubes | stated in the source; Gates & Fatemi 2017 |
+| `24_Al6082_T6_Susmel` | wrought | extruded 6082-T6 bar | stated in the source; Susmel & Petrone 2003 |
+| `25_Al7075_T651_Karolczuk` | wrought | 7075-T651 extruded bar, 16 mm | stated in the source; Karolczuk et al. 2021, Section 2.1; Kluger et al. 2020, Section 4 |
+| `26_Cr5_WorkRoll_Kim` | wrought | 5 % Cr work roll steel, austenitized, oil quenched, tempered (HRC 64-65); forging not stated | inferred from the material designation, to be confirmed; Kim et al. 2004, Section 2 |
+| `27_AISI316L_Braun` | wrought | hot-rolled and annealed 316L sheet, 4 mm (the paper's PBF-LB/M and WAAM specimens are not imported) | stated in the source; Braun et al. 2024 (d160) |
+| `28_S355_Kluger` | wrought | S355 rolled bar, 22 mm, as delivered | stated in the source; Kluger et al. 2020, Section 4 |
+| `29_S355_Dantas` | wrought | S355 structural steel, ferrite-pearlite (product form not stated) | inferred from the material designation, to be confirmed; Dantas et al. 2021, Section 3 |
+| `2_CX18` | wrought | XC18 carbon steel (Rm 520, Re 350 MPa) | inferred from the material designation, to be confirmed; Lasserre & Froustey 1992 (d121) |
+| `30_18Ni300_LPBF_Karolczuk` | additive | L-PBF (EOS) MS1 maraging steel (18Ni300), thin-walled tubes; post-treatment: glass-bead shot cleaning, aged 490 C for 6 h; surface: unmachined (as built), cracks from surface defects | stated in the source; Karolczuk et al. 2024, Section 2.1 |
+| `3_25CrMo4` | wrought | 25CrMo4 thin-walled tubes, quenched and tempered | stated in the source; Troost, Akin & Klubberg 1987 (d146) |
+| `4_30NCD16` | wrought | 30NCD16 (30NiCrMo16) quenched and tempered steel | inferred from the material designation, to be confirmed; Froustey & Lasserre 1989; Robert et al. 1994 (d161) |
+| `5_34Cr4` | wrought | 34Cr4 solid bars, charge 1 (Rm 795 MPa) | stated in the source; Heidenreich, Richter & Zenner 1984, Table 2 (d149) |
+| `6_42CrMo4_Santus` | wrought | 42CrMo4+QT bars (Trento) | stated in the source; Santus et al. 2018, Table 1 |
+| `7_982FA` | wrought | 'hard steel' of Nishihara & Kawamoto | inferred from the material designation, to be confirmed; Nishihara & Kawamoto 1945 |
+| `8_AISI316L` | wrought | ASME SA-312 316L tube; whether seamless or welded pipe is not recorded (specimens machined from the tube) | stated (tube); seamless or welded pipe to be confirmed; Janssens 2018, Table 3 |
+| `Al7075_T6` | wrought | Al 7075-T6511 (extruded) | stated in the source; Benedetti et al. 2021 (temper T6511 = extruded and stress relieved) |
+
+| Notched dataset | Route | Product form and process | Evidence |
+|---|---|---|---|
+| `42CrMo4_FABEST_notched` | wrought | 42CrMo4+QT, FABEST | stated in the source |
+| `AISI316L_Braun2024` | wrought | hot-rolled and annealed 316L sheet, wrought rows only | stated in the source |
+| `AM316L_WangWangSusmel2021` | additive | L-PBF (SLM) AISI 316L, annealed, machined | stated in the source |
+| `CSN411523_Nesladek2024` | wrought | CSN 41 1523 structural steel | inferred from the material designation, to be confirmed |
+| `En3B_SusmelTaylor2007` | wrought | En3B cold-rolled low-carbon steel | stated in the source |
+| `En3B_SusmelTaylor2008` | wrought | En3B cold-rolled low-carbon steel | stated in the source |
+| `En8_FaruqSusmel2019` | wrought | En8 medium-carbon steel | inferred from the material designation, to be confirmed |
+| `GJS600_Pedranz2023` | cast | EN-GJS-600 ductile cast iron, heavy section | stated in the source |
+| `Steels_Braun2022_weldlike` | welded | six steels; series of welded butt joints (HAZ or weld metal, stress relieved) and of base material, each series one material state, never pooled | stated in the source |
+
+The homepage ranking holds wrought material only. Cast: `12_GGG60` (under review) and `11_GJS600`
+(notched only; plain cast-iron failures start at casting defects). Additive: `30_18Ni300_LPBF_Karolczuk`
+and the notched `AM316L_WangWangSusmel2021`. Welded: the weld-metal and HAZ series of the notched
+`Steels_Braun2022_weldlike` (its base-material series are a separate material state). Open:
+`8_AISI316L` (SA-312 covers seamless and welded pipe).
+
+## Plain datasets of 28 December 2026 (d167)
+
+Downloaded files were read as data only (`python -I`, openpyxl read-only); the SHA-256 of every
+downloaded file is in the header of its copy under `sources/`. Each workbook is built by a script in
+`tools/` and checked by a test module; its overlay holds only the Material class (d147).
+
+### 28_S355_Kluger.xlsx (Kluger, Karolczuk & Derda 2020)
+
+**Sources.** Kluger K, Karolczuk A, Derda S, Materials 13 (2020) 1587, doi:10.3390/ma13071587
+(CC BY 4.0), and its Mendeley deposit doi:10.17632/spcvbphfdn.2 (CC BY 4.0, `fatigue_data.xlsx`,
+sheet S355, 145 rows). The fully reversed rows are also the constant-amplitude tests of Karolczuk &
+Kluger, Int J Fatigue 136 (2020) 105625, doi:10.1016/j.ijfatigue.2020.105625, deposit
+doi:10.17632/4tkphyg457.1 (CC0, `ResultsS355.xlsx`, 87 tests). Copy: `sources/Kluger2020/s355_tests.csv`;
+builder `tools/build_kluger_s355.py`; test `tests/test_kluger_s355_dataset.py`.
+
+**Deduplication.** One batch, one workbook: the two deposits hold the same fully reversed tests
+(86 matched by life, stresses equal to 1e-3 relative). Left out: Karolczuk 2020 No. 28 (sigma_a =
+674 MPa > Su, N = 2908, absent from the Kluger deposit) and the Kluger torsion test 231.3 MPa /
+179 000 cycles (in neither the Karolczuk deposit nor a printed table). Corrected: No. 73, tau_a =
+141.34 MPa from the Karolczuk deposit (Mb = Mt at beta = 45 deg) instead of 146.38 MPa in the Kluger
+deposit. The 58 mean-stress tests are those of Table A2 (every life printed there).
+
+**Scope.** Rolled bar of 22 mm, hourglass specimens, plane bending and torsion from one lever
+force, 5-30 Hz, life = 20 % stiffness drop; 144 tests, 5 run-outs:
+
+| Loading | R = -1 | R = -0.5 | R = 0 |
+|---|---|---|---|
+| plane bending | 26 (2 run-outs) | 8 | 11 |
+| torsion | 27 (2 run-outs) | 8 | - |
+| in phase, tau_a/sigma_a = 0.5 | 20 | 10 | 8 |
+| in phase, tau_a/sigma_a = 1.01 | 13 (1 run-out) | 6 | 7 |
+
+Nominal surface stresses as deposited; bending in the axial column with "derived from" = BENDING
+(as d122). Static and cyclic parts are in phase on both channels.
+
+**Summary.** E 202 000, Su 541, Sy 355 MPa (Table 4). **nu = 0.3 is assumed** (not in the paper).
+Sigm1 = 310.1 MPa and Taum1 = 211.4 MPa are the authors' Table 5 regressions (R = -1 bending and
+torsion) at 2e6 cycles, the reference the paper uses for its fixed material parameters: derived from
+printed coefficients, not printed limits. The R = 0 bending failures reproduce Table 5 exactly
+(A = 53.31, m = 17.01); the R = -1 regressions of the deposit differ slightly (A = 29.65 against 29.92
+for bending), so the authors' R = -1 selection is not the full deposit.
+
+### 25_Al7075_T651_Karolczuk.xlsx: mean-stress tests of Kluger et al. 2020
+
+**Same batch.** The 7075-T651 sheet of the same deposit (155 rows) repeats the fully reversed tests
+of Karolczuk, Kluger & Palin-Luc 2021 (same lives, same 16 mm extruded bar, same rig), so its
+mean-stress tests join `25_Al7075_T651_Karolczuk` through its builder (decision d167), after the 82
+Table 1 tests; the Summary is unchanged. Copy: `sources/Kluger2020/al7075_t651_mean_stress.csv`
+(73 rows at R = -0.5 and R = 0).
+
+- Imported: the 61 failures printed in Table A1 and the 5 run-outs of the deposit (Table A1 lists
+  failures only): 66 tests. The R = 0 bending failures reproduce Table 5 (A = 18.76, m = 5.11).
+- Left out until the authors confirm them: 7 deposit failures not printed in Table A1 (torsion
+  210 / 70 MPa at 17 147 cycles; torsion R = 0 at 144.4 and 137.2 MPa, 7000 and 14 000 cycles;
+  tau_a/sigma_a = 1, R = 0 at 61.5, 74.5, 66.0 and 81.6 MPa).
+- Not repeated: the fully reversed rows of the deposit. They differ from Table 1 of the 2021 paper
+  by one bending test (338 MPa, 83 293 cycles, Table 1 only) and one torsion test (230 MPa, 8293
+  cycles, deposit only; without it the deposit reproduces the torsion row of Table 5 exactly).
+
+The workbook goes from 82 tests (78 failures) to 148 (139 failures, 9 run-outs); its SHA-256 and
+dataset fingerprint change (overlay and `MANIFEST.json` updated).
+
+### 29_S355_Dantas.xlsx (Dantas et al. 2021)
+
+**Source.** Dantas R, Correia J, Lesiuk G, Rozumek D, Zhu S-P, de Jesus A, Susmel L, Berto F, Eng
+Fail Anal 120 (2021) 105037, doi:10.1016/j.engfailanal.2020.105037, read from the accepted
+manuscript (White Rose eprint 167455, CC BY-NC-ND 4.0). Table 3 transcribed in
+`sources/Dantas2021/s355_table3.csv`; builder `tools/build_dantas_s355.py`; test
+`tests/test_dantas_s355_dataset.py`. The tests come from the thesis of R. Dantas (Porto, 2019).
+
+**Scope.** Another S355 batch (Porto, not Opole): hourglass specimens (44.18 mm2), force and torque
+control at 10 Hz, 37 tests, 11 run-outs at 5e6 cycles: axial R = 0.01 (13) and R = -1 (6), in-phase
+axial-torsion tau_a/sigma_a = 1/2 at R = 0.01 (8) and R = -1 (8), tau_a/sigma_a = 1 at R = -1 (2).
+The paper prints amplitudes and R; the means are derived, m = a (1 + R)/(1 - R).
+
+**Summary.** E 211 600, fy 367, fu 579 MPa (Table 1). **nu = 0.3 is assumed.** Sigm1 = 232 MPa
+(Table 8, uniaxial R = -1 at 2e6). **Taum1 is empty**: the torsional limit of Table 8 (183 MPa) is
+credited to Rozumek & Pawliczek (2004), another S355 batch (Opole), and the dataset has no torsion
+test. Eq. (25) of the paper (sigma_a = 456.46 N^-0.045, R2 = 0.929) is close to a fit of the six
+R = -1 tests with the run-out counted as a failure (459.1 N^-0.0457, R2 = 0.928), not exactly
+reproduced; Eq. (24) (R = 0.01) is not reproduced.
+
+### 30_18Ni300_LPBF_Karolczuk.xlsx (Karolczuk et al. 2024, Karolczuk & Kurek 2025)
+
+**Sources.** Karolczuk A, et al., Int J Fatigue 184 (2024) 108319,
+doi:10.1016/j.ijfatigue.2024.108319 (open access, CC BY 4.0), deposit doi:10.17632/jrz7jcfbr8.1
+(CC BY 4.0, paths 1-6, 117 tests); Karolczuk A, Kurek A, Int J Fatigue 198 (2025) 109023,
+doi:10.1016/j.ijfatigue.2025.109023, deposit doi:10.17632/sfkgmjnf37.1 (CC BY 4.0, 313 tests). Copy:
+`sources/Karolczuk2025/ms1_18ni300_tests.csv`; builder `tools/build_karolczuk_18ni300.py`; test
+`tests/test_karolczuk_18ni300_dataset.py`.
+
+**Deduplication.** The 2025 deposit contains all 117 tests of the 2024 deposit with identical values
+(matched by path and life) plus one torsion test (413.0 MPa, 238 126 cycles) and paths 7-22: the 2025
+file is the source, the 2024 labels are kept in the copy (two of them repeat in the 2024 file).
+
+**Scope.** EOS MS1 maraging steel, L-PBF, aged 490 C / 6 h, unmachined thin-walled tubes
+(d = 4.98, D = 5.93 mm), nominal stresses F/A and M/W_s at the outer surface, life to separation;
+313 tests, 9 run-outs, on 22 axial-torsion paths (fully reversed axial 27, torsion 30; in phase and
+90 deg at tau_a/sigma_a = 0.99 and 0.49; paths 7-22 with means at R = 0 or -0.5, in phase or at
+90 deg). Most lives are below 1e5 cycles. Every crack starts at a surface defect (2024 paper).
+
+**Summary.** Rm 2004, Rp0.2 1928 MPa, E 180 000 MPa (Table 2 of the 2024 paper, measured on 0.5 mm
+thick tubes of their ref. [29]). **nu = 0.3 is assumed.** **Sigm1 and Taum1 are empty**: the papers
+print no fatigue limit from tests (468 +- 36 MPa is a Murakami estimate), and the axial S-N data flatten
+at about 475 MPa between 4e4 and 1e6 cycles, so a Basquin fit (320 MPa at 1e6) is not a limit.
+**Not in the homepage ranking** (d167, d166): additive material is never pooled with base material;
+its plain specimens also fail from surface defects.
+
+### FatLim S-N points of Baier 1970 and Simbürger 1975: permission recorded, not imported
+
+**Permission.** J. Papuga allowed the use of the FatLim / PragTic S-N points (maintainer, 28
+December 2026). The points of the four groups are copied in
+`sources/FatLim2026/baier_simbuerger_sn_points.csv` (569 points with the curve headers).
+
+**Transcribed or digitised.** Digitised. FatLim states for Baier (Ck 35, group BaB, 115 points;
+34CrMo4, group Bai, 165) that "he does not state anywhere precise numbers" and that the curves are
+"derived from Baier's graphs"; the Bai lives are non-integer. For Simbürger (XC48 longitudinal,
+SiB, 139; transverse, Sim, 150) the data "are given only in graphs" and were read with g3data
+(error up to about 2 MPa).
+
+**Why not imported.**
+- None of the four groups has a fully reversed uniaxial S-N series (all axial curves carry a mean,
+  a static torsion or a hoop stress), so a life workbook would have no design set and would be
+  classified `ambiguous`; the FatLim f-1 and t-1 are sections through Baier's diagrams at 5e5 and
+  8e5 cycles, not tests.
+- Sim is notched (FatLim: Kt = 1.42 in bending, 1.22 in torsion).
+- BaB01 is inconsistent: its points carry a mean of 245 MPa, but its fitted limit at 5e5 (319.7 MPa)
+  is the f-1 = 319 MPa of the group comment, and the BaB01 limit item lists 257 / 245 MPa. The
+  thesis is needed to tell which is right.
+- Out of scope here (task): the En3B notched points and Grover's axial-only points.
 
 ## 4_30NCD16.xlsx rows 17-28: Robert, Fogue & Bahuaud 1994 as their source (d161, 22 December 2026)
 

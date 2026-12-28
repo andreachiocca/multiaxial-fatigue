@@ -6,7 +6,8 @@ Basquin fits at N_ref = 1e6 cycles for S-N series, the limits themselves for fat
 datasets). Every pair is listed, with the reason when it is skipped. The Summary properties
 (Rm, Rp0.2, sigma_-1, tau_-1) and the material descriptors are appended: the static hardening
 beta = Rm / Rp0.2 - 1 and the low-cycle additional hardening |alpha| of Borodii & Shukaev (2007,
-Eqs. 4-5), tau_-1 / sigma_-1 and the material class.
+Eqs. 4-5), tau_-1 / sigma_-1 and the material class. Pairs of workbooks whose production route is
+not wrought (additive, welded, cast) are listed as skipped (decision d166).
 
 Outputs: ``examples/data/np_sensitivity/np_sensitivity.csv``, ``docs/images/np_sensitivity.png``
 (eta_NP against the phase) and ``docs/images/np_sensitivity_materials.png`` (eta_NP at 90 deg
@@ -35,6 +36,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.style import DOCS_IMG_DIR, apply_academic_style  # noqa: E402
+from multifat.imp.production_route import routes_by_material  # noqa: E402
 from multifat.eval.np_sensitivity import (  # noqa: E402
     np_hardening_borodii_shukaev,
     np_sensitivity,
@@ -89,7 +91,12 @@ def table() -> pd.DataFrame:
                 props["alpha_BS"] = np_hardening_borodii_shukaev(props["beta_s"])
             if props["sigma_m1_MPa"] and props["tau_m1_MPa"]:
                 props["tau_sigma_ratio"] = props["tau_m1_MPa"] / props["sigma_m1_MPa"]
-            rows += [{"material": name} | row | props for row in np_sensitivity(block)]
+            pairs = [{"material": name} | row | props for row in np_sensitivity(block)]
+            route = routes_by_material().get(name)
+            if route != "wrought":  # one production route per comparison (d166)
+                why = f"production route {route}: not pooled with wrought base material (d166)"
+                pairs = [r | {"status": "skipped", "reason": why} for r in pairs]
+            rows += pairs
     df = pd.DataFrame(rows).reindex(columns=COLUMNS)
     return df.sort_values(
         ["material", "kind", "mean_ax", "mean_tor", "lam", "delta"], kind="stable"

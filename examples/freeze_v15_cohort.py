@@ -31,7 +31,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.build_load_error_ranking import UNDER_REVIEW  # noqa: E402
-from examples.homepage_data import RANKING_MATERIALS  # noqa: E402
+from examples.homepage_data import RANKING_MATERIALS, route_problems  # noqa: E402
 from examples.style import DATA_DIR  # noqa: E402
 from multifat.report.cohort import (  # noqa: E402
     CohortEvaluation,
@@ -343,6 +343,9 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.results_dir is None:
         build_parser().error("results_dir is required unless --check is passed")
+    mixed = route_problems(RANKING_MATERIALS)
+    if mixed:  # a cohort holds one production route (d166)
+        raise SystemExit("; ".join(mixed))
 
     cohort = freeze_cohort(
         RANKING_MATERIALS,

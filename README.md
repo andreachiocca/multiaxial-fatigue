@@ -123,10 +123,18 @@ calibrated on each dataset's uniaxial R = -1 tests (on its torsion tests for MWH
 so this is a like-for-like comparison, not an independent validation
 ([issue #14](https://github.com/andreachiocca/multiaxial-fatigue/issues/14)).
 
+- **One production route** (decision d166): only wrought base material is ranked. Additively
+  manufactured (`18Ni300_LPBF_Karolczuk`), welded and cast datasets are never pooled with it; no
+  cast dataset is ranked (plain cast-iron failures start at casting defects).
 - **Life datasets** (left block): $e_L$ on the assessed failures. On Ti6Al4V_Berto all assessed
   tests are torsional. Ti6Al4V_Meneghetti is not shown: only MOREL, which has its own life law, is
   scored there, because its design tests (6 axial failures over 0.39 decades of life) do not
   identify a master curve ([issue #74](https://github.com/andreachiocca/multiaxial-fatigue/issues/74)).
+- **S355** (d167, d168): two batches, `S355_Kluger` (bending-torsion with mean stresses) and
+  `S355_Dantas` (axial and axial-torsion, no torsion test: criteria that need $\tau_{-1}$ skip it,
+  and the plane constants calibrated on torsion stay at their lower bound, as on 42CrMo4_FABEST_bar).
+  `Al7075_T651_Karolczuk` includes the mean-stress tests of the same batch, so the criteria defined
+  for fully reversed loading only (GOLOS, KHALIJ, MDC, WANG2022) are out of scope there.
 - **Fatigue-limit datasets** (right block, decisions d110 and d118): a limit state has the same
   error, $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index.
   The pure R = -1 axial and torsion limits are $\sigma_{-1}$ and $\tau_{-1}$, inputs of the limit
@@ -334,14 +342,24 @@ The life set `23_Al2024_T3_Gates` (52 fully reversed tension-torsion tests on 20
 built from Gates & Fatemi 2017 (doi:10.1016/j.ijfatigue.2017.03.042).
 The life set `24_Al6082_T6_Susmel` (44 bending-torsion tests on 6082-T6, in and out of phase) is
 built from Susmel & Petrone 2003 (doi:10.1016/S1566-1369(03)80006-7).
-The life set `25_Al7075_T651_Karolczuk` (82 bending-torsion tests on 7075-T651, in phase) is
-built from Karolczuk, Kluger & Palin-Luc 2021 (doi:10.1016/j.ijfatigue.2021.106174).
+The life set `25_Al7075_T651_Karolczuk` (148 bending-torsion tests on 7075-T651, in phase, 66 of
+them with mean stresses) is built from Karolczuk, Kluger & Palin-Luc 2021
+(doi:10.1016/j.ijfatigue.2021.106174) and Kluger, Karolczuk & Derda 2020 (doi:10.3390/ma13071587),
+one batch (d167).
 The life set `26_Cr5_WorkRoll_Kim` (42 tension-torsion tests on a 5 % Cr work roll steel, all with
 triangular waveforms, given as closed polygonal paths in a `Paths` sheet) is built from Kim et al.
 2004 (doi:10.1016/j.ijfatigue.2003.11.005); `23_Al2024_T3_Gates` also holds the 4 triangular-path
 tests of Fig. 5 since d153.
 The Braun et al. 2024 rows of `8_AISI316L` (hot-rolled 316L sheet, R = 0) are the separate set
 `27_AISI316L_Braun` since d160; `8_AISI316L` keeps Janssens' tubes.
+Three life sets were added on 28 December 2026 (d167): `28_S355_Kluger` (144 bending-torsion tests
+on S355 with mean stresses, from the Mendeley deposit of Kluger et al. 2020, doi:10.17632/spcvbphfdn.2),
+`29_S355_Dantas` (37 axial and in-phase axial-torsion tests on another S355 batch, Dantas et al.
+2021, doi:10.1016/j.engfailanal.2020.105037) and `30_18Ni300_LPBF_Karolczuk` (313 axial-torsion
+tests on unmachined L-PBF maraging steel tubes, Karolczuk et al. 2024 and 2025,
+doi:10.1016/j.ijfatigue.2024.108319 and doi:10.1016/j.ijfatigue.2025.109023; additively manufactured,
+not in the ranking). Every dataset carries a production route (wrought, cast, additive, welded) in
+`Experimental_Data/production_routes.json` (d166): routes are never pooled.
 The provenance of each workbook, with its open questions, is in
 [Experimental_Data/PROVENANCE.md](Experimental_Data/PROVENANCE.md).
 

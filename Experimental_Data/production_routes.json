@@ -1,0 +1,268 @@
+{
+ "_doc": "Production route of every dataset (maintainer rule of 28 December 2026, decision d166): base material (wrought or cast), additively manufactured material and welded joints (weld metal, HAZ) are never mixed in a calibration, a ranking or a pooled statistic. 'route' is one of wrought, cast, additive, welded; 'process' records the product form, and for additive material the process, post-treatment and surface state; 'evidence' says whether the source states it. Read by multifat.imp.production_route.",
+ "routes": {
+  "wrought": "base material: rolled, extruded, drawn or forged product, heat treated or not",
+  "cast": "base material: casting (e.g. ductile cast iron); plain failures driven by casting defects are not used to calibrate (notched-only rule)",
+  "additive": "additively manufactured (process, build orientation, post-treatment and surface state recorded)",
+  "welded": "welded joints, weld metal or heat-affected zone"
+ },
+ "workbooks": {
+  "10_En3B.xlsx": {
+   "material": "En3B",
+   "route": "wrought",
+   "process": "En3B cold-rolled low-carbon steel (notched rows only)",
+   "evidence": "stated in the source",
+   "source": "Susmel & Taylor 2007, p. 573"
+  },
+  "11_GJS600.xlsx": {
+   "material": "GJS600",
+   "route": "cast",
+   "process": "EN-GJS-600 ductile cast iron, heavy section (notched rows only)",
+   "evidence": "stated in the source",
+   "source": "Pedranz et al. 2023; Benedetti et al. 2022"
+  },
+  "12_GGG60.xlsx": {
+   "material": "GGG60",
+   "route": "cast",
+   "process": "GGG-60 nodular cast iron",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "workbook Summary (Gough 1950 cited)"
+  },
+  "13_S65A.xlsx": {
+   "material": "S65A",
+   "route": "wrought",
+   "process": "SAE 52100 bainitically hardened bearing steel",
+   "evidence": "stated in the source",
+   "source": "Bomas et al. 2010 (d124)"
+  },
+  "14_42CrMo4_Reis.xlsx": {
+   "material": "42CrMo4_Reis",
+   "route": "wrought",
+   "process": "42CrMo4 quenched and tempered bar",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Anes et al. 2014"
+  },
+  "15_Ti6Al4V_Berto.xlsx": {
+   "material": "Ti6Al4V_Berto",
+   "route": "wrought",
+   "process": "Ti-6Al-4V, conventionally produced (no AM process named)",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Berto et al. 2015, doi:10.1111/ffe.12272"
+  },
+  "16_42CrMo4_FABEST.xlsx": {
+   "material": "42CrMo4_FABEST",
+   "route": "wrought",
+   "process": "42CrMo4+QT, tubes machined from bar stock",
+   "evidence": "stated in the source",
+   "source": "FABEST database, doi:10.5281/zenodo.23359038"
+  },
+  "17_Ti6Al4V_Delahay.xlsx": {
+   "material": "Ti6Al4V_Delahay",
+   "route": "wrought",
+   "process": "annealed Ti-6Al-4V",
+   "evidence": "stated in the source",
+   "source": "Delahay & Palin-Luc 2006, Table 2"
+  },
+  "18_Al7075_T651_Wang.xlsx": {
+   "material": "Al7075_T651_Wang",
+   "route": "wrought",
+   "process": "7075-T651 thin-walled tubes (T651: stretched plate or bar)",
+   "evidence": "stated in the source",
+   "source": "Wang, Shang, Sun & Chen 2018"
+  },
+  "19_42CrMo4_FABEST_bar.xlsx": {
+   "material": "42CrMo4_FABEST_bar",
+   "route": "wrought",
+   "process": "42CrMo4+QT solid hourglass bars, turned",
+   "evidence": "stated in the source",
+   "source": "FABEST database"
+  },
+  "1_Ti6Al4V_Meneghetti.xlsx": {
+   "material": "Ti6Al4V_Meneghetti",
+   "route": "wrought",
+   "process": "Ti-6Al-4V, conventionally produced (no AM process named)",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Meneghetti et al. 2018, doi:10.1016/j.tafmec.2018.06.010"
+  },
+  "20_34CrNiMo6_Pallares.xlsx": {
+   "material": "34CrNiMo6_Pallares",
+   "route": "wrought",
+   "process": "34CrNiMo6 30 mm forged bars, quenched and tempered",
+   "evidence": "stated in the source",
+   "source": "Pallares-Santasmartas et al. 2018"
+  },
+  "21_34Cr4_Zenner1983.xlsx": {
+   "material": "34Cr4_Zenner1983",
+   "route": "wrought",
+   "process": "34Cr4 solid bars, charge 2 (Rm 858 MPa)",
+   "evidence": "stated in the source",
+   "source": "Heidenreich, Richter & Zenner 1984, Table 2 (d149)"
+  },
+  "22_34Cr4_FKM105.xlsx": {
+   "material": "34Cr4_FKM105",
+   "route": "wrought",
+   "process": "34Cr4 hollow cylinders 34 x 32 mm, charge 3",
+   "evidence": "stated in the source",
+   "source": "Heidenreich, Richter & Zenner 1984, Table 2 (d149)"
+  },
+  "23_Al2024_T3_Gates.xlsx": {
+   "material": "Al2024_T3_Gates",
+   "route": "wrought",
+   "process": "2024-T3 thin-walled tubes",
+   "evidence": "stated in the source",
+   "source": "Gates & Fatemi 2017"
+  },
+  "24_Al6082_T6_Susmel.xlsx": {
+   "material": "Al6082_T6_Susmel",
+   "route": "wrought",
+   "process": "extruded 6082-T6 bar",
+   "evidence": "stated in the source",
+   "source": "Susmel & Petrone 2003"
+  },
+  "25_Al7075_T651_Karolczuk.xlsx": {
+   "material": "Al7075_T651_Karolczuk",
+   "route": "wrought",
+   "process": "7075-T651 extruded bar, 16 mm",
+   "evidence": "stated in the source",
+   "source": "Karolczuk et al. 2021, Section 2.1; Kluger et al. 2020, Section 4"
+  },
+  "26_Cr5_WorkRoll_Kim.xlsx": {
+   "material": "Cr5_WorkRoll_Kim",
+   "route": "wrought",
+   "process": "5 % Cr work roll steel, austenitized, oil quenched, tempered (HRC 64-65); forging not stated",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Kim et al. 2004, Section 2"
+  },
+  "27_AISI316L_Braun.xlsx": {
+   "material": "AISI316L_Braun",
+   "route": "wrought",
+   "process": "hot-rolled and annealed 316L sheet, 4 mm (the paper's PBF-LB/M and WAAM specimens are not imported)",
+   "evidence": "stated in the source",
+   "source": "Braun et al. 2024 (d160)"
+  },
+  "28_S355_Kluger.xlsx": {
+   "material": "S355_Kluger",
+   "route": "wrought",
+   "process": "S355 rolled bar, 22 mm, as delivered",
+   "evidence": "stated in the source",
+   "source": "Kluger et al. 2020, Section 4"
+  },
+  "29_S355_Dantas.xlsx": {
+   "material": "S355_Dantas",
+   "route": "wrought",
+   "process": "S355 structural steel, ferrite-pearlite (product form not stated)",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Dantas et al. 2021, Section 3"
+  },
+  "2_CX18.xlsx": {
+   "material": "CX18",
+   "route": "wrought",
+   "process": "XC18 carbon steel (Rm 520, Re 350 MPa)",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Lasserre & Froustey 1992 (d121)"
+  },
+  "30_18Ni300_LPBF_Karolczuk.xlsx": {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "route": "additive",
+   "process": "L-PBF (EOS) MS1 maraging steel (18Ni300), thin-walled tubes; post-treatment: glass-bead shot cleaning, aged 490 C for 6 h; surface: unmachined (as built), cracks from surface defects",
+   "evidence": "stated in the source",
+   "source": "Karolczuk et al. 2024, Section 2.1"
+  },
+  "3_25CrMo4.xlsx": {
+   "material": "25CrMo4",
+   "route": "wrought",
+   "process": "25CrMo4 thin-walled tubes, quenched and tempered",
+   "evidence": "stated in the source",
+   "source": "Troost, Akin & Klubberg 1987 (d146)"
+  },
+  "4_30NCD16.xlsx": {
+   "material": "30NCD16",
+   "route": "wrought",
+   "process": "30NCD16 (30NiCrMo16) quenched and tempered steel",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Froustey & Lasserre 1989; Robert et al. 1994 (d161)"
+  },
+  "5_34Cr4.xlsx": {
+   "material": "34Cr4",
+   "route": "wrought",
+   "process": "34Cr4 solid bars, charge 1 (Rm 795 MPa)",
+   "evidence": "stated in the source",
+   "source": "Heidenreich, Richter & Zenner 1984, Table 2 (d149)"
+  },
+  "6_42CrMo4_Santus.xlsx": {
+   "material": "42CrMo4_Santus",
+   "route": "wrought",
+   "process": "42CrMo4+QT bars (Trento)",
+   "evidence": "stated in the source",
+   "source": "Santus et al. 2018, Table 1"
+  },
+  "7_982FA.xlsx": {
+   "material": "982FA",
+   "route": "wrought",
+   "process": "'hard steel' of Nishihara & Kawamoto",
+   "evidence": "inferred from the material designation, to be confirmed",
+   "source": "Nishihara & Kawamoto 1945"
+  },
+  "8_AISI316L.xlsx": {
+   "material": "AISI316L",
+   "route": "wrought",
+   "process": "ASME SA-312 316L tube; whether seamless or welded pipe is not recorded (specimens machined from the tube)",
+   "evidence": "stated (tube); seamless or welded pipe to be confirmed",
+   "source": "Janssens 2018, Table 3"
+  },
+  "Al7075_T6.xlsx": {
+   "material": "Al7075_T6",
+   "route": "wrought",
+   "process": "Al 7075-T6511 (extruded)",
+   "evidence": "stated in the source",
+   "source": "Benedetti et al. 2021 (temper T6511 = extruded and stress relieved)"
+  }
+ },
+ "notched": {
+  "42CrMo4_FABEST_notched": {
+   "route": "wrought",
+   "process": "42CrMo4+QT, FABEST",
+   "evidence": "stated in the source"
+  },
+  "AISI316L_Braun2024": {
+   "route": "wrought",
+   "process": "hot-rolled and annealed 316L sheet, wrought rows only",
+   "evidence": "stated in the source"
+  },
+  "AM316L_WangWangSusmel2021": {
+   "route": "additive",
+   "process": "L-PBF (SLM) AISI 316L, annealed, machined",
+   "evidence": "stated in the source"
+  },
+  "CSN411523_Nesladek2024": {
+   "route": "wrought",
+   "process": "CSN 41 1523 structural steel",
+   "evidence": "inferred from the material designation, to be confirmed"
+  },
+  "En3B_SusmelTaylor2007": {
+   "route": "wrought",
+   "process": "En3B cold-rolled low-carbon steel",
+   "evidence": "stated in the source"
+  },
+  "En3B_SusmelTaylor2008": {
+   "route": "wrought",
+   "process": "En3B cold-rolled low-carbon steel",
+   "evidence": "stated in the source"
+  },
+  "En8_FaruqSusmel2019": {
+   "route": "wrought",
+   "process": "En8 medium-carbon steel",
+   "evidence": "inferred from the material designation, to be confirmed"
+  },
+  "GJS600_Pedranz2023": {
+   "route": "cast",
+   "process": "EN-GJS-600 ductile cast iron, heavy section",
+   "evidence": "stated in the source"
+  },
+  "Steels_Braun2022_weldlike": {
+   "route": "welded",
+   "process": "six steels; series of welded butt joints (HAZ or weld metal, stress relieved) and of base material, each series one material state, never pooled",
+   "evidence": "stated in the source"
+  }
+ }
+}
