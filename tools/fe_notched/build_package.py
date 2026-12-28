@@ -3,6 +3,7 @@
 Usage:
     uv run python tools/fe_notched/build_package.py            # writes tools/fe_notched/cases/*.mac
     uv run python tools/fe_notched/build_package.py --zip OUT  # also writes the zip to run on Windows
+    uv run python tools/fe_notched/build_package.py --zip OUT --new CASE ...  # zip with run_new.bat
 
 Every case of ``cases.csv`` gives two jobs, ``<case>_L1`` and ``<case>_L2`` (mesh levels 1 and 2:
 the element size at the notch root is halved), so that each stress concentration factor comes with
@@ -38,6 +39,19 @@ PARAMS = {
 # (Effective Critical Plane, r_c = 0.05 to 0.3 mm) lie in the uniform mesh
 AXI_SUNI = 0.02
 AXI_HSQ = 0.5
+
+
+def axi_suni(row: dict, level: int) -> float:
+    """Uniform element size SUNI of notched_bar_axi around the root at a mesh level.
+
+    AXI_SUNI at level 1, halved at level 2. A sharp root keeps at least four elements across its
+    radius (the macro warns when SUNI > RHO/4): the level-1 size is halved until SUNI <= RHO/4.
+    Only AM316L_R007 (RHO = 0.07 mm) changes: 0.01 at level 1, 0.005 at level 2.
+    """
+    s = AXI_SUNI
+    while s > value(row, "RHO") / 4 + 1e-12:
+        s /= 2
+    return s / level
 
 
 def _axi_notch(row: dict) -> dict:
@@ -122,7 +136,7 @@ def axi_half_side(row: dict, level: int) -> tuple[float, list[str]]:
     the limit, then lowered, until both clearances hold (larger squares cover larger circles).
     """
     g = _axi_notch(row)
-    s = AXI_SUNI / level
+    s = axi_suni(row, level)
     d2 = 2 * s
     n0 = math.floor(AXI_HSQ / s + 1e-9)
     n_lim = math.floor(min(0.8 * (g["rg"] - g["rn"]), 0.5 * g["rn"]) / s + 1e-9)
@@ -176,7 +190,7 @@ def check_geometry(row: dict) -> list[str]:
     m = row["macro"]
     if m == "notched_bar_axi" and not check_geometry({**row, "macro": "notched_bar"}):
         for level in LEVELS:
-            if axi_half_side(row, level)[0] < 5 * AXI_SUNI / level:
+            if axi_half_side(row, level)[0] < 5 * axi_suni(row, level):
                 problems.append(f"uniform square below 5 elements at level {level}")
     if m in ("notched_bar", "notched_bar_axi"):
         dg, dn, rho, om = (value(row, k) for k in ("DG", "DN", "RHO", "OMEGA"))
@@ -233,7 +247,12 @@ def case_macro(row: dict, level: int) -> str:
         hsq, reasons = axi_half_side(row, level)
         if reasons:
             lines.append(f"! HSQ moved from {AXI_HSQ:g} by build_package: {'; '.join(reasons)}")
-        lines.append(f"SUNI = {AXI_SUNI / level:g}")
+        suni = axi_suni(row, level)
+        if suni != AXI_SUNI / level:
+            lines.append(
+                f"! SUNI reduced from {AXI_SUNI / level:g} by build_package: SUNI <= RHO/4"
+            )
+        lines.append(f"SUNI = {suni:g}")
         lines.append(f"HSQ = {hsq:g}")
         lines.append(f"HSQNOM = {AXI_HSQ:g}")
         lines.append(f"VREV = {axi_section_volume(row):.10g}")
@@ -294,6 +313,19 @@ def run_all_bat(jobs: list[str]) -> str:
     )
 
 
+def run_new_bat(jobs: list[str]) -> str:
+    """Windows batch file running only the given jobs through run_all.bat."""
+    return "\r\n".join(
+        [
+            "@echo off",
+            "rem Runs only the jobs added in this package (both mesh levels of each new case).",
+            "rem Same settings as run_all.bat (ANSYS_EXE, NPROC, KEEP_ALL).",
+            f'call "%~dp0run_all.bat" {" ".join(jobs)}',
+            "",
+        ]
+    )
+
+
 KEEP_FILES = ("fe_result.txt", "elem_result.txt", "path_result.txt", "kt_result.txt")
 
 
@@ -330,11 +362,23 @@ def clean_results_bat() -> str:
     )
 
 
-def build(zip_path: Path | None = None) -> list[str]:
+def new_jobs(rows: list[dict], new_cases: list[str]) -> list[str]:
+    """Jobs (both mesh levels) of the named cases, in the order of cases.csv."""
+    known = {r["case"] for r in rows}
+    unknown = sorted(set(new_cases) - known)
+    if unknown:
+        raise SystemExit(f"--new: cases not in cases.csv: {unknown}")
+    wanted = set(new_cases)
+    return [f"{r['case']}_L{lv}" for r in rows if r["case"] in wanted for lv in LEVELS]
+
+
+def build(zip_path: Path | None = None, new_cases: list[str] | None = None) -> list[str]:
     rows = read_cases()
     bad = {r["case"]: p for r in rows if (p := check_geometry(r))}
     if bad:
         raise SystemExit(f"invalid cases: {bad}")
+    if new_cases and zip_path is None:
+        raise SystemExit("--new needs --zip: run_new.bat is written to the zip only")
     CASE_DIR.mkdir(exist_ok=True)
     jobs = []
     for row in rows:
@@ -352,19 +396,27 @@ def build(zip_path: Path | None = None) -> list[str]:
                 zf.write(p, f"fe_notched/cases/{p.name}")
             for name in ("run_all.bat", "clean_results.bat", "README.md", "cases.csv"):
                 zf.write(HERE / name, f"fe_notched/{name}")
+            if new_cases:
+                bat = run_new_bat(new_jobs(rows, new_cases)).encode("ascii")
+                zf.writestr("fe_notched/run_new.bat", bat)
     return jobs
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--zip", type=Path, default=None, help="also write the package zip here")
+    parser.add_argument(
+        "--new", nargs="+", default=None, metavar="CASE", help="cases of run_new.bat in the zip"
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
-    jobs = build(args.zip)
+    jobs = build(args.zip, args.new)
     print(f"{len(jobs)} jobs written to {CASE_DIR}" + (f"; zip {args.zip}" if args.zip else ""))
+    if args.new:
+        print(f"run_new.bat: {' '.join(new_jobs(read_cases(), args.new))}")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@
 !   EMOD   Young's modulus           PNU    Poisson's ratio
 !   LEVEL  mesh level (1, 2) for the convergence check
 !   SUNI   element size of the uniform square around the root (0.02 at level 1, 0.01 at level 2)
+!          or less, so that SUNI <= RHO/4 (build_package.axi_suni; AM316L_R007: 0.01, 0.005)
 !   HSQ    half-side of that square, a multiple of SUNI whose corners and edges keep 2 SUNI from
 !          the notch flanks and tangent points (build_package.axi_half_side)
 !   HSQNOM nominal half-side (0.5): circles up to HSQ around the root lie in the square
