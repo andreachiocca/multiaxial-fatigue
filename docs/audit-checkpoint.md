@@ -17,6 +17,26 @@
   the factors with the published ones (En8) and between 3D and `_AXI`, extract the tensors and
   add En8 and AM 316L evaluation groups.
 
+## Notched material class: base, additive and welded never mixed (branch `feat/notched-material-class`, 28 December 2026)
+
+- **Rule** (maintainer, d165): base (wrought, cast), additive and welded material are never pooled
+  in a calibration or a statistic. `material_class` in every notched `summary.csv` (Braun 2022
+  `mixed`, per series in `geometry.csv`); AM and welded process notes required; reader
+  validation and guards in `src/multifat/imp/notched.py`; group and summary guards in
+  `examples/notched_evaluation.py`; base-material subtitles on the two homepage notched figures.
+- **Checks.** `tests/test_notched_data.py` (classification, validation, guards),
+  `tests/test_gallery_figures.py`, `tests/test_notation.py`, black, ruff, `tools/check_docs.py`;
+  `examples/notched_evaluation.py --check` passes (no output change).
+- **Files.** `Experimental_Data/notched/*/summary.csv`, Braun 2022 `geometry.csv`,
+  `tools/convert_fabest_notched.py`, `src/multifat/imp/notched.py`, `examples/notched_evaluation.py`,
+  `examples/plot_notched_{methods,comparison}.py`, `docs/images/notched_methods*.png`, README,
+  `docs/notched-data-format.md`, `docs/decision-log.md` (d165), CHANGELOG, tests.
+- **Open for the maintainer.** The plain workbooks already have a Summary column `Material class`
+  with family values (steel, cast iron, aluminium alloy, ...; d147): the plain-data work must
+  reconcile it with the `material_class` wrought/cast/additive/welded vocabulary. Whether wrought
+  and cast may share the base-material cross-group statistic (`all`), as now, or need separate rows.
+- **Exact next action.** Maintainer review; then push and PR.
+
 ## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)
 
 - **Added** `Experimental_Data/notched/`: `CSN411523_Nesladek2024` (66 tests, 7 run-outs),

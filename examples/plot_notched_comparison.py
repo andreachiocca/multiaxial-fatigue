@@ -7,6 +7,10 @@ marker: a fit, not a prediction). The share of predicted tests within a factor 3
 written next to each row. Methods differ in the datasets they can assess (TCD and SED: axial tests
 only; ECP: the EN-GJS-600 bars), so the overall values are not on identical test sets; the
 per-dataset markers compare like with like.
+
+Base material only (wrought and cast, d165): additively manufactured and welded results, calibrated
+within their own class, are compared in tables or figures of their own
+(``comparison_table(family=...)``), never pooled with base material.
 """
 
 from __future__ import annotations
@@ -22,7 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.notched_evaluation import read_csv  # noqa: E402
-from examples.plot_notched_methods import DATASETS  # noqa: E402
+from examples.plot_notched_methods import DATASETS, family_rows  # noqa: E402
 from examples.style import (  # noqa: E402
     DOCS_IMG_DIR,
     INK,
@@ -43,10 +47,11 @@ LABEL = {
 }
 
 
-def comparison_table() -> dict[str, dict]:
-    """Per method: n, RMS e_L and share within x3 of the predicted tests (all and per dataset),
-    the RMS of the calibration tests, or the reason the method was not evaluated."""
-    rows = read_csv("predictions.csv")
+def comparison_table(family: str = "base") -> dict[str, dict]:
+    """Per method: n, RMS e_L and share within x3 of the predicted tests of one material family
+    (all and per dataset), the RMS of the calibration tests, or the reason the method was not
+    evaluated."""
+    rows = family_rows(family)
     out: dict[str, dict] = {}
     for method in METHODS:
         sel = [r for r in rows if r["method"] == method and r["e_L"]]
@@ -117,7 +122,7 @@ def plot_notched_comparison(
     ax.text(1.02, len(order) - 0.2, "RMS   tests, share within ×3 on life",
             transform=ax.get_yaxis_transform(), fontsize=9, color=INK["muted"])  # fmt: skip
     handles = [plt.Line2D([], [], ls="", marker="o", color=INK["primary"], ms=9,
-                          label="all predicted tests")]  # fmt: skip
+                          label="all predicted tests (base)")]  # fmt: skip
     handles += [
         plt.Line2D([], [], ls="", marker=m, color=c, ms=6.5, label=label.split(" (")[0])
         for label, c, m in DATASETS.values()
@@ -129,8 +134,9 @@ def plot_notched_comparison(
     homepage_title(
         fig,
         "Notched specimens: which notch method misjudges the load least?",
-        "RMS of e_L on the tests each method predicts after calibration on the same dataset;\n"
-        "the methods do not all see the same tests. * repository extensions of the ECP.",
+        "Base materials (wrought, cast): RMS of e_L on the tests each method predicts after\n"
+        "calibration on the same dataset; the methods do not all see the same tests.\n"
+        "* repository extensions of the ECP.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)

@@ -87,6 +87,15 @@ reported next to it. Role ``design``: the calibration-notch tests (their errors 
   (open, ECP guide): ``A`` changes, ``r_c*`` and the lives do not. The authors' calibration
   polynomials (``tests/data/ecp/``) are never used here.
 
+Material class (maintainer, 28 December 2026, d165): base material (wrought, cast), additively
+manufactured material and welded material are never mixed. Every group calibrates and assesses
+specimen types of one dataset, one material class and one material (``group_material`` raises
+``MaterialMixError`` otherwise, before any fit), so a dataset that mixes classes or grades (Braun
+2022: base metal, HAZ and WM of six steels) can only enter as one group per material. In
+``summary.csv`` every group is one material; the cross-group rows pool one material family only:
+``all`` is every base-material group (wrought and cast), and additive and welded groups, when they
+exist, get their own rows (``all additive``, ``all welded``), never pooled with base material.
+
 Not evaluated (reasons in ``skipped.csv``): the Braun specimens (Kt basis unknown) and the series
 listed in ``SKIPPED``.
 
@@ -113,7 +122,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from multifat.imp.notched import NOTCHED_DIR, load_notched_dataset  # noqa: E402
+from multifat.imp.notched import (  # noqa: E402
+    MATERIAL_FAMILY,
+    NOTCHED_DIR,
+    MaterialMixError,
+    load_notched_dataset,
+    require_one_family,
+    require_one_material,
+)
 from multifat.notch import mwcm_tcd as mt  # noqa: E402
 from multifat.notch import sed, tcd  # noqa: E402
 
@@ -255,6 +271,48 @@ SKIPPED = (
      "notch methods do not model (Benedetti et al. 2022; Pedranz et al. 2023); they calibrate no "
      "method and enter no statistic"),
 )  # fmt: skip
+
+
+#: label of the cross-group summary rows of each material family (base keeps the plain "all")
+FAMILY_LABEL = {"base": "all", "additive": "all additive", "welded": "all welded"}
+
+# ----------------------------------------------------------------------------- material guard
+
+
+def group_specimen_types(group) -> tuple[str, ...]:
+    """Every specimen type a group (TCD/SED, MWCM + TCD or ECP) calibrates on or assesses."""
+    names = []
+    for attr in ("plain", "calibration", "calibration2", "torsion_notch", "plain_axial",
+                 "plain_torsion", "calibration_torsion", "assessed"):  # fmt: skip
+        value = getattr(group, attr, ())
+        for item in (value,) if isinstance(value, str) else value:
+            names.append(item[0] if isinstance(item, tuple) else item)  # (type, source) pairs
+    if getattr(group, "plain_published", False) or getattr(group, "published", False):
+        names.append("plain")  # the published plain curves of curves.csv
+    return tuple(n for n in dict.fromkeys(names) if n)
+
+
+def group_material(group, ds) -> tuple[str, str, str]:
+    """``(dataset, material_class, material)`` of a group; ``MaterialMixError`` if it mixes (d165)."""
+    if ds.name != group.dataset:
+        raise MaterialMixError(f"group {group.name!r}: dataset {ds.name} is not {group.dataset}")
+    return require_one_material(ds, group_specimen_types(group), f"group {group.name!r}")
+
+
+_DATASETS: dict = {}
+
+
+def row_material(row: dict) -> tuple[str, str, str]:
+    """``(dataset, material_class, material)`` of a prediction row."""
+    name = row["dataset"]
+    if name not in _DATASETS:
+        _DATASETS[name] = load_notched_dataset(NOTCHED_DIR / name)
+    return _DATASETS[name].material_key(row["specimen_type"])
+
+
+def row_family(row: dict) -> str:
+    """Material family (base, additive, welded) of a prediction row."""
+    return MATERIAL_FAMILY[row_material(row)[1]]
 
 
 # ----------------------------------------------------------------------------------- inputs
@@ -399,6 +457,7 @@ def calibrate_group(group: Group, ds) -> Calibration:
             if t.R == group.R and t.load == "axial" and (not source or t.source == source)
         ]
 
+    group_material(group, ds)  # one dataset, class and material, or MaterialMixError (d165)
     rec = dict(group=group.name, dataset=group.dataset, R=group.R)
     if calibration_basis(ds) == "notched_only":
         return _two_notch_calibration(group, ds, rec, axial_failures)
@@ -737,6 +796,7 @@ def mwcm_constants(group: MWCMGroup, ds) -> tuple[mt.MWCMConstants, tuple, tuple
 def evaluate_mwcm(group: MWCMGroup, tensors) -> tuple[list[dict], dict]:
     """Calibrate MWCM + TCD on one group and evaluate its tests."""
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
+    group_material(group, ds)  # one dataset, class and material, or MaterialMixError (d165)
     if calibration_basis(ds) == "notched_only":
         c, rec, L = mwcm_notched_constants(group, ds, tensors)
         A, B, design = L["A"], L["B"], L["design"]
@@ -883,6 +943,7 @@ def evaluate_ecp(
     from multifat.notch import ecp
 
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
+    group_material(group, ds)  # one dataset, class and material, or MaterialMixError (d165)
     E, nu, Sy = ds.constant("E"), ds.constant("nu"), ds.constant("sigma_y")
     cand = {}
     for st, case in group.case.items():
@@ -1013,16 +1074,33 @@ def evaluate_ecp(
 
 
 def summarise(rows: list[dict]) -> list[dict]:
-    """Statistics of e_L and of the life error per method, group and role (and over all groups)."""
+    """Statistics of e_L and of the life error per method, group and role, and per material family.
+
+    Every group must be one material and every cross-group row one material family (``all``:
+    base material; ``all additive``, ``all welded``); otherwise ``MaterialMixError`` (d165).
+    """
     out = []
+    materials: dict[str, set] = {}
+    for r in rows:
+        materials.setdefault(r["group"], set()).add(row_material(r))
+    for group, keys in materials.items():
+        if len(keys) != 1:
+            found = "; ".join(f"{d} {c} {m!r}" for d, c, m in sorted(keys))
+            raise MaterialMixError(f"summary of group {group!r} pools several materials: {found}")
+    family = {g: require_one_family([k[1] for k in keys], f"group {g!r}")
+              for g, keys in materials.items()}  # fmt: skip
+    label = {g: FAMILY_LABEL[f] for g, f in family.items()}
     keys = sorted({(r["method"], r["group"], r["role"]) for r in rows})
-    keys += sorted({(r["method"], "all", r["role"]) for r in rows})
+    keys += sorted({(r["method"], label[r["group"]], r["role"]) for r in rows})
     for method, group, role in keys:
         sel = [
             r
             for r in rows
-            if r["method"] == method and r["role"] == role and group in ("all", r["group"])
+            if r["method"] == method
+            and r["role"] == role
+            and group in (label[r["group"]], r["group"])
         ]
+        require_one_family([row_material(r)[1] for r in sel], f"{method} {group} {role}")
         e = np.array([r["e_L"] for r in sel], float)
         life = np.array([r["life_error_log10"] for r in sel], float)
         fin, lf = e[np.isfinite(e)], life[np.isfinite(life)]

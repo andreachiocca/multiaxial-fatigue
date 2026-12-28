@@ -6,6 +6,29 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched datasets: material class, never mixed (d165, 28 December 2026)
+
+- **Data.** Every notched `summary.csv` declares `material_class` (`wrought`, `cast`,
+  `additive`, `welded`, or `mixed`), the name and values of the plain-workbook work. Additive
+  material states `process`, `build_orientation`, `post_treatment` and `surface_state`; welded
+  material `weld_zone` (`WM`, `HAZ`, `joint`) and `process`. En3B (2007, 2008), AISI 316L Braun
+  2024, En8, CSN 41 1523 and 42CrMo4 FABEST are wrought (FABEST via
+  `tools/convert_fabest_notched.py`), EN-GJS-600 cast, AM 316L Wang 2021 additive (L-PBF, built
+  flat, annealed 490 C, machined). Braun 2022 is `mixed`: optional trailing geometry columns give
+  each series its class, grade and zone, process and post-treatment (8 base-metal series wrought,
+  18 HAZ and WM series welded).
+- **Reader.** `multifat.imp.notched` validates the class and the notes, accepts the optional
+  geometry columns `MATERIAL_COLUMNS`, and adds `NotchedDataset.material_class`,
+  `material_note`, `material_key` and the guards `require_one_material` and
+  `require_one_family` (`MaterialMixError`).
+- **Evaluation.** `examples/notched_evaluation.py` checks that each group is one dataset, class
+  and material before any fit, and that each summary row pools one material family (`all` is base
+  material; `all additive` and `all welded` when such groups exist). Outputs unchanged
+  (`--check` passes): no evaluated group pooled classes.
+- **Homepage.** The notched figures and the README section state that they show base materials
+  (wrought, cast); additive and welded results will get their own panels and calibrations.
+  `plot_notched_methods.family_rows` and `comparison_table(family=...)` select one family.
+
 ### Notched FE package v7: En8 and AM 316L round bars (tools/fe_notched, 28 December 2026)
 
 - **Cases.** Twelve new cases (24 jobs), 3D `notched_bar` and 2D `notched_bar_axi` each:

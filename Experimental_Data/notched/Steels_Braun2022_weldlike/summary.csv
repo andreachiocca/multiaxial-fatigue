@@ -3,6 +3,7 @@
 # sha256 ccd22e111de7f31cb610bd3c0e44a2fea6144ab14236e8998640254f373476f5; paper PDF sha256 8bce0c96f761f03468a7ed9c8662a842ce0f9fa9fcb880330c604bc6e30941b7.
 quantity,value,unit,source,status
 material,"structural steels S235JR+N, S355MC, S355J2+N, QStE380TM, S690QL1, S960QL (grade and zone per specimen type)",,Tables 1-2 p.4,published
+material_class,mixed,,"Tables 1-2 p.4; pp.5-6: base-metal (non-welded plate, Table 2) and welded (HAZ, WM, Table 1) series; class, material and zone per series in geometry.csv",published
 reference,doi:10.3390/met12040615,,,published
 E,210000,MPa,not printed,assumed
 nu,0.3,-,not printed,assumed

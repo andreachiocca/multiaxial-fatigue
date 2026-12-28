@@ -2,6 +2,7 @@
 # Material: En3B commercial cold-rolled low-carbon steel (p.573).
 quantity,value,unit,source,status
 material,En3B,,p.573,published
+material_class,wrought,,p.573 (commercial cold-rolled low-carbon steel),published
 reference,doi:10.1111/j.1460-2695.2007.01122.x,,,published
 E,197400,MPa,Table 1 p.573,published
 nu,0.3,-,not given; tools/fe_notched/cases.csv,assumed

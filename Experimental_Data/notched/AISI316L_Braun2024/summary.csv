@@ -2,6 +2,7 @@
 # Static properties are not printed (the paper cites its ref. [35]); the plain wrought tests are 27_AISI316L_Braun.xlsx (digitised).
 quantity,value,unit,source,status
 material,AISI 316L (1.4404) wrought,,p.3,published
+material_class,wrought,,"p.3 (AISI 316L (1.4404) wrought; the WAAM and PBF-LB/M rows of the paper are other materials, not transcribed)",published
 reference,doi:10.1016/j.matdes.2024.113122,,,published
 E,200000,MPa,not printed; tools/fe_notched/cases.csv,assumed
 nu,0.3,-,not printed; tools/fe_notched/cases.csv,assumed
