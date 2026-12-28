@@ -1,0 +1,38 @@
+# Faruq N.Z., Susmel L. (2019), Fatigue Fract Engng Mater Struct 42:1849-1873, doi:10.1111/ffe.13036;
+# accepted manuscript, White Rose eprints 146821 (no CC licence stated); per-test values are facts, cite the paper.
+# AAM PDF sha256 3ef7b5981c5af562564cfa5ca4bf1213441e0c9070c4c20616baeb7c03b9993f.
+# Tables 2-4 (AAM pp.20-22): En8 V-notched round bars, d_g = 38, d_n = 18 mm (Fig. 5a), force/torque control,
+# constant amplitude (CA) rows only, R = -1. The tables print the force and torque amplitudes Fa,max (kN) and
+# Ta,max (Nm); nominal net stresses DERIVED here: sigma_a = 4 F/(pi d_n^2), tau_a = 16 T/(pi d_n^3), d_n = 18 mm
+# (rounded to 0.01 MPa; printed loads in the note). Phase delta 0 or 90 deg; its sign is not defined in the paper
+# (90 written; immaterial for isotropic criteria: tau -> -tau mirrors +90 to -90). Frequency 0.5-2 Hz (p.10).
+# N_f: 5 % axial/torsional stiffness drop (p.10); no run-outs. Table captions sit below their tables in the AAM:
+# codes SN* = sharp r 1.5 mm (Table 2), IN* = intermediate r 3 mm (Table 3), BN* = blunt r 6 mm (Table 4),
+# consistent with Table 5's r column. Not imported: Table 1 (plain specimens, strain-controlled: strain amplitudes,
+# no stresses), the VA rows of Tables 2-4 (60 rows, block-loading spectrum of Fig. 5b) and Table 5 (24 VA rows at
+# different axial/torsion frequencies): the format has no load-history reference.
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note
+SNUCAZMS1,sharp_r1.5,axial,-1,309.27,0,0,0,0,0,0,0.5-2,6164,0,,Table 2 (AAM p.20),"printed Fa,max 78.7 kN"
+SNUCAZMS2,sharp_r1.5,axial,-1,229.1,0,0,0,0,0,0,0.5-2,35247,0,,Table 2 (AAM p.20),"printed Fa,max 58.3 kN"
+SNUCAZMS3,sharp_r1.5,axial,-1,204.35,0,0,0,0,0,0,0.5-2,41229,0,,Table 2 (AAM p.20),"printed Fa,max 52.0 kN"
+SNUCAZMS4,sharp_r1.5,axial,-1,274.3,0,0,0,0,0,0,0.5-2,13469,0,,Table 2 (AAM p.20),"printed Fa,max 69.8 kN"
+SNUCAZMS5,sharp_r1.5,axial,-1,183.91,0,0,0,0,0,0,0.5-2,8629,0,,Table 2 (AAM p.20),"printed Fa,max 46.8 kN"
+SNUCAZMS6,sharp_r1.5,axial,-1,166.23,0,0,0,0,0,0,0.5-2,145989,0,,Table 2 (AAM p.20),"printed Fa,max 42.3 kN"
+SNBCAZMSIph1,sharp_r1.5,axial+torsion,-1,153.65,88.9,0,0,0,0,0,0.5-2,63012,0,,Table 2 (AAM p.20),"printed Fa,max 39.1 kN, Ta,max 101.8 Nm"
+SNBCAZMSIph2,sharp_r1.5,axial+torsion,-1,173.3,105.23,0,0,0,0,0,0.5-2,22974,0,,Table 2 (AAM p.20),"printed Fa,max 44.1 kN, Ta,max 120.5 Nm"
+SNBCAZMSIph3,sharp_r1.5,axial+torsion,-1,216.53,134.22,0,0,0,0,0,0.5-2,7156,0,,Table 2 (AAM p.20),"printed Fa,max 55.1 kN, Ta,max 153.7 Nm"
+SNBCAZMSOoPh1,sharp_r1.5,axial+torsion,-1,162.3,96.58,0,0,0,0,90,0.5-2,31594,0,,Table 2 (AAM p.20),"printed Fa,max 41.3 kN, Ta,max 110.6 Nm"
+SNBCAZMSOoPh2,sharp_r1.5,axial+torsion,-1,177.23,109.68,0,0,0,0,90,0.5-2,11989,0,,Table 2 (AAM p.20),"printed Fa,max 45.1 kN, Ta,max 125.6 Nm"
+SNBCAZMSOoPh3,sharp_r1.5,axial+torsion,-1,219.28,138.07,0,0,0,0,90,0.5-2,6229,0,,Table 2 (AAM p.20),"printed Fa,max 55.8 kN, Ta,max 158.1 Nm"
+INBCAZMSIph1,intermediate_r3,axial+torsion,-1,158.76,89.7,0,0,0,0,0,0.5-2,156422,0,,Table 3 (AAM p.21),"printed Fa,max 40.4 kN, Ta,max 102.72 Nm"
+INBCAZMSIph2,intermediate_r3,axial+torsion,-1,192.56,107.41,0,0,0,0,0,0.5-2,47739,0,,Table 3 (AAM p.21),"printed Fa,max 49.0 kN, Ta,max 123 Nm"
+INBCAZMSIph3,intermediate_r3,axial+torsion,-1,238.14,156.14,0,0,0,0,0,0.5-2,9725,0,,Table 3 (AAM p.21),"printed Fa,max 60.6 kN, Ta,max 178.8 Nm"
+INBCAZMSOoPh1,intermediate_r3,axial+torsion,-1,180.77,122.26,0,0,0,0,90,0.5-2,46428,0,,Table 3 (AAM p.21),"printed Fa,max 46.0 kN, Ta,max 140 Nm"
+INBCAZMSOoPh2,intermediate_r3,axial+torsion,-1,200.42,115.71,0,0,0,0,90,0.5-2,33269,0,,Table 3 (AAM p.21),"printed Fa,max 51.0 kN, Ta,max 132.5 Nm"
+INBCAZMSOoPh3,intermediate_r3,axial+torsion,-1,249.93,158.67,0,0,0,0,90,0.5-2,8428,0,,Table 3 (AAM p.21),"printed Fa,max 63.6 kN, Ta,max 181.7 Nm"
+BNBCAZMSIph1,blunt_r6,axial+torsion,-1,154.44,100.25,0,0,0,0,0,0.5-2,225655,0,,Table 4 (AAM p.22),"printed Fa,max 39.3 kN, Ta,max 114.8 Nm"
+BNBCAZMSIph2,blunt_r6,axial+torsion,-1,195.7,110.3,0,0,0,0,0,0.5-2,58662,0,,Table 4 (AAM p.22),"printed Fa,max 49.8 kN, Ta,max 126.3 Nm"
+BNBCAZMSIph3,blunt_r6,axial+torsion,-1,264.08,149.07,0,0,0,0,0,0.5-2,12423,0,,Table 4 (AAM p.22),"printed Fa,max 67.2 kN, Ta,max 170.7 Nm"
+BNBCAZMSOoPh1,blunt_r6,axial+torsion,-1,194.92,99.73,0,0,0,0,90,0.5-2,131784,0,,Table 4 (AAM p.22),"printed Fa,max 49.6 kN, Ta,max 114.2 Nm"
+BNBCAZMSOoPh2,blunt_r6,axial+torsion,-1,242.86,129.59,0,0,0,0,90,0.5-2,35127,0,,Table 4 (AAM p.22),"printed Fa,max 61.8 kN, Ta,max 148.4 Nm"
+BNBCAZMSOoPh3,blunt_r6,axial+torsion,-1,273.12,162.87,0,0,0,0,90,0.5-2,14146,0,,Table 4 (AAM p.22),"printed Fa,max 69.5 kN, Ta,max 186.5 Nm"

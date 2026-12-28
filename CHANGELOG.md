@@ -8,6 +8,16 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ### Notched-specimen datasets and the first notch-method figure
 
+- **Open notched datasets, data only (28 December 2026).** Four datasets with no FE case yet, so
+  the evaluation outputs are unchanged: CSN 41 1523 of Nesládek et al. 2024 (Mendeley, CC BY 4.0;
+  66 tests, plain hollow, V, U and fillet bars in tension and torsion; dimensions not given by
+  the dataset, flagged); six steels with machined weld-like notches of Braun et al. 2022 (Zenodo,
+  CC BY 4.0; 340 tests, R from the text where Tables 1-2 print the reverse); En8 of Faruq &
+  Susmel 2019 (24 constant-amplitude tests, net stresses derived from the printed forces and
+  torques); L-PBF 316L of Wang et al. 2021 (135 constant-amplitude tests, plain and three
+  notches). Variable-amplitude rows, strain-controlled plain tests and Klusák et al. 2025 are not
+  imported (reasons in [notched data format](docs/notched-data-format.md)).
+
 - **Format and reader.** `Experimental_Data/notched/<dataset>/` holds `summary.csv`,
   `geometry.csv`, `tests.csv` and optional `curves.csv`, with `#` provenance headers; read and
   validated by `multifat.imp.notched.load_notched_dataset` ([notched data format](docs/notched-data-format.md)).

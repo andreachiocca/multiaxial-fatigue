@@ -1,0 +1,11 @@
+# Faruq N.Z., Susmel L. (2019), Fatigue Fract Engng Mater Struct 42:1849-1873, doi:10.1111/ffe.13036;
+# accepted manuscript, White Rose eprints 146821 (no CC licence stated); per-test values are facts, cite the paper.
+# AAM PDF sha256 3ef7b5981c5af562564cfa5ca4bf1213441e0c9070c4c20616baeb7c03b9993f.
+quantity,value,unit,source,status
+material,En8 (080M40) unalloyed medium-carbon steel,,p.9,published
+reference,doi:10.1111/ffe.13036,,,published
+E,210000,MPa,p.9; Fig. 5d,published
+nu,0.3,-,not printed,assumed
+G,80800,MPa,Fig. 5e,published
+sigma_UTS,701,MPa,p.9,published
+sigma_y,453,MPa,p.9,published

@@ -1,5 +1,20 @@
 # Development continuation checkpoint
 
+## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)
+
+- **Added** `Experimental_Data/notched/`: `CSN411523_Nesladek2024` (66 tests, 7 run-outs),
+  `Steels_Braun2022_weldlike` (340, 43), `En8_FaruqSusmel2019` (24, 0),
+  `AM316L_WangWangSusmel2021` (135, 22). No FE case (`fe_case` empty); not in the evaluation.
+  Tests in `tests/test_notched_data.py` (counts, spot values, net-stress derivation).
+- **Not imported.** VA rows (Faruq 84, Wang Table 6), Faruq plain (strain-controlled), Braun rows
+  without stress or life (5), Klusák 2025 (headers inconsistent, amplitude or maximum undefined).
+- **Open for the maintainer.** Nesládek dimensions and Kt (JCSR 2024 paper needed); Braun R
+  column of Tables 1-2 against the text, file Kt against Table Kt (series 1-17), ω 160 vs 180
+  (series 14, 16), which series come from Fischer and Baumgartner; phase sign of the 90° tests;
+  E and nu assumed for Nesládek and Braun.
+- **Exact next action.** Maintainer review; then FE cases for the datasets with full geometry
+  (Faruq, Wang), push and PR.
+
 ## Notched datasets and the notch-method homepage figure (branch `feat/notched-dataset-figure`, 26 December 2026)
 
 - **Format and data.** `Experimental_Data/notched/<dataset>/`, reader `src/multifat/imp/notched.py`,

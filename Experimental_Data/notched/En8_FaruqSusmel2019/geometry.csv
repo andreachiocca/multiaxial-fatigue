@@ -1,0 +1,8 @@
+# Faruq N.Z., Susmel L. (2019), Fatigue Fract Engng Mater Struct 42:1849-1873, doi:10.1111/ffe.13036;
+# accepted manuscript, White Rose eprints 146821 (no CC licence stated); per-test values are facts, cite the paper.
+# AAM PDF sha256 3ef7b5981c5af562564cfa5ca4bf1213441e0c9070c4c20616baeb7c03b9993f.
+# Fig. 5a (AAM p.29): Kt and Ktt net, from analytical solutions [56, 57] (p.9). fe_case empty: no FE model yet.
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+sharp_r1.5,"circumferentially notched round bar r_n = 1.5 mm, d_g = 38, d_n = 18 mm",,,1.5,,2.69,1.34,net,net,Fig. 5a p.29; p.9,published,'V-notched' (p.9); opening angle not dimensioned in Fig. 5a; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)
+intermediate_r3,"circumferentially notched round bar r_n = 3 mm, d_g = 38, d_n = 18 mm",,,3,,2.12,1.24,net,net,Fig. 5a p.29; p.9,published,'V-notched' (p.9); opening angle not dimensioned in Fig. 5a; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)
+blunt_r6,"circumferentially notched round bar r_n = 6 mm, d_g = 38, d_n = 18 mm",,,6,,1.72,1.2,net,net,Fig. 5a p.29; p.9,published,'V-notched' (p.9); opening angle not dimensioned in Fig. 5a; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)

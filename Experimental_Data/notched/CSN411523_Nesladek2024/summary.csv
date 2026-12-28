@@ -1,0 +1,14 @@
+# Nesladek M., Fojtik F., Mzourek M., Papuga J. (2024), Mendeley Data v2, doi:10.17632/gsyctsgvpj.2 (CC BY 4.0)
+# 'Experimental data from fatigue testing of smooth and notched specimens manufactured from CSN 41 1523 steel'.
+# Files: gsyctsgvpj_v2.zip sha256 7c1338bcf5c6b3faaddc4e23f4fe67f455283e11691724ee260cee9304ff1d87; FF2.xlsm sha256 f209341d5e5808903fe22764acf1fd3158102911ef8901475b2410b6c28b0aeb (cell values read with
+# openpyxl data_only, keep_vba=False; the VBA macros were never run); tensile_props&composition.xlsx sha256 1124fccebc4cbe1b0fd5f4c32e146cb1beb8e2f5695ccd9d7e9104096b3b608b.
+# Companion papers (not available to the importer): Nesladek et al., J Constr Steel Res 2024, doi:10.1016/j.jcsr.2024.108789;
+# Fojtik & Papuga, Int J Fatigue 149 (2021) 106295, doi:10.1016/j.ijfatigue.2021.106295 (batch 1, cited in sheet 'graphs').
+quantity,value,unit,source,status
+material,CSN 41 1523 (S355J2 equivalent),,tensile_props&composition.xlsx B2,published
+reference,doi:10.17632/gsyctsgvpj.2,,,published
+E,210000,MPa,not given by the dataset,assumed
+nu,0.3,-,not given by the dataset,assumed
+sigma_UTS,555,MPa,tensile_props&composition.xlsx B5 (Rm),published
+sigma_y,401,MPa,tensile_props&composition.xlsx C5 (Re),published
+elongation_A,29.4,%,tensile_props&composition.xlsx D5,published
