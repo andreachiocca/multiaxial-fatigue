@@ -245,7 +245,8 @@ def test_fabest_dataset_is_the_conversion_of_the_database():
     assert ds.geometry["hole_d2_D12_tor"]["nominal_section"] == "gross"
 
 
-# FE cases of package v7 (tools/fe_notched), not yet run: linked, but outside the evaluation groups
+# FE cases of package v7 (tools/fe_notched), run on 28 December 2026: linked, but outside the
+# evaluation groups until they are added (En8 wrought; AM 316L additive, calibrated on its own)
 FE_V7 = {
     "En8_FaruqSusmel2019": {"sharp_r1.5": "EN8_R150", "intermediate_r3": "EN8_R300",
                             "blunt_r6": "EN8_R600"},
@@ -257,8 +258,8 @@ FE_V7 = {
 @pytest.mark.parametrize("name", OPEN_DATASETS)
 def test_open_datasets_are_outside_the_notch_evaluation(name):
     """Data only for Nesladek and Braun (no FE case: geometry incomplete or unchecked); En8 and
-    AM 316L link the package-v7 FE cases, whose results do not exist yet, so the notch evaluation
-    (explicit groups) uses none of the four."""
+    AM 316L link the package-v7 FE cases (results stored, groups not yet added), so the notch
+    evaluation (explicit groups) uses none of the four."""
     sys.path.insert(0, str(ROOT / "examples"))
     from notched_evaluation import ECP_GROUPS, GROUPS, MWCM_GROUPS
 
