@@ -65,6 +65,10 @@ print(ds.constant("E"), len(sharp), ds.geometry["sharp_c"]["fe_case"])
 | `GJS600_Pedranz2023` | Pedranz et al. 2023, IJF 175:107824, Appendix A (pp. 19-24) | 233 (40) | axial, torsion, tension-torsion (λ = 1, 2; φ = 0, 45, 90°); R = -1, 0.1, 0.5 | `GJS_C`, `_D`, `_E`, `_F`, `_G`, `_I` (`(h)` has none) |
 | `AISI316L_Braun2024` | Braun et al. 2024, Mater Des 244:113122, Tables 5-6 (p. 13), wrought | 42 (15) | axial, R = 0 | `BRAUN_U`, `BRAUN_V` |
 | `42CrMo4_FABEST_notched` | FABEST database FAB_v20261014 (doi:10.5281/zenodo.23359038), FAB050-FAB056 and the plain curves of the same lots, by `tools/convert_fabest_notched.py` | 169 (21) | axial or torsion, R = -1 | `FAB050_H20`, `FAB051_V05`, `FAB052_V20`, `FAB055_V0375`, `FAB056_V12` |
+| `CSN411523_Nesladek2024` | Nesládek et al. 2024, Mendeley Data doi:10.17632/gsyctsgvpj.2 (CC BY 4.0), `FF2.xlsm` cell values | 66 (7) | axial or torsion, R = -1 (plain hollow, V, U, fillet) | none yet |
+| `Steels_Braun2022_weldlike` | Braun et al. 2022, Metals 12:615 (CC BY 4.0), data Zenodo doi:10.5281/zenodo.6020696 (CC BY 4.0) | 340 (43) | axial, R = 0 (series 1-17) or -1 (18-29) | none yet |
+| `En8_FaruqSusmel2019` | Faruq & Susmel 2019, FFEMS 42:1849, Tables 2-4 of the accepted manuscript (CA rows) | 24 (0) | axial, tension-torsion in and 90° out of phase, R = -1 | none yet |
+| `AM316L_WangWangSusmel2021` | Wang et al. 2021, IJF 152:106412, Tables 1-4 of the accepted manuscript (CC BY-NC-ND) | 135 (22) | axial, torsion, tension-torsion 0 and 90°; R = -1, 0 | none yet |
 
 Known limits of the data, all in the file headers:
 
@@ -84,6 +88,28 @@ Known limits of the data, all in the file headers:
   the FE models miss by 26 % and 31 %.
 - FABEST publishes no Kt; FAB055 is modelled with the database radius 0.375 mm (maintainer
   decision; the drawing prints 0.3); FAB053 is on the gross section.
+- Nesládek et al. 2024: the dataset defines no dimensions (only the specimen descriptions and
+  "related to net section"); the FatLim parameters `SP_V*` are kept uninterpreted in the geometry
+  notes and the radii and Kt are empty until the companion paper (J Constr Steel Res 2024,
+  doi:10.1016/j.jcsr.2024.108789) is available. E and nu are assumed. Four run-out specimens were
+  re-tested at a higher load (`_1` suffix).
+- Braun et al. 2022: the R column of Tables 1-2 is the reverse of the text (p. 7) and of the
+  file's local notch ratio; the text is followed (R = 0 for series 1-17, -1 for 18-29). The file
+  Kt differs from the Tables for series 1-17 and its basis is not stated; series 14 and 16 have
+  ω = 160° in Table 2, 180° in the file. Misalignment gives a local R and secondary bending
+  (kept in the notes, no bending channel). Six steel grades and zones in one dataset: never pool
+  series. Five rows without stress or life are left out (listed in the header). E and nu assumed.
+- Faruq & Susmel 2019 print forces and torques: the nominal net stresses are derived with
+  d_n = 18 mm (Fig. 5a); N_f is a 5 % stiffness drop. The plain tests are strain-controlled and
+  the variable-amplitude rows (84) need a load-history reference the format does not have: not
+  imported.
+- Wang et al. 2021: no Kt printed; re-tests of run-out specimens keep the printed code with
+  `@retest`; the variable-amplitude Table 6 and the fitted curves of Table 7 are not imported.
+- Pending: Klusák et al. 2025 (S460, S690, S960; Zenodo 17257889), whose sheet headers are
+  inconsistent and do not say whether the stress is an amplitude or a maximum.
+- The phase sign of the 90° out-of-phase tests of Faruq & Susmel and of Wang et al. is not defined
+  by the papers (written +90; a mirror τ → -τ, immaterial for isotropic criteria).
+- These four datasets have no FE case yet (`fe_case` empty) and are not in the evaluation.
 - Not transcribed: the plain per-test data of Susmel & Taylor 2007 and 2008 (not printed); the
   WAAM and PBF-LB/M rows of Braun and the HSi grade of Pedranz 2023 (other materials).
 

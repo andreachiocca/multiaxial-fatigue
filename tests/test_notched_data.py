@@ -32,7 +32,24 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
                                "V_r1.2_D12": (14, 4), "plain_v01_d4": (24, 6),
                                "plain_v04_d8": (10, 1), "plain_v03C_d8": (85, 12),
                                "plain_v09B_tube": (9, 1), "plain_v03D_d8": (10, 0)},
+    "CSN411523_Nesladek2024": {"plain_hollow": (17, 2), "V_groove": (17, 2), "U_groove": (16, 1),
+                               "fillet": (16, 2)},
+    "Steels_Braun2022_weldlike": {
+        "S235r015w0_HAZ": (15, 0), "S235r015w135_HAZ": (13, 0), "S355r015w135_BM": (15, 3),
+        "S355r015w0_HAZ": (17, 2), "S355r015w135_HAZ": (16, 2), "S355r05w135_HAZ": (17, 2),
+        "S355r015w135_WM": (15, 2), "S690r015w0_HAZ": (17, 3), "S690r015w135_HAZ": (17, 2),
+        "S355r015w0_BM": (15, 0), "S690r10w160_BM": (21, 8), "S690r015w0_BM": (16, 2),
+        "S690r10w160_WM": (10, 3), "S690r015w0_WM": (14, 2), "S380r005w15_BM": (13, 0),
+        "S380r005w135_BM": (13, 1), "S380r050w15_BM": (12, 1), "S380r050w135_BM": (13, 1),
+        "S355r005w135_HAZ": (12, 2), "S355r005w15_HAZ": (12, 1), "S355rinfwinf": (11, 3),
+        "S960r050w15": (8, 1), "S960r005w15": (8, 1), "S960rinfwInf": (4, 1), "S960r050w135": (8, 0),
+        "S960r005w135": (8, 0)},
+    "En8_FaruqSusmel2019": {"sharp_r1.5": (12, 0), "intermediate_r3": (6, 0), "blunt_r6": (6, 0)},
+    "AM316L_WangWangSusmel2021": {"plain": (35, 5), "sharp_r0.07": (40, 7),
+                                  "intermediate_r2": (30, 3), "blunt_r5": (30, 7)},
 }  # fmt: skip
+OPEN_DATASETS = ("CSN411523_Nesladek2024", "Steels_Braun2022_weldlike", "En8_FaruqSusmel2019",
+                 "AM316L_WangWangSusmel2021")  # fmt: skip
 
 
 def _load(name):
@@ -222,3 +239,78 @@ def test_fabest_dataset_is_the_conversion_of_the_database():
     t = _test(ds, "FAB051_9")
     assert (t.sigma_a, t.N_f, t.runout) == (176.7, 100_000_000, True)
     assert ds.geometry["hole_d2_D12_tor"]["nominal_section"] == "gross"
+
+
+@pytest.mark.parametrize("name", OPEN_DATASETS)
+def test_open_datasets_have_no_fe_case_yet(name):
+    """Data only: no FE model, so the notch evaluation (explicit groups) does not use them."""
+    ds = _load(name)
+    assert all(g["fe_case"] == "" and g["fe_case_axi"] == "" for g in ds.geometry.values())
+    assert "no FE model yet" in " ".join(ds.header["geometry"])
+    assert all(t.source for t in ds.tests) and ds.summary["E"]["status"] in ("published", "assumed")
+
+
+def test_nesladek_2024_spot_values():
+    """FF2.xlsm (doi:10.17632/gsyctsgvpj.2), sheet csv, cross-checked on the FF20xx sheets."""
+    ds = _load("CSN411523_Nesladek2024")
+    t = _test(ds, "FF2030_13")
+    assert (t.sigma_a, t.N_f, t.runout, t.R) == (243.9156, 10_000_000, True, -1)
+    t = _test(ds, "FF2040_19_1")  # re-test of the run-out specimen 19
+    assert (t.sigma_a, t.N_f, t.runout) == (338.59, 7652, False)
+    t = _test(ds, "FF2062_8")
+    assert (t.tau_a, t.sigma_a, t.N_f, t.runout) == (142.6, 0, 10_648_000, True)
+    assert not any(t.runout for t in ds.tests if t.test_id.startswith("FF2052"))
+    assert all(t.frequency_Hz == "25" and t.sigma_m == t.tau_m == 0 for t in ds.tests)
+    assert ds.constant("sigma_UTS") == 555 and ds.summary["E"]["status"] == "assumed"
+    assert all(g["notch_radius"] == "" for g in ds.geometry.values())  # not given: flagged
+
+
+def test_braun_2022_spot_values():
+    """Zenodo 6020696 xlsx: range halved; R = 0 for series 1-17, -1 for 18-29 (text p.7)."""
+    ds = _load("Steels_Braun2022_weldlike")
+    t = _test(ds, "13_13-4")
+    assert (t.R, t.N_f, t.runout) == (0, 2_346_131, False)
+    assert t.sigma_a == pytest.approx(176.35712317442818 / 2, abs=1e-4) and t.sigma_m == t.sigma_a
+    t = _test(ds, "14_14-7-3")
+    assert (t.N_f, t.runout) == (10_000_000, True)
+    assert t.sigma_a == pytest.approx(485.1598173515982 / 2, abs=1e-4)
+    t = _test(ds, "22_VK09_B8o")
+    assert (t.R, t.sigma_a, t.sigma_m, t.N_f, t.runout) == (-1, 93.75, 0, 11_536_366, True)
+    assert _test(ds, "16_16-7@2").N_f == 222_144  # specimen number repeated in the file
+    assert all((t.R == 0) == (int(t.test_id.split("_")[0]) <= 17) for t in ds.tests)
+    assert ds.geometry["S355r005w15_HAZ"]["kt_axial"] == "12.3"
+
+
+def test_faruq_susmel_2019_net_stresses_from_the_printed_loads():
+    """Tables 2-4 of the AAM: sigma_a = 4 F/(pi d_n^2), tau_a = 16 T/(pi d_n^3), d_n = 18 mm."""
+    import math
+    import re
+
+    ds = _load("En8_FaruqSusmel2019")
+    for t in ds.tests:
+        loads = [float(x) for x in re.findall(r"[\d.]+(?= (?:kN|Nm))", t.note)]
+        assert t.sigma_a == pytest.approx(4 * loads[0] * 1e3 / (math.pi * 18**2), abs=0.005)
+        torque = loads[1] if len(loads) > 1 else 0.0
+        assert t.tau_a == pytest.approx(16 * torque * 1e3 / (math.pi * 18**3), abs=0.005)
+    t = _test(ds, "SNUCAZMS1")
+    assert (t.sigma_a, t.N_f) == (309.27, 6164)
+    t = _test(ds, "INBCAZMSOoPh2")  # 51.0 kN, 132.5 Nm, 90 deg
+    assert (t.phase_deg, t.N_f, t.R) == (90, 33_269, -1)
+    t = _test(ds, "BNBCAZMSIph1")
+    assert (t.specimen_type, t.N_f) == ("blunt_r6", 225_655)
+    assert ds.geometry["sharp_r1.5"]["kt_axial"] == "2.69"
+
+
+def test_wang_wang_susmel_2021_spot_values():
+    """Tables 1-4 of the AAM (pp. 25-28), nominal net stresses as printed."""
+    ds = _load("AM316L_WangWangSusmel2021")
+    t = _test(ds, "V-12")
+    assert (t.sigma_a, t.tau_a, t.phase_deg, t.N_f, t.runout) == (138, 79.7, 0, 2_005_448, True)
+    t = _test(ds, "V-12@retest")  # re-tested out of phase
+    assert (t.sigma_a, t.tau_a, t.phase_deg, t.N_f, t.runout) == (230, 132.8, 90, 3189, False)
+    t = _test(ds, "R5-15")
+    assert (t.R, t.sigma_m, t.tau_a, t.tau_m, t.N_f) == (0, 260, 150.1, 150.1, 17_556)
+    t = _test(ds, "P21")
+    assert (t.load, t.tau_a, t.N_f, t.runout) == ("torsion", 175, 2_048_693, True)
+    assert _test(ds, "P32").runout and not any(t.test_id == "P32@retest" for t in ds.tests)
+    assert ds.constant("E") == 190800 and ds.summary["nu"]["status"] == "published"

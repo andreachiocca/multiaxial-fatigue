@@ -7,7 +7,10 @@ The strength ratio `K` remains a derived workbook quantity; the pipeline does no
 Missing properties remain unavailable. Existing empirical fatigue-property estimates are restricted to supported steel inputs and reported explicitly.
 
 Notched-specimen tests are kept separately, as CSV files in `notched/<dataset>/`, which this
-importer does not read; see the [notched data format](../docs/notched-data-format.md).
+importer does not read; see the [notched data format](../docs/notched-data-format.md). Nine datasets: En3B (Susmel & Taylor 2007,
+2008), EN-GJS-600 (Pedranz 2023), AISI 316L (Braun 2024), 42CrMo4 (FABEST), and, data only
+without FE models, CSN 41 1523 (Nesládek 2024), six weld-like notched steels (Braun 2022), En8
+(Faruq & Susmel 2019) and L-PBF 316L (Wang et al. 2021).
 
 `Dataset` retains all original measurements, loading conditions, specimen IDs,
 references and geometry information. Current analyses use plain specimens only.

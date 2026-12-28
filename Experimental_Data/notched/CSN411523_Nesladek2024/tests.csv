@@ -1,0 +1,82 @@
+# Nesladek M., Fojtik F., Mzourek M., Papuga J. (2024), Mendeley Data v2, doi:10.17632/gsyctsgvpj.2 (CC BY 4.0)
+# 'Experimental data from fatigue testing of smooth and notched specimens manufactured from CSN 41 1523 steel'.
+# Files: gsyctsgvpj_v2.zip sha256 7c1338bcf5c6b3faaddc4e23f4fe67f455283e11691724ee260cee9304ff1d87; FF2.xlsm sha256 f209341d5e5808903fe22764acf1fd3158102911ef8901475b2410b6c28b0aeb (cell values read with
+# openpyxl data_only, keep_vba=False; the VBA macros were never run); tensile_props&composition.xlsx sha256 1124fccebc4cbe1b0fd5f4c32e146cb1beb8e2f5695ccd9d7e9104096b3b608b.
+# Companion papers (not available to the importer): Nesladek et al., J Constr Steel Res 2024, doi:10.1016/j.jcsr.2024.108789;
+# Fojtik & Papuga, Int J Fatigue 149 (2021) 106295, doi:10.1016/j.ijfatigue.2021.106295 (batch 1, cited in sheet 'graphs').
+# Tests: sheet csv (FatLim export, values D1 = amplitude in MPa, I1 = cycles, I3 = 'I' for interrupted);
+# cross-checked against the per-curve sheets FF2030-FF2062 (amplitudes rounded to 0.1 MPa there, lives and
+# 'finished'/'interrupted' identical). Stresses 'related to net section' (SP_LOADS), mean 0 (R = -1), 25 Hz,
+# phase 0, as the sheets print. Curves 30/40/50/60 tension-compression, 32/42/52/62 torsion (LC1_MODE 1/6).
+# The static points FF20xx_Rm (amplitude 555 MPa at 0.25 cycles) are not fatigue tests and are left out.
+# Run-outs: 'interrupted' (no 'till break' count). Specimens 13, 19, 4 and 12 of the tension curves ran out at
+# 1e7 cycles and were re-tested at a higher amplitude as point IDs 13_1, 19_1, 4_1, 12_1 (pre-cycled specimens;
+# the dataset's own Basquin fits use the re-tests). Material: CSN 41 1523 (S355J2 equivalent), not the melt of
+# Fojtik et al. 2021 (Materials 14:116 prints Rm 560, Re 400 and another composition).
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note
+FF2030_3,plain_hollow,axial,-1,249.7231,0,0,0,0,0,0,25,1341204,0,,"FF2.xlsm sheet csv, curve 30 D1_1/I1_1; sheet FF2030 row 12",
+FF2030_13,plain_hollow,axial,-1,243.9156,0,0,0,0,0,0,25,10000000,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 30 D1_2/I1_2; sheet FF2030 row 13",run-out specimen re-tested as 13_1
+FF2030_2,plain_hollow,axial,-1,267.1457,0,0,0,0,0,0,25,576227,0,,"FF2.xlsm sheet csv, curve 30 D1_3/I1_3; sheet FF2030 row 10",
+FF2030_5,plain_hollow,axial,-1,260.3024,0,0,0,0,0,0,25,772578,0,,"FF2.xlsm sheet csv, curve 30 D1_4/I1_4; sheet FF2030 row 11",
+FF2030_6,plain_hollow,axial,-1,277.6559,0,0,0,0,0,0,25,194250,0,,"FF2.xlsm sheet csv, curve 30 D1_5/I1_5; sheet FF2030 row 8",
+FF2030_7,plain_hollow,axial,-1,283.4404,0,0,0,0,0,0,25,101809,0,,"FF2.xlsm sheet csv, curve 30 D1_6/I1_6; sheet FF2030 row 7",
+FF2030_8,plain_hollow,axial,-1,300.7939,0,0,0,0,0,0,25,16430,0,,"FF2.xlsm sheet csv, curve 30 D1_7/I1_7; sheet FF2030 row 5",
+FF2030_4,plain_hollow,axial,-1,270.7971,0,0,0,0,0,0,25,243850,0,,"FF2.xlsm sheet csv, curve 30 D1_8/I1_8; sheet FF2030 row 9",
+FF2030_13_1,plain_hollow,axial,-1,292.6987,0,0,0,0,0,0,25,23026,0,,"FF2.xlsm sheet csv, curve 30 D1_9/I1_9; sheet FF2030 row 6",re-test of specimen 13 after its run-out (point ID suffix _1)
+FF2032_10,plain_hollow,torsion,-1,0,180.4,0,0,0,0,0,25,111593,0,,"FF2.xlsm sheet csv, curve 32 D1_1/I1_1; sheet FF2032 row 8",
+FF2032_11,plain_hollow,torsion,-1,0,205.4,0,0,0,0,0,25,19103,0,,"FF2.xlsm sheet csv, curve 32 D1_2/I1_2; sheet FF2032 row 5",
+FF2032_12,plain_hollow,torsion,-1,0,163.5,0,0,0,0,0,25,10546600,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 32 D1_3/I1_3; sheet FF2032 row 12",
+FF2032_15,plain_hollow,torsion,-1,0,167.2,0,0,0,0,0,25,3785946,0,,"FF2.xlsm sheet csv, curve 32 D1_4/I1_4; sheet FF2032 row 11",
+FF2032_16,plain_hollow,torsion,-1,0,194.3,0,0,0,0,0,25,42861,0,,"FF2.xlsm sheet csv, curve 32 D1_5/I1_5; sheet FF2032 row 6",
+FF2032_14,plain_hollow,torsion,-1,0,174.4,0,0,0,0,0,25,251361,0,,"FF2.xlsm sheet csv, curve 32 D1_6/I1_6; sheet FF2032 row 9",
+FF2032_9,plain_hollow,torsion,-1,0,169.3,0,0,0,0,0,25,952356,0,,"FF2.xlsm sheet csv, curve 32 D1_7/I1_7; sheet FF2032 row 10",
+FF2032_1,plain_hollow,torsion,-1,0,188.6,0,0,0,0,0,25,51540,0,,"FF2.xlsm sheet csv, curve 32 D1_8/I1_8; sheet FF2032 row 7",
+FF2040_1,V_groove,axial,-1,183.4029,0,0,0,0,0,0,25,272597,0,,"FF2.xlsm sheet csv, curve 40 D1_1/I1_1; sheet FF2040 row 10",
+FF2040_3,V_groove,axial,-1,169.295,0,0,0,0,0,0,25,268983,0,,"FF2.xlsm sheet csv, curve 40 D1_2/I1_2; sheet FF2040 row 9",
+FF2040_6,V_groove,axial,-1,155.1871,0,0,0,0,0,0,25,831710,0,,"FF2.xlsm sheet csv, curve 40 D1_3/I1_3; sheet FF2040 row 11",
+FF2040_13,V_groove,axial,-1,141.0792,0,0,0,0,0,0,25,1722168,0,,"FF2.xlsm sheet csv, curve 40 D1_4/I1_4; sheet FF2040 row 12",
+FF2040_17,V_groove,axial,-1,197.5108,0,0,0,0,0,0,25,197350,0,,"FF2.xlsm sheet csv, curve 40 D1_5/I1_5; sheet FF2040 row 8",
+FF2040_18,V_groove,axial,-1,225.7267,0,0,0,0,0,0,25,73189,0,,"FF2.xlsm sheet csv, curve 40 D1_6/I1_6; sheet FF2040 row 7",
+FF2040_19,V_groove,axial,-1,129.7928,0,0,0,0,0,0,25,10000000,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 40 D1_7/I1_7; sheet FF2040 row 13",run-out specimen re-tested as 19_1
+FF2040_2,V_groove,axial,-1,282.7533,0,0,0,0,0,0,25,23066,0,,"FF2.xlsm sheet csv, curve 40 D1_8/I1_8; sheet FF2040 row 6",
+FF2040_19_1,V_groove,axial,-1,338.59,0,0,0,0,0,0,25,7652,0,,"FF2.xlsm sheet csv, curve 40 D1_9/I1_9; sheet FF2040 row 5",re-test of specimen 19 after its run-out (point ID suffix _1)
+FF2042_4,V_groove,torsion,-1,0,172.8,0,0,0,0,0,25,590415,0,,"FF2.xlsm sheet csv, curve 42 D1_1/I1_1; sheet FF2042 row 8",
+FF2042_5,V_groove,torsion,-1,0,160.9,0,0,0,0,0,25,2045825,0,,"FF2.xlsm sheet csv, curve 42 D1_2/I1_2; sheet FF2042 row 10",
+FF2042_8,V_groove,torsion,-1,0,167.4,0,0,0,0,0,25,1402747,0,,"FF2.xlsm sheet csv, curve 42 D1_3/I1_3; sheet FF2042 row 9",
+FF2042_10,V_groove,torsion,-1,0,185.3,0,0,0,0,0,25,289431,0,,"FF2.xlsm sheet csv, curve 42 D1_4/I1_4; sheet FF2042 row 7",
+FF2042_14,V_groove,torsion,-1,0,152,0,0,0,0,0,25,2927960,0,,"FF2.xlsm sheet csv, curve 42 D1_5/I1_5; sheet FF2042 row 11",
+FF2042_15,V_groove,torsion,-1,0,144.2,0,0,0,0,0,25,10399220,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 42 D1_6/I1_6; sheet FF2042 row 12",
+FF2042_20,V_groove,torsion,-1,0,206.2,0,0,0,0,0,25,68182,0,,"FF2.xlsm sheet csv, curve 42 D1_7/I1_7; sheet FF2042 row 6",
+FF2042_21,V_groove,torsion,-1,0,226.4,0,0,0,0,0,25,15582,0,,"FF2.xlsm sheet csv, curve 42 D1_8/I1_8; sheet FF2042 row 5",
+FF2050_1,U_groove,axial,-1,184.1776,0,0,0,0,0,0,25,417841,0,,"FF2.xlsm sheet csv, curve 50 D1_1/I1_1; sheet FF2050 row 9",
+FF2050_2,U_groove,axial,-1,165.7598,0,0,0,0,0,0,25,4675375,0,,"FF2.xlsm sheet csv, curve 50 D1_2/I1_2; sheet FF2050 row 11",
+FF2050_3,U_groove,axial,-1,156.9281,0,0,0,0,0,0,25,1422452,0,,"FF2.xlsm sheet csv, curve 50 D1_3/I1_3; sheet FF2050 row 10",
+FF2050_4,U_groove,axial,-1,149.8593,0,0,0,0,0,0,25,10000000,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 50 D1_4/I1_4; sheet FF2050 row 12",run-out specimen re-tested as 4_1
+FF2050_5,U_groove,axial,-1,197.9273,0,0,0,0,0,0,25,206246,0,,"FF2.xlsm sheet csv, curve 50 D1_5/I1_5; sheet FF2050 row 7",
+FF2050_6,U_groove,axial,-1,226.2026,0,0,0,0,0,0,25,103397,0,,"FF2.xlsm sheet csv, curve 50 D1_6/I1_6; sheet FF2050 row 6",
+FF2050_7,U_groove,axial,-1,175.307,0,0,0,0,0,0,25,347519,0,,"FF2.xlsm sheet csv, curve 50 D1_7/I1_7; sheet FF2050 row 8",
+FF2050_4_1,U_groove,axial,-1,282.7533,0,0,0,0,0,0,25,24328,0,,"FF2.xlsm sheet csv, curve 50 D1_8/I1_8; sheet FF2050 row 5",re-test of specimen 4 after its run-out (point ID suffix _1)
+FF2052_10,U_groove,torsion,-1,0,172.8,0,0,0,0,0,25,944204,0,,"FF2.xlsm sheet csv, curve 52 D1_1/I1_1; sheet FF2052 row 9",
+FF2052_11,U_groove,torsion,-1,0,184.7,0,0,0,0,0,25,393575,0,,"FF2.xlsm sheet csv, curve 52 D1_2/I1_2; sheet FF2052 row 8",
+FF2052_12,U_groove,torsion,-1,0,199.1,0,0,0,0,0,25,137104,0,,"FF2.xlsm sheet csv, curve 52 D1_3/I1_3; sheet FF2052 row 7",
+FF2052_13,U_groove,torsion,-1,0,209.2,0,0,0,0,0,25,109594,0,,"FF2.xlsm sheet csv, curve 52 D1_4/I1_4; sheet FF2052 row 6",
+FF2052_14,U_groove,torsion,-1,0,228.2,0,0,0,0,0,25,33514,0,,"FF2.xlsm sheet csv, curve 52 D1_5/I1_5; sheet FF2052 row 5",
+FF2052_15,U_groove,torsion,-1,0,166.9,0,0,0,0,0,25,1401089,0,,"FF2.xlsm sheet csv, curve 52 D1_6/I1_6; sheet FF2052 row 10",
+FF2052_16,U_groove,torsion,-1,0,161.4,0,0,0,0,0,25,2028130,0,,"FF2.xlsm sheet csv, curve 52 D1_7/I1_7; sheet FF2052 row 11",
+FF2052_17,U_groove,torsion,-1,0,152,0,0,0,0,0,25,5061586,0,,"FF2.xlsm sheet csv, curve 52 D1_8/I1_8; sheet FF2052 row 12",
+FF2060_2,fillet,axial,-1,165.1906,0,0,0,0,0,0,25,1691222,0,,"FF2.xlsm sheet csv, curve 60 D1_1/I1_1; sheet FF2060 row 11",
+FF2060_6,fillet,axial,-1,190.6045,0,0,0,0,0,0,25,501709,0,,"FF2.xlsm sheet csv, curve 60 D1_2/I1_2; sheet FF2060 row 9",
+FF2060_15,fillet,axial,-1,216.0185,0,0,0,0,0,0,25,157876,0,,"FF2.xlsm sheet csv, curve 60 D1_3/I1_3; sheet FF2060 row 8",
+FF2060_19,fillet,axial,-1,241.4324,0,0,0,0,0,0,25,91007,0,,"FF2.xlsm sheet csv, curve 60 D1_4/I1_4; sheet FF2060 row 7",
+FF2060_20,fillet,axial,-1,279.5533,0,0,0,0,0,0,25,32502,0,,"FF2.xlsm sheet csv, curve 60 D1_5/I1_5; sheet FF2060 row 6",
+FF2060_12,fillet,axial,-1,158.5202,0,0,0,0,0,0,25,10000000,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 60 D1_6/I1_6; sheet FF2060 row 12",run-out specimen re-tested as 12_1
+FF2060_13,fillet,axial,-1,177.5427,0,0,0,0,0,0,25,790845,0,,"FF2.xlsm sheet csv, curve 60 D1_7/I1_7; sheet FF2060 row 10",
+FF2060_12_1,fillet,axial,-1,342.4037,0,0,0,0,0,0,25,3733,0,,"FF2.xlsm sheet csv, curve 60 D1_8/I1_8; sheet FF2060 row 5",re-test of specimen 12 after its run-out (point ID suffix _1)
+FF2062_3,fillet,torsion,-1,0,163,0,0,0,0,0,25,1055529,0,,"FF2.xlsm sheet csv, curve 62 D1_1/I1_1; sheet FF2062 row 9",
+FF2062_4,fillet,torsion,-1,0,152.8,0,0,0,0,0,25,5113600,0,,"FF2.xlsm sheet csv, curve 62 D1_2/I1_2; sheet FF2062 row 11",
+FF2062_8,fillet,torsion,-1,0,142.6,0,0,0,0,0,25,10648000,1,marked by the source ('interrupted'; I3 flag),"FF2.xlsm sheet csv, curve 62 D1_3/I1_3; sheet FF2062 row 12",
+FF2062_9,fillet,torsion,-1,0,178.3,0,0,0,0,0,25,437652,0,,"FF2.xlsm sheet csv, curve 62 D1_4/I1_4; sheet FF2062 row 8",
+FF2062_10,fillet,torsion,-1,0,170.6,0,0,0,0,0,25,1384400,0,,"FF2.xlsm sheet csv, curve 62 D1_5/I1_5; sheet FF2062 row 10",
+FF2062_14,fillet,torsion,-1,0,193.5,0,0,0,0,0,25,186330,0,,"FF2.xlsm sheet csv, curve 62 D1_6/I1_6; sheet FF2062 row 7",
+FF2062_21,fillet,torsion,-1,0,219,0,0,0,0,0,25,11761,0,,"FF2.xlsm sheet csv, curve 62 D1_7/I1_7; sheet FF2062 row 5",
+FF2062_7,fillet,torsion,-1,0,209.4,0,0,0,0,0,25,40256,0,,"FF2.xlsm sheet csv, curve 62 D1_8/I1_8; sheet FF2062 row 6",

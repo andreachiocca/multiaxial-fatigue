@@ -1,0 +1,10 @@
+# Wang J., Wang X., Susmel L. et al. (2021), Int J Fatigue 152:106412, doi:10.1016/j.ijfatigue.2021.106412;
+# accepted manuscript, White Rose eprints 176693 (CC BY-NC-ND); per-test values are facts, cite the paper.
+# AAM PDF sha256 eea76181c7981a8ad9624f57d6a98246af9f3eeea33e5ce6fff84bd30fe1d245.
+quantity,value,unit,source,status
+material,"AISI 316L, L-PBF (SLM), annealed 490 C, machined",,p.12-13,published
+reference,doi:10.1016/j.ijfatigue.2021.106412,,,published
+E,190800,MPa,p.13,published
+nu,0.3,-,p.13,published
+sigma_y,380,MPa,p.13 (0.2% proof stress),published
+sigma_UTS,642,MPa,p.13,published
