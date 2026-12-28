@@ -104,8 +104,8 @@ def test_eq17_fe_consistency_R_minus1():
     reason=(
         "Eq. (22) at N = 1e4 implies sigma_1 = 2.69 at r = 0.583 mm; the repository profile gives "
         "2.61 (-3.0 %), although the same profile reproduces Eq. (17) within 0.35 %. Rounding of "
-        "A = 6.9 and B = -0.193 explains at most 0.5 % in stress. Unexplained: open with the "
-        "maintainer (docs/method-audit.md)."
+        "A = 6.9 and B = -0.193 explains at most 0.5 % in stress. Not provably a misprint: kept "
+        "as a strict xfail by the maintainer's decision (2026-12-27)."
     ),
 )
 def test_eq22_fe_consistency_R_01():
@@ -114,6 +114,23 @@ def test_eq22_fe_consistency_R_01():
         ratio = tcd.woehler_amplitude(N, 144.3, 5.61) / tcd.woehler_amplitude(N, 33.3, 3.73)
         L_M = P["A_curves", "0.1"] * N ** P["B_curves", "0.1"]
         assert tcd.effective_stress(r, s, L_M, "PM") == pytest.approx(ratio, rel=5e-3)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Table 5, V notch, PM error -8.4 % is internally inconsistent with Eq. (17) of the same "
+        "paper: Eq. (17) with Table 2 implies sigma_1(r = 0.236 mm) = 4.115 per unit gross stress, "
+        "while Table 5 (L = 0.485 mm, sigma_0 = 51.7 MPa) implies sigma_1(r = 0.2425 mm) = 3.655, "
+        "an 11 % drop over 6.5 micrometres where a notch profile drops about 0.4 %. Unless the two "
+        "parts used different FE models (not stated), the V row is a likely error. The repository "
+        "profile, which reproduces Eq. (17) within 0.35 %, gives +1.8 %."
+    ),
+)
+def test_table5_v_notch_point_method_error():
+    r, s = _profile("EN3B07_V")
+    error = 100 * (tcd.effective_stress(r, s, 0.485, "PM") * 51.7 - 206.3) / 206.3
+    assert error == pytest.approx(-8.4, abs=0.5)
 
 
 def test_predict_life_is_the_fixed_point_of_fig4():
