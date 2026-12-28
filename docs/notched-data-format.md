@@ -15,7 +15,7 @@ and pages, how the values were read and every inference. At least one header lin
 | File | One row per | Columns |
 | --- | --- | --- |
 | `summary.csv` | material quantity | `quantity, value, unit, source, status` |
-| `geometry.csv` | specimen type | `specimen_type, description, fe_case, fe_case_axi, notch_radius, opening_angle, kt_axial, kt_torsion, kt_basis, nominal_section, source, status, note`, then optionally any of `material_class, material, process, weld_zone, build_orientation, post_treatment, surface_state` |
+| `geometry.csv` | specimen type | `specimen_type, description, fe_case, fe_case_axi, notch_radius, opening_angle, kt_axial, kt_torsion, kt_basis, nominal_section, source, status, note`, then optionally any of `production_route, material, process, weld_zone, build_orientation, post_treatment, surface_state` |
 | `tests.csv` | test | `test_id, specimen_type, load, R, sigma_a, tau_a, sigma_b_a, sigma_m, tau_m, sigma_b_m, phase_deg, frequency_Hz, N_f, runout, runout_basis, source, note` |
 | `curves.csv` (optional) | published fitted curve | `specimen_type, load, R, k, amplitude_A, N_A, T, n_data, source, note` |
 
@@ -26,24 +26,25 @@ Rules:
 - `summary.csv` must hold `material`, `reference`, `E` and `nu` (MPa and -). Other quantities
   (`sigma_UTS`, `sigma_y`, `K_Ic`, thresholds, fatigue limits) are added when the source prints
   them.
-- `summary.csv` must hold `material_class`, one of `wrought`, `cast`, `additive`, `welded`, or
+- `summary.csv` must hold `production_route`, one of `wrought`, `cast`, `additive`, `welded`, or
   `mixed` for a dataset that holds several (maintainer, 28 December 2026,
   [d165](decision-log.md#d165)). Base material (wrought, cast), additively manufactured material
   and welded material (weld metal, heat-affected zone, welded joint) have different properties
   and failure drivers (defects, residual stresses, process parameters): they are never mixed in a
   calibration or a statistic, and each needs its own calibration. The same name and values are
-  used for the plain-specimen workbooks.
+  used for the plain-specimen workbooks (d166). `material_class` is a different attribute: the
+  material family of d147 (steel, cast iron, aluminium alloy, ...), not the production route.
   - `additive` material states `process` (e.g. L-PBF with its parameters), `build_orientation`,
     `post_treatment` (heat treatment, HIP) and `surface_state` (as built, machined, polished).
   - `welded` material states `weld_zone` (`WM` weld metal, `HAZ` heat-affected zone, `joint`
     welded joint) and `process` (welding process, joint, passes); `post_treatment` (e.g. stress
     relief) where the source gives it.
-  - A `mixed` dataset gives, on every geometry row, `material_class` and `material` (grade and
+  - A `mixed` dataset gives, on every geometry row, `production_route` and `material` (grade and
     zone, e.g. `S355J2+N HAZ`) and the notes above, in the optional trailing geometry columns.
     A geometry column overrides the summary quantity of the same name for its specimen type.
   - `weld_zone` is for welded rows only and `build_orientation` for additive rows only; the
-    reader rejects a class outside the list, a `mixed` dataset with one class, and missing notes.
-  - The status says how the class is known: `published` where the source names the product form
+    reader rejects a route outside the list, a `mixed` dataset with one route, and missing notes.
+  - The status says how the route is known: `published` where the source names the product form
     (cold-rolled, cast, L-PBF, MAG-welded), `derived` where it follows from the designation
     (e.g. `42CrMo4 +QT`, a wrought quenched and tempered steel).
 - `summary.csv` may hold `calibration_basis`: `plain_and_notched` (default) or `notched_only`,
@@ -74,18 +75,18 @@ from multifat.imp.notched import NOTCHED_DIR, load_notched_dataset
 ds = load_notched_dataset(NOTCHED_DIR / "GJS600_Pedranz2023")
 sharp = ds.failures("sharp_c")
 print(ds.constant("E"), len(sharp), ds.geometry["sharp_c"]["fe_case"])
-print(ds.material_class("sharp_c"), ds.material_key("sharp_c"))  # cast, (dataset, class, material)
+print(ds.production_route("sharp_c"), ds.material_key("sharp_c"))  # cast, (dataset, route, material)
 ```
 
-`require_one_material(ds, specimen_types, what)` returns the one `(dataset, material_class,
+`require_one_material(ds, specimen_types, what)` returns the one `(dataset, production_route,
 material)` of the specimen types and raises `MaterialMixError` if they span several, and
-`require_one_family(classes, what)` does the same for the families (`base` = wrought and cast,
+`require_one_route_family(routes, what)` does the same for the route families (`base` = wrought and cast,
 `additive`, `welded`) of pooled results: the evaluation calls both before every calibration and
 every statistic.
 
 ## Datasets
 
-| Dataset | Class | Source | Tests (run-outs) | Loading | FE cases |
+| Dataset | Route | Source | Tests (run-outs) | Loading | FE cases |
 | --- | --- | --- | --- | --- | --- |
 | `En3B_SusmelTaylor2008` | wrought | Susmel & Taylor 2008, FFEMS 31:1047, Tables 1-3 (pp. 1058-1059) | 101 (10) | tension-torsion in and 90° out of phase, torsion; R = -1, 0 | `EN3B08_R020`, `_R125`, `_R400` |
 | `En3B_SusmelTaylor2007` | wrought | Susmel & Taylor 2007, FFEMS 30:567, Figs. 6-7: points digitised by the ECP authors (github.com/andreachiocca/ecp, relicensed MIT by A. Chiocca, 2026-12-23) and 5 points of `10_En3B.xlsx` | 74 (0) | axial, R = -1, 0.1 | `EN3B07_V`, `_U`, `_H80`, `_H35` |
@@ -125,7 +126,7 @@ Known limits of the data, all in the file headers:
   Kt differs from the Tables for series 1-17 and its basis is not stated; series 14 and 16 have
   ω = 160° in Table 2, 180° in the file. Misalignment gives a local R and secondary bending
   (kept in the notes, no bending channel). Six steel grades and zones in one dataset: never pool
-  series. Material class per series (geometry columns, pp. 4-6): series 4, 13-15 and 18-21 are
+  series. Production route per series (geometry columns, pp. 4-6): series 4, 13-15 and 18-21 are
   base metal from non-welded plates (`wrought`); series 1, 2, 5-8, 10, 11, 16, 17 and 22-29 are
   machined from MAG-welded X-butt joints with the notch in the HAZ or the weld metal (`welded`,
   stress relieved after welding). Five rows without stress or life are left out (listed in the header). E and nu assumed.
@@ -155,11 +156,11 @@ reasons); `examples/plot_notched_methods.py` draws `docs/images/notched_methods.
 calibration rules, all in the script docstring:
 
 - **One material per calibration** ([d165](decision-log.md#d165)). A group calibrates and
-  assesses specimen types of one dataset, one `material_class` and one material; the script raises
+  assesses specimen types of one dataset, one `production_route` and one material; the script raises
   `MaterialMixError` before any fit otherwise. In `summary.csv` the cross-group rows pool one
-  material family: `all` is every base-material group (wrought and cast); additive and welded
+  route family: `all` is every base-material group (wrought and cast); additive and welded
   groups, when they exist, get rows `all additive` and `all welded` and figures of their own. The
-  homepage figures and the README show base material only. No evaluated group pooled classes
+  homepage figures and the README show base material only. No evaluated group pooled routes
   before this rule, so no output changed.
 
 - **Plain curve.** The plain failures of the same dataset. Candidate curves are pooled only if

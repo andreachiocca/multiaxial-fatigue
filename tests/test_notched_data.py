@@ -11,13 +11,13 @@ import openpyxl
 import pytest
 
 from multifat.imp.notched import (
-    MATERIAL_CLASSES,
+    PRODUCTION_ROUTES,
     NOTCHED_DIR,
     MaterialMixError,
     NotchedDataError,
     load_notched_dataset,
     notched_datasets,
-    require_one_family,
+    require_one_route_family,
     require_one_material,
 )
 
@@ -340,9 +340,9 @@ def test_wang_wang_susmel_2021_spot_values():
     assert ds.constant("E") == 190800 and ds.summary["nu"]["status"] == "published"
 
 
-# ------------------------------------------------------------------ material class (d165)
+# ------------------------------------------------------------------ production route (d165)
 
-CLASSES = {  # dataset -> material_class of the summary (mixed: per series in geometry.csv)
+ROUTES = {  # dataset -> production_route of the summary (mixed: per series in geometry.csv)
     "En3B_SusmelTaylor2008": "wrought", "En3B_SusmelTaylor2007": "wrought",
     "GJS600_Pedranz2023": "cast", "AISI316L_Braun2024": "wrought",
     "42CrMo4_FABEST_notched": "wrought", "CSN411523_Nesladek2024": "wrought",
@@ -353,18 +353,18 @@ CLASSES = {  # dataset -> material_class of the summary (mixed: per series in ge
 BRAUN_BASE_SERIES = {4, 13, 14, 15, 18, 19, 20, 21}
 
 
-def test_every_dataset_declares_its_material_class():
-    assert sorted(CLASSES) == notched_datasets()
-    for name, cls in CLASSES.items():
+def test_every_dataset_declares_its_production_route():
+    assert sorted(ROUTES) == notched_datasets()
+    for name, cls in ROUTES.items():
         ds = _load(name)
-        assert ds.summary["material_class"]["value"] == cls, name
-        assert ds.summary["material_class"]["source"], name
-        assert all(ds.material_class(st) in MATERIAL_CLASSES for st in ds.geometry), name
+        assert ds.summary["production_route"]["value"] == cls, name
+        assert ds.summary["production_route"]["source"], name
+        assert all(ds.production_route(st) in PRODUCTION_ROUTES for st in ds.geometry), name
 
 
 def test_additive_dataset_states_its_process():
     ds = _load("AM316L_WangWangSusmel2021")
-    assert {ds.material_class(st) for st in ds.geometry} == {"additive"}
+    assert {ds.production_route(st) for st in ds.geometry} == {"additive"}
     assert "L-PBF" in ds.material_note("sharp_r0.07", "process")
     assert "flat on the build plate" in ds.material_note("plain", "build_orientation")
     assert "490 C" in ds.material_note("plain", "post_treatment")
@@ -373,21 +373,21 @@ def test_additive_dataset_states_its_process():
 
 def test_braun_2022_series_are_classified_by_zone_and_grade():
     """Each series is wrought base metal or a welded zone of one grade; none shares a calibration
-    with a series of another class, grade or zone."""
+    with a series of another route, grade or zone."""
     ds = _load("Steels_Braun2022_weldlike")
     for st, g in ds.geometry.items():
         series = int(g["description"].split(":")[0].split()[1])
         zone = g["description"].rsplit(" ", 1)[1]
         if series in BRAUN_BASE_SERIES:
-            assert (ds.material_class(st), zone, g["weld_zone"]) == ("wrought", "BM", ""), st
+            assert (ds.production_route(st), zone, g["weld_zone"]) == ("wrought", "BM", ""), st
             assert g["material"].endswith("base metal")
         else:
-            assert (ds.material_class(st), g["weld_zone"]) == ("welded", zone), st
+            assert (ds.production_route(st), g["weld_zone"]) == ("welded", zone), st
             assert zone in ("HAZ", "WM") and "MAG" in g["process"] and g["post_treatment"]
             assert g["material"].endswith(zone)
-    classes = Counter(ds.material_class(st) for st in ds.geometry)
-    assert classes == {"wrought": 8, "welded": 18}
-    tests = Counter(ds.material_class(t.specimen_type) for t in ds.tests)
+    routes = Counter(ds.production_route(st) for st in ds.geometry)
+    assert routes == {"wrought": 8, "welded": 18}
+    tests = Counter(ds.production_route(t.specimen_type) for t in ds.tests)
     assert tests == {"wrought": 118, "welded": 222}
     # one grade and zone: allowed; base metal with HAZ, or two grades: refused
     assert require_one_material(ds, ["S355r015w0_BM", "S355r015w135_BM"], "test")[1] == "wrought"
@@ -398,10 +398,10 @@ def test_braun_2022_series_are_classified_by_zone_and_grade():
 
 
 def test_material_families_are_never_pooled():
-    assert require_one_family(["wrought", "cast"], "test") == "base"
+    assert require_one_route_family(["wrought", "cast"], "test") == "base"
     for mix in (["wrought", "additive"], ["cast", "welded"], ["additive", "welded"]):
-        with pytest.raises(MaterialMixError, match="several material families"):
-            require_one_family(mix, "test")
+        with pytest.raises(MaterialMixError, match="several route families"):
+            require_one_route_family(mix, "test")
 
 
 def _edit(tmp_path, name, file, old, new):
@@ -416,16 +416,16 @@ def _edit(tmp_path, name, file, old, new):
 @pytest.mark.parametrize(
     "name, file, old, new, message",
     [
-        ("AISI316L_Braun2024", "summary.csv", "material_class,wrought,", "material_class,steel,",
-         "material_class 'steel' not in"),
-        ("AISI316L_Braun2024", "summary.csv", "material_class,wrought,", "material_klass,wrought,",
-         "missing material_class"),
+        ("AISI316L_Braun2024", "summary.csv", "production_route,wrought,", "production_route,steel,",
+         "production_route 'steel' not in"),
+        ("AISI316L_Braun2024", "summary.csv", "production_route,wrought,", "production_rout,wrought,",
+         "missing production_route"),
         ("AM316L_WangWangSusmel2021", "summary.csv", "build_orientation,", "build_direction,",
          "additive material without build_orientation"),
-        ("AM316L_WangWangSusmel2021", "summary.csv", "material_class,additive,",
-         "material_class,wrought,", "build_orientation given for wrought material"),
-        ("Steels_Braun2022_weldlike", "summary.csv", "material_class,mixed,",
-         "material_class,welded,", "differs from the summary"),
+        ("AM316L_WangWangSusmel2021", "summary.csv", "production_route,additive,",
+         "production_route,wrought,", "build_orientation given for wrought material"),
+        ("Steels_Braun2022_weldlike", "summary.csv", "production_route,mixed,",
+         "production_route,welded,", "differs from the summary"),
         ("Steels_Braun2022_weldlike", "geometry.csv", ",welded,S235JR+N HAZ,", ",welded,,",
          "the series names no material"),
         ("Steels_Braun2022_weldlike", "geometry.csv", "HAZ,stress-relief", "BM,stress-relief",
@@ -436,16 +436,16 @@ def _edit(tmp_path, name, file, old, new):
          "then optional"),
     ],
 )  # fmt: skip
-def test_reader_validates_the_material_class(tmp_path, name, file, old, new, message):
+def test_reader_validates_the_production_route(tmp_path, name, file, old, new, message):
     with pytest.raises(NotchedDataError, match=message):
         load_notched_dataset(_edit(tmp_path, name, file, old, new))
 
 
-def test_mixed_dataset_needs_two_classes(tmp_path):
+def test_mixed_dataset_needs_two_routes(tmp_path):
     bad = _edit(tmp_path, "Steels_Braun2022_weldlike", "geometry.csv", ",wrought,", ",welded,")
     with pytest.raises(NotchedDataError) as err:
         load_notched_dataset(bad)
-    assert "'mixed' but one class only" in str(err.value)
+    assert "'mixed' but one route only" in str(err.value)
     assert "welded material without weld_zone" in str(err.value)
 
 
@@ -464,7 +464,7 @@ def test_every_evaluation_group_is_one_material():
         assert dataset == group.dataset and cls in ("wrought", "cast"), group.name
 
 
-def test_a_group_mixing_classes_is_refused_before_any_fit():
+def test_a_group_mixing_routes_is_refused_before_any_fit():
     ne = _evaluation()
     ds = _load("Steels_Braun2022_weldlike")
     mixed = ne.Group("Braun S355J2+N, BM and HAZ", ds.name, 0.0, (), "S355r015w0_BM",

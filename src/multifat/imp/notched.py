@@ -15,15 +15,15 @@ quantity ``calibration_basis`` (``plain_and_notched``, default, or ``notched_onl
 evaluation which specimens may calibrate the notch methods. ``load_notched_dataset`` validates the files and raises
 ``NotchedDataError`` with every problem found.
 
-Material class (maintainer, 28 December 2026, d165): base material (``wrought``, ``cast``),
+Production route (maintainer, 28 December 2026, d165): base material (``wrought``, ``cast``),
 additively manufactured material (``additive``) and welded material (``welded``: weld metal,
 heat-affected zone, welded joint) have different properties and failure drivers (defects,
 residual stresses, process parameters), so they are never mixed in a calibration or a statistic.
-Every summary declares ``material_class``; a dataset holding several classes declares ``mixed``
-and gives the class and the material of each specimen type in the optional geometry columns
+Every summary declares ``production_route``; a dataset holding several routes declares ``mixed``
+and gives the route and the material of each specimen type in the optional geometry columns
 (``MATERIAL_COLUMNS``). Additive material must state ``process``, ``build_orientation``,
 ``post_treatment`` and ``surface_state``; welded material ``weld_zone`` and ``process``.
-``require_one_material`` and ``require_one_family`` are the guards the evaluation calls before
+``require_one_material`` and ``require_one_route_family`` are the guards the evaluation calls before
 it pools specimen types or results.
 
 Repository choices:
@@ -61,25 +61,25 @@ TEST_COLUMNS = (
 CURVE_COLUMNS = (
     "specimen_type", "load", "R", "k", "amplitude_A", "N_A", "T", "n_data", "source", "note",
 )  # fmt: skip
-#: optional trailing geometry columns: per-series material class, material and process notes
-#: (required where the summary declares ``material_class = mixed``)
+#: optional trailing geometry columns: per-series production route, material and process notes
+#: (required where the summary declares ``production_route = mixed``)
 MATERIAL_COLUMNS = (
-    "material_class", "material", "process", "weld_zone", "build_orientation", "post_treatment",
+    "production_route", "material", "process", "weld_zone", "build_orientation", "post_treatment",
     "surface_state",
 )  # fmt: skip
 STATUS = ("published", "derived", "assumed", "decision")
-REQUIRED_SUMMARY = ("material", "reference", "E", "nu", "material_class")
-#: material classes; never mixed in a calibration or a statistic (d165)
-MATERIAL_CLASSES = ("wrought", "cast", "additive", "welded")
-#: families of classes: wrought and cast are both base material (maintainer, d165)
-MATERIAL_FAMILY = {"wrought": "base", "cast": "base", "additive": "additive", "welded": "welded"}
-#: process notes each class must state (summary quantity or geometry column)
+REQUIRED_SUMMARY = ("material", "reference", "E", "nu", "production_route")
+#: production routees; never mixed in a calibration or a statistic (d165)
+PRODUCTION_ROUTES = ("wrought", "cast", "additive", "welded")
+#: route families: wrought and cast are both base material (maintainer, d165)
+ROUTE_FAMILY = {"wrought": "base", "cast": "base", "additive": "additive", "welded": "welded"}
+#: process notes each route must state (summary quantity or geometry column)
 REQUIRED_NOTES = {
     "additive": ("process", "build_orientation", "post_treatment", "surface_state"),
     "welded": ("weld_zone", "process"),
 }
-#: notes that only one class may carry
-CLASS_ONLY_NOTES = {"weld_zone": "welded", "build_orientation": "additive"}
+#: notes that only one route may carry
+ROUTE_ONLY_NOTES = {"weld_zone": "welded", "build_orientation": "additive"}
 WELD_ZONES = ("WM", "HAZ", "joint")  # weld metal, heat-affected zone, welded joint
 CHANNELS = (("axial", "sigma_a", "sigma_m"), ("torsion", "tau_a", "tau_m"),
             ("bending", "sigma_b_a", "sigma_b_m"))  # fmt: skip
@@ -90,7 +90,7 @@ class NotchedDataError(ValueError):
 
 
 class MaterialMixError(ValueError):
-    """A calibration or a statistic that would pool different material classes or materials."""
+    """A calibration or a statistic that would pool different production routees or materials."""
 
 
 @dataclass(frozen=True)
@@ -140,15 +140,15 @@ class NotchedDataset:
         row = self.summary.get(key)
         return row["value"] if row else ""
 
-    def material_class(self, specimen_type: str) -> str:
-        """Return the material class (``MATERIAL_CLASSES``) of one specimen type."""
-        return self.material_note(specimen_type, "material_class")
+    def production_route(self, specimen_type: str) -> str:
+        """Return the production route (``PRODUCTION_ROUTES``) of one specimen type."""
+        return self.material_note(specimen_type, "production_route")
 
     def material_key(self, specimen_type: str) -> tuple[str, str, str]:
-        """Return ``(dataset, material_class, material)``: what one calibration may not mix."""
+        """Return ``(dataset, production_route, material)``: what one calibration may not mix."""
         return (
             self.name,
-            self.material_class(specimen_type),
+            self.production_route(specimen_type),
             self.material_note(specimen_type, "material"),
         )
 
@@ -330,33 +330,33 @@ def load_notched_dataset(path: Path | str, *, check_fe_cases: bool = True) -> No
 
 
 def _check_material(summary: dict, geometry: dict, problems: list[str]) -> None:
-    """Validate the material class and the process notes of every specimen type (d165)."""
-    declared = summary.get("material_class", {}).get("value", "")
-    if "material_class" in summary and declared not in MATERIAL_CLASSES + ("mixed",):
+    """Validate the production route and the process notes of every specimen type (d165)."""
+    declared = summary.get("production_route", {}).get("value", "")
+    if "production_route" in summary and declared not in PRODUCTION_ROUTES + ("mixed",):
         problems.append(
-            f"summary.csv: material_class {declared!r} not in {list(MATERIAL_CLASSES)} or 'mixed'"
+            f"summary.csv: production_route {declared!r} not in {list(PRODUCTION_ROUTES)} or 'mixed'"
         )
         return
-    classes = set()
+    routes = set()
     for st, r in geometry.items():
         where = f"geometry.csv line {r['_line']} ({st})"
-        own = r.get("material_class", "")
+        own = r.get("production_route", "")
         if declared == "mixed":
-            if own not in MATERIAL_CLASSES:
+            if own not in PRODUCTION_ROUTES:
                 problems.append(
-                    f"{where}: summary material_class is 'mixed': material_class {own!r} must "
-                    f"be one of {list(MATERIAL_CLASSES)}"
+                    f"{where}: summary production_route is 'mixed': production_route {own!r} must "
+                    f"be one of {list(PRODUCTION_ROUTES)}"
                 )
                 continue
             if not r.get("material", ""):
                 problems.append(f"{where}: mixed dataset: the series names no material")
         elif own and own != declared:
             problems.append(
-                f"{where}: material_class {own!r} differs from the summary ({declared!r}); "
+                f"{where}: production_route {own!r} differs from the summary ({declared!r}); "
                 "declare 'mixed' in the summary"
             )
         cls = own or declared
-        classes.add(cls)
+        routes.add(cls)
 
         def note(key, r=r):
             if r.get(key, ""):
@@ -367,14 +367,16 @@ def _check_material(summary: dict, geometry: dict, problems: list[str]) -> None:
         for key in REQUIRED_NOTES.get(cls, ()):
             if not note(key):
                 problems.append(f"{where}: {cls} material without {key}")
-        for key, only in CLASS_ONLY_NOTES.items():
+        for key, only in ROUTE_ONLY_NOTES.items():
             if r.get(key, "") and cls != only:
                 problems.append(f"{where}: {key} given for {cls} material ({only} only)")
         if cls == "welded" and note("weld_zone") and note("weld_zone") not in WELD_ZONES:
             problems.append(f"{where}: weld_zone {note('weld_zone')!r} not in {list(WELD_ZONES)}")
-    if declared == "mixed" and len(classes) < 2:
-        problems.append(f"summary.csv: material_class 'mixed' but one class only {sorted(classes)}")
-    for key, only in CLASS_ONLY_NOTES.items():
+    if declared == "mixed" and len(routes) < 2:
+        problems.append(
+            f"summary.csv: production_route 'mixed' but one route only {sorted(routes)}"
+        )
+    for key, only in ROUTE_ONLY_NOTES.items():
         if key in summary and declared != only:
             problems.append(f"summary.csv: {key} given for {declared} material ({only} only)")
 
@@ -382,7 +384,7 @@ def _check_material(summary: dict, geometry: dict, problems: list[str]) -> None:
 def require_one_material(ds: NotchedDataset, specimen_types, what: str) -> tuple[str, str, str]:
     """Return the one ``material_key`` of the specimen types; raise ``MaterialMixError`` otherwise.
 
-    A calibration (and the predictions made with it) stays within one dataset, one material class
+    A calibration (and the predictions made with it) stays within one dataset, one production route
     and one material (grade, zone, batch as the dataset names it): base, additive and welded
     material are never pooled (maintainer, d165).
     """
@@ -393,15 +395,15 @@ def require_one_material(ds: NotchedDataset, specimen_types, what: str) -> tuple
     return keys.pop()
 
 
-def require_one_family(classes, what: str) -> str:
-    """Return the one material family (base, additive, welded) of the classes, else raise.
+def require_one_route_family(routes, what: str) -> str:
+    """Return the one route family (base, additive, welded) of the production routes, else raise.
 
     Wrought and cast material are both base material; additive and welded material are each a
     family of their own and are never pooled with another (maintainer, d165).
     """
-    families = {MATERIAL_FAMILY.get(c, f"unknown class {c!r}") for c in classes}
+    families = {ROUTE_FAMILY.get(c, f"unknown route {c!r}") for c in routes}
     if len(families) != 1:
-        raise MaterialMixError(f"{what}: pools several material families {sorted(families)}")
+        raise MaterialMixError(f"{what}: pools several route families {sorted(families)}")
     return families.pop()
 
 

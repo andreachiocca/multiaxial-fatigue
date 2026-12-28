@@ -9,8 +9,8 @@ only; ECP: the EN-GJS-600 bars), so the overall values are not on identical test
 per-dataset markers compare like with like.
 
 Base material only (wrought and cast, d165): additively manufactured and welded results, calibrated
-within their own class, are compared in tables or figures of their own
-(``comparison_table(family=...)``), never pooled with base material.
+within their own route, are compared in tables or figures of their own
+(``comparison_table(route_family=...)``), never pooled with base material.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.notched_evaluation import read_csv  # noqa: E402
-from examples.plot_notched_methods import DATASETS, family_rows  # noqa: E402
+from examples.plot_notched_methods import DATASETS, route_family_rows  # noqa: E402
 from examples.style import (  # noqa: E402
     DOCS_IMG_DIR,
     INK,
@@ -47,11 +47,11 @@ LABEL = {
 }
 
 
-def comparison_table(family: str = "base") -> dict[str, dict]:
-    """Per method: n, RMS e_L and share within x3 of the predicted tests of one material family
+def comparison_table(route_family: str = "base") -> dict[str, dict]:
+    """Per method: n, RMS e_L and share within x3 of the predicted tests of one route family
     (all and per dataset), the RMS of the calibration tests, or the reason the method was not
     evaluated."""
-    rows = family_rows(family)
+    rows = route_family_rows(route_family)
     out: dict[str, dict] = {}
     for method in METHODS:
         sel = [r for r in rows if r["method"] == method and r["e_L"]]

@@ -3,7 +3,7 @@
 # AAM PDF sha256 3ef7b5981c5af562564cfa5ca4bf1213441e0c9070c4c20616baeb7c03b9993f.
 quantity,value,unit,source,status
 material,En8 (080M40) unalloyed medium-carbon steel,,p.10,published
-material_class,wrought,,"p.10: En8 (080M40), a BS 970 wrought steel designation; product form not stated",derived
+production_route,wrought,,"p.10: En8 (080M40), a BS 970 wrought steel designation; product form not stated",derived
 reference,doi:10.1111/ffe.13036,,,published
 E,210000,MPa,p.10; Fig. 5d,published
 nu,0.3,-,not printed,assumed

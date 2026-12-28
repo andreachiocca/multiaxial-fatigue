@@ -17,10 +17,10 @@
   the factors with the published ones (En8) and between 3D and `_AXI`, extract the tensors and
   add En8 and AM 316L evaluation groups.
 
-## Notched material class: base, additive and welded never mixed (branch `feat/notched-material-class`, 28 December 2026)
+## Notched production route: base, additive and welded never mixed (branch `feat/notched-material-class`, 28 December 2026)
 
 - **Rule** (maintainer, d165): base (wrought, cast), additive and welded material are never pooled
-  in a calibration or a statistic. `material_class` in every notched `summary.csv` (Braun 2022
+  in a calibration or a statistic. `production_route` in every notched `summary.csv` (Braun 2022
   `mixed`, per series in `geometry.csv`); AM and welded process notes required; reader
   validation and guards in `src/multifat/imp/notched.py`; group and summary guards in
   `examples/notched_evaluation.py`; base-material subtitles on the two homepage notched figures.
@@ -31,10 +31,11 @@
   `tools/convert_fabest_notched.py`, `src/multifat/imp/notched.py`, `examples/notched_evaluation.py`,
   `examples/plot_notched_{methods,comparison}.py`, `docs/images/notched_methods*.png`, README,
   `docs/notched-data-format.md`, `docs/decision-log.md` (d165), CHANGELOG, tests.
-- **Open for the maintainer.** The plain workbooks already have a Summary column `Material class`
-  with family values (steel, cast iron, aluminium alloy, ...; d147): the plain-data work must
-  reconcile it with the `material_class` wrought/cast/additive/welded vocabulary. Whether wrought
-  and cast may share the base-material cross-group statistic (`all`), as now, or need separate rows.
+- **Name.** `production_route`, not `material_class`: `material_class` keeps its d147 meaning
+  (material family: steel, cast iron, aluminium alloy, ...) everywhere; the plain-workbook work
+  uses the same `production_route` name and values (its decision d166).
+- **Open for the maintainer.** Whether wrought and cast may share the base-material cross-group
+  statistic (`all`), as now, or need separate rows.
 - **Exact next action.** Maintainer review; then push and PR.
 
 ## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)

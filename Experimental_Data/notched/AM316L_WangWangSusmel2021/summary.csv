@@ -3,7 +3,7 @@
 # AAM PDF sha256 eea76181c7981a8ad9624f57d6a98246af9f3eeea33e5ce6fff84bd30fe1d245.
 quantity,value,unit,source,status
 material,"AISI 316L, L-PBF (SLM), annealed 490 C, machined",,p.12-13,published
-material_class,additive,,p.13 (Selective Laser Melting),published
+production_route,additive,,p.13 (Selective Laser Melting),published
 process,"L-PBF (SLM): laser power 450 W, scan speed 1500-2000 mm/s, scan pitch 0.05 mm",,p.13,published
 build_orientation,"horizontal: rods built flat on the build plate, specimen axis parallel to the plate",,p.13,published
 post_treatment,"annealed 490 C for 6 h, argon cooling, before machining (no HIP)",,p.13,published

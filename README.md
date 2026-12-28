@@ -180,8 +180,8 @@ which are predicted.
 
 Base, additively manufactured and welded material are never mixed: their properties and failure
 drivers (defects, residual stresses, process parameters) differ, so each dataset declares its
-`material_class` (wrought, cast, additive, welded) and every calibration and statistic stays
-within one class and one material ([decision d165](docs/decision-log.md#d165)). The results
+`production_route` (wrought, cast, additive, welded) and every calibration and statistic stays
+within one production route and one material ([decision d165](docs/decision-log.md#d165)). The results
 below are all **base materials** (wrought En3B and 42CrMo4, cast EN-GJS-600). Additive (L-PBF
 AISI 316L) and welded (HAZ and weld-metal series of Braun et al. 2022) results will be calibrated
 and reported separately, in panels and tables of their own, once their FE cases exist; none is
