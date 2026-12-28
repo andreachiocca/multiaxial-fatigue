@@ -11,10 +11,14 @@ import openpyxl
 import pytest
 
 from multifat.imp.notched import (
+    PRODUCTION_ROUTES,
     NOTCHED_DIR,
+    MaterialMixError,
     NotchedDataError,
     load_notched_dataset,
     notched_datasets,
+    require_one_route_family,
+    require_one_material,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -334,3 +338,163 @@ def test_wang_wang_susmel_2021_spot_values():
     assert (t.load, t.tau_a, t.N_f, t.runout) == ("torsion", 175, 2_048_693, True)
     assert _test(ds, "P32").runout and not any(t.test_id == "P32@retest" for t in ds.tests)
     assert ds.constant("E") == 190800 and ds.summary["nu"]["status"] == "published"
+
+
+# ------------------------------------------------------------------ production route (d165)
+
+ROUTES = {  # dataset -> production_route of the summary (mixed: per series in geometry.csv)
+    "En3B_SusmelTaylor2008": "wrought", "En3B_SusmelTaylor2007": "wrought",
+    "GJS600_Pedranz2023": "cast", "AISI316L_Braun2024": "wrought",
+    "42CrMo4_FABEST_notched": "wrought", "CSN411523_Nesladek2024": "wrought",
+    "Steels_Braun2022_weldlike": "mixed", "En8_FaruqSusmel2019": "wrought",
+    "AM316L_WangWangSusmel2021": "additive",
+}  # fmt: skip
+#: Braun et al. 2022, Tables 1-2 p.4 and pp.5-6: base metal from non-welded plates (Table 2)
+BRAUN_BASE_SERIES = {4, 13, 14, 15, 18, 19, 20, 21}
+
+
+def test_every_dataset_declares_its_production_route():
+    assert sorted(ROUTES) == notched_datasets()
+    for name, cls in ROUTES.items():
+        ds = _load(name)
+        assert ds.summary["production_route"]["value"] == cls, name
+        assert ds.summary["production_route"]["source"], name
+        assert all(ds.production_route(st) in PRODUCTION_ROUTES for st in ds.geometry), name
+
+
+def test_additive_dataset_states_its_process():
+    ds = _load("AM316L_WangWangSusmel2021")
+    assert {ds.production_route(st) for st in ds.geometry} == {"additive"}
+    assert "L-PBF" in ds.material_note("sharp_r0.07", "process")
+    assert "flat on the build plate" in ds.material_note("plain", "build_orientation")
+    assert "490 C" in ds.material_note("plain", "post_treatment")
+    assert "machined" in ds.material_note("plain", "surface_state")
+
+
+def test_braun_2022_series_are_classified_by_zone_and_grade():
+    """Each series is wrought base metal or a welded zone of one grade; none shares a calibration
+    with a series of another route, grade or zone."""
+    ds = _load("Steels_Braun2022_weldlike")
+    for st, g in ds.geometry.items():
+        series = int(g["description"].split(":")[0].split()[1])
+        zone = g["description"].rsplit(" ", 1)[1]
+        if series in BRAUN_BASE_SERIES:
+            assert (ds.production_route(st), zone, g["weld_zone"]) == ("wrought", "BM", ""), st
+            assert g["material"].endswith("base metal")
+        else:
+            assert (ds.production_route(st), g["weld_zone"]) == ("welded", zone), st
+            assert zone in ("HAZ", "WM") and "MAG" in g["process"] and g["post_treatment"]
+            assert g["material"].endswith(zone)
+    routes = Counter(ds.production_route(st) for st in ds.geometry)
+    assert routes == {"wrought": 8, "welded": 18}
+    tests = Counter(ds.production_route(t.specimen_type) for t in ds.tests)
+    assert tests == {"wrought": 118, "welded": 222}
+    # one grade and zone: allowed; base metal with HAZ, or two grades: refused
+    assert require_one_material(ds, ["S355r015w0_BM", "S355r015w135_BM"], "test")[1] == "wrought"
+    for mix in (["S355r015w135_BM", "S355r015w135_HAZ"], ["S355r015w135_HAZ", "S690r015w135_HAZ"],
+                ["S355r015w135_HAZ", "S355r015w135_WM"]):  # fmt: skip
+        with pytest.raises(MaterialMixError, match="several materials"):
+            require_one_material(ds, mix, "test")
+
+
+def test_material_families_are_never_pooled():
+    assert require_one_route_family(["wrought", "cast"], "test") == "base"
+    for mix in (["wrought", "additive"], ["cast", "welded"], ["additive", "welded"]):
+        with pytest.raises(MaterialMixError, match="several route families"):
+            require_one_route_family(mix, "test")
+
+
+def _edit(tmp_path, name, file, old, new):
+    bad = tmp_path / name
+    shutil.copytree(NOTCHED_DIR / name, bad)
+    text = (bad / file).read_text(encoding="utf-8")
+    assert old in text
+    (bad / file).write_text(text.replace(old, new), encoding="utf-8")
+    return bad
+
+
+@pytest.mark.parametrize(
+    "name, file, old, new, message",
+    [
+        ("AISI316L_Braun2024", "summary.csv", "production_route,wrought,", "production_route,steel,",
+         "production_route 'steel' not in"),
+        ("AISI316L_Braun2024", "summary.csv", "production_route,wrought,", "production_rout,wrought,",
+         "missing production_route"),
+        ("AM316L_WangWangSusmel2021", "summary.csv", "build_orientation,", "build_direction,",
+         "additive material without build_orientation"),
+        ("AM316L_WangWangSusmel2021", "summary.csv", "production_route,additive,",
+         "production_route,wrought,", "build_orientation given for wrought material"),
+        ("Steels_Braun2022_weldlike", "summary.csv", "production_route,mixed,",
+         "production_route,welded,", "differs from the summary"),
+        ("Steels_Braun2022_weldlike", "geometry.csv", ",welded,S235JR+N HAZ,", ",welded,,",
+         "the series names no material"),
+        ("Steels_Braun2022_weldlike", "geometry.csv", "HAZ,stress-relief", "BM,stress-relief",
+         "weld_zone 'BM' not in"),
+        ("Steels_Braun2022_weldlike", "geometry.csv", ",welded,S235JR+N HAZ,", ",additive,S235,",
+         "additive material without build_orientation"),
+        ("Steels_Braun2022_weldlike", "geometry.csv", "post_treatment\n", "post_treatment,x\n",
+         "then optional"),
+    ],
+)  # fmt: skip
+def test_reader_validates_the_production_route(tmp_path, name, file, old, new, message):
+    with pytest.raises(NotchedDataError, match=message):
+        load_notched_dataset(_edit(tmp_path, name, file, old, new))
+
+
+def test_mixed_dataset_needs_two_routes(tmp_path):
+    bad = _edit(tmp_path, "Steels_Braun2022_weldlike", "geometry.csv", ",wrought,", ",welded,")
+    with pytest.raises(NotchedDataError) as err:
+        load_notched_dataset(bad)
+    assert "'mixed' but one route only" in str(err.value)
+    assert "welded material without weld_zone" in str(err.value)
+
+
+def _evaluation():
+    sys.path.insert(0, str(ROOT / "examples"))
+    import notched_evaluation as ne
+
+    return ne
+
+
+def test_every_evaluation_group_is_one_material():
+    ne = _evaluation()
+    for group in (*ne.GROUPS, *ne.MWCM_GROUPS, *ne.ECP_GROUPS):
+        ds = _load(group.dataset)
+        dataset, cls, material = ne.group_material(group, ds)
+        assert dataset == group.dataset and cls in ("wrought", "cast"), group.name
+
+
+def test_a_group_mixing_routes_is_refused_before_any_fit():
+    ne = _evaluation()
+    ds = _load("Steels_Braun2022_weldlike")
+    mixed = ne.Group("Braun S355J2+N, BM and HAZ", ds.name, 0.0, (), "S355r015w0_BM",
+                     ("S355r015w0_HAZ",), {})  # fmt: skip
+    with pytest.raises(MaterialMixError, match="several materials"):
+        ne.calibrate_group(mixed, ds)
+    grades = ne.MWCMGroup("Braun HAZ, two grades", ds.name, "S355r015w0_HAZ",
+                          ("S690r015w0_HAZ",), {})  # fmt: skip
+    with pytest.raises(MaterialMixError, match="several materials"):
+        ne.group_material(grades, ds)
+
+
+def _row(group, dataset, specimen_type, e_L=0.1):
+    return dict(method="TCD-LM", group=group, dataset=dataset, specimen_type=specimen_type,
+                role="assessed", e_L=e_L, life_error_log10=0.0)  # fmt: skip
+
+
+def test_summary_statistics_never_pool_material_families():
+    ne = _evaluation()
+    base = [_row("En3B", "En3B_SusmelTaylor2007", "U_notch"),
+            _row("GJS", "GJS600_Pedranz2023", "blunt_f", 0.3)]  # fmt: skip
+    am = [_row("AM 316L", "AM316L_WangWangSusmel2021", "blunt_r5", 0.5)]
+    welded = [_row("Braun S355 HAZ", "Steels_Braun2022_weldlike", "S355r015w135_HAZ", 0.7)]
+    out = {s["group"]: s for s in ne.summarise(base + am + welded)}
+    assert set(out) == {"En3B", "GJS", "AM 316L", "Braun S355 HAZ", "all", "all additive",
+                        "all welded"}  # fmt: skip
+    assert out["all"]["n"] == 2 and out["all"]["e_L_rms"] == pytest.approx((0.05) ** 0.5)
+    assert out["all additive"]["n"] == 1 and out["all welded"]["n"] == 1
+    with pytest.raises(MaterialMixError, match="pools several materials"):
+        ne.summarise(base + [_row("En3B", "AM316L_WangWangSusmel2021", "blunt_r5")])
+    with pytest.raises(MaterialMixError, match="pools several materials"):  # BM and HAZ
+        ne.summarise([_row("Braun", "Steels_Braun2022_weldlike", "S355r015w0_BM"),
+                      _row("Braun", "Steels_Braun2022_weldlike", "S355r015w0_HAZ")])  # fmt: skip
