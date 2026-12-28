@@ -124,8 +124,8 @@ so that family-specific empirical estimates are applied only where they hold (is
 |---|---|
 | steel | `2_CX18`, `3_25CrMo4`, `4_30NCD16`, `5_34Cr4`, `6_42CrMo4_Santus`, `7_982FA`, `8_AISI316L`, `10_En3B`, `13_S65A`, `14_42CrMo4_Reis`, `16_42CrMo4_FABEST`, `19_42CrMo4_FABEST_bar`, `20_34CrNiMo6_Pallares`, `21_34Cr4_Zenner1983`, `22_34Cr4_FKM105`, `26_Cr5_WorkRoll_Kim`, `27_AISI316L_Braun`, `28_S355_Kluger`, `29_S355_Dantas`, `30_18Ni300_LPBF_Karolczuk` (d167) |
 | cast iron | `11_GJS600`, `12_GGG60` |
-| aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk` |
-| titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay` |
+| aluminium alloy | `Al7075_T6`, `18_Al7075_T651_Wang`, `23_Al2024_T3_Gates`, `24_Al6082_T6_Susmel`, `25_Al7075_T651_Karolczuk`, `40_Al7075_T651_ZhaoJiang_plate`, `41_Al7075_T651_ZhaoJiang_bar`, `42_Al7075_T651_ZhaoJiang_tube` (d171) |
+| titanium alloy | `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `17_Ti6Al4V_Delahay`, `43_Ti6Al4V_Fatemi` (d171) |
 
 Thirteen workbooks had no overlay before; theirs holds only this column. Every dataset fingerprint
 changes with it (the class is a material property); the supplied files are unchanged.
@@ -167,6 +167,10 @@ copy. "Inferred" entries rest on the material designation and need the source to
 | `29_S355_Dantas` | wrought | S355 structural steel, ferrite-pearlite (product form not stated) | inferred from the material designation, to be confirmed; Dantas et al. 2021, Section 3 |
 | `2_CX18` | wrought | XC18 carbon steel (Rm 520, Re 350 MPa) | inferred from the material designation, to be confirmed; Lasserre & Froustey 1992 (d121) |
 | `30_18Ni300_LPBF_Karolczuk` | additive | L-PBF (EOS) MS1 maraging steel (18Ni300), thin-walled tubes; post-treatment: glass-bead shot cleaning, aged 490 C for 6 h; surface: unmachined (as built), cracks from surface defects | stated in the source; Karolczuk et al. 2024, Section 2.1 |
+| `40_Al7075_T651_ZhaoJiang_plate` | wrought | 7075-T651 cold-rolled plate, dog-bone specimens at 0 and 90 deg (one of three commercial stocks) | stated in the source; Zhao & Jiang 2008, Section 2.1 and Fig. 2 |
+| `41_Al7075_T651_ZhaoJiang_bar` | wrought | 7075-T651 cold-drawn or extruded 25.4 mm bar, solid specimens | stated in the source; Zhao & Jiang 2008, Section 2.1 and Fig. 2 |
+| `42_Al7075_T651_ZhaoJiang_tube` | wrought | 7075-T651 38 mm bar, thin-walled tubes | stated in the source; Zhao & Jiang 2008, Section 2.1 and Fig. 2 |
+| `43_Ti6Al4V_Fatemi` | wrought | pre-annealed grade 5 Ti-6Al-4V bars of 28.6 mm, machined and polished tubes | stated in the source; Fatemi et al. 2017, Section 2.1 |
 | `3_25CrMo4` | wrought | 25CrMo4 thin-walled tubes, quenched and tempered | stated in the source; Troost, Akin & Klubberg 1987 (d146) |
 | `4_30NCD16` | wrought | 30NCD16 (30NiCrMo16) quenched and tempered steel | inferred from the material designation, to be confirmed; Froustey & Lasserre 1989; Robert et al. 1994 (d161) |
 | `5_34Cr4` | wrought | 34Cr4 solid bars, charge 1 (Rm 795 MPa) | stated in the source; Heidenreich, Richter & Zenner 1984, Table 2 (d149) |
@@ -325,6 +329,109 @@ SiB, 139; transverse, Sim, 150) the data "are given only in graphs" and were rea
   is the f-1 = 319 MPa of the group comment, and the BaB01 limit item lists 257 / 245 MPa. The
   thesis is needed to tell which is right.
 - Out of scope here (task): the En3B notched points and Grover's axial-only points.
+
+## Plain datasets of Zhao & Jiang 2008 and Fatemi et al. 2017 (d171, 28 December 2026)
+
+Both papers are paywalled: the PDFs supplied by the maintainer are not in the repository; the
+SHA-256 of each copy is in the header of its transcription under `sources/`. Each workbook is built
+by a script in `tools/` (`--check` compares the committed workbooks with a fresh build) and checked
+by a test module; its overlay holds only the Material class (d147).
+
+### 40-42_Al7075_T651_ZhaoJiang_{plate,bar,tube}.xlsx (Zhao & Jiang 2008)
+
+**Source.** Zhao T, Jiang Y, Int J Fatigue 30 (2008) 834-849, doi:10.1016/j.ijfatigue.2007.07.005,
+Tables 1-5 (pp. 837-840). Every row of Tables 2-5 is in `sources/ZhaoJiang2008/al7075_t651_tables2_5.csv`
+(201 rows, column `imported` names the workbook); builder `tools/build_zhao_jiang_al7075.py`; test
+`tests/test_zhao_jiang_al7075_dataset.py`. The text layer prints the minus sign as a control character
+(0x02): every sign was read from it and checked on the 300 dpi page images (71 negative means).
+
+**Three batches, three workbooks.** Section 2.1: "the cold-rolled materials were acquired commercially
+in different stocks", and Fig. 2 shows "the three batches": a large plate (dog-bone specimens 4.8 mm
+thick, 0 and 90 deg to the rolling direction; disk-like grains), a 25.4 mm bar (solid specimens TorSxx;
+fibrous grains) and a 38 mm bar (tubes Tuxx; microstructure "practically identical" to the 25.4 mm
+bar, which does not make it the same stock). The paper states that the plate (both orientations) and the
+25.4 mm bar "yielded very similar fatigue results" (p. 837), not that they are one lot; they are kept
+apart. The two plate orientations come from one plate and share a workbook (labels 0-xx and 90-xx).
+
+| Workbook | Tables | Tests | Run-outs | Content |
+|---|---|---|---|---|
+| `40_Al7075_T651_ZhaoJiang_plate` | 2b, 2c, 3a | 114 | 5 | uniaxial: fully reversed (mostly strain-controlled), tensile means up to R = 0.72, compressive means down to compression-compression |
+| `41_Al7075_T651_ZhaoJiang_bar` | 2a | 17 | 3 | uniaxial, fully reversed strain-controlled |
+| `42_Al7075_T651_ZhaoJiang_tube` | 4, 5 (paths c, d) | 42 | 6 | torsion (17), torsion with a static axial stress of -389 to +392 MPa (9), proportional (9) and circular 90 deg (7) axial-torsion |
+
+- Stresses: amplitudes and means at about half the life (p. 837), as printed, including the small
+  stable means of the strain-controlled tests (precedent: Gates & Fatemi, d143). Most lives are
+  low-cycle (down to 4 cycles); they are kept.
+- Life: uniaxial specimens to complete failure; tubes at a 10 % drop of the stress amplitude or a
+  visible crack ("stiffness decrease").
+- Re-tested specimens (authors' labels, which flag them): TorS34_2, TorS39_2, TorS45_2 (bar), Tu31_2,
+  Tu42_2, Tu44_2, Tu06_2, Tu29_2, Tu02_2 (tube): each is a second step at a much higher amplitude on the
+  run-out _1 of the same specimen (Tu42_2 is pure torsion after the run-out Tu42_1 with a static axial
+  stress; Tu29_2 is path d after the run-out Tu29_1 on path c). Both steps are imported; the earlier step
+  is not modelled.
+- Table 2 prints `0-55` twice (b, left: 3.92 %, 7 cycles; b, right: run-out at a mean of 435.8 MPa):
+  two tests, named `0-55_left` and `0-55_right`.
+- Not imported (28 rows): Table 3b, the 11 two-step specimens (compression-compression, then R = 0 at
+  100 MPa on the same specimen: not one load history; step I ended with damage that step II revealed),
+  and Table 5 paths e and f (6 tests, torsion at 2 and 4 times the axial frequency: not one harmonic).
+- Plate 0-54 (sigma_a 108.4, sigma_m 497.5 MPa) has sigma_max = 606 MPa > Su = 561 MPa (Table 1): as printed.
+
+**Summary.** Table 1 for every batch (the paper does not say on which batch the monotonic tests were
+run): E 71 700 MPa, **nu = 0.306 as printed** (E/(2G) - 1 with G = 27.5 GPa gives 0.304), sigma_0.2 501,
+Su 561 MPa. **Sigm1 and Taum1 are empty**: no fatigue limit and no stress-life constants are printed
+(Eq. 2 is a strain-life fit).
+
+**Classification: all three `ambiguous`.** No batch has two uniaxial R = -1 failures within the design
+tolerance (|R + 1| <= 1e-3, about |sigma_m| < 5e-4 sigma_a): the "fully reversed" strain-controlled
+tests carry their measured midlife means (e.g. -7.8 MPa on 555 MPa), so the plate has one design test
+(0-10), the bar one (TorS43) and the tubes none (no uniaxial test). The workbooks are therefore not
+assessed and not in the ranking. Open for the maintainer: whether the strain-controlled R_eps = -1
+tests the paper calls fully reversed may form the design set (a repository choice: their mean entered
+as 0, or a design tolerance for strain-controlled tests), and whether the tubes may borrow a design set
+from the 25.4 mm bar (another stock).
+
+**Wang 2018.** The Table 1 of `18_Al7075_T651_Wang` (E 71.7 GPa, G 27.5 GPa, Sy 501, Su 561 MPa) equals
+Table 1 of Zhao & Jiang in all four values, and Wang et al. cite Zhao & Jiang (their ref. [37]); their
+own specimens came from bars of one batch (Section 2). The values were very likely copied from Zhao &
+Jiang; Wang's Table 1 caption is not available to confirm it. `18_Al7075_T651_Wang` is unchanged
+(proposed provenance note; nu there is E/(2G) - 1 = 0.3036, Zhao & Jiang print 0.306).
+
+### 43_Ti6Al4V_Fatemi.xlsx (Fatemi et al. 2017, wrought)
+
+**Source.** Fatemi A, Molaei R, Sharifimehr S, Phan N, Shamsaei N, Int J Fatigue 100 (2017) 347-366,
+doi:10.1016/j.ijfatigue.2017.03.044, Tables 1-3 (pp. 353-355). Every test of Tables 1 (wrought, 27) and 2
+(AM as-built 24, AM machined 20) and the properties of Table 3 are in
+`sources/Fatemi2017/ti6al4v_tables1_3.csv`; builder `tools/build_fatemi_ti6al4v.py`; test
+`tests/test_fatemi_ti6al4v_dataset.py`.
+
+**Batch.** Thin-walled tubes machined from pre-annealed grade 5 Ti-6Al-4V bars of 28.6 mm, polished
+inside and outside (Ra 0.12 um), equiaxed alpha+beta (grain about 15 um). A new batch: not the source of
+`1_Ti6Al4V_Meneghetti` or `15_Ti6Al4V_Berto`. Production route wrought (stated).
+
+**Scope.** 27 tests, fully reversed sinusoidal, strain-controlled when plastic, else load-controlled:
+axial 7 (one run-out), torsion 11, in-phase 5 (tau/sigma = sqrt(3)/3 in load control), 90 deg
+out-of-phase 4. Stresses: sigma_a and the outer-surface tau_a of Table 1, midlife values. **Lives: the
+paper prints reversals 2N_f; the workbook holds cycles N_f = 2N_f / 2** (every printed value is even;
+the captions of Figs. 9 and 15 quote N_f = 2N_f / 2). Life: 10 % change of the load or displacement
+amplitude, a surface crack of about 10 mm ("stiffness decrease").
+
+**Summary.** E 108 200, Sy 944, Su 1045 MPa (Table 3); **nu = 0.29 as measured** (Section 3, p. 356); the
+strain-life constants of Table 3 on reversals (sigma_f' 987 MPa, b -0.034, epsilon_f' 0.569, c -0.636,
+tau_f' 647 MPa, b0 -0.044, gamma_f' 0.352, c0 -0.502). **Sigm1 = 602.7 and Taum1 = 341.7 MPa are the
+authors' Basquin strengths at 1e6 cycles**, sigma_f' (2N)^b and tau_f' (2N)^b0 (repository choice, as
+d142/d143 for Gates & Fatemi 2017: the paper gives no fatigue limits; derived from printed constants,
+not printed limits). Their ratio 0.567 is below 1/sqrt(3): CROSSLAND, VHN, PI, PBP, GAM, KAKUNO, RFB,
+SIH and CARSPA are skipped by their scope rules.
+
+**Classification.** `fatigue_life`: 6 uniaxial R = -1 failures (310 to 68 714 cycles, 2.3 decades); every
+master curve is identifiable, but flat (|b| about 0.02, R2 0.54, the low-cycle tests sit near the cyclic
+yield strength), so life predictions are suppressed (d136) and the load-equivalent errors remain. The
+workbook enters the homepage ranking (d171).
+
+**Additive conditions (not imported here).** The as-built (24 tests) and machined (20 tests) L-PBF
+conditions of Table 2 are additive material (d165, d166): separate workbooks, never pooled with the
+wrought one, held back until the material-metadata schema (process, machine and parameters, build
+orientation, post-treatment, surface states, roughness, defects, life unit) is merged.
 
 ## 4_30NCD16.xlsx rows 17-28: Robert, Fogue & Bahuaud 1994 as their source (d161, 22 December 2026)
 

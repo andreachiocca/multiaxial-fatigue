@@ -118,5 +118,21 @@
   "30_18Ni300_LPBF_Karolczuk.xlsx": {
     "sha256": "84836ed0ef3750fe95ddc80435d0e824e1e4cc8fe8bb25a09fa7b27076c3c574",
     "dataset_fingerprint": "29119fa094bc8a7e03f5f513e8e7596a94f32b47bc2f0f42d1b71eb52d0c3aae"
+  },
+  "40_Al7075_T651_ZhaoJiang_plate.xlsx": {
+    "sha256": "b6b698fe597e1c2dfb245a1cd5b432b395752e5eb4aee8d11c91498226bded92",
+    "dataset_fingerprint": "10d8ab09aecc4f0538497c4f7cef7f7120efb15a843588b2c3cf456d7a752bd1"
+  },
+  "41_Al7075_T651_ZhaoJiang_bar.xlsx": {
+    "sha256": "85ad30c1e6fd7dcb8c27f1f92cb5bdd178c6d7b3023f6e97ca5c53b2c4c5fc6f",
+    "dataset_fingerprint": "eb05b67e6beb59b56d413c0cbbae3ac5126d1b3058576139f9bb198bc8abcfef"
+  },
+  "42_Al7075_T651_ZhaoJiang_tube.xlsx": {
+    "sha256": "0d3b0897bfa35e1facda45437733cf100e2002fda02eb95ab55f96f99c6ec20f",
+    "dataset_fingerprint": "a84514b9c0cd2798ea721a4292ac486eb205da78fc7a0bb0332b4e2218d5e147"
+  },
+  "43_Ti6Al4V_Fatemi.xlsx": {
+    "sha256": "ca70b42dab638f17f9ae4122e258438b04061f0fc79d4a132f15bdeee4dd7ecd",
+    "dataset_fingerprint": "6d1a8fa0f53ab75df90c789243c47e2448fac98f218c0adfb7e7b6c198ed7e09"
   }
 }

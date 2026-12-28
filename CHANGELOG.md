@@ -6,6 +6,24 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Plain datasets of Zhao & Jiang 2008 and Fatemi et al. 2017 (28 December 2026)
+
+- **Datasets (d171).** `40_Al7075_T651_ZhaoJiang_plate` (114 uniaxial tests, fully reversed and
+  tensile and compressive means), `41_Al7075_T651_ZhaoJiang_bar` (17) and
+  `42_Al7075_T651_ZhaoJiang_tube` (42 torsion, static-axial-plus-torsion, proportional and circular
+  axial-torsion tests): Zhao & Jiang 2008, Tables 2-5, one workbook per stock as the paper states
+  three batches. Signs read from the text layer's control character and checked on the page images;
+  the two-step (Table 3b) and two-frequency (Table 5 e, f) tests are listed, not imported. All three
+  classify `ambiguous` (the strain-controlled fully reversed tests carry their measured means, so no
+  R = -1 design set) and are not assessed. `43_Ti6Al4V_Fatemi`: the 27 wrought tests of Fatemi et
+  al. 2017, Table 1, lives converted from reversals to cycles, Basquin strengths at 1e6 cycles as
+  Sigm1 and Taum1 (as d143). Builders `tools/build_zhao_jiang_al7075.py` and
+  `tools/build_fatemi_ti6al4v.py` (`--check`), transcriptions under `Experimental_Data/sources/`
+  (the paywalled PDFs are not kept), tests `tests/test_zhao_jiang_al7075_dataset.py` and
+  `tests/test_fatemi_ti6al4v_dataset.py`; overlays, `MANIFEST.json`, `production_routes.json` and
+  `PROVENANCE.md` updated. The additive conditions of Fatemi et al. are held back (material-metadata
+  schema).
+
 ### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
 
 - **Runs.** The maintainer ran the 24 jobs of package v7 (ANSYS 2025 R2). All completed without

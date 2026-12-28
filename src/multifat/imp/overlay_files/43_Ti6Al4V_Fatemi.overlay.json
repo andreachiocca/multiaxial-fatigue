@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "43_Ti6Al4V_Fatemi.xlsx",
+ "base_sha256": "ca70b42dab638f17f9ae4122e258438b04061f0fc79d4a132f15bdeee4dd7ecd",
+ "expected_fingerprint": "6d1a8fa0f53ab75df90c789243c47e2448fac98f218c0adfb7e7b6c198ed7e09",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "V",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is grade 5 Ti-6Al-4V (Fatemi et al. 2017, Section 2.1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "V",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is grade 5 Ti-6Al-4V (Fatemi et al. 2017, Section 2.1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "V",
+   "field": "Material class",
+   "from": null,
+   "to": "titanium alloy",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is grade 5 Ti-6Al-4V (Fatemi et al. 2017, Section 2.1); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}

@@ -217,6 +217,34 @@
    "process": "Al 7075-T6511 (extruded)",
    "evidence": "stated in the source",
    "source": "Benedetti et al. 2021 (temper T6511 = extruded and stress relieved)"
+  },
+  "40_Al7075_T651_ZhaoJiang_plate.xlsx": {
+   "material": "Al7075_T651_ZhaoJiang_plate",
+   "route": "wrought",
+   "process": "7075-T651 cold-rolled plate, dog-bone specimens 4.8 mm thick at 0 and 90 deg to the rolling direction (one of three commercial stocks)",
+   "evidence": "stated in the source",
+   "source": "Zhao & Jiang 2008, Section 2.1 and Fig. 2"
+  },
+  "41_Al7075_T651_ZhaoJiang_bar.xlsx": {
+   "material": "Al7075_T651_ZhaoJiang_bar",
+   "route": "wrought",
+   "process": "7075-T651 cold-drawn or extruded 25.4 mm bar (fibrous grains), solid cylindrical specimens (one of three commercial stocks)",
+   "evidence": "stated in the source",
+   "source": "Zhao & Jiang 2008, Section 2.1 and Fig. 2"
+  },
+  "42_Al7075_T651_ZhaoJiang_tube.xlsx": {
+   "material": "Al7075_T651_ZhaoJiang_tube",
+   "route": "wrought",
+   "process": "7075-T651 38 mm bar, thin-walled tubes machined from it (one of three commercial stocks)",
+   "evidence": "stated in the source",
+   "source": "Zhao & Jiang 2008, Section 2.1 and Fig. 2"
+  },
+  "43_Ti6Al4V_Fatemi.xlsx": {
+   "material": "Ti6Al4V_Fatemi",
+   "route": "wrought",
+   "process": "pre-annealed grade 5 Ti-6Al-4V solid bars, 28.6 mm; tubes machined and polished inside and outside (Ra 0.12 um), equiaxed alpha+beta",
+   "evidence": "stated in the source",
+   "source": "Fatemi et al. 2017, Section 2.1"
   }
  },
  "notched": {

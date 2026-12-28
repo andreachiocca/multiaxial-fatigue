@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "workbook": "40_Al7075_T651_ZhaoJiang_plate.xlsx",
+ "base_sha256": "b6b698fe597e1c2dfb245a1cd5b432b395752e5eb4aee8d11c91498226bded92",
+ "expected_fingerprint": "10d8ab09aecc4f0538497c4f7cef7f7120efb15a843588b2c3cf456d7a752bd1",
+ "operations": [
+  {
+   "op": "set_summary",
+   "row": 1,
+   "column": "N",
+   "field": "header",
+   "from": null,
+   "to": "Material class",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is 7075-T651 aluminium alloy (Zhao & Jiang 2008, Section 2.1, Table 1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 2,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is 7075-T651 aluminium alloy (Zhao & Jiang 2008, Section 2.1, Table 1); decides whether the steel-form uniform material law may be applied"
+  },
+  {
+   "op": "set_summary",
+   "row": 3,
+   "column": "N",
+   "field": "Material class",
+   "from": null,
+   "to": "aluminium alloy",
+   "decision": "d147",
+   "source": "issue #176 (decision d147): material of the cited source is 7075-T651 aluminium alloy (Zhao & Jiang 2008, Section 2.1, Table 1); decides whether the steel-form uniform material law may be applied"
+  }
+ ]
+}
