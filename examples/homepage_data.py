@@ -58,11 +58,16 @@ RANKING_MATERIALS: tuple[str, ...] = (
 RANKING_ROUTE = "wrought"
 
 
-def in_ranking_route(material: str) -> bool:
-    """Whether ``material`` has the production route of the homepage ranking (d166)."""
+def in_route(material: str, route: str) -> bool:
+    """Whether ``material`` has the production route ``route`` (d166)."""
     from multifat.imp.production_route import routes_by_material
 
-    return routes_by_material().get(str(material)) == RANKING_ROUTE
+    return routes_by_material().get(str(material)) == route
+
+
+def in_ranking_route(material: str) -> bool:
+    """Whether ``material`` has the production route of the homepage ranking (d166)."""
+    return in_route(material, RANKING_ROUTE)
 
 
 def route_problems(materials: Sequence[str] = RANKING_MATERIALS) -> list[str]:

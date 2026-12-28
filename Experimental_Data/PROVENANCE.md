@@ -199,6 +199,23 @@ route). For notched datasets the source of truth is the `production_route` of th
 (d165, PR #237); the JSON entries are transitional and a test requires the two to agree. Open:
 `8_AISI316L` (SA-312 covers seamless and welded pipe).
 
+**Route check of 28 December 2026 (d169).** No source available to the repository states the
+production route of the three entries below, so they stay "to be confirmed" (no JSON change):
+
+- `1_Ti6Al4V_Meneghetti`: the full text of Meneghetti et al. 2018 is not in the repository; its
+  title ("Notched Ti-6Al-4V titanium bars under multiaxial fatigue") and abstract
+  ("circumferentially notched specimens made of titanium grade 5 alloy, Ti-6Al-4V") name bars and
+  the alloy grade, with no additive process; Table 1 as transcribed here (Sy 915, Su 980 MPa,
+  A 13 %, Z 29 %) is typical of wrought grade 5 but does not state the product.
+- `15_Ti6Al4V_Berto`: the full text of Berto et al. 2015 is not in the repository; the abstract
+  says "severely notched components made of titanium grade 5 alloy (Ti-6Al-4V)" and "cylindrical
+  specimens", with no additive process and no product form.
+- `8_AISI316L`: Janssens 2018 Table 3 (as transcribed) says "SA-312 316L tube" only; the
+  repository holds no statement of seamless or welded pipe.
+
+The papers' material sections (Meneghetti Section 2, Berto Section 2, Janssens Section 2) are
+needed to close these entries.
+
 ## Plain datasets of 28 December 2026 (d167)
 
 Downloaded files were read as data only (`python -I`, openpyxl read-only); the SHA-256 of every

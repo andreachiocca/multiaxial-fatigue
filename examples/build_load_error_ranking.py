@@ -30,7 +30,9 @@ exactly (decision d118, revising d110). The column Assessment tells the two
 kinds apart (fatigue_life, fatigue_limit), since a limit dataset rests on 3-48 limit states.
 
 Only materials of the ranking's production route (wrought base material, decision d166) enter:
-additive, welded and cast datasets in the results folder are skipped, never pooled.
+additive, welded and cast datasets in the results folder are skipped, never pooled. The same code
+builds the table of another route on its own (``build(results_dir, route="additive")``, used by
+``examples/build_additive_results.py``, decision d169); one table never holds two routes.
 
 Only base methods are kept (no _ext variants). Methods with fewer than 3 errors on a material,
 or with a non-finite error on any assessed test of it (decision d125), are left out for that
@@ -56,7 +58,8 @@ from examples.homepage_data import (  # noqa: E402
     RANKING_CSV,
     RANKING_MATERIALS,
     check_manifest,
-    in_ranking_route,
+    RANKING_ROUTE,
+    in_route,
     route_problems,
     write_manifest,
 )
@@ -108,7 +111,8 @@ def _limit_states(material: str) -> tuple[list[bool], list[str]]:
     return [is_reference(c) for c in cases], [str(c["meta"].get("specimen_id", "")) for c in cases]
 
 
-def build(results_dir: Path) -> pd.DataFrame:
+def build(results_dir: Path, route: str = RANKING_ROUTE) -> pd.DataFrame:
+    """Per method and material of one production route: the load-equivalent error statistics."""
     from multifat.models.references import ranking_hold
     from multifat.report.subsets import out_of_scope_observations
 
@@ -122,7 +126,7 @@ def build(results_dir: Path) -> pd.DataFrame:
         method = str(frame["Method"].iloc[0])
         if method.endswith("_ext"):
             continue
-        if not in_ranking_route(str(frame["Material"].iloc[0])):
+        if not in_route(str(frame["Material"].iloc[0]), route):
             continue  # another production route (additive, welded, cast): never pooled (d166)
         if ranking_hold(method) is not None:
             continue  # held out of every ranking input while under review (RANKING_HOLD)
@@ -145,7 +149,7 @@ def build(results_dir: Path) -> pd.DataFrame:
         material, method = str(head["Material"].iloc[0]), str(head["Method"].iloc[0])
         if method.endswith("_ext") or material in UNDER_REVIEW or ranking_hold(method):
             continue
-        if not in_ranking_route(material):
+        if not in_route(material, route):
             continue  # another production route: never pooled (d166)
         if material not in states:
             states[material] = _limit_states(material)
@@ -157,10 +161,12 @@ def build(results_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values(["Material", "Method"])
 
 
-def write_ranking(results_dir: Path, out_path: Path | None = None) -> tuple[Path, Path]:
-    """Build and save the ranking CSV along with its provenance manifest."""
+def write_ranking(
+    results_dir: Path, out_path: Path | None = None, route: str = RANKING_ROUTE
+) -> tuple[Path, Path]:
+    """Build and save the ranking CSV of one production route along with its manifest."""
     target = out_path or OUT
-    table = build(results_dir)
+    table = build(results_dir, route)
     target.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(target, index=False, float_format="%.6g", lineterminator="\n")
     # every material that was run, also one whose methods were all skipped or left fewer than 3
@@ -178,7 +184,7 @@ def write_ranking(results_dir: Path, out_path: Path | None = None) -> tuple[Path
         }
         - set(UNDER_REVIEW)
     )
-    materials = [m for m in materials if in_ranking_route(m)]
+    materials = [m for m in materials if in_route(m, route)]
     methods = sorted(table["Method"].astype(str).unique())
     manifest = write_manifest(target, materials, methods)
     return target, manifest

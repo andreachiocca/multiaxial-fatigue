@@ -80,9 +80,10 @@ print(ds.production_route("sharp_c"), ds.material_key("sharp_c"))  # cast, (data
 
 `require_one_material(ds, specimen_types, what)` returns the one `(dataset, production_route,
 material)` of the specimen types and raises `MaterialMixError` if they span several, and
-`require_one_route_family(routes, what)` does the same for the route families (`base` = wrought and cast,
-`additive`, `welded`) of pooled results: the evaluation calls both before every calibration and
-every statistic.
+`require_one_route_family(routes, what)` does the same for the route families of pooled results,
+one per route (`wrought`, `cast`, `additive`, `welded`: wrought and cast base material are never
+pooled either, [d169](decision-log.md#d169)): the evaluation calls both before every calibration
+and every statistic.
 
 ## Datasets
 
@@ -162,10 +163,12 @@ calibration rules, all in the script docstring:
 - **One material per calibration** ([d165](decision-log.md#d165)). A group calibrates and
   assesses specimen types of one dataset, one `production_route` and one material; the script raises
   `MaterialMixError` before any fit otherwise. In `summary.csv` the cross-group rows pool one
-  route family: `all` is every base-material group (wrought and cast); additive and welded
-  groups, when they exist, get rows `all additive` and `all welded` and figures of their own. The
-  homepage figures and the README show base material only. No evaluated group pooled routes
-  before this rule, so no output changed.
+  production route: `all wrought` and `all cast` (always separate rows, maintainer, "Righe
+  separate", [d169](decision-log.md#d169)); additive and welded groups, when they exist, get rows
+  `all additive` and `all welded` and figures of their own. The homepage figures and the README
+  show base material only, wrought and cast apart. No evaluated group pooled routes, so d165
+  changed no output; d169 replaced the former base-material row `all` (wrought and cast pooled) by
+  `all wrought` and `all cast`, and the per-group rows are unchanged.
 
 - **Plain curve.** The plain failures of the same dataset. Candidate curves are pooled only if
   an F-test of one common line against separate lines does not reject at 5 %; otherwise the most

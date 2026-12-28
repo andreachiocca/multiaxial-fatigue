@@ -141,32 +141,33 @@ def test_notched_summary_follows_the_predictions():
 
 
 def test_readme_notched_numbers_follow_the_data():
-    """The numbers quoted in the README section are those of the committed summary."""
-    from examples.plot_notched_methods import headline
+    """The numbers quoted in the README section are those of the committed summary, given for
+    wrought and cast material separately (d169)."""
     from examples.notched_evaluation import read_csv
+    from examples.plot_notched_methods import BASE_ROUTES, headline
 
     readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
-    s = headline()
+    bullets = {line.split("**")[1]: line for line in readme.splitlines() if line.startswith("- **")}
+    stats = {route: headline(route) for route in BASE_ROUTES}
     for method, label in (("TCD-LM", "TCD, Line Method"), ("TCD-PM", "TCD, Point Method"),
                           ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD"),
                           ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie"),
                           ("ECP-FIN", "ECP, Findley")):  # fmt: skip
-        a = s[method]["assessed"]
-        label = (
-            "ECP, Findley** (a repository extension of the ECP)" if method == "ECP-FIN" else label
-        )
-        label = label if method == "ECP-FIN" else label + "**"
-        quoted = (
-            f"**{label}: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
-            f"(mean {a['mean']:+.2f}, {100 * a['f3']:.0f} % within a factor 3 on life)"
-        )
-        assert quoted in readme, quoted
-    en3b = next(
-        r
-        for r in __import__("examples.notched_evaluation", fromlist=["x"]).read_csv("summary.csv")
-        if r["method"] == "MWCM+TCD" and r["group"] == "En3B 2008" and r["role"] == "assessed"
-    )
-    assert f"{float(en3b['e_L_rms']):.2f} on the multiaxial En3B bars" in readme
+        line = bullets[label]
+        for route in BASE_ROUTES:
+            roles = stats[route].get(method, {})
+            a = roles.get("assessed")
+            if a:
+                quoted = (
+                    f"{route}: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
+                    f"(mean {a['mean']:+.2f}, {100 * a['f3']:.0f} % within a factor 3 on life)"
+                )
+                assert quoted in line, quoted
+            elif roles:
+                assert f"{route}: calibration tests only" in line, (method, route)
+            else:
+                assert f"{route}:" not in line, (method, route)
+    assert "all" not in {r["group"] for r in read_csv("summary.csv")}  # no wrought + cast row
     cal = {r["method"]: r for r in read_csv("calibration.csv") if r.get("r_c")}
     assert float(cal["ECP-SWT"]["r_c"]) == 0.14 and "$r_c^\\star$ = 0.14 mm (the paper" in readme
     fin = cal["ECP-FIN"]
@@ -187,15 +188,18 @@ def test_readme_notched_comparison_follows_the_data():
 
     from examples.notched_evaluation import read_csv
     from examples.plot_notched_comparison import comparison_table
-    from examples.plot_notched_methods import headline
+    from examples.plot_notched_methods import BASE_ROUTES, headline
 
     readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
     assert "docs/images/notched_methods_comparison.png" in readme
-    table, s = comparison_table(), headline()
-    for method, t in table.items():
-        if t["n"]:
-            assert t["n"] == s[method]["assessed"]["n"]
-            assert t["rms"] == pytest.approx(s[method]["assessed"]["rms"], rel=1e-4)
+    for route in BASE_ROUTES:  # one panel per route, from the route's own summary row
+        table, s = comparison_table(route), headline(route)
+        for method, t in table.items():
+            if t["n"]:
+                assert t["n"] == s[method]["assessed"]["n"]
+                assert t["rms"] == pytest.approx(s[method]["assessed"]["rms"], rel=1e-4)
+            else:
+                assert "assessed" not in s.get(method, {})
     (reason,) = [r["reason"] for r in read_csv("skipped.csv") if r["method"] == "ECP-CAIM"]
     ratio = float(re.search(r"f_-1/t_-1 = ([0-9.]+)", reason).group(1))
     assert f"$f_{{-1}}/t_{{-1}}$ = {ratio:.2f} < 1" in readme
