@@ -59,13 +59,17 @@ def elements(path: Path, x0: float, radius: float, tol: float = 1e-9) -> list[li
     return out
 
 
-def main(argv: list[str] | None = None) -> None:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out_csv", type=Path)
     parser.add_argument("cases", nargs="+", help="CASE=ELEMENTS_CSV (CASE as in cases.csv)")
     parser.add_argument("--radius", type=float, default=0.5, help="kept radius from the root, mm")
     parser.add_argument("--cases-csv", type=Path, default=Path(__file__).with_name("cases.csv"))
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
     geometry = read_cases(args.cases_csv)
     header = [
         "# Element-average stresses of 2D axisymmetric jobs (tools/fe_notched notched_bar_axi,",

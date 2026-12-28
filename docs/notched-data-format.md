@@ -95,8 +95,8 @@ every statistic.
 | `42CrMo4_FABEST_notched` | wrought | FABEST database FAB_v20261014 (doi:10.5281/zenodo.23359038), FAB050-FAB056 and the plain curves of the same lots, by `tools/convert_fabest_notched.py` | 169 (21) | axial or torsion, R = -1 | `FAB050_H20`, `FAB051_V05`, `FAB052_V20`, `FAB055_V0375`, `FAB056_V12` |
 | `CSN411523_Nesladek2024` | wrought | Nesládek et al. 2024, Mendeley Data doi:10.17632/gsyctsgvpj.2 (CC BY 4.0), `FF2.xlsm` cell values | 66 (7) | axial or torsion, R = -1 (plain hollow, V, U, fillet) | none yet |
 | `Steels_Braun2022_weldlike` | mixed: 8 base-metal series wrought, 18 HAZ and WM series welded | Braun et al. 2022, Metals 12:615 (CC BY 4.0), data Zenodo doi:10.5281/zenodo.6020696 (CC BY 4.0) | 340 (43) | axial, R = 0 (series 1-17) or -1 (18-29) | none yet |
-| `En8_FaruqSusmel2019` | wrought | Faruq & Susmel 2019, FFEMS 42:1849, Tables 2-4 of the accepted manuscript (CA rows) | 24 (0) | axial, tension-torsion in and 90° out of phase, R = -1 | none yet |
-| `AM316L_WangWangSusmel2021` | additive (L-PBF) | Wang et al. 2021, IJF 152:106412, Tables 1-4 of the accepted manuscript (CC BY-NC-ND) | 135 (22) | axial, torsion, tension-torsion 0 and 90°; R = -1, 0 | none yet |
+| `En8_FaruqSusmel2019` | wrought | Faruq & Susmel 2019, FFEMS 42:1849, Tables 2-4 of the accepted manuscript (CA rows) | 24 (0) | axial, tension-torsion in and 90° out of phase, R = -1 | `EN8_R150`, `_R300`, `_R600` |
+| `AM316L_WangWangSusmel2021` | additive (L-PBF) | Wang et al. 2021, IJF 152:106412, Tables 1-4 of the accepted manuscript (CC BY-NC-ND) | 135 (22) | axial, torsion, tension-torsion 0 and 90°; R = -1, 0 | `AM316L_R007`, `_R200`, `_R500` |
 
 Known limits of the data, all in the file headers:
 
@@ -141,7 +141,11 @@ Known limits of the data, all in the file headers:
 - The phase sign of the 90° out-of-phase tests of Faruq & Susmel and of Wang et al. is not defined
   by the papers (written +90; a mirror τ → -τ, immaterial for isotropic criteria).
 - Nesládek and Braun have no FE case (`fe_case` empty). En8 and AM 316L link the FE cases of
-  package v7 (`tools/fe_notched`), which have not run yet: none of the four is in the evaluation.
+  package v7 (`tools/fe_notched`), run on 28 December 2026 (`kt_summary_2026-12-28.csv`,
+  `tests/data/notch/en8_*.csv` and `am316l_*.csv`); none of the four is in the evaluation yet.
+  The En8 FE factors differ from the published analytical ones (R6 axial -7 %, R1.5 and R3
+  torsion +24 % and +11 %), and the 0.07 mm root of AM 316L is resolved only by the
+  axisymmetric model (see `tools/fe_notched/README.md`).
 - Not transcribed: the plain per-test data of Susmel & Taylor 2007 and 2008 (not printed); the
   WAAM and PBF-LB/M rows of Braun and the HSi grade of Pedranz 2023 (other materials).
 

@@ -1,0 +1,13 @@
+case,macro,kt_basis,axial_L1,axial_L2,axial_published,axial_mesh_change_pct,axial_vs_published_pct,torsion_L1,torsion_L2,torsion_published,torsion_mesh_change_pct,torsion_vs_published_pct
+EN8_R150,notched_bar,net,2.78345,2.77879,2.69,-0.17,3.3,1.65859,1.65825,1.34,-0.02,23.75
+EN8_R300,notched_bar,net,2.06636,2.06509,2.12,-0.06,-2.59,1.38168,1.3821,1.24,0.03,11.46
+EN8_R600,notched_bar,net,1.59511,1.59436,1.72,-0.05,-7.3,1.21307,1.21306,1.2,-0.0,1.09
+AM316L_R007,notched_bar,,7.52156,7.54811,,0.35,,3.18425,3.20397,,0.62,
+AM316L_R200,notched_bar,,1.78078,1.77395,,-0.38,,1.26736,1.267,,-0.03,
+AM316L_R500,notched_bar,,1.35106,1.35083,,-0.02,,1.12129,1.12111,,-0.02,
+EN8_R150_AXI,notched_bar_axi,net,2.78006,2.78019,2.69,0.0,3.35,1.65781,1.65782,1.34,0.0,23.72
+EN8_R300_AXI,notched_bar_axi,net,2.06518,2.0652,2.12,0.0,-2.58,1.38118,1.38118,1.24,0.0,11.39
+EN8_R600_AXI,notched_bar_axi,net,1.59436,1.59436,1.72,0.0,-7.3,1.21219,1.21218,1.2,-0.0,1.02
+AM316L_R007_AXI,notched_bar_axi,,7.13251,7.16076,,0.4,,3.11249,3.11557,,0.1,
+AM316L_R200_AXI,notched_bar_axi,,1.77401,1.77404,,0.0,,1.26734,1.26736,,0.0,
+AM316L_R500_AXI,notched_bar_axi,,1.35048,1.35049,,0.0,,1.12041,1.12042,,0.0,
