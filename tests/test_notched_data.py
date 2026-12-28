@@ -51,9 +51,13 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
     "En8_FaruqSusmel2019": {"sharp_r1.5": (12, 0), "intermediate_r3": (6, 0), "blunt_r6": (6, 0)},
     "AM316L_WangWangSusmel2021": {"plain": (35, 5), "sharp_r0.07": (40, 7),
                                   "intermediate_r2": (30, 3), "blunt_r5": (30, 7)},
+    "GJS400_BertoLazzarinTovo2014": {"V_r0.095": (78, 7)},
+    "C40_Atzori2006": {},  # curves only: the tests are plotted, not printed
+    "C40_SusmelTaylor2012": {},  # CA curves only; the VA tests are in sources/, not evaluated
 }  # fmt: skip
 OPEN_DATASETS = ("CSN411523_Nesladek2024", "Steels_Braun2022_weldlike", "En8_FaruqSusmel2019",
-                 "AM316L_WangWangSusmel2021")  # fmt: skip
+                 "AM316L_WangWangSusmel2021", "GJS400_BertoLazzarinTovo2014", "C40_Atzori2006",
+                 "C40_SusmelTaylor2012")  # fmt: skip
 
 
 def _load(name):
@@ -340,6 +344,109 @@ def test_wang_wang_susmel_2021_spot_values():
     assert ds.constant("E") == 190800 and ds.summary["nu"]["status"] == "published"
 
 
+def test_berto_lazzarin_tovo_2014_spot_values():
+    """Appendix A, Tables A1-A5 (p.26): net nominal amplitudes, tau_a = lambda sigma_a."""
+    ds = _load("GJS400_BertoLazzarinTovo2014")
+    t = _test(ds, "V_ax_R-1_5")
+    assert (t.sigma_a, t.tau_a, t.R, t.N_f, t.runout) == (108.5, 0, -1, 408_667, False)
+    t = _test(ds, "V_tor_R0_9")
+    assert (t.tau_a, t.tau_m, t.N_f, t.runout) == (90, 90, 5_000_000, True)
+    assert not _test(ds, "V_tor_R-1_9").runout  # 5,055,500 printed without a run-out mark
+    t = _test(ds, "V_l1_R0_ph90_3")
+    assert (t.sigma_a, t.tau_a, t.sigma_m, t.tau_m) == (60, 60, 60, 60)
+    assert (t.phase_deg, t.N_f) == (90, 1_315_000)
+    t = _test(ds, "V_l0.6_R-1_ph0_4")
+    assert (t.sigma_a, t.tau_a, t.phase_deg, t.N_f) == (100, 60, 0, 2_700_000)
+    assert {t.N_f for t in ds.tests if t.runout} == {5_000_000}
+    assert ds.summary["E"]["status"] == "assumed" and ds.constant("sigma_UTS") == 378
+    g = ds.geometry["V_r0.095"]
+    assert (g["kt_axial"], g["kt_torsion"], g["notch_radius"]) == ("7.64", "3.23", "0.095")
+
+
+def test_berto_lazzarin_tovo_2014_table3_fits_are_reproduced():
+    """Table 3 (p.19) from the transcribed tests: least squares of log N on log S over the failures
+    between 1e4 and 5e6 cycles (p.17) gives every printed k and the amplitudes at 1e6, 2e6, 5e6."""
+    import numpy as np
+
+    ds = _load("GJS400_BertoLazzarinTovo2014")
+    table3 = {  # series: (load, R, lambda, phase, k, amplitudes at 1e6, 2e6, 5e6)
+        1: ("axial", -1, 0, 0, 6.22, (100.5, 89.9, 77.6)),
+        2: ("torsion", -1, 0, 0, 13.28, (160.0, 151.9, 141.8)),
+        3: ("axial", 0, 0, 0, 7.02, (63.5, 57.6, 50.5)),
+        4: ("torsion", 0, 0, 0, 13.79, (115.2, 109.6, 102.5)),
+        5: ("axial+torsion", -1, 1, 0, 7.63, (81.0, 74.0, 65.6)),
+        6: ("axial+torsion", -1, 1, 90, 15.44, (86.4, 82.6, 77.8)),
+        7: ("axial+torsion", 0, 1, 0, 10.39, (60.3, 56.4, 51.6)),
+        8: ("axial+torsion", 0, 1, 90, 9.95, (57.1, 53.3, 48.6)),
+        9: ("axial+torsion", -1, 0.6, 0, 11.57, (105.9, 99.7, 92.1)),
+        10: ("axial+torsion", -1, 0.6, 90, 9.75, (92.2, 85.9, 78.2)),
+    }  # fmt: skip
+    for series, (load, R, lam, phase, k, amplitudes) in table3.items():
+        sel = [t for t in ds.tests
+               if t.load == load and t.R == R and t.phase_deg == phase and not t.runout
+               and 1e4 <= t.N_f <= 5e6 and (lam == 0 or t.tau_a == pytest.approx(lam * t.sigma_a))]  # fmt: skip
+        s = np.log10([t.tau_a if load == "torsion" else t.sigma_a for t in sel])
+        slope, intercept = np.polyfit(s, np.log10([t.N_f for t in sel]), 1)
+        assert -slope == pytest.approx(k, abs=0.005), series
+        for N, amplitude in zip((1e6, 2e6, 5e6), amplitudes):
+            assert 10 ** ((intercept - np.log10(N)) / -slope) == pytest.approx(amplitude, abs=0.05)
+
+
+def test_c40_curve_only_datasets():
+    """Atzori et al. 2006 and Susmel & Taylor 2012 print fitted curves, not per-test values (CA)."""
+    ds = _load("C40_Atzori2006")
+    assert ds.tests == [] and "NO PER-TEST VALUES" in " ".join(ds.header["tests"])
+    curves = {
+        (c["specimen_type"], c["load"], c["R"], c["note"].split(":")[0]): c for c in ds.curves
+    }
+    c = curves[("V_r0.5", "axial", "-1", "Kf 2.24")]
+    assert (c["k"], c["amplitude_A"], c["N_A"], c["n_data"]) == ("4.62", "117.8", "2000000", "14")
+    c = curves[("V_r0.5", "axial+torsion", "0", "series 4")]
+    assert (c["k"], c["amplitude_A"], c["T"], c["n_data"]) == ("5.27", "66.8", "1.514", "16")
+    assert ds.geometry["shoulder_r0.5"]["kt_torsion"] == "1.82" and ds.constant("E") == 206000
+    ds = _load("C40_SusmelTaylor2012")
+    assert ds.tests == [] and ds.constant("sigma_UTS") == 852
+    sharp = [c for c in ds.curves if c["specimen_type"] == "sharp_r0.225"]
+    assert [(c["k"], c["amplitude_A"], c["N_A"]) for c in sharp] == [("4.2", "97.8", "1000000")]
+    assert ds.geometry["blunt_r3"]["kt_axial"] == "1.62" and ds.summary["nu"]["status"] == "assumed"
+
+
+def _source_rows(path):
+    import csv
+
+    with open(ROOT / "Experimental_Data" / "sources" / path, encoding="utf-8") as fh:
+        lines = [line for line in fh if not line.startswith("#")]
+    return list(csv.DictReader(lines))
+
+
+def test_variable_amplitude_tables_are_kept_apart():
+    """VA tests the notched format cannot represent: transcribed in sources/, used by no dataset."""
+    rows = _source_rows("SusmelTaylor2012/c40_notched_va_tables2-4.csv")
+    assert len(rows) == 124  # abstract: 124 experimental results
+    assert Counter(r["specimen_type"] for r in rows) == {
+        "sharp_r0.225": 42, "intermediate_r1.2": 41, "blunt_r3": 41}  # fmt: skip
+    assert set(Counter(r["specimen_type"] for r in rows)) <= set(
+        _load("C40_SusmelTaylor2012").geometry
+    )
+    (r,) = [r for r in rows if r["code"] == "BB_13"]
+    assert (r["sigma_a_max_MPa"], r["sigma_m_MPa"], r["tau_a_max_MPa"], r["tau_m_MPa"],
+            r["delta_deg"], r["F"], r["N_f"]) == ("117.9", "23.6", "226.4", "45.3", "90", "1", "344115")  # fmt: skip
+    (r,) = [r for r in rows if r["code"] == "S13_VA"]
+    assert (r["spectrum"], r["sigma_a_max_MPa"], r["N_f"], r["delta_deg"]) == (
+        "1000RD",
+        "219.0",
+        "391420",
+        "",
+    )
+    rows = _source_rows("GatesFatemi2018/al2024_t3_notched_va_table1.csv")
+    assert len(rows) == 17
+    (r,) = [r for r in rows if r["specimen_id"] == "T 92"]
+    assert (r["sigma_min_MPa"], r["tau_min_MPa"], r["exp_life_blocks"]) == ("-77", "-24", "23.90")
+    header = " ".join(_load("C40_SusmelTaylor2012").header["tests"])
+    assert "sources/SusmelTaylor2012/c40_notched_va_tables2-4.csv" in header
+    assert "NO EVALUATION USES THEM" in header
+
+
 # ------------------------------------------------------------------ production route (d165)
 
 ROUTES = {  # dataset -> production_route of the summary (mixed: per series in geometry.csv)
@@ -347,7 +454,8 @@ ROUTES = {  # dataset -> production_route of the summary (mixed: per series in g
     "GJS600_Pedranz2023": "cast", "AISI316L_Braun2024": "wrought",
     "42CrMo4_FABEST_notched": "wrought", "CSN411523_Nesladek2024": "wrought",
     "Steels_Braun2022_weldlike": "mixed", "En8_FaruqSusmel2019": "wrought",
-    "AM316L_WangWangSusmel2021": "additive",
+    "AM316L_WangWangSusmel2021": "additive", "GJS400_BertoLazzarinTovo2014": "cast",
+    "C40_Atzori2006": "wrought", "C40_SusmelTaylor2012": "wrought",
 }  # fmt: skip
 #: Braun et al. 2022, Tables 1-2 p.4 and pp.5-6: base metal from non-welded plates (Table 2)
 BRAUN_BASE_SERIES = {4, 13, 14, 15, 18, 19, 20, 21}

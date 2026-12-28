@@ -1,0 +1,10 @@
+# Berto F., Lazzarin P., Tovo R. (2014), Int J Fatigue 67:15-27, doi:10.1016/j.ijfatigue.2014.01.013 (paper supplied by the maintainer,
+# paywalled, not committed; PDF sha256 2542511923982ec539e987ca44d7ffb347b9350bcd27a6fff35ba75059e6f117). Page numbers are journal pages.
+# Fig. 2 p.18: gross diameter 20 mm, V-notch depth 4 mm (net diameter 12 mm, p.17), opening angle 90 deg, notch tip radius
+# by EDM 'always less than 0.1 mm', measured mean 0.095 mm (+-5 % accuracy, p.17; Fig. 3b shows 0.092 mm on one specimen).
+# Kt,n = 7.64 tension, 3.23 torsion on the net section (Fig. 2 caption; method not stated). Specimen length and grips not
+# given. fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type). FE model needed: one
+# axisymmetric V-notched bar (axial, and torsion as a generalised-axisymmetric or 3D model), D 20 / d 12, 90 deg, rho
+# 0.095 mm; the notch zone is fully defined, the overall length is not (a length of several diameters suffices).
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+V_r0.095,"circumferentially V-notched round bar, rho = 0.095 mm (mean), 90 deg, depth 4 mm, d_g = 20, d_n = 12 mm",,,0.095,90,7.64,3.23,net,net,Fig. 2 p.18; p.17,published,"radius: measured mean of EDM notches (nominal < 0.1 mm); fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"

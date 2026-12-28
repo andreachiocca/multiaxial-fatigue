@@ -1,0 +1,40 @@
+# Gates N.R., Fatemi A. (2018), Multiaxial variable amplitude fatigue life analysis using the critical plane approach, Part II:
+# notched specimen experiments and life estimations, Int J Fatigue 106:56-69, doi:10.1016/j.ijfatigue.2017.09.009 (paper
+# supplied by the maintainer, paywalled, not committed; PDF sha256
+# b43084bcaf252ef881ba97131f35187472bc570fed6f61850da4f1ac7c3fac17). Journal pages.
+# VARIABLE-AMPLITUDE TESTS, KEPT APART: NO EVALUATION USES THEM. Table 1 (p.59): the 17 notched tests, read on the text
+# layer and checked on the page image (minus signs read on the image). Material: the 2024-T3 drawn tubing of
+# 23_Al2024_T3_Gates (same authors and material; Gates & Fatemi 2014, doi:10.1016/j.ijfatigue.2014.01.014, Table 1 p.4:
+# Sy 330, Su 495 MPa, E 73.7 GPa, G 27.4 GPa, nu 0.343). Specimen (Fig. 1 p.58): thin-walled tube, OD 29, ID 25.4
+# (left as received), gauge length 30, R100 transitions to OD 34.5 grips, overall 180 mm, one transverse hole d 3.2 mm
+# through one wall; fully polished. Kt,a = 3.22 and Kt,t = 3.83 (FE, gross section, maximum principal stress along the
+# bore, Fig. 1); Gates & Fatemi 2014 (p.7) give 3.25 and 4.22 (von Mises at mid-thickness) and handbook 3.21 and 3.89.
+# Columns: channels and scale factor of the service loading history (Part I of the paper; plotted in its refs. [23]
+# Eng Fract Mech 174:80 and [28] Procedia Eng 101:159): 436,098 axial and 422,071 shear rainflow cycles per block; 'Edited' histories keep
+# about 90 % of the damage: 28,614 axial and 22,833 shear cycles for the edited axial/combined history, 20,737 shear
+# cycles for the edited shear history, p.58); nominal axial and shear stresses = largest and smallest values over the
+# whole history (gross section, footnote *); exp_life_blocks = experimental life in blocks to a 0.2 mm crack from the
+# hole edge (footnote **); est_* = the paper's modified Fatemi-Socie estimates (blocks) with uniaxial e-N, shear g-N and
+# 0.2 mm shear g-N properties ('-' for T 35, left empty). Empty stress cells: channel not loaded ('--').
+# The history itself is not printed in the paper, so these tests cannot be written in the notched format. Gates &
+# Fatemi 2014 tested the same notched tubes under constant amplitude (axial, torsion, in-phase and 90 deg out-of-phase,
+# R = -1, k = S_T/S_A = 0.577) but prints those tests only in life-prediction plots (Figs. 11, 12, 14): no CA notched
+# dataset can be built from the two papers.
+specimen_id,channels,scale,sigma_max_MPa,sigma_min_MPa,tau_max_MPa,tau_min_MPa,exp_life_blocks,est_uniaxial_eN_blocks,est_shear_gN_blocks,est_shear_gN_0.2mm_blocks,source
+T 35,Axial,2.6,376,-133,,,0.18,,,,Table 1 p.59
+T 30,Axial,2.2,319,-113,,,0.51,0.52,1.46,0.37,Table 1 p.59
+T 36,Axial,1.75,253,-90,,,4.64,2.75,7.35,1.81,Table 1 p.59
+T 47,Axial,1.75,253,-90,,,2.00,2.75,7.35,1.81,Table 1 p.59
+T 69,Edited Axial,1.75,253,-90,,,7.92,3.96,12.71,2.71,Table 1 p.59
+T 90,Edited Axial,1.75,253,-90,,,7.67,3.96,12.71,2.71,Table 1 p.59
+T 31,Shear,3.5,,,235,-56,0.39,0.37,1.28,0.31,Table 1 p.59
+T 34,Shear,2.5,,,168,-40,3.09,3.60,10.10,2.17,Table 1 p.59
+T 46,Shear,2.5,,,168,-40,2.52,3.60,10.10,2.17,Table 1 p.59
+T 91,Edited Shear,2.5,,,168,-40,2.74,3.67,11.11,2.26,Table 1 p.59
+T 93,Edited Shear,2.5,,,168,-40,4.48,3.67,11.11,2.26,Table 1 p.59
+T 39,Combined,2.0,290,-103,134,-32,0.56,0.91,2.97,0.69,Table 1 p.59
+T 38,Combined,2.0,290,-103,134,-32,0.71,0.91,2.97,0.69,Table 1 p.59
+T 41,Combined,1.5,217,-77,101,-24,6.07,8.24,21.33,5.03,Table 1 p.59
+T 48,Combined,1.5,217,-77,101,-24,6.34,8.24,21.33,5.03,Table 1 p.59
+T 94,Edited Combined,1.5,217,-77,101,-24,9.62,11.00,31.62,6.75,Table 1 p.59
+T 92,Edited Combined,1.5,217,-77,101,-24,23.90,11.00,31.62,6.75,Table 1 p.59

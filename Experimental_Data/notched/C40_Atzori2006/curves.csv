@@ -1,0 +1,18 @@
+# Atzori B., Berto F., Lazzarin P., Quaresimin M. (2006), Int J Fatigue 28:485-493, doi:10.1016/j.ijfatigue.2005.05.010 (paper supplied
+# by the maintainer, paywalled, not committed; PDF sha256 95336725ffbfc3847e0c802d35bf661e0d49c53285ca6e570ee072804e8638f8). Journal pages.
+# Tables 2-4 pp.487-489: fitted curves N_f = N_A (amplitude_A / amplitude)^k, P_S = 50 %, amplitude_A at N_A = 2e6,
+# nominal amplitudes on the net section; T = scatter index of the amplitude, 10-90 % survival. Tension-torsion series
+# (Table 4): biaxiality lambda = sigma_a/tau_a = 1 (p.485; equal amplitudes), amplitude_A = sigma_A; phase and Kf in the
+# note. Table 2 prints k 4.6 and 17.1, Fig. 3 4.62 and 17.09 (the more precise values are kept). The pooled series 1+2
+# and 3+4 of Table 4 (phases pooled: k 6.61, sigma_A 99.0 MPa; k 5.23, 66.7 MPa) are not repeated here. The text layer
+# drops the minus sign (R = K1 is R = -1).
+specimen_type,load,R,k,amplitude_A,N_A,T,n_data,source,note
+plain,axial,-1,17.09,264.2,2000000,1.17,13,Table 2 p.487; Fig. 3 p.488,
+V_r0.5,axial,-1,4.62,117.8,2000000,1.35,14,Table 2 p.487; Fig. 3 p.488,Kf 2.24
+plain,torsion,-1,18.2,195.8,2000000,1.09,14,Table 2 p.487; Fig. 4 p.488,
+V_r0.5,torsion,-1,8.2,152.8,2000000,1.36,12,Table 2 p.487; Fig. 4 p.488,Kf 1.28
+shoulder_r0.5,torsion,-1,9.13,155.7,2000000,1.28,10,Table 3 p.488; Fig. 6 p.489,Kf 1.26
+V_r0.5,axial+torsion,-1,5.75,101.0,2000000,1.809,13,Table 4 p.489; Fig. 7,"series 1: lambda = 1, phase 0"
+V_r0.5,axial+torsion,-1,7.97,99.6,2000000,1.543,12,Table 4 p.489; Fig. 7,"series 2: lambda = 1, phase 90 deg"
+V_r0.5,axial+torsion,0,4.96,67.9,2000000,1.206,9,Table 4 p.489; Fig. 8,"series 3: lambda = 1, phase 0"
+V_r0.5,axial+torsion,0,5.27,66.8,2000000,1.514,16,Table 4 p.489; Fig. 8,"series 4: lambda = 1, phase 90 deg"

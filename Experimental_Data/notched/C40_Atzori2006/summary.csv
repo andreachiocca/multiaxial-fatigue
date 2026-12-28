@@ -1,0 +1,11 @@
+# Atzori B., Berto F., Lazzarin P., Quaresimin M. (2006), Int J Fatigue 28:485-493, doi:10.1016/j.ijfatigue.2005.05.010 (paper supplied
+# by the maintainer, paywalled, not committed; PDF sha256 95336725ffbfc3847e0c802d35bf661e0d49c53285ca6e570ee072804e8638f8). Journal pages.
+# Table 1 p.487 (mean values of static tests).
+quantity,value,unit,source,status
+material,"C40 carbon steel, normalised",,Abstract; p.487; Table 1 p.487,published
+production_route,wrought,,"p.487: bars obtained by drawing (ferrite-pearlite bands along the bar axis), normalised (Fig. 2)",published
+reference,doi:10.1016/j.ijfatigue.2005.05.010,,,published
+E,206000,MPa,Table 1 p.487,published
+nu,0.3,-,"p.490: the value used for the SED parameters e1, e3 (nu = 0.3, plane strain)",published
+sigma_UTS,715,MPa,Table 1 p.487,published
+sigma_y,537,MPa,"Table 1 p.487 (sigma_p0.2)",published

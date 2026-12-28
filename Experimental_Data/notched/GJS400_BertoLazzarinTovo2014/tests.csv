@@ -1,0 +1,94 @@
+# Berto F., Lazzarin P., Tovo R. (2014), Int J Fatigue 67:15-27, doi:10.1016/j.ijfatigue.2014.01.013 (paper supplied by the maintainer,
+# paywalled, not committed; PDF sha256 2542511923982ec539e987ca44d7ffb347b9350bcd27a6fff35ba75059e6f117). Page numbers are journal pages.
+# Appendix A, Tables A1-A5 (p.26), read on the text layer and checked on the page image (the text layer drops the minus
+# sign: R = 1 there is R = -1). EN-GJS400 ductile cast iron, circumferentially V-notched round bars (Fig. 2): one geometry,
+# 10 series (Table 3 p.19). Nominal stress amplitudes on the net section d_n = 12 mm (Tables A1-A2 captions; p.17: the
+# nominal shear stress is the torque amplitude over pi 12^3/16). Multiaxial blocks print sigma_a only; tau_a = lambda
+# sigma_a (lambda = tau_a/sigma_a, Nomenclature p.16 and p.18). R applies to both channels (p.17); means derived from R.
+# Phase: Fig. 4b p.19 draws sigma = sin t and tau = cos t, so the torsion leads: phase_deg = +90 (repository convention).
+# Load control, 3-10 Hz depending on the load (p.17). N_f: cycles to failure (complete separation not stated). Run-outs:
+# the rows printed '5,000,000 Run out' (7). The row 'Torsion R = -1, 140 MPa, 5,055,500' carries no run-out mark and is
+# kept as a failure. Table 3 fits 'all failures from 1e4 to 5e6' cycles (p.17): the least-squares line of log N on log S
+# of the failures in that window reproduces every k and the three amplitudes of Table 3 to the printed digits; it leaves
+# out 5,055,500 (series 2), 9300 (series 6) and 9000 (series 7), which stay here as printed failures.
+# Test counts agree with the 'No spec.' column of Table 3 (7, 9, 6, 9, 12, 13, 7, 6, 5, 4: 78 tests, run-outs included).
+# No overlap: EN-GJS400 (Padova and Ferrara) is another grade, laboratory and geometry than GJS600_Pedranz2023 (EN-GJS-600-3).
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note
+V_ax_R-1_1,V_r0.095,axial,-1,160,0,0,0,0,0,0,3-10,40194,0,,Table A1 p.26,Table 3 series 1; row 1 of its block
+V_ax_R-1_2,V_r0.095,axial,-1,160,0,0,0,0,0,0,3-10,86632,0,,Table A1 p.26,Table 3 series 1; row 2 of its block
+V_ax_R-1_3,V_r0.095,axial,-1,130,0,0,0,0,0,0,3-10,159000,0,,Table A1 p.26,Table 3 series 1; row 3 of its block
+V_ax_R-1_4,V_r0.095,axial,-1,130,0,0,0,0,0,0,3-10,193903,0,,Table A1 p.26,Table 3 series 1; row 4 of its block
+V_ax_R-1_5,V_r0.095,axial,-1,108.5,0,0,0,0,0,0,3-10,408667,0,,Table A1 p.26,Table 3 series 1; row 5 of its block
+V_ax_R-1_6,V_r0.095,axial,-1,108.5,0,0,0,0,0,0,3-10,1091520,0,,Table A1 p.26,Table 3 series 1; row 6 of its block
+V_ax_R-1_7,V_r0.095,axial,-1,80,0,0,0,0,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A1 p.26,Table 3 series 1; row 7 of its block
+V_ax_R0_1,V_r0.095,axial,0,100,0,0,100,0,0,0,3-10,46121,0,,Table A1 p.26,Table 3 series 3; row 1 of its block
+V_ax_R0_2,V_r0.095,axial,0,80,0,0,80,0,0,0,3-10,136081,0,,Table A1 p.26,Table 3 series 3; row 2 of its block
+V_ax_R0_3,V_r0.095,axial,0,70,0,0,70,0,0,0,3-10,709456,0,,Table A1 p.26,Table 3 series 3; row 3 of its block
+V_ax_R0_4,V_r0.095,axial,0,60,0,0,60,0,0,0,3-10,1389281,0,,Table A1 p.26,Table 3 series 3; row 4 of its block
+V_ax_R0_5,V_r0.095,axial,0,60,0,0,60,0,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A1 p.26,Table 3 series 3; row 5 of its block
+V_ax_R0_6,V_r0.095,axial,0,50,0,0,50,0,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A1 p.26,Table 3 series 3; row 6 of its block
+V_tor_R-1_1,V_r0.095,torsion,-1,0,220,0,0,0,0,0,3-10,10000,0,,Table A2 p.26,Table 3 series 2; row 1 of its block
+V_tor_R-1_2,V_r0.095,torsion,-1,0,200,0,0,0,0,0,3-10,38500,0,,Table A2 p.26,Table 3 series 2; row 2 of its block
+V_tor_R-1_3,V_r0.095,torsion,-1,0,200,0,0,0,0,0,3-10,45750,0,,Table A2 p.26,Table 3 series 2; row 3 of its block
+V_tor_R-1_4,V_r0.095,torsion,-1,0,180,0,0,0,0,0,3-10,338500,0,,Table A2 p.26,Table 3 series 2; row 4 of its block
+V_tor_R-1_5,V_r0.095,torsion,-1,0,180,0,0,0,0,0,3-10,350000,0,,Table A2 p.26,Table 3 series 2; row 5 of its block
+V_tor_R-1_6,V_r0.095,torsion,-1,0,180,0,0,0,0,0,3-10,285000,0,,Table A2 p.26,Table 3 series 2; row 6 of its block
+V_tor_R-1_7,V_r0.095,torsion,-1,0,160,0,0,0,0,0,3-10,980000,0,,Table A2 p.26,Table 3 series 2; row 7 of its block
+V_tor_R-1_8,V_r0.095,torsion,-1,0,140,0,0,0,0,0,3-10,3698000,0,,Table A2 p.26,Table 3 series 2; row 8 of its block
+V_tor_R-1_9,V_r0.095,torsion,-1,0,140,0,0,0,0,0,3-10,5055500,0,,Table A2 p.26,"Table 3 series 2; row 9 of its block; printed without 'Run out' (kept as a failure); outside the 1e4-5e6 window of the Table 3 fit (p.17)"
+V_tor_R0_1,V_r0.095,torsion,0,0,150,0,0,150,0,0,3-10,21000,0,,Table A2 p.26,Table 3 series 4; row 1 of its block
+V_tor_R0_2,V_r0.095,torsion,0,0,140,0,0,140,0,0,3-10,61890,0,,Table A2 p.26,Table 3 series 4; row 2 of its block
+V_tor_R0_3,V_r0.095,torsion,0,0,140,0,0,140,0,0,3-10,73000,0,,Table A2 p.26,Table 3 series 4; row 3 of its block
+V_tor_R0_4,V_r0.095,torsion,0,0,130,0,0,130,0,0,3-10,286830,0,,Table A2 p.26,Table 3 series 4; row 4 of its block
+V_tor_R0_5,V_r0.095,torsion,0,0,120,0,0,120,0,0,3-10,597350,0,,Table A2 p.26,Table 3 series 4; row 5 of its block
+V_tor_R0_6,V_r0.095,torsion,0,0,110,0,0,110,0,0,3-10,1663000,0,,Table A2 p.26,Table 3 series 4; row 6 of its block
+V_tor_R0_7,V_r0.095,torsion,0,0,110,0,0,110,0,0,3-10,1720000,0,,Table A2 p.26,Table 3 series 4; row 7 of its block
+V_tor_R0_8,V_r0.095,torsion,0,0,100,0,0,100,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A2 p.26,Table 3 series 4; row 8 of its block
+V_tor_R0_9,V_r0.095,torsion,0,0,90,0,0,90,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A2 p.26,Table 3 series 4; row 9 of its block
+V_l1_R-1_ph0_1,V_r0.095,axial+torsion,-1,140,140,0,0,0,0,0,3-10,16400,0,,Table A3 p.26,"Table 3 series 5; row 1 of its block; printed sigma_a 140 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_2,V_r0.095,axial+torsion,-1,130,130,0,0,0,0,0,3-10,28500,0,,Table A3 p.26,"Table 3 series 5; row 2 of its block; printed sigma_a 130 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_3,V_r0.095,axial+torsion,-1,120,120,0,0,0,0,0,3-10,46800,0,,Table A3 p.26,"Table 3 series 5; row 3 of its block; printed sigma_a 120 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_4,V_r0.095,axial+torsion,-1,110,110,0,0,0,0,0,3-10,103000,0,,Table A3 p.26,"Table 3 series 5; row 4 of its block; printed sigma_a 110 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_5,V_r0.095,axial+torsion,-1,100,100,0,0,0,0,0,3-10,229000,0,,Table A3 p.26,"Table 3 series 5; row 5 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_6,V_r0.095,axial+torsion,-1,100,100,0,0,0,0,0,3-10,297500,0,,Table A3 p.26,"Table 3 series 5; row 6 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_7,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,0,3-10,68500,0,,Table A3 p.26,"Table 3 series 5; row 7 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_8,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,0,3-10,520000,0,,Table A3 p.26,"Table 3 series 5; row 8 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_9,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,0,3-10,602000,0,,Table A3 p.26,"Table 3 series 5; row 9 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_10,V_r0.095,axial+torsion,-1,80,80,0,0,0,0,0,3-10,1361500,0,,Table A3 p.26,"Table 3 series 5; row 10 of its block; printed sigma_a 80 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_11,V_r0.095,axial+torsion,-1,80,80,0,0,0,0,0,3-10,1998000,0,,Table A3 p.26,"Table 3 series 5; row 11 of its block; printed sigma_a 80 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph0_12,V_r0.095,axial+torsion,-1,70,70,0,0,0,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A3 p.26,"Table 3 series 5; row 12 of its block; printed sigma_a 70 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_1,V_r0.095,axial+torsion,-1,120,120,0,0,0,0,90,3-10,10100,0,,Table A3 p.26,"Table 3 series 6; row 1 of its block; printed sigma_a 120 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_2,V_r0.095,axial+torsion,-1,120,120,0,0,0,0,90,3-10,10440,0,,Table A3 p.26,"Table 3 series 6; row 2 of its block; printed sigma_a 120 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_3,V_r0.095,axial+torsion,-1,110,110,0,0,0,0,90,3-10,17500,0,,Table A3 p.26,"Table 3 series 6; row 3 of its block; printed sigma_a 110 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_4,V_r0.095,axial+torsion,-1,110,110,0,0,0,0,90,3-10,16500,0,,Table A3 p.26,"Table 3 series 6; row 4 of its block; printed sigma_a 110 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_5,V_r0.095,axial+torsion,-1,100,100,0,0,0,0,90,3-10,9300,0,,Table A3 p.26,"Table 3 series 6; row 5 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1; below 1e4 cycles: outside the window of the Table 3 fit (p.17)"
+V_l1_R-1_ph90_6,V_r0.095,axial+torsion,-1,100,100,0,0,0,0,90,3-10,56700,0,,Table A3 p.26,"Table 3 series 6; row 6 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_7,V_r0.095,axial+torsion,-1,100,100,0,0,0,0,90,3-10,30000,0,,Table A3 p.26,"Table 3 series 6; row 7 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_8,V_r0.095,axial+torsion,-1,95,95,0,0,0,0,90,3-10,472480,0,,Table A3 p.26,"Table 3 series 6; row 8 of its block; printed sigma_a 95 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_9,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,90,3-10,444900,0,,Table A3 p.26,"Table 3 series 6; row 9 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_10,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,90,3-10,620000,0,,Table A3 p.26,"Table 3 series 6; row 10 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_11,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,90,3-10,607000,0,,Table A3 p.26,"Table 3 series 6; row 11 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_12,V_r0.095,axial+torsion,-1,90,90,0,0,0,0,90,3-10,1104000,0,,Table A3 p.26,"Table 3 series 6; row 12 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R-1_ph90_13,V_r0.095,axial+torsion,-1,85,85,0,0,0,0,90,3-10,1200000,0,,Table A3 p.26,"Table 3 series 6; row 13 of its block; printed sigma_a 85 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_1,V_r0.095,axial+torsion,0,80,80,0,80,80,0,0,3-10,43525,0,,Table A4 p.26,"Table 3 series 7; row 1 of its block; printed sigma_a 80 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_2,V_r0.095,axial+torsion,0,90,90,0,90,90,0,0,3-10,20535,0,,Table A4 p.26,"Table 3 series 7; row 2 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_3,V_r0.095,axial+torsion,0,60,60,0,60,60,0,0,3-10,1410000,0,,Table A4 p.26,"Table 3 series 7; row 3 of its block; printed sigma_a 60 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_4,V_r0.095,axial+torsion,0,70,70,0,70,70,0,0,3-10,180000,0,,Table A4 p.26,"Table 3 series 7; row 4 of its block; printed sigma_a 70 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_5,V_r0.095,axial+torsion,0,70,70,0,70,70,0,0,3-10,173000,0,,Table A4 p.26,"Table 3 series 7; row 5 of its block; printed sigma_a 70 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph0_6,V_r0.095,axial+torsion,0,100,100,0,100,100,0,0,3-10,9000,0,,Table A4 p.26,"Table 3 series 7; row 6 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 1; below 1e4 cycles: outside the window of the Table 3 fit (p.17)"
+V_l1_R0_ph0_7,V_r0.095,axial+torsion,0,60,60,0,60,60,0,0,3-10,1040000,0,,Table A4 p.26,"Table 3 series 7; row 7 of its block; printed sigma_a 60 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_1,V_r0.095,axial+torsion,0,70,70,0,70,70,0,90,3-10,99000,0,,Table A4 p.26,"Table 3 series 8; row 1 of its block; printed sigma_a 70 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_2,V_r0.095,axial+torsion,0,90,90,0,90,90,0,90,3-10,15500,0,,Table A4 p.26,"Table 3 series 8; row 2 of its block; printed sigma_a 90 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_3,V_r0.095,axial+torsion,0,60,60,0,60,60,0,90,3-10,1315000,0,,Table A4 p.26,"Table 3 series 8; row 3 of its block; printed sigma_a 60 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_4,V_r0.095,axial+torsion,0,80,80,0,80,80,0,90,3-10,35000,0,,Table A4 p.26,"Table 3 series 8; row 4 of its block; printed sigma_a 80 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_5,V_r0.095,axial+torsion,0,70,70,0,70,70,0,90,3-10,69000,0,,Table A4 p.26,"Table 3 series 8; row 5 of its block; printed sigma_a 70 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l1_R0_ph90_6,V_r0.095,axial+torsion,0,60,60,0,60,60,0,90,3-10,510000,0,,Table A4 p.26,"Table 3 series 8; row 6 of its block; printed sigma_a 60 MPa, tau_a = lambda sigma_a with lambda = 1"
+V_l0.6_R-1_ph0_1,V_r0.095,axial+torsion,-1,140,84,0,0,0,0,0,3-10,50500,0,,Table A5 p.26,"Table 3 series 9; row 1 of its block; printed sigma_a 140 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph0_2,V_r0.095,axial+torsion,-1,120,72,0,0,0,0,0,3-10,170000,0,,Table A5 p.26,"Table 3 series 9; row 2 of its block; printed sigma_a 120 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph0_3,V_r0.095,axial+torsion,-1,110,66,0,0,0,0,0,3-10,494000,0,,Table A5 p.26,"Table 3 series 9; row 3 of its block; printed sigma_a 110 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph0_4,V_r0.095,axial+torsion,-1,100,60,0,0,0,0,0,3-10,2700000,0,,Table A5 p.26,"Table 3 series 9; row 4 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph0_5,V_r0.095,axial+torsion,-1,80,48,0,0,0,0,0,3-10,5000000,1,marked 'Run out' in the source,Table A5 p.26,"Table 3 series 9; row 5 of its block; printed sigma_a 80 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph90_1,V_r0.095,axial+torsion,-1,140,84,0,0,0,0,90,3-10,22630,0,,Table A5 p.26,"Table 3 series 10; row 1 of its block; printed sigma_a 140 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph90_2,V_r0.095,axial+torsion,-1,120,72,0,0,0,0,90,3-10,47200,0,,Table A5 p.26,"Table 3 series 10; row 2 of its block; printed sigma_a 120 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph90_3,V_r0.095,axial+torsion,-1,110,66,0,0,0,0,90,3-10,165000,0,,Table A5 p.26,"Table 3 series 10; row 3 of its block; printed sigma_a 110 MPa, tau_a = lambda sigma_a with lambda = 0.6"
+V_l0.6_R-1_ph90_4,V_r0.095,axial+torsion,-1,100,60,0,0,0,0,90,3-10,598500,0,,Table A5 p.26,"Table 3 series 10; row 4 of its block; printed sigma_a 100 MPa, tau_a = lambda sigma_a with lambda = 0.6"

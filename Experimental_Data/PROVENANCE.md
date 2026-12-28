@@ -180,20 +180,54 @@ copy. "Inferred" entries rest on the material designation and need the source to
 | `42CrMo4_FABEST_notched` | wrought | 42CrMo4+QT, FABEST | stated in the source |
 | `AISI316L_Braun2024` | wrought | hot-rolled and annealed 316L sheet, wrought rows only | stated in the source |
 | `AM316L_WangWangSusmel2021` | additive | L-PBF (SLM) AISI 316L, annealed, machined | stated in the source |
+| `C40_Atzori2006` | wrought | C40 carbon steel, drawn bars, normalised | stated in the source (p. 487) |
+| `C40_SusmelTaylor2012` | wrought | C40 medium-carbon steel | inferred from the material designation, to be confirmed |
 | `CSN411523_Nesladek2024` | wrought | CSN 41 1523 structural steel | inferred from the material designation, to be confirmed |
 | `En3B_SusmelTaylor2007` | wrought | En3B cold-rolled low-carbon steel | stated in the source |
 | `En3B_SusmelTaylor2008` | wrought | En3B cold-rolled low-carbon steel | stated in the source |
 | `En8_FaruqSusmel2019` | wrought | En8 medium-carbon steel | inferred from the material designation, to be confirmed |
+| `GJS400_BertoLazzarinTovo2014` | cast | EN-GJS400 ductile (spheroidal graphite) cast iron | stated in the source |
 | `GJS600_Pedranz2023` | cast | EN-GJS-600 ductile cast iron, heavy section | stated in the source |
 | `Steels_Braun2022_weldlike` | mixed | six steels; base-metal series (non-welded plate) and welded series (butt joints, HAZ or weld metal, stress relieved); each series is one material state with its own route, never pooled | stated in the source |
 
 The homepage ranking holds wrought material only. Cast: `12_GGG60` (under review) and `11_GJS600`
-(notched only; plain cast-iron failures start at casting defects). Additive: `30_18Ni300_LPBF_Karolczuk`
+(notched only; plain cast-iron failures start at casting defects) and the notched `GJS400_BertoLazzarinTovo2014`. Additive: `30_18Ni300_LPBF_Karolczuk`
 and the notched `AM316L_WangWangSusmel2021`. Mixed: the notched
 `Steels_Braun2022_weldlike` (welded HAZ and weld-metal series, and base-metal series, each with its own
 route). For notched datasets the source of truth is the `production_route` of their `summary.csv`
 (d165, PR #237); the JSON entries are transitional and a test requires the two to agree. Open:
 `8_AISI316L` (SA-312 covers seamless and welded pipe).
+
+## Notched base and cast papers of 28 December 2026 (C40, EN-GJS400, 2024-T3)
+
+Five papers supplied by the maintainer (paywalled: the PDFs are not committed; each file header cites
+doi, table and page and the SHA-256 of the PDF read). Text layers were read and every table checked on
+the page image; the text layers drop the minus sign.
+
+| Paper | What it prints | Where it went |
+|---|---|---|
+| Berto, Lazzarin & Tovo 2014, IJF 67:15, doi:10.1016/j.ijfatigue.2014.01.013 | 78 notched tests (7 run-outs), Appendix A p. 26; curves Table 3 | `notched/GJS400_BertoLazzarinTovo2014` (cast) |
+| Atzori, Berto, Lazzarin & Quaresimin 2006, IJF 28:485, doi:10.1016/j.ijfatigue.2005.05.010 | curves only (Tables 2-4); tests in Figs. 3-8 | `notched/C40_Atzori2006` (wrought, curves only) |
+| Susmel & Taylor 2012, IJF 38:7, doi:10.1016/j.ijfatigue.2011.11.015 | CA curves only (Table 1); 124 VA tests (Tables 2-4) | `notched/C40_SusmelTaylor2012` (curves only); VA tests in `sources/SusmelTaylor2012/` |
+| Gates & Fatemi 2014, IJF 67:2, doi:10.1016/j.ijfatigue.2014.01.014 | material, geometry, Kt; CA notched tests only in life-prediction plots | nothing imported (cited in the 2018 transcription) |
+| Gates & Fatemi 2018, IJF 106:56, doi:10.1016/j.ijfatigue.2017.09.009 | 17 notched VA tests (Table 1) | `sources/GatesFatemi2018/` |
+
+**Overlaps.** None with the repository: Berto 2014 is EN-GJS400 (Padova-Ferrara), not the EN-GJS-600
+of `GJS600_Pedranz2023` and `11_GJS600` (Trento), and its geometry differs; Susmel & Taylor 2012 is C40,
+not the En3B of the 2007 and 2008 datasets; the two C40 papers are different batches (normalised, Su
+715 MPa; Su 852 MPa) and are separate datasets. Gates & Fatemi 2014 and 2018 use the drawn 2024-T3
+tubing of `23_Al2024_T3_Gates` (same Table 1 properties; E 73.7 GPa as in the 2017 text, 73.4 in the
+2017 table); their notched tubes have no constant-amplitude table, so the plain workbook is not touched.
+
+**Variable amplitude.** The notched format holds one constant-amplitude cycle per test. The Susmel &
+Taylor spectra (1000RD, 250OL, 50BSP) are drawn only as exceedance plots with random cycle order, and
+the Gates & Fatemi service history is not printed: both are kept as transcriptions in `sources/`, with
+a header saying that no evaluation uses them.
+
+**Open for the maintainer.** E of EN-GJS400 assumed (169 GPa); nu 0.3 assumed for Susmel & Taylor
+2012; whether to digitise the vector figures of Atzori 2006 (113 tests) and Susmel & Taylor 2012
+Fig. 3b (40 CA calibration tests); Gates' constant-amplitude notched data would need another source
+(for example the first author's doctoral thesis, if it tabulates them).
 
 ## Plain datasets of 28 December 2026 (d167)
 
