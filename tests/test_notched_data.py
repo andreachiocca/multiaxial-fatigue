@@ -29,9 +29,9 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
     "42CrMo4_FABEST_notched": {"hole_d2_D12": (13, 3), "V_r0.5_D20": (12, 2),
                                "V_r2_D20": (14, 4), "hole_d2_D12_tor": (9, 1),
                                "V_r0.5_D20_tor": (9, 1), "V_r0.375_D12": (11, 1),
-                               "V_r1.2_D12": (14, 4), "plain_v01_d4": (11, 2),
-                               "plain_v04_d8": (10, 1), "plain_v03C_d8": (57, 1),
-                               "plain_v09B_tube": (9, 1)},
+                               "V_r1.2_D12": (14, 4), "plain_v01_d4": (24, 6),
+                               "plain_v04_d8": (10, 1), "plain_v03C_d8": (85, 12),
+                               "plain_v09B_tube": (9, 1), "plain_v03D_d8": (10, 0)},
     "CSN411523_Nesladek2024": {"plain_hollow": (17, 2), "V_groove": (17, 2), "U_groove": (16, 1),
                                "fillet": (16, 2)},
     "Steels_Braun2022_weldlike": {
@@ -47,10 +47,6 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
     "En8_FaruqSusmel2019": {"sharp_r1.5": (12, 0), "intermediate_r3": (6, 0), "blunt_r6": (6, 0)},
     "AM316L_WangWangSusmel2021": {"plain": (35, 5), "sharp_r0.07": (40, 7),
                                   "intermediate_r2": (30, 3), "blunt_r5": (30, 7)},
-
-                               "V_r1.2_D12": (14, 4), "plain_v01_d4": (24, 6),
-                               "plain_v04_d8": (10, 1), "plain_v03C_d8": (85, 12),
-                               "plain_v09B_tube": (9, 1), "plain_v03D_d8": (10, 0)},
 }  # fmt: skip
 OPEN_DATASETS = ("CSN411523_Nesladek2024", "Steels_Braun2022_weldlike", "En8_FaruqSusmel2019",
                  "AM316L_WangWangSusmel2021")  # fmt: skip
