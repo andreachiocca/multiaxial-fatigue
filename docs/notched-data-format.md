@@ -109,7 +109,8 @@ Known limits of the data, all in the file headers:
   inconsistent and do not say whether the stress is an amplitude or a maximum.
 - The phase sign of the 90° out-of-phase tests of Faruq & Susmel and of Wang et al. is not defined
   by the papers (written +90; a mirror τ → -τ, immaterial for isotropic criteria).
-- These four datasets have no FE case yet (`fe_case` empty) and are not in the evaluation.
+- Nesládek and Braun have no FE case (`fe_case` empty). En8 and AM 316L link the FE cases of
+  package v7 (`tools/fe_notched`), which have not run yet: none of the four is in the evaluation.
 - Not transcribed: the plain per-test data of Susmel & Taylor 2007 and 2008 (not printed); the
   WAAM and PBF-LB/M rows of Braun and the HSi grade of Pedranz 2023 (other materials).
 

@@ -32,6 +32,23 @@
   247 xfailed, 0 failed; black, ruff, generators, check_docs, scientific reviews pass.
 - **Exact next action.** Maintainer review of d166-d168 (d165 is used by the notched-data branch); then push and PR.
 
+## Notched FE package v7: En8 and AM 316L (branch `feat/fe-notched-new-datasets`, 28 December 2026)
+
+- **Cases** (`tools/fe_notched/cases.csv`, 42 rows, 84 jobs): EN8_R150/R300/R600 (Faruq & Susmel
+  2019 Fig. 5a: D38/D18 U notches, depth 10; net Kt 2.69/1.34, 2.12/1.24, 1.72/1.20) and
+  AM316L_R007/R200/R500 (Wang et al. 2021 Fig. 7: D12/D8, 90° V R0.07, R2, R5; no Kt), 3D and
+  `_AXI`. `axi_suni`: SUNI <= RHO/4 (AM316L_R007_AXI 0.01/0.005 mm); old macros unchanged.
+- **Zip** `fe_notched_v7.zip` with `run_new.bat` (24 new jobs only; `build_package.py --new`).
+- **Linked** in the En8 and AM 316L `geometry.csv`; no FE result, so the evaluation skips them
+  (`notched_evaluation.py --check` unchanged).
+- **Flags.** En8 R6 drawn without flanks (depth 10 > R6: U notch assumed, Kt 1.72 checks it); En8
+  nu assumed 0.3; AM 316L R0.07 from the Table 2 caption only.
+- **Blocked.** Nesládek 2024 (dimensions in JCSR 2024, doi:10.1016/j.jcsr.2024.108789); Braun 2022
+  (Fig. 1 schematic: opposite cutout radius, gross width of series 18-29 and length not given).
+- **Exact next action.** Maintainer runs `run_new.bat` and sends `results`; then convert, compare
+  the factors with the published ones (En8) and between 3D and `_AXI`, extract the tensors and
+  add En8 and AM 316L evaluation groups.
+
 ## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)
 
 - **Added** `Experimental_Data/notched/`: `CSN411523_Nesladek2024` (66 tests, 7 run-outs),

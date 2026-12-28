@@ -20,6 +20,8 @@ from build_package import (  # noqa: E402
     AXI_SUNI,
     axi_half_side,
     axi_section_volume,
+    axi_suni,
+    build,
     CASE_DIR,
     HERE,
     LEVELS,
@@ -27,8 +29,10 @@ from build_package import (  # noqa: E402
     case_macro,
     check_geometry,
     clean_results_bat,
+    new_jobs,
     read_cases,
     run_all_bat,
+    run_new_bat,
 )
 from convert_results import (  # noqa: E402
     UNIT_CASES,
@@ -43,7 +47,7 @@ CASES = read_cases()
 
 
 def test_every_case_is_geometrically_valid_and_sourced():
-    assert len(CASES) == 30
+    assert len(CASES) == 42
     for row in CASES:
         assert check_geometry(row) == [], row["case"]
         assert row["source"].strip(), row["case"]
@@ -63,7 +67,53 @@ def test_committed_case_macros_and_bat_are_the_generated_ones():
 
 def test_macros_are_ascii():
     for p in [*MACRO_DIR.glob("*.mac"), *CASE_DIR.glob("*.mac")]:
-        p.read_bytes().decode("ascii")
+        text = p.read_bytes().decode("ascii")
+        # MAPDL reads at most 640 characters per input line (long source and note comments)
+        assert max(len(line) for line in text.splitlines()) < 640, p.name
+
+
+NEW_3D_V7 = ("EN8_R150", "EN8_R300", "EN8_R600", "AM316L_R007", "AM316L_R200", "AM316L_R500")
+NEW_CASES_V7 = (*NEW_3D_V7, *(c + "_AXI" for c in NEW_3D_V7))
+
+
+def test_new_round_bars_of_faruq_2019_and_wang_2021():
+    """Package v7: En8 U notches (Fig. 5a, D38/D18, R1.5/3/6) and AM 316L notches (Fig. 7, D12/D8,
+    90 deg V R0.07, R2, R5), each with its _AXI twin; E and nu, published Kt only for En8."""
+    by_name = {r["case"]: r for r in CASES}
+    expected = {
+        "EN8_R150": ("38", "18", "1.5", "0", "2.69", "1.34"),
+        "EN8_R300": ("38", "18", "3", "0", "2.12", "1.24"),
+        "EN8_R600": ("38", "18", "6", "0", "1.72", "1.2"),
+        "AM316L_R007": ("12", "8", "0.07", "90", "", ""),
+        "AM316L_R200": ("12", "8", "2", "0", "", ""),
+        "AM316L_R500": ("12", "8", "5", "0", "", ""),
+    }
+    for case, geo in expected.items():
+        for name, macro in ((case, "notched_bar"), (case + "_AXI", "notched_bar_axi")):
+            row = by_name[name]
+            keys = ("DG", "DN", "RHO", "OMEGA", "kt_axial", "kt_torsion")
+            assert (row["macro"], *(row[k] for k in keys)) == (macro, *geo), name
+            assert (row["EMOD"], row["PNU"]) == (
+                ("210000", "0.3") if case.startswith("EN8") else ("190800", "0.3")
+            )
+            assert ("Fig.5a p.29" if case.startswith("EN8") else "Fig.7 p.38") in row["source"]
+    # nu of En8 is not printed (assumed); E/(2G) - 1 with Fig. 5d-e gives 0.2995
+    assert "nu assumed 0.3" in by_name["EN8_R150"]["note"]
+    assert 210000 / (2 * 80800) - 1 == pytest.approx(0.3, abs=1e-3)
+
+
+def test_run_new_bat_lists_only_the_new_jobs(tmp_path):
+    jobs = new_jobs(CASES, list(NEW_CASES_V7))
+    assert len(jobs) == 24 and all(j.startswith(("EN8_", "AM316L_")) for j in jobs)
+    assert "EN8_R150_L1" in jobs and "AM316L_R007_AXI_L2" in jobs
+    bat = run_new_bat(jobs)
+    assert bat.count("\r\n") == 4 and bat.split("\r\n")[3] == (
+        'call "%~dp0run_all.bat" ' + " ".join(jobs)
+    )
+    with pytest.raises(SystemExit, match="not in cases.csv"):
+        new_jobs(CASES, ["NO_SUCH_CASE"])
+    with pytest.raises(SystemExit, match="needs --zip"):
+        build(None, ["EN8_R150"])
 
 
 NLIST = """ LIST ALL SELECTED NODES.   DSYS=      0
@@ -254,15 +304,15 @@ REFUSED = (
 
 
 def test_axisymmetric_cases_mirror_the_3d_round_bars():
-    """Every GJS and En3B 2008 round bar has an _AXI twin with the same geometry and source."""
+    """Every GJS, En3B 2008, En8 and AM 316L round bar has an _AXI twin (same geometry, source)."""
     by_name = {r["case"]: r for r in CASES}
     axi = [r for r in CASES if r["macro"] == "notched_bar_axi"]
-    assert len(axi) == 9
+    assert len(axi) == 15
     for row in axi:
         assert row["case"].endswith("_AXI")
         twin = by_name[row["case"][: -len("_AXI")]]
         assert twin["macro"] == "notched_bar"
-        assert twin["case"].startswith(("GJS_", "EN3B08_"))
+        assert twin["case"].startswith(("GJS_", "EN3B08_", "EN8_", "AM316L_"))
         for key in ("DG", "DN", "RHO", "OMEGA", "EMOD", "PNU", "kt_axial", "kt_torsion", "source"):
             assert row[key] == twin[key], (row["case"], key)
     assert UNIT_CASES["notched_bar_axi"] == ("axial FY", "torsion")
@@ -307,7 +357,7 @@ def test_axisymmetric_square_keeps_clear_of_the_flanks():
     edge 0.038 mm below the corner (independent review)."""
     for row in (r for r in CASES if r["macro"] == "notched_bar_axi"):
         for level in LEVELS:
-            s = AXI_SUNI / level
+            s = axi_suni(row, level)
             h, _ = axi_half_side(row, level)
             assert abs(h / s - round(h / s)) < 1e-9 and h >= AXI_HSQ - 1e-12, row["case"]
             assert _notch_clearance(row, h, s) >= 2 * s - 1e-6, (row["case"], level)
@@ -317,7 +367,31 @@ def test_axisymmetric_square_keeps_clear_of_the_flanks():
     assert axi_half_side(gjs_c, 2)[0] == pytest.approx(0.5)
 
 
-@pytest.mark.parametrize("case", ["GJS_C_SHARP_AX_AXI", "GJS_I_90_AX_AXI", "EN3B08_R400_AXI"])
+def test_axisymmetric_uniform_size_resolves_the_root_radius():
+    """SUNI <= RHO/4 at level 1 (at least four elements across the root radius, eight at level 2);
+    only the 0.07 mm root of AM316L_R007 needs a smaller size than 0.02 (0.01 and 0.005). The
+    uniform square stays far below the element limit NELMAX of the macro."""
+    for row in (r for r in CASES if r["macro"] == "notched_bar_axi"):
+        rho = float(row["RHO"])
+        s1, s2 = axi_suni(row, 1), axi_suni(row, 2)
+        assert s2 == s1 / 2 and s1 <= rho / 4 + 1e-12, row["case"]
+        expected = 0.01 if row["case"] == "AM316L_R007_AXI" else AXI_SUNI
+        assert s1 == pytest.approx(expected), row["case"]
+        h = axi_half_side(row, 2)[0]
+        assert (2 * h / s2) ** 2 < 300000 / 4, row["case"]
+    sharp = next(r for r in CASES if r["case"] == "AM316L_R007_AXI")
+    assert "! SUNI reduced from 0.02 by build_package: SUNI <= RHO/4\nSUNI = 0.01\n" in case_macro(
+        sharp, 1
+    )
+    assert "SUNI = 0.005\n" in case_macro(sharp, 2)
+    # 90 deg flank parallel to the square diagonal: 0.0205 mm from the corner, above 2 SUNI = 0.02
+    assert _notch_clearance(sharp, 0.5, 0.01) == pytest.approx(0.0205, abs=5e-4)
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["GJS_C_SHARP_AX_AXI", "GJS_I_90_AX_AXI", "EN3B08_R400_AXI", "EN8_R150_AXI", "AM316L_R200_AXI"],
+)
 def test_axisymmetric_section_volume_matches_a_grid_integration(case):
     """VREV (Simpson on the notch profile) against an independent midpoint integration of
     2 pi x over the meridional section with a point-in-notch test (circle or flank wedge)."""
@@ -339,6 +413,9 @@ def test_axisymmetric_section_volume_matches_a_grid_integration(case):
         along = (X - p1x) * np.cos(a) + (Y - p1y) * np.sin(a)
         normal = -(X - p1x) * np.sin(a) + (Y - p1y) * np.cos(a)
         inside |= (Y <= p1y + (X - p1x) * np.tan(a)) & ((X >= xc) | ((along >= 0) & (normal <= 0)))
+    elif p1x < rg:
+        # U notch: parallel flanks at |y| = rho beyond the centre of the root circle
+        inside |= (X >= xc) & (Y <= rho)
     cell = (rg - rn) / n * ymax / (2 * n)
     v_notch = 2 * (2 * np.pi * X * inside).sum() * cell
     v_bar = np.pi * rg**2 * 2 * 3 * dg
