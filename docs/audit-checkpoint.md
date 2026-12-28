@@ -13,17 +13,23 @@
   absent from the Karolczuk 2020 deposit; Karolczuk 2020 No. 28.
 - **Production route (d166, maintainer).** `Experimental_Data/production_routes.json` +
   `multifat.imp.production_route`; ranking, cohort, NP errors and J2 hold `RANKING_ROUTE = "wrought"`;
-  audit 27 wrought / 2 cast / 1 additive workbooks, notched 6 / 1 / 1 + 1 welded; 8 wrought entries
+  audit 27 wrought / 2 cast / 1 additive workbooks, notched 6 / 1 / 1 + 1 mixed (route of notched data read from summary.csv once #237 lands); 8 wrought entries
   inferred, `8_AISI316L` (SA-312 seamless or welded) open.
 - **Ranking (d168).** Life block of the homepage ranking (mean rank, methods on at least 10 of 13 datasets): before MSWT 10.1 (11/11), FIN 14.1 (10), BP 14.3 (11); after MSWT 11.8 (13/13), BP 13.4 (12), CAIM 13.9 (11), FIN 14.1 (12). Limit block unchanged. On Al7075_T651_Karolczuk the fully-reversed-only criteria GOLOS, KHALIJ, MDC and WANG2022 are now out of scope (mean-stress tests); its other 34 cells change. v16 cohort (21/25 ranked) life Z: LIUMAHADEVAN -0.455 (6/13), WANG2018 -0.366, CAIM -0.258, MSWT -0.210, FIN -0.127 (v15b: LIUMAHADEVAN, WANG2018, MSWT -0.309, CAIM -0.247, FIN -0.188). NP-error and J2 tables change only in the proportional class.
+- **Revision.** `IMPLEMENTATION_REVISION` 2026-12-28 for the 7075 data change, bumped after the snapshot
+  comparison below (the bump changes only the `Implementation_revision` label column of every result CSV);
+  ranking, NP-error and J2 manifests and the v16 cohort refreshed at the new revision (their data unchanged);
+  batch comparison rerun in full: per-method results unchanged except the manifest, but the method-free
+  FABEST yardstick picks up FAB036 (28 axial series instead of 27; series sd_ln 0.0806 -> 0.0791), a drift
+  already on main since the convert_fabest fix of 27 December; `batch_comparison_42CrMo4_strength.png`
+  redrawn.
 - **Snapshot.** Base = main (2ecc7f0), full snapshot. Branch: script stage in full; pipeline stage on 25, 28, 29 and the control 1_Ti6Al4V_Meneghetti (identical but for the workbook path string; src/ untouched apart from the new production_route module, not imported by the pipeline). Script stage: every output of the unchanged workbooks identical; 425 outputs of Al7075_T651_Karolczuk change and 27 disappear (4 out-of-scope methods); 933 new outputs (S355_Kluger 504, S355_Dantas 156, 18Ni300 273); cross-material comparison tables identical on the old materials except plot colour/marker columns, figures and a source-path column. The ranking CSV differs from main only in the Karolczuk cells and the new S355 rows (all other 779 cells identical). The 18Ni300 pipeline run was stopped (not in the ranking).
 - **Open for the maintainer.** nu = 0.3 declared (three workbooks); the 7 + 1 unconfirmed deposit
   failures; Dantas Taum1 left empty (paper value from another batch); 18Ni300 out of the ranking
-  (additive, d166) and without Summary limits; the 8 inferred wrought routes and AISI316L pipe; Sigm1/Taum1 of S355_Kluger at 2e6 from Table 5;
-  whether to bump `IMPLEMENTATION_REVISION` for the 7075 data change (kept, so the snapshot compares
-  cleanly); an S355 family (Kluger -> Dantas) in the batch comparison; BaB01 header vs f-1 in FatLim.
-- **Checks.** Full suite 4976 passed, 1 failed (np_sensitivity, then fixed: additive pairs listed as skipped; the
-  module passes), 67 skipped, 247 xfailed; black, ruff, generators, check_docs, scientific reviews pass.
+  (additive, d166) and without Summary limits; the 8 inferred wrought routes and AISI316L pipe;
+  Sigm1/Taum1 of S355_Kluger at 2e6 from Table 5; an S355 family (Kluger -> Dantas) in the batch comparison; BaB01 header vs f-1 in FatLim.
+- **Checks.** Full suite after the revision bump and the route reconciliation: 4979 passed, 67 skipped,
+  247 xfailed, 0 failed; black, ruff, generators, check_docs, scientific reviews pass.
 - **Exact next action.** Maintainer review of d166-d168 (d165 is used by the notched-data branch); then push and PR.
 
 ## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)

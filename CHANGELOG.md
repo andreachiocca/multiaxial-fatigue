@@ -23,8 +23,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   (`wrought`, `cast`, `additive`, `welded`) with product form, process notes, evidence and source in
   `Experimental_Data/production_routes.json`, read by the new `multifat.imp.production_route`.
   Rankings, cohorts and pooled statistics hold one route: the homepage ranking is wrought base
-  material only (`RANKING_ROUTE`); additive (18Ni300 L-PBF; notched AM 316L), welded (notched Braun
-  2022 weld series) and cast datasets are never pooled with it. Audit: 27 wrought, 2 cast,
+  material only (`RANKING_ROUTE`); additive (18Ni300 L-PBF; notched AM 316L), welded (the weld series of
+  the mixed notched Braun 2022 set) and cast datasets are never pooled with it. Audit: 27 wrought, 2 cast,
   1 additive workbooks. Test `tests/test_production_route.py`.
 - **FatLim.** J. Papuga's permission recorded; the Baier 1970 and Simbürger 1975 S-N points are
   digitised (FatLim's statement), have no fully reversed uniaxial series and, for XC48
@@ -36,6 +36,9 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   FIN; limit block unchanged. On `Al7075_T651_Karolczuk` the fully-reversed-only criteria (GOLOS,
   KHALIJ, MDC, WANG2022) are now out of scope. `np_sensitivity.py` lists non-wrought pairs as
   skipped (d166).
+- **Revision.** `IMPLEMENTATION_REVISION` 2026-12-28 (7075 data change); manifests, v16 cohort and the
+  batch comparison refreshed (its FABEST yardstick now includes FAB036, a drift left by the
+  27 December converter fix).
 - **Regression snapshot.** Against `main` (script stage in full, pipeline stage on the changed
   workbooks plus a control), only the outputs of the three new workbooks and of
   `25_Al7075_T651_Karolczuk` differ, besides plot colours of the cross-material comparison.

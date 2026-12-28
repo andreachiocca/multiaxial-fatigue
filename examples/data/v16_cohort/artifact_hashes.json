@@ -1,12 +1,12 @@
 {
   "cohort_id": "v16",
-  "git_commit": "2ecc7f0be8b79ae3a8426462af2b0042c4e11830",
-  "implementation_revision": "2026-12-22",
+  "git_commit": "412e4c14848aaf81387acad20d3318dd5e331b43",
+  "implementation_revision": "2026-12-28",
   "files": {
     "cell_stats_all.csv": "6f78e608341ac78f533753dad93eadd5a49fa3a7553985682e3a0aa61dce5d58",
     "cohort_coverage.csv": "b28627db95badce049743202d975dd1d23bfa98097f8300160b91a3b585dfaa0",
     "cohort_exclusions.csv": "e9fecdf65f6908b3b819237b14ac614b64e18881869697450bbfed878b73dfd1",
-    "cohort_manifest.json": "dd5c8cb48ae8445d51c1ce8533b93c5eef22847caa405eb8b6194898f4f40ebb",
+    "cohort_manifest.json": "f8f437516713a76406facf426a0d5a160b34af32f59af41b788c5b2d7de68e87",
     "cross_batch_summary.csv": "a22ab202ffd781aab3d8c272babe65483597cf15573cee6cccaf27b09598f41f",
     "family_selection_all.csv": "0129504085fad3d5528524d029f9e674a69c3dc476708d145232eb7844f3c052",
     "family_selection_life.csv": "8ad71cbbf29d8ad68511d3e76c7ade06d17f2dc402883ac79467d06a76bb07e5",

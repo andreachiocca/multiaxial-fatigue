@@ -1,10 +1,11 @@
 {
- "_doc": "Production route of every dataset (maintainer rule of 28 December 2026, decision d166): base material (wrought or cast), additively manufactured material and welded joints (weld metal, HAZ) are never mixed in a calibration, a ranking or a pooled statistic. 'route' is one of wrought, cast, additive, welded; 'process' records the product form, and for additive material the process, post-treatment and surface state; 'evidence' says whether the source states it. Read by multifat.imp.production_route.",
+ "_doc": "Production route of every dataset (maintainer rule of 28 December 2026, decision d166): base material (wrought or cast), additively manufactured material and welded joints (weld metal, HAZ) are never mixed in a calibration, a ranking or a pooled statistic. 'route' is one of wrought, cast, additive, welded (and mixed for a notched dataset whose series belong to several routes); 'process' records the product form, and for additive material the process, post-treatment and surface state; 'evidence' says whether the source states it. Read by multifat.imp.production_route. Notched datasets: the source of truth is the production_route of their summary.csv (d165); the 'notched' section below is transitional and must agree with it.",
  "routes": {
   "wrought": "base material: rolled, extruded, drawn or forged product, heat treated or not",
   "cast": "base material: casting (e.g. ductile cast iron); plain failures driven by casting defects are not used to calibrate (notched-only rule)",
   "additive": "additively manufactured (process, build orientation, post-treatment and surface state recorded)",
-  "welded": "welded joints, weld metal or heat-affected zone"
+  "welded": "welded joints, weld metal or heat-affected zone",
+  "mixed": "notched datasets only: specimen types of several routes, each type with its own route (d165)"
  },
  "workbooks": {
   "10_En3B.xlsx": {
@@ -260,8 +261,8 @@
    "evidence": "stated in the source"
   },
   "Steels_Braun2022_weldlike": {
-   "route": "welded",
-   "process": "six steels; series of welded butt joints (HAZ or weld metal, stress relieved) and of base material, each series one material state, never pooled",
+   "route": "mixed",
+   "process": "six steels; base-metal series (non-welded plate) and welded series (butt joints, HAZ or weld metal, stress relieved); each series is one material state with its own route, never pooled",
    "evidence": "stated in the source"
   }
  }

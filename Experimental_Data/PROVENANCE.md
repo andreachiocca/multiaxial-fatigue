@@ -185,12 +185,14 @@ copy. "Inferred" entries rest on the material designation and need the source to
 | `En3B_SusmelTaylor2008` | wrought | En3B cold-rolled low-carbon steel | stated in the source |
 | `En8_FaruqSusmel2019` | wrought | En8 medium-carbon steel | inferred from the material designation, to be confirmed |
 | `GJS600_Pedranz2023` | cast | EN-GJS-600 ductile cast iron, heavy section | stated in the source |
-| `Steels_Braun2022_weldlike` | welded | six steels; series of welded butt joints (HAZ or weld metal, stress relieved) and of base material, each series one material state, never pooled | stated in the source |
+| `Steels_Braun2022_weldlike` | mixed | six steels; base-metal series (non-welded plate) and welded series (butt joints, HAZ or weld metal, stress relieved); each series is one material state with its own route, never pooled | stated in the source |
 
 The homepage ranking holds wrought material only. Cast: `12_GGG60` (under review) and `11_GJS600`
 (notched only; plain cast-iron failures start at casting defects). Additive: `30_18Ni300_LPBF_Karolczuk`
-and the notched `AM316L_WangWangSusmel2021`. Welded: the weld-metal and HAZ series of the notched
-`Steels_Braun2022_weldlike` (its base-material series are a separate material state). Open:
+and the notched `AM316L_WangWangSusmel2021`. Mixed: the notched
+`Steels_Braun2022_weldlike` (welded HAZ and weld-metal series, and base-metal series, each with its own
+route). For notched datasets the source of truth is the `production_route` of their `summary.csv`
+(d165, PR #237); the JSON entries are transitional and a test requires the two to agree. Open:
 `8_AISI316L` (SA-312 covers seamless and welded pipe).
 
 ## Plain datasets of 28 December 2026 (d167)

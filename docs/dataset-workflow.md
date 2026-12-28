@@ -42,11 +42,13 @@ Legacy workbooks keep their own conventions: a `Null` stress denotes an inactive
 
 Base material (wrought or cast), additively manufactured material and welded joints (weld metal,
 heat-affected zone) have different properties and failure drivers, so they are never mixed in one
-calibration, ranking, cohort or pooled statistic. Every workbook and every notched dataset has its
-route (`wrought`, `cast`, `additive`, `welded`), product form, process notes (for additive material:
-process, post-treatment, surface state), evidence and source in
-`Experimental_Data/production_routes.json`, read by `multifat.imp.production_route`
-(`route_of`, `materials_of_route`, `single_route`). The record is repository metadata and does not
+calibration, ranking, cohort or pooled statistic. Every workbook has its route (`wrought`, `cast`,
+`additive`, `welded`), product form, process notes (for additive material: process, post-treatment,
+surface state), evidence and source in `Experimental_Data/production_routes.json`, read by
+`multifat.imp.production_route` (`route_of`, `materials_of_route`, `single_route`). A notched
+dataset declares its route (or `mixed`, with a route per specimen type) in its `summary.csv`
+(d165, read by `notched_route`); the `notched` section of the JSON file is transitional and must
+agree with it. The record is repository metadata and does not
 enter the dataset fingerprints. A new workbook needs its entry (`tests/test_production_route.py`).
 The homepage ranking, its frozen cohorts and the statistics pooled from the same runs hold the route
 `RANKING_ROUTE = "wrought"` of `examples/homepage_data.py`; the audit table is in
