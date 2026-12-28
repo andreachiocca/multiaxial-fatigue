@@ -5,9 +5,11 @@ Every method is calibrated on each dataset's own plain and calibration-notch cur
 the calibration notch (fit); filled markers: the other notches (prediction). Dashed lines: a factor
 3 on life. Predictions beyond the axes are drawn on the frame.
 
-One figure shows one route family (d165): this one base material (wrought and cast). Additively
-manufactured and welded results, calibrated within their own route, get figures of their own
-(``plot_notched_methods(route_family=...)``) and are never drawn with base material.
+One figure shows base material (d165) and keeps its two routes apart (maintainer, "Righe
+separate", d169): every dataset is its own labelled series with its route, and the statistics in
+each panel are given for wrought and for cast material separately, never pooled. Additively
+manufactured and welded results, calibrated within their own route, get figures of their own and
+are never drawn with base material.
 """
 
 from __future__ import annotations
@@ -48,27 +50,32 @@ NOTE = {  # method limits shown in the panel (README "Notched specimens")
     "ECP-FS": "(k_FS, r_c) from (c), (f) axial and (d)\ntorsion; FS scale open (factor 1/2)",
     "ECP-FIN": "Findley: repository extension,\n(k_FI, r_c) with (d) torsion",
 }
+#: base-material routes of the homepage figures, always reported apart (d169)
+BASE_ROUTES = ("wrought", "cast")
 DATASETS = {  # dataset -> (label, colour, marker)
-    "En3B_SusmelTaylor2007": ("En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0], "o"),
-    "En3B_SusmelTaylor2008": ("En3B round bars, multiaxial (Susmel & Taylor 2008)", SERIES[1], "s"),
-    "42CrMo4_FABEST_notched": ("42CrMo4 round bars, axial (FABEST)", SERIES[2], "D"),
-    "GJS600_Pedranz2023": ("EN-GJS-600 round bars (Pedranz et al. 2023)", SERIES[3], "^"),
-}
+    "En3B_SusmelTaylor2007": ("wrought En3B flat bars, axial (Susmel & Taylor 2007)", SERIES[0],
+                              "o"),
+    "En3B_SusmelTaylor2008": ("wrought En3B round bars, multiaxial (Susmel & Taylor 2008)",
+                              SERIES[1], "s"),
+    "42CrMo4_FABEST_notched": ("wrought 42CrMo4 round bars, axial (FABEST)", SERIES[2], "D"),
+    "GJS600_Pedranz2023": ("cast EN-GJS-600 round bars (Pedranz et al. 2023)", SERIES[3], "^"),
+}  # fmt: skip
 
 
-def route_family_rows(route_family: str = "base") -> list[dict]:
-    """Prediction rows of one route family (base, additive or welded); never pooled (d165)."""
+def route_family_rows(route_family: str = "wrought") -> list[dict]:
+    """Prediction rows of one route family (wrought, cast, additive or welded); never pooled."""
     rows = read_csv("predictions.csv")
     sel = [r for r in rows if row_route_family(r) == route_family]
     unknown = {r["dataset"] for r in sel} - set(DATASETS)
-    if route_family == "base" and unknown:
+    if route_family in BASE_ROUTES and unknown:
         raise KeyError(f"base-material datasets without a label in DATASETS: {sorted(unknown)}")
     return sel
 
 
-def headline(route_family: str = "base") -> dict[str, dict[str, dict]]:
+def headline(route_family: str = "wrought") -> dict[str, dict[str, dict]]:
     """n, mean and RMS of e_L and the fraction within a factor 3, per method and role, over the
-    groups of one route family (``all`` for base material, ``all additive``, ``all welded``)."""
+    groups of one route family (rows ``all wrought``, ``all cast``, ``all additive``,
+    ``all welded`` of ``summary.csv``)."""
     out: dict[str, dict[str, dict]] = {}
     for r in read_csv("summary.csv"):
         if r["group"] == ROUTE_FAMILY_LABEL[route_family]:
@@ -83,8 +90,8 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     import matplotlib.pyplot as plt
 
     apply_homepage_style()
-    rows = route_family_rows("base")
-    stats = headline("base")
+    rows = [r for route in BASE_ROUTES for r in route_family_rows(route)]
+    stats = {route: headline(route) for route in BASE_ROUTES}
     fig, axes = plt.subplots(3, 2, figsize=(8.6, 13.8), sharex=True, sharey=True)
     fig.subplots_adjust(left=0.1, right=0.98, top=0.88, bottom=0.115, wspace=0.08, hspace=0.14)
     lo, hi = 1e3, 1e8
@@ -123,10 +130,16 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
         ax.set_title(title, loc="left", fontsize=11.5, fontweight="bold", color=INK["primary"])
         lines = []
         for method in methods:
-            st = stats[method]["assessed"]
-            head = f"{LABEL[method]}: " if len(methods) > 1 else ""
-            lines.append(f"{head}predicted (n = {st['n']}): RMS $e_L$ = {st['rms']:.2f}")
-            lines.append(f"mean {st['mean']:+.2f}, {100 * st['f3']:.0f} % within ×3")
+            head = f"{LABEL[method]}, " if len(methods) > 1 else ""
+            for route in BASE_ROUTES:  # wrought and cast never pooled (d169)
+                roles = stats[route].get(method, {})
+                st = roles.get("assessed")
+                if st:
+                    lines.append(f"{head}{route}, predicted (n = {st['n']}): "
+                                 f"RMS $e_L$ = {st['rms']:.2f}")  # fmt: skip
+                    lines.append(f"    mean {st['mean']:+.2f}, {100 * st['f3']:.0f} % within ×3")
+                elif roles:
+                    lines.append(f"{head}{route}: calibration tests only")
         ax.text(0.03, 0.97, "\n".join(lines), transform=ax.transAxes, ha="left", va="top",
                 fontsize=8.6, zorder=5, color=INK["secondary"],
                 bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
@@ -153,9 +166,9 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     homepage_title(
         fig,
         "Notched specimens: five notch methods on our data",
-        "Base materials (wrought, cast). Each method calibrated on the dataset's own tests\n"
-        "(EN-GJS-600: notched specimens only); linear-elastic FE of tools/fe_notched. TCD and SED\n"
-        "see the axial tests only, ECP the EN-GJS-600 bars; points on the frame lie beyond it.",
+        "Base materials; wrought and cast reported apart, never pooled. Each method calibrated on\n"
+        "the dataset's own tests (EN-GJS-600: notched only); linear-elastic FE of tools/fe_notched.\n"
+        "TCD and SED see the axial tests only, ECP the EN-GJS-600 bars; frame points lie beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)
@@ -164,5 +177,6 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
 
 if __name__ == "__main__":
     print(plot_notched_methods())
-    for m, s in headline().items():
-        print(m, s)
+    for route in BASE_ROUTES:
+        for m, s in headline(route).items():
+            print(route, m, s)
