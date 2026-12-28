@@ -63,6 +63,23 @@ Repository choices:
     of least ``S``; ties go to the smaller radius. Tied local maxima of the critical-node search
     go to the lowest node index. The life-dependent control radius of the authors' script is not
     in the papers and is not implemented. Lengths are in mm, stresses in MPa.
+
+    Findley (``criterion="FIN"``) is a repository extension: the papers apply FS and SWT and
+    state that the approach "can be easily adapted to other critical plane formulations"
+    (Chiocca et al. 2025, Section 2). The averaged stress tensors enter the repository Findley
+    plane method (``models/cp_methods/fin.py``: ``tau_a + k_FI sigma_n,max`` on the plane of
+    largest value, signed ``sigma_n,max``) with the minimum-circumscribed-circle shear amplitude
+    (``longest_chord``) of the ECP papers instead of the ``rss`` default of the plain FIN model;
+    the two agree under proportional loading. ``r_c`` and ``k_FI`` are calibrated together, by
+    the same scatter minimisation as ``r_c``.
+
+    CAIM (``criterion="CAIM"``) is a second repository extension: the averaged stress tensors
+    enter the repository CAIM model (``models/integral_methods/caim.py``, Boehme, Papuga & Lange
+    2026), whose coefficients follow from the plain limits ``Sigm1``, ``Taum1``, ``Sig0`` and
+    ``Tau0`` as that criterion prescribes; no constant is fitted with ``r_c``. CAIM has no life
+    law in the repository, so its index ``sigma_eq / Sigm1`` takes the design curve
+    ``ECP = A N_f^b`` of the other factors. Its material scope (``Sigm1 >= Taum1``, decision
+    d125) applies unchanged.
 """
 
 from __future__ import annotations
@@ -73,7 +90,7 @@ from typing import Sequence
 
 import numpy as np
 
-CRITERIA = ("FS", "SWT")
+CRITERIA = ("FS", "SWT", "FIN", "CAIM")
 Z_P90 = 1.2815515655446004  # standard normal quantile of 0.90: P10 and P90 bands
 
 
@@ -264,13 +281,21 @@ def harmonic_tensors(S_unit, F_a, F_m=None, phi=None) -> tuple[np.ndarray, np.nd
 
 
 def _plane_method(criterion: str):
+    from multifat.models.cp_methods.fin import Findley
     from multifat.models.cp_methods.fs import FatemiSocie
     from multifat.models.cp_methods.swt import SWT
+
+    class _FindleyMCC(Findley):
+        """Findley with the minimum-circumscribed-circle shear amplitude of the ECP papers."""
+
+        np_shear_rule = "longest_chord"
 
     if criterion == "FS":
         return FatemiSocie()
     if criterion == "SWT":
         return SWT()
+    if criterion == "FIN":
+        return _FindleyMCC()
     raise ValueError(f"criterion must be one of {CRITERIA}, got {criterion!r}")
 
 
@@ -297,6 +322,12 @@ def cp_factor(
     k_FS: float | None = None,
     Sy: float | None = None,
     refine: bool = True,
+    k_FI: float | None = None,
+    Sigm1: float | None = None,
+    Taum1: float | None = None,
+    Sig0: float | None = None,
+    Tau0: float | None = None,
+    Su: float | None = None,
 ) -> float:
     """Critical-plane factor FS (Eq. 1) or SWT (Eq. 2) of the loaded tensors ``S_unit``.
 
@@ -308,28 +339,54 @@ def cp_factor(
         Stress tensors of the unit load cases (local or averaged), MPa per unit load.
     F_a, F_m, phi : sequences of K floats
         Load amplitudes, means and phase lags (degrees), see ``harmonic_tensors``.
-    criterion : {"FS", "SWT"}
-        Fatemi-Socie (shear-strain amplitude, ``k_FS`` and ``Sy`` required) or Smith-Watson-Topper.
+    criterion : {"FS", "SWT", "FIN", "CAIM"}
+        Fatemi-Socie (shear-strain amplitude, ``k_FS`` and ``Sy`` required), Smith-Watson-Topper,
+        Findley (repository extension, ``k_FI`` required) or CAIM (repository extension, plain
+        fatigue limits required).
     E, nu : float
         Elastic constants for the Hooke strains, MPa and -.
     k_FS, Sy : float, optional
         Fatemi-Socie constant ``k`` and yield strength ``sigma_y``, MPa.
     refine : bool
         Refined plane search (default) or the 522-plane grid only.
+    k_FI : float, optional
+        Findley constant ``k`` (``FIN``).
+    Sigm1, Taum1, Sig0, Tau0, Su : float, optional
+        Plain fatigue limits of CAIM (``Sigm1``, ``Taum1`` required; ``Sig0`` and ``Tau0``
+        estimated from ``Su`` by Boehme et al. 2026, Eqs. 1-2, when absent), MPa.
 
     Returns
     -------
     float
-        ``(Delta gamma_max / 2)(1 + k sigma_n / sigma_y)`` or ``(Delta eps_max / 2) sigma_n``.
+        ``(Delta gamma_max / 2)(1 + k sigma_n / sigma_y)``, ``(Delta eps_max / 2) sigma_n`` or
+        ``tau_a + k sigma_n,max`` (MPa), or the CAIM index ``sigma_eq / Sigm1``.
     """
     from multifat.eval.evaluator import best_cp_for_case
 
+    if criterion == "CAIM":
+        from multifat.models.integral_methods.caim import CAIM
+
+        limits = dict(Sigm1=Sigm1, Taum1=Taum1, Sig0=Sig0, Tau0=Tau0, Su=Su)
+        if Sigm1 is None or Taum1 is None:
+            raise ValueError("CAIM needs Sigm1 and Taum1")
+        S_mean, S_sin, S_cos = harmonic_tensors(S_unit, F_a, F_m, phi)
+        zero = np.zeros((3, 3))
+        result = CAIM().evaluate_case(
+            S0=S_mean + S_sin, E0=zero, S1=S_mean - S_sin, E1=zero,
+            params={k: float(v) for k, v in limits.items() if v is not None},
+            harmonics=dict(S_mean=S_mean, S_sin=S_sin, S_cos=S_cos),
+        )  # fmt: skip
+        return float(result.values[""])
     method = _plane_method(criterion)
     params: dict[str, float] = {"E": float(E), "nu": float(nu)}
     if criterion == "FS":
         if k_FS is None or Sy is None:
             raise ValueError("FS needs k_FS and Sy")
         params.update(k_FS=float(k_FS), Sy=float(Sy))
+    if criterion == "FIN":
+        if k_FI is None:
+            raise ValueError("FIN needs k_FI")
+        params.update(k_FI=float(k_FI))
     S_mean, S_sin, S_cos = harmonic_tensors(S_unit, F_a, F_m, phi)
     E_mean, E_sin, E_cos = (hooke_strain(T, E, nu) for T in (S_mean, S_sin, S_cos))
     best = best_cp_for_case(
@@ -499,3 +556,71 @@ def calibrate_control_radius(r_c_grid: Sequence[float], ECP, N_f) -> Calibration
     S = scatter_curve(M, N_f)
     i = int(np.argmin(S))
     return Calibration(float(grid[i]), i, grid, S, fit_design_curve(M[i], N_f))
+
+
+@dataclass(frozen=True)
+class JointCalibration:
+    """Joint calibration of ``r_c`` and a criterion constant: the scatter surface and its minimum."""
+
+    r_c: float
+    constant: float
+    index: tuple[int, int]
+    r_c_grid: np.ndarray
+    constant_grid: np.ndarray
+    S_surface: np.ndarray
+    curve: DesignCurve
+
+    @property
+    def on_bound(self) -> tuple[bool, bool]:
+        """Whether the minimum lies on the first or last value of the ``r_c`` and constant grids."""
+        i, j = self.index
+        return (j in (0, self.r_c_grid.size - 1), i in (0, self.constant_grid.size - 1))
+
+
+def calibrate_radius_and_constant(
+    r_c_grid: Sequence[float], constant_grid: Sequence[float], ECP, N_f
+) -> JointCalibration:
+    """``(k*, r_c*) = arg min S(k, r_c)`` over a grid, with the design curve at the minimum.
+
+    The extension of FFEMS 2026 Eq. (7) to a criterion constant (``k_FS`` of FS, ``k_FI`` of
+    Findley) that, like ``r_c``, changes the ECP of every calibration test: the pair is chosen
+    by the same objective, the life scatter ``S`` of the design curve fitted on the calibration
+    tests of at least two notch geometries.
+
+    Parameters
+    ----------
+    r_c_grid, constant_grid : sequence of float
+        Trial control radii (mm) and constants, each increasing.
+    ECP : array (n_constant, n_rc, n_tests)
+        ECP factor of every calibration test at every grid point.
+    N_f : sequence of float
+        Experimental lives of the tests.
+
+    Returns
+    -------
+    JointCalibration
+        The pair, its grid indices ``(i_constant, j_rc)``, the scatter surface (``inf`` where the
+        fitted design curve does not decrease) and the design curve.
+    """
+    rg = np.asarray(r_c_grid, dtype=float)
+    kg = np.asarray(constant_grid, dtype=float)
+    M = np.asarray(ECP, dtype=float)
+    if M.ndim != 3 or M.shape[:2] != (kg.size, rg.size):
+        raise ValueError("ECP must have shape (n_constant, n_rc, n_tests)")
+    if np.any(np.diff(rg) <= 0) or np.any(np.diff(kg) <= 0):
+        raise ValueError("the grids must increase strictly")
+
+    def scatter(row):
+        try:
+            S = fit_design_curve(row, N_f).S
+        except ValueError:  # no decreasing design curve at this pair: not admissible
+            return math.inf
+        return S if math.isfinite(S) else math.inf  # a flat curve: lives overflow
+
+    S = np.array([[scatter(M[i, j]) for j in range(rg.size)] for i in range(kg.size)])
+    if not np.isfinite(S).any():
+        raise ValueError("no grid point gives a decreasing design curve")
+    i, j = np.unravel_index(int(np.argmin(S)), S.shape)
+    return JointCalibration(
+        float(rg[j]), float(kg[i]), (int(i), int(j)), rg, kg, S, fit_design_curve(M[i, j], N_f)
+    )

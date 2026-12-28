@@ -149,10 +149,15 @@ def test_readme_notched_numbers_follow_the_data():
     s = headline()
     for method, label in (("TCD-LM", "TCD, Line Method"), ("TCD-PM", "TCD, Point Method"),
                           ("SED", "averaged SED"), ("MWCM+TCD", "MWCM + TCD"),
-                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie")):  # fmt: skip
+                          ("ECP-SWT", "ECP, SWT"), ("ECP-FS", "ECP, Fatemi-Socie"),
+                          ("ECP-FIN", "ECP, Findley")):  # fmt: skip
         a = s[method]["assessed"]
+        label = (
+            "ECP, Findley** (a repository extension of the ECP)" if method == "ECP-FIN" else label
+        )
+        label = label if method == "ECP-FIN" else label + "**"
         quoted = (
-            f"**{label}**: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
+            f"**{label}: RMS $e_L$ = {a['rms']:.2f} on {a['n']} predicted failures "
             f"(mean {a['mean']:+.2f}, {100 * a['f3']:.0f} % within a factor 3 on life)"
         )
         assert quoted in readme, quoted
@@ -162,6 +167,56 @@ def test_readme_notched_numbers_follow_the_data():
         if r["method"] == "MWCM+TCD" and r["group"] == "En3B 2008" and r["role"] == "assessed"
     )
     assert f"{float(en3b['e_L_rms']):.2f} on the multiaxial En3B bars" in readme
-    rc = {r["method"]: float(r["r_c"]) for r in read_csv("calibration.csv") if r.get("r_c")}
-    assert rc["ECP-SWT"] == rc["ECP-FS"] == 0.14  # quoted for SWT; FS within a grid step
-    assert "$r_c^\\star$ = 0.14 mm" in readme
+    cal = {r["method"]: r for r in read_csv("calibration.csv") if r.get("r_c")}
+    assert float(cal["ECP-SWT"]["r_c"]) == 0.14 and "$r_c^\\star$ = 0.14 mm (the paper" in readme
+    fin = cal["ECP-FIN"]
+    assert (
+        f"$r_c^\\star$ = {float(fin['r_c']):.2f} mm with $k$ = {float(fin['constant']):g}" in readme
+    )
+    fs = cal["ECP-FS"]
+    assert (
+        f"$r_c^\\star$ = {float(fs['r_c']):.2f} mm with $k$ = {float(fs['constant']):g}" in readme
+    )
+    for m in ("ECP-FS", "ECP-FIN"):  # the joint optimum lies inside both grids
+        assert cal[m]["constant_on_bound"] == "False" and cal[m]["r_c_on_bound"] == "False"
+
+
+def test_readme_notched_comparison_follows_the_data():
+    """The comparison figure is in the README and the CAIM ratio quoted is the skipped reason's."""
+    import re
+
+    from examples.notched_evaluation import read_csv
+    from examples.plot_notched_comparison import comparison_table
+    from examples.plot_notched_methods import headline
+
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    assert "docs/images/notched_methods_comparison.png" in readme
+    table, s = comparison_table(), headline()
+    for method, t in table.items():
+        if t["n"]:
+            assert t["n"] == s[method]["assessed"]["n"]
+            assert t["rms"] == pytest.approx(s[method]["assessed"]["rms"], rel=1e-4)
+    (reason,) = [r["reason"] for r in read_csv("skipped.csv") if r["method"] == "ECP-CAIM"]
+    ratio = float(re.search(r"f_-1/t_-1 = ([0-9.]+)", reason).group(1))
+    assert f"$f_{{-1}}/t_{{-1}}$ = {ratio:.2f} < 1" in readme
+
+
+def test_notched_only_datasets_calibrate_on_notches_only():
+    """calibration_basis = notched_only (EN-GJS-600): no plain curve in any calibration record,
+    no plain specimen among the predictions, and no test both calibration and prediction."""
+    from examples.notched_evaluation import read_csv
+    from multifat.imp.notched import NOTCHED_DIR, load_notched_dataset
+
+    ds = load_notched_dataset(NOTCHED_DIR / "GJS600_Pedranz2023")
+    assert ds.summary["calibration_basis"]["value"] == "notched_only"
+    assert ds.summary["calibration_basis"]["status"] == "decision"
+    for r in read_csv("calibration.csv"):
+        if r["dataset"] == "GJS600_Pedranz2023" and r.get("plain_curve"):
+            assert "notched_only" in r["plain_curve"], r["method"]
+    rows = read_csv("predictions.csv")
+    assert not [r for r in rows if r["dataset"] == "GJS600_Pedranz2023"
+                and r["specimen_type"].startswith("plain")]  # fmt: skip
+    roles = {}
+    for r in rows:
+        roles.setdefault((r["method"], r["dataset"], r["test_id"]), set()).add(r["role"])
+    assert all(len(v) == 1 for v in roles.values())

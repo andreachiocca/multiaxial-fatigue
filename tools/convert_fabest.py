@@ -100,6 +100,8 @@ def curve_points(ws, *, allow_mean: bool = False) -> list[dict]:
             continue
         if not isinstance(r[7], (int, float)):
             continue
+        if r[status] is None and r[n_end] is None and r[n_break] is None:
+            continue  # an empty specimen row (no test recorded, e.g. FAB036_5)
         finished = r[status] == "finished"
         if r[status] not in ("finished", "interrupted"):
             raise ValueError(f"{pid}: unknown status {r[status]!r}")

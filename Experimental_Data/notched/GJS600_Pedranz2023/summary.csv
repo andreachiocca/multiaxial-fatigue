@@ -7,3 +7,4 @@ G,68500,MPa,Table 1 p.4,published
 nu,0.27,-,Table 1 p.4,published
 sigma_UTS,485,MPa,Table 1 p.4,published
 sigma_y,363,MPa,"Table 1 p.4 (sigma_y,0.2)",published
+calibration_basis,notched_only,,"maintainer decision 2026-12-27: the plain specimens fail from internal defects (shrinkage pores), which the notch methods do not model, so no method is calibrated on them; pore-initiated plain failures and graphite-nodule-initiated notched failures: Benedetti et al. 2022 IJF 156:106703 and Pedranz et al. 2023 Section 1 and Fig. 5",decision

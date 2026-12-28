@@ -11,7 +11,11 @@ Curves (Master Index, sheet of each curve):
     FAB055/FAB056 (V-groove D12/d6, rho 0.375 and 1.2, axial); all R = -1, constant amplitude;
   - plain curves of the same production lots: FAB001 (hourglass d4) and FAB004 (dog-bone d8),
     May 2021 with FAB050-FAB052; FAB025-FAB029 (hourglass d8), November 2021 with FAB055-FAB056;
-    FAB017 (thin-walled tube, torsion), February 2022 with FAB053-FAB054.
+    FAB017 (thin-walled tube, torsion), February 2022 with FAB053-FAB054;
+  - the other plain solid-bar batches turned at VSB and tested axially at R = -1 at CTU (the lab
+    of the axial notched curves; one heat for the whole database): FAB014 (December 2020, v01),
+    FAB035-FAB037 (July 2022, v03C) and FAB038 (August 2023, v03D). Ground (FAB002, FAB003),
+    hollow (FAB005-FAB008, FAB016) and CNC-Invest (FAB081, FAB082) series are not included.
 
 Usage: uv run python tools/convert_fabest_notched.py [--check]
 """
@@ -50,6 +54,12 @@ CURVES = {
     "FAB028": ("plain_v03C_d8", "November 2021"),
     "FAB029": ("plain_v03C_d8", "November 2021"),
     "FAB017": ("plain_v09B_tube", "February 2022"),
+    # further CTU batches of VSB-turned solid plain bars, R = -1 (Master Index): same heat
+    "FAB014": ("plain_v01_d4", "December 2020"),
+    "FAB035": ("plain_v03C_d8", "July 2022"),
+    "FAB036": ("plain_v03C_d8", "July 2022"),
+    "FAB037": ("plain_v03C_d8", "July 2022"),
+    "FAB038": ("plain_v03D_d8", "August 2023"),
 }
 
 TESTS = ["test_id", "specimen_type", "load", "R", "sigma_a", "tau_a", "sigma_b_a", "sigma_m",
@@ -67,7 +77,7 @@ GEOMETRY = [
         kt_axial=1.0,
         kt_basis="net",
         nominal_section="net",
-        source="Master Index; FAB001",
+        source="Master Index; FAB001 (May 2021), FAB014 (December 2020)",
     ),
     dict(
         specimen_type="plain_v04_d8",
@@ -83,7 +93,15 @@ GEOMETRY = [
         kt_axial=1.0,
         kt_basis="net",
         nominal_section="net",
-        source="Master Index; FAB025-FAB029",
+        source="Master Index; FAB025-FAB029 (November 2021), FAB035-FAB037 (July 2022)",
+    ),
+    dict(
+        specimen_type="plain_v03D_d8",
+        description="unnotched hourglass bar d = 8 (drawing v03D)",
+        kt_axial=1.0,
+        kt_basis="net",
+        nominal_section="net",
+        source="Master Index; FAB038",
     ),
     dict(
         specimen_type="plain_v09B_tube",

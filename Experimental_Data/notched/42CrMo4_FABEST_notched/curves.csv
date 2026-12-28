@@ -17,3 +17,8 @@ plain_v03C_d8,axial,-1,6.739487,378.3717,1000000,,7,"sheet FAB027 (SN_W, SN_FL, 
 plain_v03C_d8,axial,-1,5.013908,302.0216,1000000,,9,"sheet FAB028 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB028; points 07, 03, 04, 06, 08, 05, 09, 10, 02"
 plain_v03C_d8,axial,-1,5.005673,320.9648,1000000,,7,"sheet FAB029 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB029; points 03, 09, 05, 07, 06, 08, 04"
 plain_v09B_tube,torsion,-1,29.446561,367.7776,1000000,,8,"sheet FAB017 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB017; points 7B, 02, 01, 05, 04, 06, 03, 08"
+plain_v01_d4,axial,-1,13.075645,510.6512,1000000,,9,"sheet FAB014 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB014; points 8B, 5B, 10B, 7B, 04, 06, 01, 09, 02"
+plain_v03C_d8,axial,-1,20.137006,516.227,1000000,,3,"sheet FAB035 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB035; points 03, 04, 06"
+plain_v03C_d8,axial,-1,8.924093,445.8545,1000000,,7,"sheet FAB036 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB036; points 03, 02, 06, 01, 04, 10, 09"
+plain_v03C_d8,axial,-1,6.672736,402.6292,1000000,,6,"sheet FAB037 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB037; points 10, 06, 02, 05, 01, 03"
+plain_v03D_d8,axial,-1,11.560734,457.0787,1000000,,9,"sheet FAB038 (SN_W, SN_FL, SN_NFL, SN_POINTN)","authors' Basquin fit of FAB038; points 10, 06, 04, 01, 08, 12, 15, 09, 14"
