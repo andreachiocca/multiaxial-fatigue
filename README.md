@@ -126,6 +126,9 @@ so this is a like-for-like comparison, not an independent validation
 - **One production route** (decision d166): only wrought base material is ranked. Additively
   manufactured (`18Ni300_LPBF_Karolczuk`), welded and cast datasets are never pooled with it; no
   cast dataset is ranked (plain cast-iron failures start at casting defects).
+  The additively manufactured L-PBF 18Ni300 is evaluated on its own, with its own calibration and
+  master curve, in a separate table: [additively manufactured results, not part of the base
+  ranking](docs/additive-results.md) (decision d169).
 - **Life datasets** (left block): $e_L$ on the assessed failures. On Ti6Al4V_Berto all assessed
   tests are torsional. Ti6Al4V_Meneghetti is not shown: only MOREL, which has its own life law, is
   scored there, because its design tests (6 axial failures over 0.39 decades of life) do not
@@ -190,18 +193,19 @@ Base, additively manufactured and welded material are never mixed: their propert
 drivers (defects, residual stresses, process parameters) differ, so each dataset declares its
 `production_route` (wrought, cast, additive, welded) and every calibration and statistic stays
 within one production route and one material ([decision d165](docs/decision-log.md#d165)). The results
-below are all **base materials** (wrought En3B and 42CrMo4, cast EN-GJS-600). Additive (L-PBF
-AISI 316L) and welded (HAZ and weld-metal series of Braun et al. 2022) results will be calibrated
-and reported separately, in panels and tables of their own, once their FE cases exist; none is
-evaluated yet:
+below are all **base materials**, and wrought (En3B, 42CrMo4) and cast (EN-GJS-600) material are
+always reported **separately**, never in one statistic
+([decision d169](docs/decision-log.md#d169)). Additive (L-PBF AISI 316L) and welded (HAZ and
+weld-metal series of Braun et al. 2022) results will be calibrated and reported separately, in
+panels and tables of their own, once their FE cases exist; none is evaluated yet:
 
-- **TCD, Line Method**: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life);
-- **TCD, Point Method**: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found;
-- **averaged SED**: RMS $e_L$ = 0.10 on 18 predicted failures (mean -0.03, 100 % within a factor 3 on life);
-- **MWCM + TCD**: RMS $e_L$ = 0.45 on 167 predicted failures (mean -0.15, 42 % within a factor 3 on life): 0.18 on the multiaxial En3B bars. On EN-GJS-600 the method reaches its limit: at $L_M/2$ the notch root is strongly triaxial and $\rho_{lim}$ < 1, so it misses even its own calibration tests, and most of all the 90° notch at R = 0.1 (non-conservative);
-- **ECP, SWT**: RMS $e_L$ = 0.12 on 88 predicted failures (mean -0.03, 76 % within a factor 3 on life), EN-GJS-600 only, $r_c^\star$ = 0.14 mm (the paper: 0.14 mm);
-- **ECP, Findley** (a repository extension of the ECP): RMS $e_L$ = 0.20 on 76 predicted failures (mean +0.14, 45 % within a factor 3 on life), $r_c^\star$ = 0.18 mm with $k$ = 1.95;
-- **ECP, Fatemi-Socie**: RMS $e_L$ = 0.32 on 76 predicted failures (mean -0.12, 37 % within a factor 3 on life), $r_c^\star$ = 0.10 mm with $k$ = 1; whether the repository FS is twice the authors' is still open;
+- **TCD, Line Method**: wrought: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life); cast: calibration tests only (both EN-GJS-600 axial notches calibrate it);
+- **TCD, Point Method**: wrought: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found; cast: calibration tests only;
+- **averaged SED**: wrought: RMS $e_L$ = 0.10 on 18 predicted failures (mean -0.03, 100 % within a factor 3 on life); cast: calibration tests only;
+- **MWCM + TCD**: wrought: RMS $e_L$ = 0.18 on 91 predicted failures (mean +0.09, 54 % within a factor 3 on life), the multiaxial En3B bars; cast: RMS $e_L$ = 0.64 on 76 predicted failures (mean -0.45, 28 % within a factor 3 on life). On EN-GJS-600 the method reaches its limit: at $L_M/2$ the notch root is strongly triaxial and $\rho_{lim}$ < 1, so it misses even its own calibration tests, and most of all the 90° notch at R = 0.1 (non-conservative);
+- **ECP, SWT**: cast: RMS $e_L$ = 0.12 on 88 predicted failures (mean -0.03, 76 % within a factor 3 on life), EN-GJS-600 only, $r_c^\star$ = 0.14 mm (the paper: 0.14 mm);
+- **ECP, Findley** (a repository extension of the ECP): cast: RMS $e_L$ = 0.20 on 76 predicted failures (mean +0.14, 45 % within a factor 3 on life), $r_c^\star$ = 0.18 mm with $k$ = 1.95;
+- **ECP, Fatemi-Socie**: cast: RMS $e_L$ = 0.32 on 76 predicted failures (mean -0.12, 37 % within a factor 3 on life), $r_c^\star$ = 0.10 mm with $k$ = 1; whether the repository FS is twice the authors' is still open;
 - **ECP, CAIM** (a repository extension of the ECP): not evaluated: the EN-GJS-600 reference strengths from the notched specimens give $f_{-1}/t_{-1}$ = 0.90 < 1, outside the CAIM scope.
 
 Caveats: TCD and SED see only the axial tests (flat En3B at R = -1 and 0.1, the FABEST May
@@ -218,8 +222,9 @@ is in `examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evalua
 
 ![Notched specimens: five notch methods](docs/images/notched_methods.png)
 
-The same results by method: RMS of $e_L$ on all predicted base-material tests (large dot), per
-dataset (small markers) and on each method's own calibration tests (open marker, a fit, not a prediction).
+The same results by method, wrought and cast in separate panels: RMS of $e_L$ on all predicted tests
+of the panel's route (large dot), per dataset (small markers) and on each method's own calibration
+tests (open marker, a fit, not a prediction).
 
 ![Notched specimens: comparison of the notch methods](docs/images/notched_methods_comparison.png)
 

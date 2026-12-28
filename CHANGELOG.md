@@ -6,6 +6,25 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Route decisions of 28 December 2026 (d169)
+
+- **Notched summary: wrought and cast in separate rows** (maintainer, "Righe separate"). Each
+  production route is its own family in `multifat.imp.notched.ROUTE_FAMILY`; the cross-group rows
+  of `examples/data/notched/summary.csv` are `all wrought` and `all cast` instead of the pooled
+  `all`. MWCM + TCD: RMS e_L 0.454 on 167 predicted tests becomes 0.177 on 91 (wrought En3B) and
+  0.644 on 76 (cast EN-GJS-600); the ECP rows become `all cast` unchanged; TCD and SED predicted
+  rows are unchanged (wrought only), their calibration rows split. Per-group rows and every other
+  output file are byte-identical. The two homepage notched figures and the README show the routes
+  apart (a wrought and a cast panel in the comparison figure).
+- **Additive table.** `examples/build_additive_results.py` evaluates `30_18Ni300_LPBF_Karolczuk`
+  on its own (own calibration and master curve) through the ranking code with a route filter
+  (`build_load_error_ranking.build(route=...)`, `homepage_data.in_route`); output
+  `examples/data/additive/` and `docs/additive-results.md`, linked from the README, not part of the
+  base ranking. Test `tests/test_additive_results.py`.
+- **Confirmed (no data change).** The 7 + 1 excluded deposit tests stay excluded, Dantas Taum1 stays
+  empty, nu = 0.3 accepted, 7075 stays one workbook. Ti6Al4V (Meneghetti, Berto) and AISI316L
+  routes stay "to be confirmed": no source in the repository states the product.
+
 ### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
 
 - **Runs.** The maintainer ran the 24 jobs of package v7 (ANSYS 2025 R2). All completed without

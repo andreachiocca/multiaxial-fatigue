@@ -1,0 +1,37 @@
+Material,Method,Status,Reason
+18Ni300_LPBF_Karolczuk,BOLCHOUN,skipped,BOLCHOUN has no mean-stress treatment (Section 8 of the paper): fully reversed only
+18Ni300_LPBF_Karolczuk,BP,skipped,"Missing required material params for BP: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,CAIM,skipped,"Missing required material params for CAIM: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,CARSPA,skipped,"Missing required material params for CARSPA: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,COIN,skipped,"Missing required material params for COIN: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,CROSSLAND,skipped,"Missing required material params for CROSSLAND: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,DANGVAN,skipped,"Missing required material params for DANGVAN: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,GAM,skipped,"Missing required material params for GAM: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,GOLOS,skipped,"Missing required material params for GOLOS: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,KAKUNO,skipped,"Missing required material params for KAKUNO: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,KHALIJ,skipped,"Missing required material params for KHALIJ: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,LIUMAHADEVAN,skipped,"Missing required material params for LIUMAHADEVAN: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,MATAKE,skipped,"Missing required material params for MATAKE: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,MATSUBARA,skipped,MATSUBARA: sigma_T = 1.84 Su holds for 400 <= Su <= 1000 MPa (Su = 2004 MPa); give sigma_T in the Summary
+18Ni300_LPBF_Karolczuk,MCD,skipped,Missing required material params for MCD: ['Taum1']
+18Ni300_LPBF_Karolczuk,MDC,skipped,MDC: mean normal stress on the critical plane; Eqs. (7)-(8) are derived and validated for fully reversed loading only
+18Ni300_LPBF_Karolczuk,MMCCM,not scored,no finite load error on any assessed test (native life 0 on every test)
+18Ni300_LPBF_Karolczuk,MMMH,skipped,"Missing required material params for MMMH: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,MMP,skipped,"Missing required material params for MMP: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,MOREL,skipped,"Missing required material params for MOREL: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,MWCM,skipped,"Missing required material params for MWCM: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,NINIC,skipped,"Missing required material params for NINIC: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,OTT,skipped,"Missing required material params for OTT: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,PAPADOPOULOS,skipped,"Missing required material params for PAPADOPOULOS: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,PBP,skipped,"Missing required material params for PBP: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,PDS_FS,skipped,Missing required material params for PDS_FS: ['k_PDS']; not identifiable: scatter minimum at the upper search bound 10 (not identifiable from these tests)
+18Ni300_LPBF_Karolczuk,PI,skipped,"Missing required material params for PI: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,RFB,skipped,"Missing required material params for RFB: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,SIH,skipped,"Missing required material params for SIH: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,SINES,skipped,"Missing required material params for SINES: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,SSF,skipped,"Missing required material params for SSF: ['a_SSF', 'b_SSF', 'c_SSF', 'd_SSF', 'f_SSF', 'g_SSF', 'h_SSF', 'i_SSF']"
+18Ni300_LPBF_Karolczuk,TVEIT2025,skipped,"Missing required material params for TVEIT2025: ['A_TVEIT', 'C_TVEIT', 'K_TVEIT', 'L_TVEIT']"
+18Ni300_LPBF_Karolczuk,VHN,skipped,"Missing required material params for VHN: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,WANG2018,skipped,"Missing required material params for WANG2018: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,WANG2022,skipped,"Missing required material params for WANG2022: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,ZHANGYAO,skipped,"Missing required material params for ZHANGYAO: ['Sigm1', 'Taum1']"

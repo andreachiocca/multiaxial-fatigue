@@ -92,9 +92,10 @@ manufactured material and welded material are never mixed. Every group calibrate
 specimen types of one dataset, one production route and one material (``group_material`` raises
 ``MaterialMixError`` otherwise, before any fit), so a dataset that mixes routes or grades (Braun
 2022: base metal, HAZ and WM of six steels) can only enter as one group per material. In
-``summary.csv`` every group is one material; the cross-group rows pool one route family only:
-``all`` is every base-material group (wrought and cast), and additive and welded groups, when they
-exist, get their own rows (``all additive``, ``all welded``), never pooled with base material.
+``summary.csv`` every group is one material; the cross-group rows pool one production route only
+(maintainer, "Righe separate", d169): ``all wrought`` and ``all cast`` for base material, always
+in separate rows, and ``all additive`` and ``all welded`` when such groups exist; no row pools
+wrought with cast material, nor base material with additive or welded material.
 
 Not evaluated (reasons in ``skipped.csv``): the Braun specimens (Kt basis unknown) and the series
 listed in ``SKIPPED``.
@@ -273,8 +274,8 @@ SKIPPED = (
 )  # fmt: skip
 
 
-#: label of the cross-group summary rows of each route family (base keeps the plain "all")
-ROUTE_FAMILY_LABEL = {"base": "all", "additive": "all additive", "welded": "all welded"}
+#: label of the cross-group summary rows of each route family: one row per route (d169)
+ROUTE_FAMILY_LABEL = {route: f"all {route}" for route in ROUTE_FAMILY}
 
 # ----------------------------------------------------------------------------- material guard
 
@@ -311,7 +312,7 @@ def row_material(row: dict) -> tuple[str, str, str]:
 
 
 def row_route_family(row: dict) -> str:
-    """Route family (base, additive, welded) of a prediction row."""
+    """Route family (wrought, cast, additive, welded) of a prediction row."""
     return ROUTE_FAMILY[row_material(row)[1]]
 
 
@@ -1076,8 +1077,8 @@ def evaluate_ecp(
 def summarise(rows: list[dict]) -> list[dict]:
     """Statistics of e_L and of the life error per method, group and role, and per route family.
 
-    Every group must be one material and every cross-group row one route family (``all``:
-    base material; ``all additive``, ``all welded``); otherwise ``MaterialMixError`` (d165).
+    Every group must be one material and every cross-group row one route family (``all wrought``,
+    ``all cast``, ``all additive``, ``all welded``); otherwise ``MaterialMixError`` (d165, d169).
     """
     out = []
     materials: dict[str, set] = {}
