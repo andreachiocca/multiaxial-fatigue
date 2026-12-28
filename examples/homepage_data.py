@@ -34,6 +34,7 @@ RANKING_MATERIALS: tuple[str, ...] = (
     "Cr5_WorkRoll_Kim",  # d153: triangular-wave paths
     "S355_Kluger",  # d167
     "S355_Dantas",  # d167 (no torsion test, no Taum1)
+    "Ti6Al4V_Fatemi",  # d171: wrought tubes of Fatemi et al. 2017
     # fatigue-limit datasets (d110; GGG60 left out until #24 resolves its data)
     "25CrMo4",
     "CX18",  # XC18 data of Lasserre & Froustey 1992 (d121)

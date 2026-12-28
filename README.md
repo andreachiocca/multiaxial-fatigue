@@ -135,6 +135,12 @@ so this is a like-for-like comparison, not an independent validation
   and the plane constants calibrated on torsion stay at their lower bound, as on 42CrMo4_FABEST_bar).
   `Al7075_T651_Karolczuk` includes the mean-stress tests of the same batch, so the criteria defined
   for fully reversed loading only (GOLOS, KHALIJ, MDC, WANG2022) are out of scope there.
+- **Ti6Al4V_Fatemi** (d171): wrought tubes of Fatemi et al. 2017 (axial, torsion, in-phase and 90 deg
+  out-of-phase, many low-cycle). Its $\tau_{-1}/\sigma_{-1}$ = 0.567 (Basquin strengths at $10^6$
+  cycles) is below $1/\sqrt{3}$, so the hydrostatic-stress criteria skip it, and its flat design
+  curve suppresses life predictions: only $e_L$ is scored. The additively manufactured conditions
+  of the same paper are not ranked. The three 7075-T651 batches of Zhao & Jiang 2008 are imported
+  but not assessed (no R = -1 design set).
 - **Fatigue-limit datasets** (right block, decisions d110 and d118): a limit state has the same
   error, $e_L = \ln(1 + FI_{load})$, where $FI_{load} = 1/s - 1$ is the stress-scaled fatigue index.
   The pure R = -1 axial and torsion limits are $\sigma_{-1}$ and $\tau_{-1}$, inputs of the limit
