@@ -1,10 +1,11 @@
 # Wang J., Wang X., Susmel L. et al. (2021), Int J Fatigue 152:106412, doi:10.1016/j.ijfatigue.2021.106412;
 # accepted manuscript, White Rose eprints 176693 (CC BY-NC-ND); per-test values are facts, cite the paper.
 # AAM PDF sha256 eea76181c7981a8ad9624f57d6a98246af9f3eeea33e5ce6fff84bd30fe1d245.
-# Fig. 7 (AAM p.38). No Kt is printed. FE cases AM316L_R007/R200/R500 and their _AXI twins (package v7) are not yet
-# run: the evaluation skips them.
+# Fig. 7 (AAM p.38). No Kt is printed. FE cases AM316L_R007/R200/R500 and their _AXI twins (package v7) ran on
+# 28 December 2026 (tools/fe_notched/kt_summary_2026-12-28.csv, tests/data/notch/am316l_*.csv); not yet in the
+# evaluation groups. R0.07: use the _AXI fields (the 3D root is not resolved; tests/test_fe_notched.py).
 specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
 plain,plain round bar d = 12 mm,,,,,1,1,net,net,Fig. 7 p.38,published,plain reference
-sharp_r0.07,"V-notched bar r_n = 0.07 mm, 90 deg, d_g = 12, d_n = 8 mm",AM316L_R007,AM316L_R007_AXI,0.07,90,,,,net,Fig. 7 p.38; Table 2 caption p.26,published,no Kt printed; radius from the caption (not dimensioned in Fig. 7); FE cases of package v7 (tools/fe_notched), not yet run: no FE result, so the notch evaluation skips this specimen type
-intermediate_r2,"U-notched bar r_n = 2 mm, d_g = 12, d_n = 8 mm",AM316L_R200,AM316L_R200_AXI,2,0,,,,net,Fig. 7 p.38; Table 3 caption,published,no Kt printed; depth 2 = R2: semicircular groove (opening angle 0); FE cases of package v7 (tools/fe_notched), not yet run: no FE result, so the notch evaluation skips this specimen type
-blunt_r5,"circular groove r_n = 5 mm, d_g = 12, d_n = 8 mm",AM316L_R500,AM316L_R500_AXI,5,0,,,,net,Fig. 7 p.38; Table 4 caption,published,no Kt printed; depth 2 < radius: no flanks; FE cases of package v7 (tools/fe_notched), not yet run: no FE result, so the notch evaluation skips this specimen type
+sharp_r0.07,"V-notched bar r_n = 0.07 mm, 90 deg, d_g = 12, d_n = 8 mm",AM316L_R007,AM316L_R007_AXI,0.07,90,,,,net,Fig. 7 p.38; Table 2 caption p.26,published,no Kt printed; radius from the caption (not dimensioned in Fig. 7); FE cases of package v7 (tools/fe_notched), run 28 December 2026; not yet in the notch evaluation
+intermediate_r2,"U-notched bar r_n = 2 mm, d_g = 12, d_n = 8 mm",AM316L_R200,AM316L_R200_AXI,2,0,,,,net,Fig. 7 p.38; Table 3 caption,published,no Kt printed; depth 2 = R2: semicircular groove (opening angle 0); FE cases of package v7 (tools/fe_notched), run 28 December 2026; not yet in the notch evaluation
+blunt_r5,"circular groove r_n = 5 mm, d_g = 12, d_n = 8 mm",AM316L_R500,AM316L_R500_AXI,5,0,,,,net,Fig. 7 p.38; Table 4 caption,published,no Kt printed; depth 2 < radius: no flanks; FE cases of package v7 (tools/fe_notched), run 28 December 2026; not yet in the notch evaluation
