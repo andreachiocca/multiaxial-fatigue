@@ -4,6 +4,10 @@ Data: ``examples/data/notched/predictions.csv`` and ``summary.csv`` (``examples/
 Every method is calibrated on each dataset's own plain and calibration-notch curves. Open markers:
 the calibration notch (fit); filled markers: the other notches (prediction). Dashed lines: a factor
 3 on life. Predictions beyond the axes are drawn on the frame.
+
+One figure shows one route family (d165): this one base material (wrought and cast). Additively
+manufactured and welded results, calibrated within their own route, get figures of their own
+(``plot_notched_methods(route_family=...)``) and are never drawn with base material.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from examples.notched_evaluation import read_csv  # noqa: E402
+from examples.notched_evaluation import ROUTE_FAMILY_LABEL, read_csv, row_route_family  # noqa: E402
 from examples.style import (  # noqa: E402
     DOCS_IMG_DIR,
     INK,
@@ -52,11 +56,22 @@ DATASETS = {  # dataset -> (label, colour, marker)
 }
 
 
-def headline() -> dict[str, dict[str, dict]]:
-    """n, mean and RMS of e_L and the fraction within a factor 3, per method and role (all groups)."""
+def route_family_rows(route_family: str = "base") -> list[dict]:
+    """Prediction rows of one route family (base, additive or welded); never pooled (d165)."""
+    rows = read_csv("predictions.csv")
+    sel = [r for r in rows if row_route_family(r) == route_family]
+    unknown = {r["dataset"] for r in sel} - set(DATASETS)
+    if route_family == "base" and unknown:
+        raise KeyError(f"base-material datasets without a label in DATASETS: {sorted(unknown)}")
+    return sel
+
+
+def headline(route_family: str = "base") -> dict[str, dict[str, dict]]:
+    """n, mean and RMS of e_L and the fraction within a factor 3, per method and role, over the
+    groups of one route family (``all`` for base material, ``all additive``, ``all welded``)."""
     out: dict[str, dict[str, dict]] = {}
     for r in read_csv("summary.csv"):
-        if r["group"] == "all":
+        if r["group"] == ROUTE_FAMILY_LABEL[route_family]:
             out.setdefault(r["method"], {})[r["role"]] = dict(
                 n=int(r["n"]), rms=float(r["e_L_rms"]), mean=float(r["e_L_mean"]),
                 f3=float(r["within_factor_3"]), w20=float(r["within_20pct"]),
@@ -68,8 +83,8 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     import matplotlib.pyplot as plt
 
     apply_homepage_style()
-    rows = read_csv("predictions.csv")
-    stats = headline()
+    rows = route_family_rows("base")
+    stats = headline("base")
     fig, axes = plt.subplots(3, 2, figsize=(8.6, 13.8), sharex=True, sharey=True)
     fig.subplots_adjust(left=0.1, right=0.98, top=0.88, bottom=0.115, wspace=0.08, hspace=0.14)
     lo, hi = 1e3, 1e8
@@ -138,9 +153,9 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     homepage_title(
         fig,
         "Notched specimens: five notch methods on our data",
-        "Each method calibrated on the dataset's own plain and notch tests; linear-elastic FE of\n"
-        "tools/fe_notched; EN-GJS-600 calibrated on notched specimens only. TCD and SED see the "
-        "axial\ntests only, ECP the EN-GJS-600 bars; points on the frame lie beyond it.",
+        "Base materials (wrought, cast). Each method calibrated on the dataset's own tests\n"
+        "(EN-GJS-600: notched specimens only); linear-elastic FE of tools/fe_notched. TCD and SED\n"
+        "see the axial tests only, ECP the EN-GJS-600 bars; points on the frame lie beyond it.",
     )
     fig.savefig(out_path, dpi=220)
     plt.close(fig)

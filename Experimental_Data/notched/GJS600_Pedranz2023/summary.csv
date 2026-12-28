@@ -1,6 +1,7 @@
 # Pedranz M. et al. (2023), Int J Fatigue 175:107824, doi:10.1016/j.ijfatigue.2023.107824
 quantity,value,unit,source,status
 material,EN-GJS-600-3,,Table 1 p.4,published
+production_route,cast,,"Table 1 p.4: EN-GJS-600-3, spheroidal graphite (ductile) cast iron (EN 1563)",published
 reference,doi:10.1016/j.ijfatigue.2023.107824,,,published
 E,174000,MPa,Table 1 p.4 (174 +- 2 GPa),published
 G,68500,MPa,Table 1 p.4,published

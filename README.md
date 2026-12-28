@@ -176,7 +176,16 @@ do not model (dataset rule `calibration_basis = notched_only`): TCD and SED use 
 blunt (f) axial notches, MWCM + TCD adds the sharp-notch torsion tests (d), ECP uses (c) and (f)
 for SWT and adds (d) for Fatemi-Socie and Findley, whose constant the axial tests alone cannot
 identify. Calibration tests are reported apart; the numbers below are on the other notches only,
-which are predicted:
+which are predicted.
+
+Base, additively manufactured and welded material are never mixed: their properties and failure
+drivers (defects, residual stresses, process parameters) differ, so each dataset declares its
+`production_route` (wrought, cast, additive, welded) and every calibration and statistic stays
+within one production route and one material ([decision d165](docs/decision-log.md#d165)). The results
+below are all **base materials** (wrought En3B and 42CrMo4, cast EN-GJS-600). Additive (L-PBF
+AISI 316L) and welded (HAZ and weld-metal series of Braun et al. 2022) results will be calibrated
+and reported separately, in panels and tables of their own, once their FE cases exist; none is
+evaluated yet:
 
 - **TCD, Line Method**: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life);
 - **TCD, Point Method**: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found;
@@ -201,8 +210,8 @@ is in `examples/data/notched/skipped.csv`, rebuilt with `examples/notched_evalua
 
 ![Notched specimens: five notch methods](docs/images/notched_methods.png)
 
-The same results by method: RMS of $e_L$ on all predicted tests (large dot), per dataset (small
-markers) and on each method's own calibration tests (open marker, a fit, not a prediction).
+The same results by method: RMS of $e_L$ on all predicted base-material tests (large dot), per
+dataset (small markers) and on each method's own calibration tests (open marker, a fit, not a prediction).
 
 ![Notched specimens: comparison of the notch methods](docs/images/notched_methods_comparison.png)
 

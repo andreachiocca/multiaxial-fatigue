@@ -266,6 +266,13 @@ def build(source: Path = SOURCE) -> dict[str, str]:
         dict(
             quantity="material", value="42CrMo4 +QT", unit="", source="MAT_NAME", status="published"
         ),
+        dict(
+            quantity="production_route",
+            value="wrought",
+            unit="",
+            source="MAT_NAME: 42CrMo4 +QT, a quenched and tempered wrought steel (EN 10083-3)",
+            status="derived",
+        ),
         dict(quantity="reference", value=f"doi:{DOI}", unit="", source="", status="published"),
         dict(quantity="E", value=E, unit="MPa", source=tsrc, status="published"),
         dict(quantity="nu", value=nu, unit="-", source=tsrc, status="published"),
