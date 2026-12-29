@@ -63,7 +63,7 @@ DATASETS = {  # dataset -> (label, colour, marker)
 }  # fmt: skip
 
 
-#: additive figure: specimen type -> (label, colour, marker), AM 316L (Wang et al. 2021, d170)
+#: additive figure: specimen type -> (label, colour, marker), AM 316L (Wang et al. 2021, d174)
 ADDITIVE_TYPES = {
     "sharp_r0.07": ("V notch r = 0.07 mm", SERIES[0], "o"),
     "intermediate_r2": ("U notch r = 2 mm", SERIES[1], "s"),

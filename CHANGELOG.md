@@ -6,7 +6,7 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
-### Notched groups: En8 and AM 316L (d170)
+### Notched groups: En8 and AM 316L (d174)
 
 - **En8 (wrought).** `calibration_basis = notched_only` (plain tests strain-controlled, not
   imported). One axial notch series (sharp R1.5, 6 tests) and no torsion test: the notched-only

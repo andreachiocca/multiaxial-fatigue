@@ -51,7 +51,7 @@ Rules:
   with status `decision`, its reason and its sources. `notched_only` means that no plain
   specimen calibrates any method: for EN-GJS-600 the plain specimens fail from defects the notch
   methods do not model; for En8 there are no plain stress-life data (the plain tests are
-  strain-controlled and not imported, [d170](decision-log.md#d170)); see the evaluation below.
+  strain-controlled and not imported, [d174](decision-log.md#d174)); see the evaluation below.
 - `geometry.csv` links each specimen type to its FE case in `tools/fe_notched/cases.csv`
   (`fe_case`, checked by the reader) and to the 2D axisymmetric case (`fe_case_axi`, suffix
   `_AXI`). Plain reference specimens are specimen types without an FE case. `kt_*` are the
@@ -145,7 +145,7 @@ Known limits of the data, all in the file headers:
 - Nesládek and Braun have no FE case (`fe_case` empty) and are not evaluated. En8 and AM 316L
   link the FE cases of package v7 (`tools/fe_notched`), run on 28 December 2026
   (`kt_summary_2026-12-28.csv`, `tests/data/notch/en8_*.csv` and `am316l_*.csv`), and are
-  evaluation groups since [d170](decision-log.md#d170) (see the evaluation below).
+  evaluation groups since [d174](decision-log.md#d174) (see the evaluation below).
   The En8 FE factors differ from the published analytical ones (R6 axial -7 %, R1.5 and R3
   torsion +24 % and +11 %), and the 0.07 mm root of AM 316L is resolved only by the
   axisymmetric model (see `tools/fe_notched/README.md`).
@@ -168,7 +168,7 @@ calibration rules, all in the script docstring:
   `MaterialMixError` before any fit otherwise. In `summary.csv` the cross-group rows pool one
   production route: `all wrought` and `all cast` (always separate rows, maintainer, "Righe
   separate", [d169](decision-log.md#d169)); additive and welded groups get rows `all additive`
-  (AM 316L since d170) and `all welded` and figures of their own
+  (AM 316L since d174) and `all welded` and figures of their own
   (`docs/images/notched_methods_additive.png`). The two base-material homepage figures show base
   material only, wrought and cast apart. No evaluated group pooled routes, so d165
   changed no output; d169 replaced the former base-material row `all` (wrought and cast pooled) by
@@ -192,7 +192,7 @@ calibration rules, all in the script docstring:
   (local shear at `L_M/2`); ECP, (c) and (f) axial for SWT, plus (d) torsion for FS and
   Findley, whose constant the axial tests alone do not identify; ECP-CAIM limits from the notched
   reference strengths. The plain series stay in the dataset and enter no statistic.
-- **En8 and AM 316L** ([d170](decision-log.md#d170)). En8 is `notched_only` with one axial
+- **En8 and AM 316L** ([d174](decision-log.md#d174)). En8 is `notched_only` with one axial
   notch (sharp R1.5, 6 failures) and no pure-torsion test; the notched-only calibration needs two
   axial notches (TCD, SED, ECP) and a torsion notch (MWCM + TCD), so every method is reported as
   skipped with that reason and no En8 test enters `all wrought`. AM 316L (additive, row

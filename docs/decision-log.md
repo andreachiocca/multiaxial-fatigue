@@ -1088,7 +1088,7 @@ ledgers.
 * **Rationale:** cast iron fails from casting defects and wrought steel from the matrix, so a statistic over both mixes failure mechanisms as the additive and welded rule (d165, d166) does; an additive table evaluated on itself measures how each criterion fits that material without borrowing constants from another route.
 * **Effect:** notched: only the cross-group rows change; every per-group row, `predictions.csv`, `calibration.csv`, `skipped.csv` and `ecp_scatter_surface.csv` are byte-identical. The former `all` rows split as follows (assessed RMS e_L, n): TCD-LM, TCD-PM and SED unchanged (all predicted tests are wrought; 0.103/57, 0.209/57, 0.098/18), their calibration rows split into wrought (n 37, 37, 19) and cast (n 17 each); MWCM + TCD 0.454 (167) becomes wrought 0.177 (91) and cast 0.644 (76), its calibration row is cast only (29); ECP-SWT, ECP-FIN and ECP-FS become `all cast` with the same numbers (EN-GJS-600 only). Plain workbooks: no output changes (the ranking code gained a route argument whose default is the ranking route; no workbook, overlay or model changed; no regression snapshot needed). The additive table is new.
 
-### d170
+### d174
 * **Date:** 2026-12-28
 * **Topic:** notch-evaluation groups of the package-v7 datasets: En8 (wrought) and AM 316L (additive)
 * **Status:** Active

@@ -99,7 +99,7 @@ specimen types of one dataset, one production route and one material (``group_ma
 in separate rows, and ``all additive`` and ``all welded`` when such groups exist; no row pools
 wrought with cast material, nor base material with additive or welded material.
 
-Groups added on 28 December 2026 (d170), FE of package v7 (``tests/data/notch/en8_*.csv``,
+Groups added on 28 December 2026 (d174), FE of package v7 (``tests/data/notch/en8_*.csv``,
 ``am316l_*.csv``):
 
 - **En8** (Faruq & Susmel 2019, wrought): ``calibration_basis = notched_only`` (the plain tests are

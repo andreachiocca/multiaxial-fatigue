@@ -199,7 +199,7 @@ always reported **separately**, never in one statistic
 and reported separately, in a figure of their own below; welded results (HAZ and weld-metal
 series of Braun et al. 2022) will be once their FE cases exist. En8 (Faruq & Susmel 2019) has
 no plain stress-life tests and a single axial notch series, so no notch method can be
-calibrated on it and it is listed as skipped ([decision d170](docs/decision-log.md#d170)):
+calibrated on it and it is listed as skipped ([decision d174](docs/decision-log.md#d174)):
 
 - **TCD, Line Method**: wrought: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life); cast: calibration tests only (both EN-GJS-600 axial notches calibrate it);
 - **TCD, Point Method**: wrought: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found; cast: calibration tests only;
@@ -231,7 +231,7 @@ tests (open marker, a fit, not a prediction).
 ![Notched specimens: comparison of the notch methods](docs/images/notched_methods_comparison.png)
 
 **Additive, never pooled with base material** (AISI 316L made by L-PBF, Wang et al. 2021,
-calibrated on its own plain axial and torsion curves and its sharp V notch, [d170](docs/decision-log.md#d170)):
+calibrated on its own plain axial and torsion curves and its sharp V notch, [d174](docs/decision-log.md#d174)):
 TCD and SED have no other axial notch to predict (calibration RMS $e_L$ 0.07 for both TCD
 variants, 0.08 for SED); MWCM + TCD predicts the 75 tension-torsion failures of the three
 notches with RMS $e_L$ = 0.27 (mean -0.04, 31 % within a factor 3 on life), non-conservative on

@@ -373,7 +373,7 @@ jobs.
 | `tests/data/notch/en8_bisector_tensors.csv`, `am316l_bisector_tensors.csv` | bisector tensors, level 2, steps 1+2, the 3D and the `_AXI` case of each notch |
 | `tests/data/notch/en8_sed_nodes.csv`, `am316l_sed_nodes.csv` | 3D level-2 nodes within 3 mm of the tip, checked for R_0 = 0.1, 0.5, 1.0 mm |
 | `tests/data/notch/en8_axi_elements.csv`, `am316l_axi_elements.csv` | `_AXI` level-1 elements within 0.5 mm of the root (ECP circle) |
-| `tests/data/notch/am316l_axi_sed_nodes.csv` | `AM316L_R007_AXI` level-1 nodes within 0.6 mm of the tip, step 1, for the SED of the 0.07 mm root (added with the evaluation groups, d170) |
+| `tests/data/notch/am316l_axi_sed_nodes.csv` | `AM316L_R007_AXI` level-1 nodes within 0.6 mm of the tip, step 1, for the SED of the 0.07 mm root (added with the evaluation groups, d174) |
 
 Commands (results unzipped into `results/`, converted into `conv/`):
 
@@ -398,7 +398,7 @@ curved root the quadrature points between the chord and the arc fall in Delaunay
 the notch opening, which depend on the farthest nodes. Levels 1 and 2 give averages within 0.3 %
 at R_0 = 0.1 mm and 0.1 % at 0.4 mm.
 
-- **Use of the v7 fields in the evaluation** (`examples/notched_evaluation.py`, d170). AM316L_R007
+- **Use of the v7 fields in the evaluation** (`examples/notched_evaluation.py`, d174). AM316L_R007
   uses the `_AXI` bisector (level 2) and these nodes; R200 and R500 the 3D fields. The 0.02 mm
   path is read only beyond 0.1 mm (`PROFILE_MIN_DISTANCE`; every L_M/2 of the AM 316L tests is
   above it). En8 enters no calibration: its dataset has one axial notch only.

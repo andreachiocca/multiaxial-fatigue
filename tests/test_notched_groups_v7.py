@@ -1,4 +1,4 @@
-"""Notch-evaluation groups of the package-v7 datasets (d170): En8 (wrought) and AM 316L (additive).
+"""Notch-evaluation groups of the package-v7 datasets (d174): En8 (wrought) and AM 316L (additive).
 
 The committed outputs of ``examples/notched_evaluation.py`` (``examples/data/notched/``) are read,
 so these tests check what the evaluation decided, not a fresh run (``--check`` does that).

@@ -245,7 +245,7 @@ def test_fabest_dataset_is_the_conversion_of_the_database():
 
 
 # FE cases of package v7 (tools/fe_notched), run on 28 December 2026, linked by En8 (wrought) and
-# AM 316L (additive, calibrated on its own); both are evaluation groups since d170
+# AM 316L (additive, calibrated on its own); both are evaluation groups since d174
 FE_V7 = {
     "En8_FaruqSusmel2019": {"sharp_r1.5": "EN8_R150", "intermediate_r3": "EN8_R300",
                             "blunt_r6": "EN8_R600"},
@@ -272,7 +272,7 @@ def test_open_datasets_are_outside_the_notch_evaluation(name):
 @pytest.mark.parametrize("name", sorted(FE_V7))
 def test_v7_datasets_link_their_fe_cases_and_are_evaluation_groups(name):
     """En8 and AM 316L link the package-v7 FE cases (3D and _AXI) and enter the notch evaluation
-    as groups of their own dataset (d170): every group of each method family names them once."""
+    as groups of their own dataset (d174): every group of each method family names them once."""
     sys.path.insert(0, str(ROOT / "examples"))
     from notched_evaluation import ECP_GROUPS, GROUPS, MWCM_GROUPS
 
@@ -477,7 +477,7 @@ def test_every_evaluation_group_is_one_material():
         ds = _load(group.dataset)
         dataset, cls, material = ne.group_material(group, ds)
         assert dataset == group.dataset, group.name
-        # base material, and the additive AM 316L (its own groups and row, d170)
+        # base material, and the additive AM 316L (its own groups and row, d174)
         special = {"GJS600_Pedranz2023": "cast", "AM316L_WangWangSusmel2021": "additive"}
         assert cls == special.get(dataset, "wrought"), group.name
 
