@@ -1,0 +1,14 @@
+# Berto F., Lazzarin P., Tovo R. (2014), Int J Fatigue 67:15-27, doi:10.1016/j.ijfatigue.2014.01.013 (paper supplied by the maintainer,
+# paywalled, not committed; PDF sha256 2542511923982ec539e987ca44d7ffb347b9350bcd27a6fff35ba75059e6f117). Page numbers are journal pages.
+# Table 1 p.17 (mean static properties); the paper prints no Young's modulus.
+quantity,value,unit,source,status
+material,EN-GJS400 ductile (spheroidal graphite) cast iron,,Abstract; p.17; Table 2 p.18 (composition),published
+production_route,cast,,"p.15 and p.17: EN-GJS400 cast iron, spheroidal graphite (Fig. 1 micrographs); casting route, section size and heat treatment not stated",published
+reference,doi:10.1016/j.ijfatigue.2014.01.013,,,published
+E,169000,MPa,"not printed; typical value of EN-GJS-400 (EN 1563 informative data, 169 GPa); to be confirmed",assumed
+nu,0.3,-,Table 4 p.23 and p.23 text (the value used for the SED parameters e1 and e3),published
+sigma_UTS,378,MPa,Table 1 p.17,published
+sigma_y,267,MPa,Table 1 p.17,published
+elongation_A,11.5,%,Table 1 p.17,published
+sigma_A_plain_R-1_2e6,150.4,MPa,"p.23: plain-specimen range 300.8 MPa at N_A = 2e6, R = -1, quoted from ref. [39] (Tovo et al., ICMFF10 2013); halved here",derived
+tau_A_plain_R-1_2e6,145.6,MPa,"p.23: plain-specimen range 291.2 MPa at N_A = 2e6, R = -1, quoted from ref. [39]; halved here",derived

@@ -32,6 +32,20 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   all skipped: too few tests per path; existing rows unchanged). The v16 cohort
   (d168) stays frozen; batch comparison unchanged (Ti6Al4V_Fatemi is not in a material family).
 
+### Notched base and cast papers: EN-GJS400, two C40 batches, 2024-T3 (28 December 2026)
+
+- **`GJS400_BertoLazzarinTovo2014`** (cast): 78 V-notched tests (7 run-outs) of Berto, Lazzarin &
+  Tovo 2014, Appendix A: axial, torsion and tension-torsion (λ = 1 and 0.6, in phase and 90° out of
+  phase), R = -1 and 0; the Table 3 curves are reproduced from the transcribed tests
+  (`tests/test_notched_data.py`). E not printed (169 GPa assumed). No overlap with EN-GJS-600.
+- **`C40_Atzori2006`, `C40_SusmelTaylor2012`** (wrought, two batches): curves only (`curves.csv`),
+  because both papers plot their constant-amplitude tests instead of tabulating them.
+- **Variable-amplitude tests kept apart**: Susmel & Taylor 2012 Tables 2-4 (124 notched C40 tests,
+  block spectra) and Gates & Fatemi 2018 Table 1 (17 notched 2024-T3 tubes, service history) in
+  `Experimental_Data/sources/`; the notched format cannot represent them and no evaluation uses
+  them. Gates & Fatemi 2014 print no notched test table: no notched 2024-T3 dataset.
+- Data only: no FE case, not in the notch evaluation; routes in `production_routes.json`.
+
 ### Route decisions of 28 December 2026 (d169)
 
 - **Notched summary: wrought and cast in separate rows** (maintainer, "Righe separate"). Each

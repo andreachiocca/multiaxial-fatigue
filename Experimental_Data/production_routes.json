@@ -263,6 +263,16 @@
    "process": "L-PBF (SLM) AISI 316L, annealed, machined",
    "evidence": "stated in the source"
   },
+  "C40_Atzori2006": {
+   "route": "wrought",
+   "process": "C40 carbon steel, drawn bars, normalised",
+   "evidence": "stated in the source"
+  },
+  "C40_SusmelTaylor2012": {
+   "route": "wrought",
+   "process": "C40 medium-carbon steel (product form and heat treatment not stated)",
+   "evidence": "inferred from the material designation, to be confirmed"
+  },
   "CSN411523_Nesladek2024": {
    "route": "wrought",
    "process": "CSN 41 1523 structural steel",
@@ -282,6 +292,11 @@
    "route": "wrought",
    "process": "En8 medium-carbon steel",
    "evidence": "inferred from the material designation, to be confirmed"
+  },
+  "GJS400_BertoLazzarinTovo2014": {
+   "route": "cast",
+   "process": "EN-GJS400 ductile (spheroidal graphite) cast iron",
+   "evidence": "stated in the source"
   },
   "GJS600_Pedranz2023": {
    "route": "cast",

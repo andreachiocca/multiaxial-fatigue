@@ -1,0 +1,11 @@
+# Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer, paywalled,
+# not committed; PDF sha256 76ca54316d07c9262ef1d193d3f088d23758dddc526747512b97fec1d1330125). Journal pages.
+# p.13 (static properties); no Poisson's ratio printed.
+quantity,value,unit,source,status
+material,C40 medium-carbon steel,,p.13,published
+production_route,wrought,,"p.13: C40 (EN 10083 unalloyed quality steel designation, a wrought steel); product form and heat treatment not stated",derived
+reference,doi:10.1016/j.ijfatigue.2011.11.015,,,published
+E,209000,MPa,p.13,published
+nu,0.3,-,not printed,assumed
+sigma_UTS,852,MPa,p.13,published
+sigma_y,672,MPa,p.13,published
