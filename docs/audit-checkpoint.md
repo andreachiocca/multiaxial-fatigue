@@ -21,6 +21,7 @@
   except four overlay files matched by SHA-256. Fatemi outputs: pipeline run in the ranking folder.
 - **Checks.** Full suite 5214 passed, 24 skipped, 251 xfailed, 1 failed (np_sensitivity table stale,
   regenerated: 4 pairs added, all skipped); black, ruff, generators, check_docs, scientific reviews pass.
+  After merging main (#240, #241): 5222 passed, 24 skipped, 251 xfailed, 0 failed.
 - **AM (held back).** `44_Ti6Al4V_LPBF_AsBuilt_Fatemi`, `45_Ti6Al4V_LPBF_Machined_Fatemi` on local branch
   `wip/am-fatemi-ti6al4v` and as a patch in the scratchpad; to merge after the material-metadata schema.
 - **Open for the maintainer.** Design set of the Zhao & Jiang batches (strain-controlled R_eps = -1 tests
