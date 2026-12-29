@@ -1,0 +1,14 @@
+# Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer, paywalled,
+# not committed; PDF sha256 76ca54316d07c9262ef1d193d3f088d23758dddc526747512b97fec1d1330125). Journal pages.
+# Fig. 3a p.12 (mm) and Table 1 p.14. Notched bars: d_g = 12, length 80 as drawn; sharp V 35 deg, R 0.225, d_n 9.15;
+# intermediate V 90 deg, R 1.2, d_n 9; blunt circular groove R 3, d_n 9. Kt (tension) and Ktt (torsion) on the net
+# section from refined FE models (p.13). Plain specimens: Table 1 gives only d_g 12 and d_n 6 (axial) or 11 (torsion)
+# and Kt 1.06, Ktt 1.02; their profile is not drawn. fe_case empty: no FE model yet (data only; the notch evaluation
+# skips these specimen types). FE models needed: the three notched bars (axisymmetric, axial and torsion); their
+# geometry is complete in Fig. 3a. The plain profiles are not defined.
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+plain_axial,"plain bar for the axial tests, d_g = 12, d_n = 6 mm",,,,,1.06,1.02,net,net,Table 1 p.14,published,"FLAG: profile not drawn; Table 1 prints Kt 1.06 and Ktt 1.02 on the plain row; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+plain_torsion,"plain bar for the torsion tests, d_g = 12, d_n = 11 mm",,,,,,,,net,Table 1 p.14,published,"FLAG: profile not drawn; Kt not printed for this row; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+sharp_r0.225,"V-notched bar, r_n = 0.225 mm, 35 deg, d_g = 12, d_n = 9.15 mm",,,0.225,35,4.42,2.38,net,net,Fig. 3a p.12; Table 1 p.14,published,"fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+intermediate_r1.2,"V-notched bar, r_n = 1.2 mm, 90 deg, d_g = 12, d_n = 9 mm",,,1.2,90,2.19,1.42,net,net,Fig. 3a p.12,published,"VA tests only (Table 3); fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+blunt_r3,"circular groove, r_n = 3 mm, d_g = 12, d_n = 9 mm",,,3,0,1.62,1.21,net,net,Fig. 3a p.12,published,"VA tests only (Table 4); depth 1.5 < radius: no flanks; fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"

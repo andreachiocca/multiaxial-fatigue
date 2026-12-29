@@ -20,6 +20,26 @@
   the paper's elasto-plastic L/2 = 0.78 mm). AM 316L ECP needs a second axial geometry.
 - **Exact next action.** Maintainer review; push and PR on the maintainer's word.
 
+## Notched base and cast papers (branch `feat/notched-papers-base-cast`, 28 December 2026)
+
+- **Added** `Experimental_Data/notched/GJS400_BertoLazzarinTovo2014` (cast, 78 tests, 7 run-outs;
+  Appendix A; refit of the transcribed tests reproduces all ten Table 3 curves), `C40_Atzori2006`
+  and `C40_SusmelTaylor2012` (wrought, two batches, curves only: the CA tests are only plotted).
+  VA tests apart, used by nothing: `Experimental_Data/sources/SusmelTaylor2012/` (124) and
+  `sources/GatesFatemi2018/` (17). Gates & Fatemi 2014 print no notched test table: nothing
+  imported. Routes in `production_routes.json`; PROVENANCE section; `docs/notched-data-format.md`.
+- **Overlaps.** None: GJS400 is not the GJS600 of Pedranz; Susmel & Taylor 2012 is C40, not En3B;
+  the Gates notched tubes have no CA table (plain workbook `23_Al2024_T3_Gates` unchanged).
+- **Checks.** `tests/test_notched_data.py` (44 passed), `test_production_route`, `test_notation`,
+  `test_gallery_figures`, `test_check_docs`, black, ruff, `tools/check_docs.py`.
+  `examples/notched_evaluation.py --check` not run to completion (over 10 minutes); the new
+  datasets are in none of its explicit groups (test), so its outputs cannot change.
+- **Open for the maintainer.** E of EN-GJS400 assumed 169 GPa; nu assumed for Susmel & Taylor 2012;
+  digitise the vector figures of Atzori 2006 (113 tests) and Susmel & Taylor 2012 Fig. 3b (40)?;
+  a source of the Gates CA notched tests; FE cases (Berto V notch; Atzori V notch and shoulder;
+  Susmel & Taylor three notched bars; Gates holed tube, 3D only).
+- **Exact next action.** Maintainer review; then push and PR (not pushed).
+
 ## Route decisions of 28 December 2026 (branch `feat/route-decisions-2026-12-28`, d169)
 
 - **Notched, "Righe separate".** `ROUTE_FAMILY` (`src/multifat/imp/notched.py`) has one family

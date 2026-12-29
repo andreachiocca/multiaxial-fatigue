@@ -1,0 +1,7 @@
+# Atzori B., Berto F., Lazzarin P., Quaresimin M. (2006), Int J Fatigue 28:485-493, doi:10.1016/j.ijfatigue.2005.05.010 (paper supplied
+# by the maintainer, paywalled, not committed; PDF sha256 95336725ffbfc3847e0c802d35bf661e0d49c53285ca6e570ee072804e8638f8). Journal pages.
+# NO PER-TEST VALUES ARE PRINTED. The paper plots its tests (Figs. 3, 4, 6, 7 and 8, pp.488-489) and tabulates only the
+# fitted curves (Tables 2-4, in curves.csv): about 27 plain, 26 V-notched uniaxial, 10 shoulder and 50 multiaxial tests
+# (No. data of Tables 2-4). The figures are vector drawings, so the points could be digitised from the PDF paths; not
+# done (maintainer decision pending). The underlying tests were published in its refs. [18,19] (not available here).
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note

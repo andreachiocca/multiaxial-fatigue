@@ -1,0 +1,18 @@
+# Berto F., Lazzarin P., Tovo R. (2014), Int J Fatigue 67:15-27, doi:10.1016/j.ijfatigue.2014.01.013 (paper supplied by the maintainer,
+# paywalled, not committed; PDF sha256 2542511923982ec539e987ca44d7ffb347b9350bcd27a6fff35ba75059e6f117). Page numbers are journal pages.
+# Table 3 p.19: fitted curves N_f = N_A (amplitude_A / amplitude)^k, P_S = 50 %, failures between 1e4 and 5e6 cycles,
+# run-outs excluded (p.17); amplitude_A at N_A = 2e6 (the table also prints 1e6 and 5e6). For the multiaxial series the
+# amplitude is sigma_a (tau_a = lambda sigma_a); load names the channels, phase and lambda are in the note.
+# n_data is the 'No spec.' column, which counts the run-outs too. Series 9 prints tau_A = 59.2 MPa at 2e6 cycles, while
+# 0.6 x 99.7 = 59.8 (every other tau_A of series 9-10 equals 0.6 sigma_A to 0.05 MPa): probable misprint, sigma_A kept.
+specimen_type,load,R,k,amplitude_A,N_A,T,n_data,source,note
+V_r0.095,axial,-1,6.22,89.9,2000000,1.49,7,Table 3 p.19,series 1
+V_r0.095,torsion,-1,13.28,151.9,2000000,1.16,9,Table 3 p.19,series 2
+V_r0.095,axial,0,7.02,57.6,2000000,1.43,6,Table 3 p.19,series 3
+V_r0.095,torsion,0,13.79,109.6,2000000,1.09,9,Table 3 p.19,series 4
+V_r0.095,axial+torsion,-1,7.63,74.0,2000000,1.47,12,Table 3 p.19,"series 5: lambda = 1, phase 0"
+V_r0.095,axial+torsion,-1,15.44,82.6,2000000,1.18,13,Table 3 p.19,"series 6: lambda = 1, phase 90 deg"
+V_r0.095,axial+torsion,0,10.39,56.4,2000000,1.14,7,Table 3 p.19,"series 7: lambda = 1, phase 0"
+V_r0.095,axial+torsion,0,9.95,53.3,2000000,1.35,6,Table 3 p.19,"series 8: lambda = 1, phase 90 deg"
+V_r0.095,axial+torsion,-1,11.57,99.7,2000000,1.28,5,Table 3 p.19,"series 9: lambda = 0.6, phase 0 (printed tau_A 59.2 MPa)"
+V_r0.095,axial+torsion,-1,9.75,85.9,2000000,1.36,4,Table 3 p.19,"series 10: lambda = 0.6, phase 90 deg (printed tau_A 51.5 MPa)"
