@@ -234,3 +234,43 @@ gives Young's modulus in GPa (but the shear modulus in MPa): $E_\text{FatPy} = E
 FatPy v01 has no key for a run-out (censored observation) flag, for the torsional ultimate
 strength, or for method constants. New multifat names should be built from the FatPy
 abbreviation list when no paper symbol applies.
+
+**Updated spreadsheet (December 2026).** The maintainer supplied an updated FatPy nomenclature
+(`nomenclature_updated_1.xlsx`, sheets *Experiment parameters* and an abbreviation list). It
+changes none of the mappings above: `elastic_modulus` (GPa), `poissons_ratio`, `yield_strength`,
+`ult_tensile_strength`, `tot_fat_life`, `stress_amp`, `mean_stress`, `phase_shift`,
+`fat_strength_coef`, `fat_strength_exp`, `fat_ductility_coef` and `fat_ductility_exp` are its
+*Final* keys. Its *Suggested modification* column proposes `uts` for `ult_tensile_strength` and
+`fat_life` for `tot_fat_life`; the table keeps the Final keys. The file has no *Material
+parameters* sheet, so the rows of `nu_p`, `Sigm1`, `Taum1`, `Sig0`, `Tau0`, the torsional
+strain-life constants and `K_prime`, `n_prime` rest on v01 and are not confirmed by it. Its new
+generic `fat_strength` (endurance limit or fatigue strength at a given number of cycles) does not
+say the loading or the stress ratio, so `Sigm1` and `Taum1` keep their `fat_lim_*` keys.
+
+### Metadata fields (d170)
+
+Fields of the metadata files ([material-metadata.md](material-metadata.md)) with a key in the
+updated spreadsheet. Paths are relative to a condition, a specimen type or `test_conditions`.
+Fields not listed have no FatPy key yet; they are proposed in
+[fatpy-nomenclature-v01-feedback.md](research/fatpy-nomenclature-v01-feedback.md), section 6.
+
+| Metadata field | FatPy key (Dec 2026) | FatPy unit | Note |
+|---|---|---|---|
+| `designation.name` | `material_name` | str | |
+| `composition` | `composition` | dict | multifat: wt% per element symbol |
+| `production_route` | `manufacturing_method` | str | FatPy: free text; multifat: `wrought`, `cast`, `additive`, `welded` |
+| `hardness` (+ `scale`) | `hardness` | HV, HB, HRC | FatPy has no scale field |
+| `monotonic.E`, `.nu`, `.Su`, `.Sy` | as `E`, `nu`, `Su`, `Sy` above | | checked copies of the imported values |
+| `monotonic.K_Ic` | `fract_toughness` | MPa m^0.5 | suggested `frac_toughness` |
+| `microstructure.grain_size` | `grain_size` | um | |
+| `microstructure.phases` | `phase_composition` | % | FatPy: dict; multifat: text |
+| `additive.initiation.site`, `cast.initiation.site`, test column `ci_site` | `ci_site` | str | |
+| `geometry` | `specimen_design` | str | suggested `specimen_type` |
+| `dimensions` | `specimen_dims` | dict | mm |
+| `surface.outer.finish`, `surface.inner.finish` | `surf_finish` | str | FatPy: one surface |
+| `surface.*.roughness.Ra`, `.Rz` | `surf_roughness_Ra`, `surf_roughness_Rz` | um | |
+| `surface.residual_stress` | `residual_stresses` | MPa | suggested `res_stress`; multifat: list with direction, depth, method |
+| `test_conditions.temperature` | `test_temp` | degC | |
+| `test_conditions.environment` | `env_conditions` | str | |
+| `test_conditions.frequency` | `load_freq` | Hz | |
+| notched `kt_axial`, `kt_torsion` | `stress_concentration_factor` | - | one key, no loading mode |

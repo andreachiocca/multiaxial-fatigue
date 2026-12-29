@@ -23,6 +23,8 @@ Every summary declares ``production_route``; a dataset holding several routes de
 and gives the route and the material of each specimen type in the optional geometry columns
 (``MATERIAL_COLUMNS``). Additive material must state ``process``, ``build_orientation``,
 ``post_treatment`` and ``surface_state``; welded material ``weld_zone`` and ``process``.
+Optional trailing ``tests.csv`` columns ``ci_site`` and ``sqrt_area_um`` record, per test,
+the crack initiation site and the Murakami sqrt(area) of the initiating defect (d170).
 ``require_one_material`` and ``require_one_route_family`` are the guards the evaluation calls before
 it pools specimen types or results.
 
@@ -44,6 +46,8 @@ import csv
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from multifat.imp.metadata_vocab import CI_SITES, TEST_COLUMNS_OPTIONAL
 
 ROOT = Path(__file__).resolve().parents[3]
 NOTCHED_DIR = ROOT / "Experimental_Data" / "notched"
@@ -114,6 +118,8 @@ class NotchedTest:
     runout_basis: str = ""
     source: str = ""
     note: str = ""
+    ci_site: str = ""  # optional column: crack initiation site (``CI_SITES``)
+    sqrt_area_um: str = ""  # optional column: sqrt(area) of the initiating defect, um
 
 
 @dataclass
@@ -265,7 +271,9 @@ def load_notched_dataset(path: Path | str, *, check_fe_cases: bool = True) -> No
         geometry[st] = r
     _check_material(summary, geometry, problems)
 
-    header["tests"], rows = _read(path / "tests.csv", TEST_COLUMNS, problems)
+    header["tests"], rows = _read(
+        path / "tests.csv", TEST_COLUMNS, problems, optional=TEST_COLUMNS_OPTIONAL
+    )
     tests, ids = [], set()
     for r in rows:
         where = f"tests.csv line {r['_line']} ({r['test_id']})"
@@ -281,6 +289,13 @@ def load_notched_dataset(path: Path | str, *, check_fe_cases: bool = True) -> No
             for c in ("R", "sigma_a", "tau_a", "sigma_b_a", "sigma_m", "tau_m", "sigma_b_m",
                       "phase_deg", "N_f")
         }  # fmt: skip
+        if r.get("ci_site", "") and r["ci_site"] not in CI_SITES:
+            problems.append(f"{where}: ci_site {r['ci_site']!r} not in {list(CI_SITES)}")
+        if (
+            r.get("sqrt_area_um", "")
+            and not _float(r["sqrt_area_um"], f"{where} sqrt_area_um", problems) > 0
+        ):
+            problems.append(f"{where}: sqrt_area_um must be positive")
         if r["runout"] not in ("0", "1"):
             problems.append(f"{where}: runout {r['runout']!r} is not 0 or 1")
         if r["runout"] == "1" and not r["runout_basis"]:
@@ -305,7 +320,8 @@ def load_notched_dataset(path: Path | str, *, check_fe_cases: bool = True) -> No
             NotchedTest(
                 test_id=r["test_id"], specimen_type=r["specimen_type"], runout=r["runout"] == "1",
                 load=r["load"], frequency_Hz=r["frequency_Hz"], runout_basis=r["runout_basis"],
-                source=r["source"], note=r["note"], **v,
+                source=r["source"], note=r["note"], ci_site=r.get("ci_site", ""),
+                sqrt_area_um=r.get("sqrt_area_um", ""), **v,
             )
         )  # fmt: skip
 

@@ -54,6 +54,15 @@ The homepage ranking, its frozen cohorts and the statistics pooled from the same
 `RANKING_ROUTE = "wrought"` of `examples/homepage_data.py`; the audit table is in
 `Experimental_Data/PROVENANCE.md`.
 
+## Material metadata (decision d170)
+
+Every workbook and notched dataset also has a metadata file (`Experimental_Data/metadata/<stem>.metadata.json`,
+`notched/<name>/metadata.json`) with its material conditions, specimen types and test conditions,
+each value with its status and source, and route blocks for additive, welded and cast material. It
+is validated by `multifat.imp.metadata`, never read by the importer or the models, and outside
+every fingerprint. A new dataset needs its file, complete at tier A; see
+[material-metadata.md](material-metadata.md).
+
 ## Assessment and calibration
 
 `multifat-pipeline` validates every workbook, calibrates only those constants a model needs but the workbook lacks, runs each model, and reports it as ok, skipped (with the missing inputs) or failed; a failure in one model never halts the others. `--constants FILE` draws constants from a `Calibrations/` record or an earlier sidecar instead of calibrating them (see [`Calibrations/README.md`](../Calibrations/README.md)).

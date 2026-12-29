@@ -15,6 +15,7 @@ jobs:
       - run: uv run black --check .
       - run: uv run python tools/generate_method_docs.py --check
       - run: uv run python tools/generate_workbook_docs.py --check
+      - run: uv run python tools/generate_metadata_docs.py --check
       - run: uv run python tools/check_docs.py
       - run: uv run python tools/check_scientific_reviews.py
   tests:

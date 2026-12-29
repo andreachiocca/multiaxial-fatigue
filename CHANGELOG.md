@@ -6,6 +6,36 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Material and specimen metadata, schema version 1 (d170, 28 December 2026)
+
+- **Model.** One JSON metadata file per dataset (`Experimental_Data/metadata/<stem>.metadata.json`,
+  `notched/<name>/metadata.json`): sources, material conditions (family, designation, route, product
+  form, heat treatment, hardness with scale, checked copies of E, nu, Su, Sy), route blocks for
+  additive (process, machine, parameter set, build orientation, HIP, stress relief, outer and inner
+  surface condition, defects, initiation site), welded (process, joint, zone, post-weld treatment,
+  misalignment, stress definition) and cast material, specimen types and test conditions (failure
+  criterion, life unit cycles or reversals, run-out criterion). Every value has a status
+  (`published`, `derived`, `assumed`, `decision`, new `not_reported`) and a source. Docs:
+  `docs/material-metadata.md`, generated `docs/material-metadata-fields.md` and
+  `docs/schemas/material-metadata-v1.schema.json`.
+- **Code.** `multifat.imp.metadata_vocab` (fields, vocabularies, units, tiers) and
+  `multifat.imp.metadata` (stdlib-only validator, completeness, `ranking_stratum`,
+  `calibration_key`, JSON Schema); `tools/generate_metadata_docs.py [--check]` (CI lint) and
+  `tools/generate_metadata_skeleton.py` for new datasets. The notched reader accepts optional
+  `tests.csv` columns `ci_site` and `sqrt_area_um`.
+- **Data.** Skeletons for the 30 workbooks and 9 notched datasets, the process notes split by hand
+  into structured fields with status and source. Tier A gaps frozen in
+  `tests/data/metadata_tier_a_baseline.json` (only shrinks; new datasets, and any additive or welded
+  import, must be complete at tier A); tier B counts in `tests/data/metadata_completeness.json`
+  (only grow). `production_routes.json` and the notched route columns stay the source this step;
+  `tests/test_material_metadata_data.py` requires agreement and equal copies of the imported
+  values.
+- **FatPy.** Metadata fields mapped to the updated FatPy nomenclature (December 2026) in
+  `docs/notation.md`; missing keys proposed in the FatPy feedback, section 6. The updated
+  spreadsheet changes no existing mapping.
+- **No output changes.** Metadata is read by no importer, model or evaluation and does not enter
+  `block["material"]`: fingerprints and outputs are unchanged (no regression snapshot needed).
+
 ### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
 
 - **Runs.** The maintainer ran the 24 jobs of package v7 (ANSYS 2025 R2). All completed without

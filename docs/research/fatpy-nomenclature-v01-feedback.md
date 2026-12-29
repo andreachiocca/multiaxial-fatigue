@@ -60,3 +60,55 @@ fatigue-assessment code needs, or found ambiguous.
 - New multifat names are built from the FatPy abbreviation list when no paper symbol applies.
 - Workbooks may record how the axial R = -1 fatigue limit was obtained, through the Summary
   column `Axial fatigue limit loading`. This maps it onto `fat_lim_ten_m1` or `fat_lim_ben_m1`.
+
+## 6. Material, process and specimen metadata (updated spreadsheet, December 2026)
+
+Checked against the updated spreadsheet `nomenclature_updated_1.xlsx` (sheet *Experiment
+parameters* and the abbreviation list). multifat now records, per dataset, the material state,
+the production route and the specimen and test conditions (`docs/material-metadata.md`, d170).
+Additively manufactured and welded material need many more descriptors than base material,
+because process, surface and defects decide where the cracks start.
+
+### 6.1 Keys that are missing
+
+| Quantity | Why it is needed | Suggested key |
+| --- | --- | --- |
+| Production route (`wrought`, `cast`, `additive`, `welded`) as a controlled value | Datasets of different routes are never pooled; `manufacturing_method` is free text | `manufacturing_route` (enum) |
+| Provenance status of a value (`published`, `derived`, `assumed`, `decision`, `not_reported`) and its source | Separates a printed value from a declared one, and "not given" from "not extracted" | `status`, `reference` per value |
+| Hardness scale | `hardness` lists HV, HB and HRC as one unit | `hardness_scale` |
+| Material family / subfamily | Family-specific estimates (uniform material law) | `material_family`, `material_subfamily` |
+| Heat-treatment steps (type, temperature, time, cooling) and temper designation | Strength class and microstructure | `heat_treat_steps`, `temper_designation` |
+| Product form and dimension | Rolled, forged, extruded, cast, as-built | `product_form` |
+| AM process (ISO/ASTM 52900), machine, parameter set | One AM batch per machine and parameter set | `am_process`, `am_machine`, `am_params_set` |
+| AM parameters | layer thickness, laser power, scan speed, hatch spacing, energy density, scan strategy | `layer_thick`, `laser_power`, `scan_speed`, `hatch_spacing`, `vol_energy_density`, `scan_strategy` |
+| Build orientation | Defect orientation relative to the load | `build_orient` (+ angle) |
+| HIP and stress relief | Close or relax the defects and residual stresses | `hip_applied`, `hip_temp`, `hip_pressure`, `hip_time`, `stress_relief_applied` |
+| Surface state per surface | Tubes have an outer and an inner surface; as-built and machined fail differently | `surf_finish_outer`, `surf_finish_inner` (or a per-surface dict) |
+| Areal roughness (ISO 25178) and profile Rt, Rv | AM surfaces | `surf_roughness_Sa`, `surf_roughness_Sv`, `surf_roughness_Rt`, `surf_roughness_Rv` |
+| Defect descriptors | porosity, relative density, Murakami sqrt(area) of the largest or initiating defect, extreme-value parameters, inspection method and resolution | `porosity`, `rel_density`, `defect_sqrt_area`, `defect_ev_location`, `defect_ev_scale`, `defect_analysis_method` |
+| Initiating defect size per test | Murakami-type estimates | `ci_defect_sqrt_area` (with `ci_site`) |
+| Weld process (ISO 4063), joint type, zone, filler, heat input | Welded material | `weld_process`, `weld_joint_type`, `weld_zone`, `weld_filler`, `weld_heat_input` |
+| Post-weld treatment, misalignment (`k_m`), toe geometry, quality level | Weld fatigue strength | `post_weld_treat`, `misalign_axial`, `misalign_angular`, `misalign_km`, `weld_toe_radius`, `weld_quality_level` |
+| Casting process, section thickness, nodularity, matrix | Cast iron and cast aluminium | `cast_process`, `cast_section_thick`, `graphite_nodularity`, `matrix` |
+| Control mode, waveform, failure criterion with threshold, run-out criterion | Lives at separation and at a 20 % stiffness drop are not comparable | `control_mode`, `waveform`, `failure_criterion`, `runout_criterion` |
+| Life unit of the source | Strain-life papers give reversals 2N_f | `life_unit` (`cycles`, `reversals`) |
+| Stress definition | nominal, net or gross section, local, hot spot, effective notch | `stress_definition` |
+
+### 6.2 Points on the updated spreadsheet
+
+- The *Material parameters* sheet of v01 (with `fat_lim_ten_m1`, `cyc_hard_coeff`, ...) is not in
+  the updated file. Is it superseded, or kept separately?
+- `fract_toughness` (Final) is built from `fract`, while the abbreviation list gives `frac`
+  (the suggested `frac_toughness` follows it); likewise `fract_surf_analysis`.
+- `residual_stresses` (Final) against `res` in the abbreviation list (suggested `res_stress`,
+  as used by `res_stress_micro` and `res_stress_surf_treated`).
+- `thermo_chemical_fat_type` (Final) where the suggestion and the description say
+  thermomechanical (`thermomech_fat_type`).
+- `crack_growth_model_VAL`, `total_fat_life_VAL`, `residual_stresses_after_VAL` mix upper case
+  into snake case; `va` is the listed abbreviation.
+- `surf_roughness_Ra` keeps the standard symbol `Ra` (good), but then `Rz`, `Sa`, ... should follow
+  the same rule.
+- `fat_strength` ("endurance limit or fatigue strength at a given cycle number") needs the
+  loading mode, the stress ratio and the reference life to be usable (see section 2).
+- `stress_concentration_factor` does not distinguish the loading mode (axial, torsion, bending).
+- "coeffecient" is still misspelt in the abbreviation list.
