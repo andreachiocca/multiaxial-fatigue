@@ -1,0 +1,12 @@
+# Atzori B., Berto F., Lazzarin P., Quaresimin M. (2006), Int J Fatigue 28:485-493, doi:10.1016/j.ijfatigue.2005.05.010 (paper supplied
+# by the maintainer, paywalled, not committed; PDF sha256 95336725ffbfc3847e0c802d35bf661e0d49c53285ca6e570ee072804e8638f8). Journal pages.
+# Fig. 1 p.486 (mm): (a) plain hourglass bar d 12.5 at the throat, transition radius 40, ends d 20; (b) circumferential
+# V-notch, gross d 20, depth 4 (net d 12), opening 90 deg, root radius 0.5; (c) shaft with shoulders d 28 / d 20,
+# shoulder height 4, fillet radius 0.5; lengths 60 + 80 + 60 = 200. Kt from ANSYS FE on the net section (p.487):
+# V notch 3.68 tension, 1.95 torsion; shoulder 1.82 torsion. Nominal stresses on the net section (Table 2 caption).
+# fe_case empty: no FE model yet (data only; the notch evaluation skips these specimen types). FE models needed: the V-notched
+# bar (axisymmetric, axial and torsion) and the shouldered shaft (torsion); the geometry of Fig. 1 is complete.
+specimen_type,description,fe_case,fe_case_axi,notch_radius,opening_angle,kt_axial,kt_torsion,kt_basis,nominal_section,source,status,note
+plain,"plain hourglass bar, d = 12.5 mm at the throat, transition radius 40 mm, ends d = 20 mm",,,,,,,,net,Fig. 1a p.486,published,"plain reference (Kt not printed); fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+V_r0.5,"circumferentially V-notched bar, rho = 0.5 mm, 90 deg, depth 4 mm, d_g = 20, d_n = 12 mm",,,0.5,90,3.68,1.95,net,net,Fig. 1b p.486; p.487,published,"fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"
+shoulder_r0.5,"shaft with shoulders, D = 28 / d = 20 mm, shoulder height 4 mm, fillet radius 0.5 mm",,,0.5,,,1.82,net,net,Fig. 1c p.486; p.487,published,"torsion only; nominal section d = 20 mm (inferred: the smaller diameter); fe_case empty: no FE model yet (data only; the notch evaluation skips this specimen type)"

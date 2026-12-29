@@ -1,0 +1,141 @@
+# Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer,
+# paywalled, not committed; PDF sha256 76ca54316d07c9262ef1d193d3f088d23758dddc526747512b97fec1d1330125). Journal pages.
+# VARIABLE-AMPLITUDE TESTS, KEPT APART: NO EVALUATION USES THEM. Tables 2-4 (pp.15-17), the 124 tests of the paper on the
+# C40 V-notched bars of Experimental_Data/notched/C40_SusmelTaylor2012 (specimen_type as in its geometry.csv). Read on
+# the text layer (no negative values) and checked on the page images; every printed row is kept, in printed order.
+# Columns as printed: spectrum; sigma_a_max and tau_a_max = largest nominal net stress amplitudes of the spectrum
+# (Sigma_a,max, T_a,max); sigma_m, tau_m = nominal net mean stresses; delta = out-of-phase angle (deg); F = ratio of the
+# axial to the torsional frequency; N_f = cycles to failure, a 50 % axial stiffness drop under the largest amplitude of
+# the spectrum (p.13; under biaxial VA at different frequencies counted on the torsional channel). Empty delta and F:
+# printed '-' (uniaxial or torsion tests).
+# Spectra (Fig. 4a p.14, p.13): 1000RD (sequence 1000 cycles, from a Rayleigh distribution; the text says '1000RA') and
+# 250OL (250 cycles, overloads): sinusoidal, cycles in random order, 4 Hz, axial only; 50BSP (50 cycles): triangular
+# wave, biaxial or torsion, paths of Fig. 4b. The spectra are printed only as cumulative-exceedance step plots, the
+# random cycle order is not given and the axial/torsional amplitude ratio varies from cycle to cycle (p.13): the notched
+# format (one constant-amplitude cycle per test) cannot represent these tests, and a faithful load history cannot be
+# rebuilt from the paper.
+table,code,specimen_type,spectrum,sigma_a_max_MPa,sigma_m_MPa,tau_a_max_MPa,tau_m_MPa,delta_deg,F,N_f,source
+Table 2,S13_VA,sharp_r0.225,1000RD,219.0,0.0,0.0,0.0,,,391420,Table 2 p.15
+Table 2,S17_VA,sharp_r0.225,1000RD,219.0,0.0,0.0,0.0,,,339763,Table 2 p.15
+Table 2,S4_VA,sharp_r0.225,1000RD,279.8,0.0,0.0,0.0,,,170155,Table 2 p.15
+Table 2,S6_VA,sharp_r0.225,1000RD,279.8,0.0,0.0,0.0,,,182155,Table 2 p.15
+Table 2,S7_VA,sharp_r0.225,1000RD,389.3,0.0,0.0,0.0,,,66703,Table 2 p.15
+Table 2,S9_VA,sharp_r0.225,1000RD,389.3,0.0,0.0,0.0,,,61594,Table 2 p.15
+Table 2,S2_VA,sharp_r0.225,1000RD,520.1,0.0,0.0,0.0,,,20975,Table 2 p.15
+Table 2,S3_VA,sharp_r0.225,1000RD,520.1,0.0,0.0,0.0,,,21568,Table 2 p.15
+Table 2,S26_VA,sharp_r0.225,250OL,228.1,0.0,0.0,0.0,,,242271,Table 2 p.15
+Table 2,S5_VA,sharp_r0.225,250OL,228.1,0.0,0.0,0.0,,,272374,Table 2 p.15
+Table 2,S22_VA,sharp_r0.225,250OL,288.9,0.0,0.0,0.0,,,113624,Table 2 p.15
+Table 2,S27_VA,sharp_r0.225,250OL,288.9,0.0,0.0,0.0,,,112124,Table 2 p.15
+Table 2,S23_VA,sharp_r0.225,250OL,380.2,0.0,0.0,0.0,,,50089,Table 2 p.15
+Table 2,BS_1,sharp_r0.225,50BSP,136.9,0.0,136.9,0.0,0,1,207026,Table 2 p.15
+Table 2,BS_2,sharp_r0.225,50BSP,136.9,0.0,271.0,0.0,0,1,24348,Table 2 p.15
+Table 2,BS_2b,sharp_r0.225,50BSP,136.9,0.0,278.2,0.0,0,1,23581,Table 2 p.15
+Table 2,BS_3,sharp_r0.225,50BSP,136.9,0.0,182.5,0.0,0,1,148732,Table 2 p.15
+Table 2,BS_4,sharp_r0.225,50BSP,0.0,0.0,388.9,0.0,,,2715,Table 2 p.15
+Table 2,BS_4b,sharp_r0.225,50BSP,0.0,0.0,299.2,0.0,,,16679,Table 2 p.15
+Table 2,BS_5,sharp_r0.225,50BSP,0.0,0.0,209.4,0.0,,,377053,Table 2 p.15
+Table 2,BS_6,sharp_r0.225,50BSP,0.0,0.0,269.3,0.0,,,32100,Table 2 p.15
+Table 2,BS_7,sharp_r0.225,50BSP,136.9,0.0,179.5,0.0,90,1,81631,Table 2 p.15
+Table 2,BS_8,sharp_r0.225,50BSP,136.9,0.0,271.0,0.0,90,1,14269,Table 2 p.15
+Table 2,BS_9,sharp_r0.225,50BSP,136.9,0.0,136.9,0.0,90,1,151007,Table 2 p.15
+Table 2,BS_10,sharp_r0.225,50BSP,114.1,22.8,209.4,41.9,90,1,59622,Table 2 p.15
+Table 2,BS_11,sharp_r0.225,50BSP,114.1,22.8,269.3,53.9,90,1,11850,Table 2 p.15
+Table 2,BS_12,sharp_r0.225,50BSP,114.1,22.8,119.7,23.9,90,1,272152,Table 2 p.15
+Table 2,BS_13,sharp_r0.225,50BSP,114.1,22.8,209.4,41.9,0,1,131475,Table 2 p.15
+Table 2,BS_14,sharp_r0.225,50BSP,114.1,22.8,269.3,53.9,0,1,18045,Table 2 p.15
+Table 2,BS_15,sharp_r0.225,50BSP,114.1,22.8,149.6,29.9,0,1,327657,Table 2 p.15
+Table 2,BS_16,sharp_r0.225,50BSP,136.9,0.0,239.3,0.0,0,2,15376,Table 2 p.15
+Table 2,BS_17,sharp_r0.225,50BSP,136.9,0.0,149.6,0.0,0,2,76958,Table 2 p.15
+Table 2,BS_18,sharp_r0.225,50BSP,136.9,0.0,125.7,0.0,0,2,104950,Table 2 p.15
+Table 2,BS_19,sharp_r0.225,50BSP,136.9,0.0,239.3,0.0,0,0.5,14885,Table 2 p.15
+Table 2,BS_20,sharp_r0.225,50BSP,136.9,0.0,149.6,0.0,0,0.5,182882,Table 2 p.15
+Table 2,BS_21,sharp_r0.225,50BSP,136.9,0.0,125.7,0.0,0,0.5,123167,Table 2 p.15
+Table 2,BS_22,sharp_r0.225,50BSP,95.0,22.8,249.3,59.8,90,2,16078,Table 2 p.15
+Table 2,BS_23,sharp_r0.225,50BSP,95.0,22.8,189.5,45.5,90,2,39479,Table 2 p.15
+Table 2,BS_24,sharp_r0.225,50BSP,95.0,22.8,159.6,38.3,90,2,58275,Table 2 p.15
+Table 2,BS_25,sharp_r0.225,50BSP,95.0,22.8,249.3,59.8,90,0.5,24417,Table 2 p.15
+Table 2,BS_26,sharp_r0.225,50BSP,95.0,22.8,189.5,45.5,90,0.5,74570,Table 2 p.15
+Table 2,BS_27,sharp_r0.225,50BSP,95.0,22.8,159.6,38.3,90,0.5,146608,Table 2 p.15
+Table 3,I1_VA,intermediate_r1.2,1000RD,520.4,0.0,0.0,0.0,,,37568,Table 3 p.16
+Table 3,I4_VA,intermediate_r1.2,1000RD,520.4,0.0,0.0,0.0,,,34044,Table 3 p.16
+Table 3,I2_VA,intermediate_r1.2,1000RD,432.4,0.0,0.0,0.0,,,84463,Table 3 p.16
+Table 3,I5_VA,intermediate_r1.2,1000RD,432.4,0.0,0.0,0.0,,,83663,Table 3 p.16
+Table 3,I3_VA,intermediate_r1.2,1000RD,344.5,0.0,0.0,0.0,,,170581,Table 3 p.16
+Table 3,I6_VA,intermediate_r1.2,1000RD,344.5,0.0,0.0,0.0,,,253927,Table 3 p.16
+Table 3,I10_VA,intermediate_r1.2,1000RD,300.5,0.0,0.0,0.0,,,715859,Table 3 p.16
+Table 3,I14_VA,intermediate_r1.2,1000RD,300.5,0.0,0.0,0.0,,,588009,Table 3 p.16
+Table 3,I17_VA,intermediate_r1.2,250OL,469.1,0.0,0.0,0.0,,,32624,Table 3 p.16
+Table 3,I20_VA,intermediate_r1.2,250OL,395.8,0.0,0.0,0.0,,,99124,Table 3 p.16
+Table 3,I21_VA,intermediate_r1.2,250OL,395.8,0.0,0.0,0.0,,,72874,Table 3 p.16
+Table 3,I18_VA,intermediate_r1.2,250OL,337.1,0.0,0.0,0.0,,,190874,Table 3 p.16
+Table 3,I19_VA,intermediate_r1.2,250OL,337.1,0.0,0.0,0.0,,,178741,Table 3 p.16
+Table 3,BI_1,intermediate_r1.2,50BSP,0.0,0.0,327.0,0.0,,,17459,Table 3 p.16
+Table 3,BI_2,intermediate_r1.2,50BSP,0.0,0.0,308.1,0.0,,,36957,Table 3 p.16
+Table 3,BI_3,intermediate_r1.2,50BSP,0.0,0.0,282.9,0.0,,,72587,Table 3 p.16
+Table 3,BI_4,intermediate_r1.2,50BSP,0.0,0.0,257.8,0.0,,,143825,Table 3 p.16
+Table 3,BI_5,intermediate_r1.2,50BSP,141.5,0.0,289.2,0.0,0,1,30942,Table 3 p.16
+Table 3,BI_6,intermediate_r1.2,50BSP,141.5,0.0,232.6,0.0,0,1,102168,Table 3 p.16
+Table 3,BI_7,intermediate_r1.2,50BSP,141.5,0.0,201.2,0.0,0,1,147795,Table 3 p.16
+Table 3,BI_8,intermediate_r1.2,50BSP,141.5,0.0,264.1,0.0,90,1,60320,Table 3 p.16
+Table 3,BI_9,intermediate_r1.2,50BSP,141.5,0.0,201.2,0.0,90,1,190554,Table 3 p.16
+Table 3,BI_29,intermediate_r1.2,50BSP,141.5,0.0,232.6,0.0,90,1,68269,Table 3 p.16
+Table 3,BI_11,intermediate_r1.2,50BSP,117.9,23.6,282.9,56.6,90,1,25459,Table 3 p.16
+Table 3,BI_12,intermediate_r1.2,50BSP,117.9,23.6,220.1,44.0,90,1,149867,Table 3 p.16
+Table 3,BI_13,intermediate_r1.2,50BSP,117.9,23.6,251.5,50.3,90,1,85782,Table 3 p.16
+Table 3,BI_14,intermediate_r1.2,50BSP,117.9,23.6,282.9,56.6,0,1,54532,Table 3 p.16
+Table 3,BI_15,intermediate_r1.2,50BSP,117.9,23.6,238.9,47.8,0,1,114205,Table 3 p.16
+Table 3,BI_16,intermediate_r1.2,50BSP,117.9,23.6,257.8,51.6,0,1,65736,Table 3 p.16
+Table 3,BI_17,intermediate_r1.2,50BSP,141.5,0.0,276.7,0.0,0,2,16518,Table 3 p.16
+Table 3,BI_18,intermediate_r1.2,50BSP,141.5,0.0,207.5,0.0,0,2,100826,Table 3 p.16
+Table 3,BI_19,intermediate_r1.2,50BSP,141.5,0.0,238.9,0.0,0,2,45386,Table 3 p.16
+Table 3,BI_20,intermediate_r1.2,50BSP,141.5,0.0,276.7,0.0,0,0.5,27487,Table 3 p.16
+Table 3,BI_21,intermediate_r1.2,50BSP,141.5,0.0,207.5,0.0,0,0.5,49309,Table 3 p.16
+Table 3,BI_22,intermediate_r1.2,50BSP,141.5,0.0,176.1,0.0,0,0.5,383726,Table 3 p.16
+Table 3,BI_23,intermediate_r1.2,50BSP,117.9,23.6,282.9,56.6,90,2,18797,Table 3 p.16
+Table 3,BI_24,intermediate_r1.2,50BSP,117.9,23.6,220.1,44.0,90,2,80276,Table 3 p.16
+Table 3,BI_25,intermediate_r1.2,50BSP,117.9,23.6,188.6,37.7,90,2,67764,Table 3 p.16
+Table 3,BI_26,intermediate_r1.2,50BSP,117.9,23.6,282.9,56.6,90,0.5,10341,Table 3 p.16
+Table 3,BI_27,intermediate_r1.2,50BSP,117.9,23.6,220.1,44.0,90,0.5,107965,Table 3 p.16
+Table 3,BI_28,intermediate_r1.2,50BSP,117.9,23.6,188.6,37.7,90,0.5,168106,Table 3 p.16
+Table 4,B1_VA,blunt_r3,1000RD,631.8,0.0,0.0,0.0,,,18736,Table 4 p.17
+Table 4,B2_VA,blunt_r3,1000RD,631.8,0.0,0.0,0.0,,,15715,Table 4 p.17
+Table 4,B3_VA,blunt_r3,1000RD,496.4,0.0,0.0,0.0,,,65733,Table 4 p.17
+Table 4,B7_VA,blunt_r3,1000RD,496.4,0.0,0.0,0.0,,,63450,Table 4 p.17
+Table 4,B5_VA,blunt_r3,1000RD,413.7,0.0,0.0,0.0,,,118044,Table 4 p.17
+Table 4,B8_VA,blunt_r3,1000RD,413.7,0.0,0.0,0.0,,,138975,Table 4 p.17
+Table 4,B4_VA,blunt_r3,1000RD,361.0,0.0,0.0,0.0,,,274715,Table 4 p.17
+Table 4,B6_VA,blunt_r3,1000RD,361.0,0.0,0.0,0.0,,,300763,Table 4 p.17
+Table 4,B20_VA,blunt_r3,250OL,556.6,0.0,0.0,0.0,,,22498,Table 4 p.17
+Table 4,B17_VA,blunt_r3,250OL,481.4,0.0,0.0,0.0,,,61874,Table 4 p.17
+Table 4,B19_VA,blunt_r3,250OL,481.4,0.0,0.0,0.0,,,70624,Table 4 p.17
+Table 4,B18_VA,blunt_r3,250OL,421.2,0.0,0.0,0.0,,,88874,Table 4 p.17
+Table 4,B21_VA,blunt_r3,250OL,421.2,0.0,0.0,0.0,,,133874,Table 4 p.17
+Table 4,BB_1,blunt_r3,50BSP,0.0,0.0,364.7,0.0,,,12831,Table 4 p.17
+Table 4,BB_2,blunt_r3,50BSP,0.0,0.0,314.4,0.0,,,30107,Table 4 p.17
+Table 4,BB_3,blunt_r3,50BSP,0.0,0.0,295.5,0.0,,,84635,Table 4 p.17
+Table 4,BB_4,blunt_r3,50BSP,0.0,0.0,282.9,0.0,,,99207,Table 4 p.17
+Table 4,BB_5,blunt_r3,50BSP,141.5,0.0,327.0,0.0,0,1,17161,Table 4 p.17
+Table 4,BB_6,blunt_r3,50BSP,141.5,0.0,264.1,0.0,0,1,94483,Table 4 p.17
+Table 4,BB_7,blunt_r3,50BSP,141.5,0.0,245.2,0.0,0,1,98695,Table 4 p.17
+Table 4,BB_8,blunt_r3,50BSP,141.5,0.0,314.4,0.0,90,1,16337,Table 4 p.17
+Table 4,BB_9,blunt_r3,50BSP,141.5,0.0,251.5,0.0,90,1,136146,Table 4 p.17
+Table 4,BB_10,blunt_r3,50BSP,141.5,0.0,220.1,0.0,90,1,164490,Table 4 p.17
+Table 4,BB_11,blunt_r3,50BSP,117.9,23.6,314.4,62.9,90,1,10391,Table 4 p.17
+Table 4,BB_12,blunt_r3,50BSP,117.9,23.6,257.8,51.6,90,1,92073,Table 4 p.17
+Table 4,BB_13,blunt_r3,50BSP,117.9,23.6,226.4,45.3,90,1,344115,Table 4 p.17
+Table 4,BB_14,blunt_r3,50BSP,117.9,23.6,327.0,65.4,0,1,12502,Table 4 p.17
+Table 4,BB_15,blunt_r3,50BSP,117.9,23.6,282.9,56.6,0,1,49830,Table 4 p.17
+Table 4,BB_16,blunt_r3,50BSP,117.9,23.6,251.5,50.3,0,1,115047,Table 4 p.17
+Table 4,BB_17,blunt_r3,50BSP,141.5,0.0,295.5,0.0,0,2,28437,Table 4 p.17
+Table 4,BB_18,blunt_r3,50BSP,141.5,0.0,251.5,0.0,0,2,101333,Table 4 p.17
+Table 4,BB_19,blunt_r3,50BSP,141.5,0.0,220.1,0.0,0,2,206916,Table 4 p.17
+Table 4,BB_20,blunt_r3,50BSP,141.5,0.0,295.5,0.0,0,0.5,20762,Table 4 p.17
+Table 4,BB_21,blunt_r3,50BSP,141.5,0.0,251.5,0.0,0,0.5,80840,Table 4 p.17
+Table 4,BB_22,blunt_r3,50BSP,141.5,0.0,220.1,0.0,0,0.5,128514,Table 4 p.17
+Table 4,BB_23,blunt_r3,50BSP,117.9,23.6,308.1,61.6,90,2,18042,Table 4 p.17
+Table 4,BB_24,blunt_r3,50BSP,117.9,23.6,264.1,52.8,90,2,38975,Table 4 p.17
+Table 4,BB_25,blunt_r3,50BSP,117.9,23.6,238.9,47.8,90,2,106213,Table 4 p.17
+Table 4,BB_26,blunt_r3,50BSP,117.9,23.6,308.1,61.6,90,0.5,23912,Table 4 p.17
+Table 4,BB_27,blunt_r3,50BSP,117.9,23.6,264.1,52.8,90,0.5,62360,Table 4 p.17
+Table 4,BB_28,blunt_r3,50BSP,117.9,23.6,238.9,47.8,90,0.5,135815,Table 4 p.17

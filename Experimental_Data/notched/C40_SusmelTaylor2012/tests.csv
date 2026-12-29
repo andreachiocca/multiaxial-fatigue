@@ -1,0 +1,11 @@
+# Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer, paywalled,
+# not committed; PDF sha256 76ca54316d07c9262ef1d193d3f088d23758dddc526747512b97fec1d1330125). Journal pages.
+# NO CONSTANT-AMPLITUDE PER-TEST VALUES ARE PRINTED: the CA calibration tests (plain axial R = -1 and 0, plain torsion
+# R = -1, sharp notch axial R = -1; 10 each) are plotted in Fig. 3b p.12 and tabulated only as fitted curves (Table 1
+# p.14, in curves.csv). The 124 tests of Tables 2-4 (pp.15-17) are VARIABLE AMPLITUDE (block spectra 1000RD, 250OL and
+# 50BSP of Fig. 4a, drawn only as cumulative exceedance plots; random cycle order; 50BSP triangular, axial/torsion
+# frequency ratios 0.5, 1, 2): the format has no load-history reference, so they are transcribed apart in
+# Experimental_Data/sources/SusmelTaylor2012/c40_notched_va_tables2-4.csv and NO EVALUATION USES THEM.
+# Material: C40 of this paper (Su 852 MPa), not the En3B of Susmel & Taylor 2007/2008 nor the normalised C40 of
+# Atzori et al. 2006 (C40_Atzori2006, Su 715 MPa): another batch, never pooled.
+test_id,specimen_type,load,R,sigma_a,tau_a,sigma_b_a,sigma_m,tau_m,sigma_b_m,phase_deg,frequency_Hz,N_f,runout,runout_basis,source,note

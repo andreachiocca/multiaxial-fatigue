@@ -98,6 +98,9 @@ and every statistic.
 | `Steels_Braun2022_weldlike` | mixed: 8 base-metal series wrought, 18 HAZ and WM series welded | Braun et al. 2022, Metals 12:615 (CC BY 4.0), data Zenodo doi:10.5281/zenodo.6020696 (CC BY 4.0) | 340 (43) | axial, R = 0 (series 1-17) or -1 (18-29) | none yet |
 | `En8_FaruqSusmel2019` | wrought | Faruq & Susmel 2019, FFEMS 42:1849, Tables 2-4 of the accepted manuscript (CA rows) | 24 (0) | axial, tension-torsion in and 90° out of phase, R = -1 | `EN8_R150`, `_R300`, `_R600` |
 | `AM316L_WangWangSusmel2021` | additive (L-PBF) | Wang et al. 2021, IJF 152:106412, Tables 1-4 of the accepted manuscript (CC BY-NC-ND) | 135 (22) | axial, torsion, tension-torsion 0 and 90°; R = -1, 0 | `AM316L_R007`, `_R200`, `_R500` |
+| `GJS400_BertoLazzarinTovo2014` | cast | Berto, Lazzarin & Tovo 2014, IJF 67:15, Appendix A (p. 26) | 78 (7) | axial, torsion, tension-torsion (λ = 1, 0.6; φ = 0, 90°); R = -1, 0 | none yet |
+| `C40_Atzori2006` | wrought | Atzori et al. 2006, IJF 28:485, Tables 2-4 (pp. 487-489): curves only | 0 | (curves: axial, torsion, tension-torsion λ = 1, φ = 0, 90°; R = -1, 0) | none yet |
+| `C40_SusmelTaylor2012` | wrought | Susmel & Taylor 2012, IJF 38:7, Table 1 (p. 14): curves only | 0 | (curves: plain axial R = -1, 0, torsion; sharp notch axial R = -1) | none yet |
 
 Known limits of the data, all in the file headers:
 
@@ -137,16 +140,33 @@ Known limits of the data, all in the file headers:
   imported.
 - Wang et al. 2021: no Kt printed; re-tests of run-out specimens keep the printed code with
   `@retest`; the variable-amplitude Table 6 and the fitted curves of Table 7 are not imported.
+- Berto, Lazzarin & Tovo 2014 (EN-GJS400, not the EN-GJS-600 of Pedranz: no shared test) print no
+  Young's modulus (169 GPa assumed, EN-GJS-400 typical value). Table 3 fits only the failures between
+  1e4 and 5e6 cycles; refitting the transcribed tests in that window reproduces every printed slope
+  and amplitude (`tests/test_notched_data.py`). One torsion life beyond 5e6 cycles (5,055,500) carries
+  no run-out mark and stays a failure.
+- Atzori et al. 2006 and Susmel & Taylor 2012 (two C40 batches: normalised Su 715 MPa, and Su
+  852 MPa) plot their constant-amplitude tests and tabulate only the fitted curves, kept in
+  `curves.csv`; the figures are vector drawings and could be digitised (not done). The 124 tests of
+  Susmel & Taylor 2012 Tables 2-4 are variable amplitude (block spectra drawn only as exceedance
+  plots, random cycle order): transcribed apart in
+  `Experimental_Data/sources/SusmelTaylor2012/` and used by no evaluation. Gates & Fatemi
+  (2014, notched 2024-T3 tubes with a transverse hole) print their constant-amplitude notched tests
+  only in life-prediction plots, and Gates & Fatemi 2018 Part II hold variable-amplitude service-history
+  tests (Table 1, in `Experimental_Data/sources/GatesFatemi2018/`): no notched 2024-T3 dataset.
 - Pending: Klusák et al. 2025 (S460, S690, S960; Zenodo 17257889), whose sheet headers are
   inconsistent and do not say whether the stress is an amplitude or a maximum.
 - The phase sign of the 90° out-of-phase tests of Faruq & Susmel and of Wang et al. is not defined
   by the papers (written +90; a mirror τ → -τ, immaterial for isotropic criteria).
-- Nesládek and Braun have no FE case (`fe_case` empty). En8 and AM 316L link the FE cases of
-  package v7 (`tools/fe_notched`), run on 28 December 2026 (`kt_summary_2026-12-28.csv`,
-  `tests/data/notch/en8_*.csv` and `am316l_*.csv`); none of the four is in the evaluation yet.
-  The En8 FE factors differ from the published analytical ones (R6 axial -7 %, R1.5 and R3
-  torsion +24 % and +11 %), and the 0.07 mm root of AM 316L is resolved only by the
-  axisymmetric model (see `tools/fe_notched/README.md`).
+- Nesládek, Braun, Berto 2014 and the two C40 sets have no FE case (`fe_case` empty). Berto 2014
+  defines the notch zone fully (Fig. 2: d 20/12, 90°, ρ 0.095 mm; length not given); Atzori 2006
+  (V notch and shouldered shaft) and the three notched bars of Susmel & Taylor 2012 are fully
+  dimensioned; the Susmel & Taylor plain profiles are not.
+- En8 and AM 316L link the FE cases of package v7 (`tools/fe_notched`), run on 28 December 2026
+  (`kt_summary_2026-12-28.csv`, `tests/data/notch/en8_*.csv` and `am316l_*.csv`). None of these
+  seven datasets is in the evaluation yet. The En8 FE factors differ from the published analytical
+  ones (R6 axial -7 %, R1.5 and R3 torsion +24 % and +11 %), and the 0.07 mm root of AM 316L is
+  resolved only by the axisymmetric model (see `tools/fe_notched/README.md`).
 - Not transcribed: the plain per-test data of Susmel & Taylor 2007 and 2008 (not printed); the
   WAAM and PBF-LB/M rows of Braun and the HSi grade of Pedranz 2023 (other materials).
 
