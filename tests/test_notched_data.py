@@ -55,9 +55,13 @@ COUNTS = {  # dataset -> {specimen type: (tests, run-outs)}
     "C40_Atzori2006": {},  # curves only: the tests are plotted, not printed
     "C40_SusmelTaylor2012": {},  # CA curves only; the VA tests are in sources/, not evaluated
 }  # fmt: skip
-OPEN_DATASETS = ("CSN411523_Nesladek2024", "Steels_Braun2022_weldlike", "En8_FaruqSusmel2019",
-                 "AM316L_WangWangSusmel2021", "GJS400_BertoLazzarinTovo2014", "C40_Atzori2006",
-                 "C40_SusmelTaylor2012")  # fmt: skip
+OPEN_DATASETS = (
+    "CSN411523_Nesladek2024",
+    "Steels_Braun2022_weldlike",
+    "GJS400_BertoLazzarinTovo2014",
+    "C40_Atzori2006",
+    "C40_SusmelTaylor2012",
+)
 
 
 def _load(name):
@@ -249,8 +253,8 @@ def test_fabest_dataset_is_the_conversion_of_the_database():
     assert ds.geometry["hole_d2_D12_tor"]["nominal_section"] == "gross"
 
 
-# FE cases of package v7 (tools/fe_notched), run on 28 December 2026: linked, but outside the
-# evaluation groups until they are added (En8 wrought; AM 316L additive, calibrated on its own)
+# FE cases of package v7 (tools/fe_notched), run on 28 December 2026, linked by En8 (wrought) and
+# AM 316L (additive, calibrated on its own); both are evaluation groups since d174
 FE_V7 = {
     "En8_FaruqSusmel2019": {"sharp_r1.5": "EN8_R150", "intermediate_r3": "EN8_R300",
                             "blunt_r6": "EN8_R600"},
@@ -261,21 +265,33 @@ FE_V7 = {
 
 @pytest.mark.parametrize("name", OPEN_DATASETS)
 def test_open_datasets_are_outside_the_notch_evaluation(name):
-    """Data only for Nesladek and Braun (no FE case: geometry incomplete or unchecked); En8 and
-    AM 316L link the package-v7 FE cases (results stored, groups not yet added), so the notch
-    evaluation (explicit groups) uses none of the four."""
+    """Data only for Nesladek and Braun (no FE case: geometry incomplete or unchecked), so the
+    notch evaluation (explicit groups) uses neither."""
     sys.path.insert(0, str(ROOT / "examples"))
     from notched_evaluation import ECP_GROUPS, GROUPS, MWCM_GROUPS
 
     ds = _load(name)
     links = {k: (g["fe_case"], g["fe_case_axi"]) for k, g in ds.geometry.items()}
-    if name in FE_V7:
-        assert links == {k: (c, c + "_AXI" if c else "") for k, c in FE_V7[name].items()}
-        assert "package v7" in " ".join(ds.header["geometry"])
-    else:
-        assert all(v == ("", "") for v in links.values())
-        assert "no FE model yet" in " ".join(ds.header["geometry"])
+    assert all(v == ("", "") for v in links.values())
+    assert "no FE model yet" in " ".join(ds.header["geometry"])
     assert name not in {g.dataset for g in (*GROUPS, *MWCM_GROUPS, *ECP_GROUPS)}
+    assert all(t.source for t in ds.tests) and ds.summary["E"]["status"] in ("published", "assumed")
+
+
+@pytest.mark.parametrize("name", sorted(FE_V7))
+def test_v7_datasets_link_their_fe_cases_and_are_evaluation_groups(name):
+    """En8 and AM 316L link the package-v7 FE cases (3D and _AXI) and enter the notch evaluation
+    as groups of their own dataset (d174): every group of each method family names them once."""
+    sys.path.insert(0, str(ROOT / "examples"))
+    from notched_evaluation import ECP_GROUPS, GROUPS, MWCM_GROUPS
+
+    ds = _load(name)
+    links = {k: (g["fe_case"], g["fe_case_axi"]) for k, g in ds.geometry.items()}
+    assert links == {k: (c, c + "_AXI" if c else "") for k, c in FE_V7[name].items()}
+    assert "package v7" in " ".join(ds.header["geometry"])
+    assert "not yet" not in " ".join(ds.header["geometry"])
+    for family in (GROUPS, MWCM_GROUPS, ECP_GROUPS):
+        assert [g.dataset for g in family].count(name) == 1
     assert all(t.source for t in ds.tests) and ds.summary["E"]["status"] in ("published", "assumed")
 
 
@@ -573,7 +589,10 @@ def test_every_evaluation_group_is_one_material():
     for group in (*ne.GROUPS, *ne.MWCM_GROUPS, *ne.ECP_GROUPS):
         ds = _load(group.dataset)
         dataset, cls, material = ne.group_material(group, ds)
-        assert dataset == group.dataset and cls in ("wrought", "cast"), group.name
+        assert dataset == group.dataset, group.name
+        # base material, and the additive AM 316L (its own groups and row, d174)
+        special = {"GJS600_Pedranz2023": "cast", "AM316L_WangWangSusmel2021": "additive"}
+        assert cls == special.get(dataset, "wrought"), group.name
 
 
 def test_a_group_mixing_routes_is_refused_before_any_fit():

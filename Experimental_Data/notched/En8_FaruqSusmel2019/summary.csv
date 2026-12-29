@@ -10,3 +10,4 @@ nu,0.3,-,not printed,assumed
 G,80800,MPa,Fig. 5e,published
 sigma_UTS,701,MPa,p.10,published
 sigma_y,453,MPa,p.10,published
+calibration_basis,notched_only,,"maintainer (28 December 2026, d174): no plain stress-life data: the plain specimens of Table 1 (AAM p.19) were strain-controlled (strain amplitudes, no stress amplitudes) and are not imported, so no plain curve calibrates any method; the notch methods are calibrated on notched specimens only, as for EN-GJS-600",decision

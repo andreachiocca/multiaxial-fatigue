@@ -140,7 +140,10 @@ def test_notched_routes_and_copies_agree_with_summary_and_geometry(name):
                 row = summary[quantity]
                 assert md.value_of(mono[key]) == pytest.approx(float(row["value"]))
                 assert mono[key]["status"] == row["status"], (quantity, key)
-        if "calibration_basis" in summary:
+        # The schema (d170) holds the calibration basis in the cast block only; a wrought dataset
+        # calibrated on notched specimens for lack of plain data (En8, d174) keeps it in
+        # summary.csv until the schema gains a route-independent field.
+        if "calibration_basis" in summary and md.condition_route(cond) == "cast":
             basis = cond["cast"]["calibration_basis"]
             assert md.value_of(basis) == summary["calibration_basis"]["value"]
 

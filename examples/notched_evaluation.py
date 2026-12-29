@@ -53,8 +53,10 @@ Methods:
   failures (plain per-test failures where printed, and the calibration notch). ``c_W`` is defined
   for R = 0 and -1 only (BLY p. 938); axial loading only (one ``R_0``).
 - **MWCM + TCD** (``multifat.notch.mwcm_tcd``, Susmel & Taylor 2008): constants from the plain
-  axial and torsional curves of the dataset at ``N_A`` (``m`` from the plain R = 0 curve by Eq. 10
-  where printed, otherwise 1, the paper's choice when no such limit is available), ``L_M`` from
+  axial and torsional curves of the dataset at ``N_A`` (``m`` by Eq. 10 from the plain R = 0
+  curve where the dataset has one: printed in ``curves.csv``, or fitted on its plain axial R = 0
+  failures and read at ``N_A``; otherwise 1, the paper's choice when no such limit is
+  available), ``L_M`` from
   the plain and calibration-notch axial curves (``calibrate_length_curve``, lives ``1e4`` and
   ``N_A``), tensor histories from the unit load cases along the bisector, default plane rule.
 
@@ -96,6 +98,27 @@ specimen types of one dataset, one production route and one material (``group_ma
 (maintainer, "Righe separate", d169): ``all wrought`` and ``all cast`` for base material, always
 in separate rows, and ``all additive`` and ``all welded`` when such groups exist; no row pools
 wrought with cast material, nor base material with additive or welded material.
+
+Groups added on 28 December 2026 (d174), FE of package v7 (``tests/data/notch/en8_*.csv``,
+``am316l_*.csv``):
+
+- **En8** (Faruq & Susmel 2019, wrought): ``calibration_basis = notched_only`` (the plain tests are
+  strain-controlled and not imported). The only uniaxial notched series is the sharp R1.5 axial one
+  (6 failures); the other 18 tests are tension-torsion. The notched-only calibration needs two axial
+  notches (TCD, SED, ECP) and, for MWCM + TCD, also pure-torsion tests of one notch, so no method
+  can be calibrated: every method is reported as skipped with that reason, and no En8 test enters
+  ``all wrought``.
+- **AM 316L** (Wang et al. 2021, additive, L-PBF; calibrated on itself, row ``all additive``):
+  plain axial and torsion R = -1 curves (8 failures each) and the sharp R0.07 axial notch
+  (8 failures) calibrate TCD, SED and MWCM + TCD; ``m`` from the plain axial R = 0 curve (Eq. 10).
+  The R0.07 notch uses the 2D axisymmetric fields (``AM316L_R007_AXI``: its 3D root is not
+  resolved, ``tools/fe_notched/README.md``): the level-2 bisector path, whose 0.02 mm spacing is
+  enough because every critical distance ``L_M/2`` lies beyond 0.1 mm (checked at run time), and
+  the level-1 nodes within 0.6 mm of the tip for the SED (``am316l_axi_sed_nodes.csv``); the R2 and
+  R5 notches use the 3D fields, as the other datasets. TCD and SED have no other axial notched
+  series to predict (calibration tests only); MWCM + TCD predicts the 75 tension-torsion failures
+  of the three notches at R = -1 and 0. ECP needs two axial notch geometries: skipped. Re-tests of
+  run-out specimens (``@retest``) count as failures, as the paper's tables print them.
 
 Not evaluated (reasons in ``skipped.csv``): the Braun specimens (Kt basis unknown) and the series
 listed in ``SKIPPED``.
@@ -140,8 +163,11 @@ FLAT_PROFILES = NOTCH_DATA / "en3b07_bisector.csv"
 TENSOR_PROFILES = (
     NOTCH_DATA / "en3b08_bisector_tensors.csv",
     NOTCH_DATA / "notched_bar_bisector_tensors.csv",
+    NOTCH_DATA / "en8_bisector_tensors.csv",
+    NOTCH_DATA / "am316l_bisector_tensors.csv",
 )
-SED_NODES = NOTCH_DATA / "sed_nodes_evaluation.csv"
+#: SED nodes (3D, and the 2D axisymmetric AM316L_R007_AXI whose 3D root is not resolved)
+SED_NODES = (NOTCH_DATA / "sed_nodes_evaluation.csv", NOTCH_DATA / "am316l_axi_sed_nodes.csv")
 ECP_ELEMENTS = NOTCH_DATA / "ecp_axi_elements.csv"
 ECP_CANDIDATES = 0.2  # mm: critical-centre candidates (centroids within this distance of the root)
 ECP_RC_GRID = tuple(round(0.04 + 0.02 * i, 2) for i in range(14))  # 0.04 ... 0.30 mm
@@ -152,6 +178,10 @@ ECP_CONSTANT_GRID = {
     "FIN": tuple(round(0.15 * i, 2) for i in range(21)),  # 0 ... 3
 }
 FE_CASES = REPO_ROOT / "tools" / "fe_notched" / "cases.csv"
+#: shortest distance from the root that a stored bisector profile resolves, where it is coarser
+#: than the root needs (mm): AM316L_R007_AXI has path points 0.02 mm apart for a 0.07 mm root, and
+#: linear interpolation overestimates S_yy by 5 % at 0.01 mm (tools/fe_notched/README.md, v7)
+PROFILE_MIN_DISTANCE = {"AM316L_R007_AXI": 0.1}
 N_1, N_A = 1e4, 2e6
 LIFE_BOUNDS = (1e2, 1e9)
 ALPHA = 0.05  # significance of the plain-curve compatibility test
@@ -222,6 +252,12 @@ GROUPS = (
     Group("EN-GJS-600, R = -1", "GJS600_Pedranz2023", -1.0, (), "sharp_c", (),
           {"sharp_c": "GJS_C_SHARP_AX", "blunt_f": "GJS_F_BLUNT_AX"},
           sed_types=("sharp_c", "blunt_f"), calibration2="blunt_f"),
+    # notched_only with one axial notch: the two-notch calibration has no second notch (skipped)
+    Group("En8, R = -1", "En8_FaruqSusmel2019", -1.0, (), "sharp_r1.5", (),
+          {"sharp_r1.5": "EN8_R150"}, sed_types=("sharp_r1.5",)),
+    # additive, its own calibration; R0.07 on the axisymmetric fields (3D root not resolved)
+    Group("AM 316L L-PBF, R = -1", "AM316L_WangWangSusmel2021", -1.0, (("plain", ""),),
+          "sharp_r0.07", (), {"sharp_r0.07": "AM316L_R007_AXI"}, sed_types=("sharp_r0.07",)),
 )  # fmt: skip
 
 MWCM_GROUPS = (
@@ -235,6 +271,14 @@ MWCM_GROUPS = (
                "sharp_d": "GJS_D_SHARP_TOR", "blunt_g": "GJS_G_BLUNT_TOR",
                "sharp_e": "GJS_E_SHARP_COMB", "sharp90_i": "GJS_I_90_AX_AXI"},
               calibration2="blunt_f", torsion_notch="sharp_d"),
+    # notched_only with one axial notch and no torsion test: no calibration (skipped)
+    MWCMGroup("En8", "En8_FaruqSusmel2019", "sharp_r1.5",
+              ("sharp_r1.5", "intermediate_r3", "blunt_r6"),
+              {"sharp_r1.5": "EN8_R150", "intermediate_r3": "EN8_R300", "blunt_r6": "EN8_R600"}),
+    MWCMGroup("AM 316L L-PBF", "AM316L_WangWangSusmel2021", "sharp_r0.07",
+              ("sharp_r0.07", "intermediate_r2", "blunt_r5"),
+              {"sharp_r0.07": "AM316L_R007_AXI", "intermediate_r2": "AM316L_R200",
+               "blunt_r5": "AM316L_R500"}, plain_axial="plain", plain_torsion="plain"),
 )  # fmt: skip
 
 #: Series not evaluated, with the reason ("all" = every notch method or every series).
@@ -271,6 +315,14 @@ SKIPPED = (
      "(maintainer, 2026-12-27): the plain specimens fail from internal shrinkage pores, which the "
      "notch methods do not model (Benedetti et al. 2022; Pedranz et al. 2023); they calibrate no "
      "method and enter no statistic"),
+    ("TCD, SED", "En8_FaruqSusmel2019", "sharp_r1.5 (axial+torsion), intermediate_r3, blunt_r6",
+     "tension-torsion tests: outside the mode I scope of the implemented TCD and SED"),
+    ("TCD, SED", "AM316L_WangWangSusmel2021", "sharp_r0.07 (axial+torsion), intermediate_r2, "
+     "blunt_r5", "tension-torsion tests (R = -1 and 0): outside the mode I scope of the "
+     "implemented TCD and SED (MWCM + TCD evaluates them)"),
+    ("all", "AM316L_WangWangSusmel2021", "plain (axial+torsion)", "plain tension-torsion tests: "
+     "no notch, so no notch method assesses them; the plain axial (R = -1, 0) and torsion "
+     "(R = -1) series calibrate"),
 )  # fmt: skip
 
 
@@ -358,18 +410,35 @@ def load_profiles() -> dict[str, tuple[np.ndarray, np.ndarray]]:
     return prof
 
 
+def _node_radii(path: Path) -> dict[str, float]:
+    """Kept radius from the tip per case, from the source lines of an SED-node file header."""
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                break
+            name, _, rest = line[1:].strip().partition(": ")
+            radius = [w.split("=", 1)[1] for w in rest.split() if w.startswith("radius=")]
+            if radius:
+                out[name.rsplit("_", 1)[0]] = float(radius[0])
+    return out
+
+
 def load_sed_nodes() -> dict[str, dict[str, np.ndarray]]:
-    """SED nodes of step 1 (axial) per case."""
+    """SED nodes of step 1 (axial) per case, with the radius around the tip they cover."""
     out: dict[str, list] = {}
-    for r in _rows(SED_NODES):
-        if r["step"] == "1":
-            out.setdefault(r["case"], []).append(r)
+    radii: dict[str, float] = {}
+    for path in SED_NODES:
+        radii.update(_node_radii(path))
+        for r in _rows(path):
+            if r["step"] == "1":
+                out.setdefault(r["case"], []).append(r)
     keys = ("S_xx", "S_yy", "S_zz", "S_xy", "S_yz", "S_xz")
     return {
         case: dict(
             s=np.array([float(x["s"]) for x in v]), t=np.array([float(x["t"]) for x in v]),
             w=np.array([float(x["w"]) if x["w"] else np.nan for x in v]),
-            S=np.array([[float(x[k]) for k in keys] for x in v]),
+            S=np.array([[float(x[k]) for k in keys] for x in v]), radius=radii[case],
         )
         for case, v in out.items()
     }  # fmt: skip
@@ -493,6 +562,31 @@ def calibration_basis(ds) -> str:
     return row["value"] if row else "plain_and_notched"
 
 
+def unresolved_distance(group, A: float, B: float, lives, method: str) -> str:
+    """Reason to skip if ``L_M(N)/2`` at any life falls below a case's ``PROFILE_MIN_DISTANCE``."""
+    half = 0.5 * A * max(lives) ** B  # B < 0: the shortest critical distance at the longest life
+    for case in dict.fromkeys(group.case.values()):
+        d_min = PROFILE_MIN_DISTANCE.get(case, 0.0)
+        if half < d_min:
+            return (f"{group.name}: {method}: L_M/2 = {half:.3g} mm at N = {max(lives):.3g} lies "
+                    f"below {d_min:g} mm, the shortest distance the stored profile of {case} "
+                    "resolves")  # fmt: skip
+    return ""
+
+
+def notched_series(ds) -> str:
+    """The notched specimen types with uniaxial (axial or torsion) R = -1 failures, as text."""
+    parts = []
+    for load in ("axial", "torsion"):
+        n = {}
+        for t in ds.failures():
+            if ds.geometry[t.specimen_type]["fe_case"] and t.load == load and t.R == -1:
+                n[t.specimen_type] = n.get(t.specimen_type, 0) + 1
+        found = ", ".join(f"{st} ({k} failures)" for st, k in n.items()) or "none"
+        parts.append(f"notched {load} R = -1 series: {found}")
+    return "; ".join(parts)
+
+
 def two_notch_constants(prof_1, curve_1, prof_2, curve_2, N_2) -> dict:
     """L_M(N_f) and the reference strength curve from two notched curves (notched_only).
 
@@ -515,7 +609,8 @@ def two_notch_constants(prof_1, curve_1, prof_2, curve_2, N_2) -> dict:
 def _two_notch_calibration(group: Group, ds, rec: dict, failures) -> Calibration:
     """notched_only datasets: no plain curve; two notched curves calibrate every method."""
     if not group.calibration2:
-        why = "notched_only dataset without a second calibration notch"
+        why = (f"{group.name}: notched_only calibration needs the axial R = {group.R:g} "
+               f"failures of two notches (two-notch crossing); {notched_series(ds)}")  # fmt: skip
         return Calibration((math.nan, math.nan), (math.nan, math.nan), math.nan, rec, reason=why)
     c1, c2 = failures(group.calibration), failures(group.calibration2)
     curve_1 = fit_basquin([t.sigma_a for t in c1], [t.N_f for t in c1])
@@ -561,6 +656,11 @@ def evaluate_tcd(group: Group, ds, cal: Calibration, profiles) -> tuple[list[dic
                f"ratio {ratios[1]:.4g}, peak sigma_1 {s[0]:.4g}), so L_M(N_2)/2 = "
                f"{c['L_2'] / 2:.2g} mm lies below the first profile point ({first:.3g} mm): "
                "no resolved critical distance")  # fmt: skip
+        return [], dict(rec, skipped=why), why
+    lives = [t.N_f for st in (group.calibration, *group.assessed) for t in ds.failures(st)
+             if t.R == group.R and t.load == "axial"]  # fmt: skip
+    why = unresolved_distance(group, c["A"], c["B"], [cal.N_2, *lives], "TCD")
+    if why:
         return [], dict(rec, skipped=why), why
     rows = []
     for role, types in (("design", (group.calibration,)), ("assessed", group.assessed)):
@@ -634,7 +734,7 @@ def _unit_sed(case: str, nodes, geo) -> callable:
     g = geo[case]
     E, nu, rho, a = (float(g[k]) for k in ("EMOD", "PNU", "RHO", "OMEGA"))
     n = nodes[case]
-    if g["macro"] == "notched_bar":
+    if g["macro"] in ("notched_bar", "notched_bar_axi"):
         return lambda R_0: sed.average_sed_nodal(
             n["s"], n["t"], n["S"], E, nu, rho, a, R_0, root_radius=float(g["DN"]) / 2
         )
@@ -656,11 +756,13 @@ def evaluate_sed(group: Group, ds, cal: Calibration, nodes, geo) -> tuple[list[d
     s_n = tcd.woehler_amplitude(cal.N_2, *cal.notched, N_A)
     g = geo[group.case[group.calibration]]
     r0 = sed.r_0(float(g["RHO"]), float(g["OMEGA"]))
-    hi = 0.8 * 3.0 - r0  # nodes kept within 3 mm of the tip (tools/fe_notched/extract_sed_nodes.py)
+    # R_0 + r_0 within 0.8 of the radius of the kept nodes (tools/fe_notched/extract_sed_nodes.py)
+    hi = 0.8 * nodes[group.case[group.calibration]]["radius"] - r0
     if cal.two_notch:  # notched_only: both notches carry the same W_bar at N_2 (inverse search)
         W_2 = _unit_sed(group.case[group.calibration2], nodes, geo)
         g2 = geo[group.case[group.calibration2]]
-        hi = min(hi, 0.8 * 3.0 - sed.r_0(float(g2["RHO"]), float(g2["OMEGA"])))
+        hi = min(hi, 0.8 * nodes[group.case[group.calibration2]]["radius"]
+                 - sed.r_0(float(g2["RHO"]), float(g2["OMEGA"])))  # fmt: skip
         s_2 = tcd.woehler_amplitude(cal.N_2, *cal.two_notch["curve_2"], N_A)
 
         def gap(R_0):
@@ -784,6 +886,14 @@ def mwcm_constants(group: MWCMGroup, ds) -> tuple[mt.MWCMConstants, tuple, tuple
         tA, k0, c0 = fit(group.plain_torsion, "torsion")
         nA, kn, cn = fit(group.calibration, "axial")
         m, src, m_src = 1.0, "fitted", "1 (no plain limit at R > -1)"
+        pts0 = [t for t in ds.failures(group.plain_axial) if t.R == 0 and t.load == "axial"]
+        if pts0:  # Eq. 10 on the plain R = 0 curve at N_ref, as for the published curves
+            s0, k_0 = fit_basquin([t.sigma_a for t in pts0], [t.N_f for t in pts0], N)
+            q = mt.critical_plane(np.diag([0.0, s0, 0.0]), np.diag([0.0, s0, 0.0]),
+                                  np.zeros((3, 3)), plane_rule="strict")  # fmt: skip
+            m = mt.mean_stress_sensitivity(q.tau_a, q.sigma_n_m, q.sigma_n_a, sA, tA)
+            m_src = (f"Eq. 10 on the plain R = 0 curve (fitted on {len(pts0)} failures: "
+                     f"sigma_a = {s0:.4g} MPa at N_A, k = {k_0:.4g})")  # fmt: skip
         counts = (c1, c0, cn)
     c = mt.MWCMConstants(sigma_A=sA, tau_A=tA, k_tau_1=k1, k_tau_0=k0, N_A=N, m_MWCM=m)
     rec = dict(group=group.name, dataset=group.dataset, method="MWCM+TCD", plain_curve=src,
@@ -799,6 +909,14 @@ def evaluate_mwcm(group: MWCMGroup, tensors) -> tuple[list[dict], dict]:
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
     group_material(group, ds)  # one dataset, route and material, or MaterialMixError (d165)
     if calibration_basis(ds) == "notched_only":
+        if not (group.calibration2 and group.torsion_notch):
+            why = (f"{group.name}: notched_only calibration needs the axial R = -1 failures of "
+                   "two notches (L_M and the uniaxial reference curve) and the R = -1 torsion "
+                   "failures of one notch (torsional reference curve); "
+                   f"{notched_series(ds)}")  # fmt: skip
+            rec = dict(group=group.name, dataset=group.dataset, method="MWCM+TCD",
+                       plain_curve="none (calibration_basis = notched_only)", skipped=why)  # fmt: skip
+            return [], rec
         c, rec, L = mwcm_notched_constants(group, ds, tensors)
         A, B, design = L["A"], L["B"], L["design"]
     else:
@@ -808,6 +926,10 @@ def evaluate_mwcm(group: MWCMGroup, tensors) -> tuple[list[dict], dict]:
         A, B = L["A"], L["B"]
         rec.update(L_1=L["L_1"], L_2=L["L_2"], A=A, B=B, skipped="")
         design = set() if group.published else {(group.calibration, "axial")}
+        lives = [t.N_f for st in group.assessed for t in ds.failures(st) if not t.sigma_b_a]
+        why = unresolved_distance(group, A, B, [c.N_A, *lives], "MWCM + TCD")
+        if why:
+            return [], dict(rec, skipped=why)
     rows = []
     for st in group.assessed:
         r, U = tensors[group.case[st]]
@@ -854,6 +976,14 @@ ECP_GROUPS = (
               "sharp_d": "GJS_D_SHARP_TOR_AXI", "blunt_g": "GJS_G_BLUNT_TOR_AXI",
               "sharp_e": "GJS_E_SHARP_COMB_AXI", "sharp90_i": "GJS_I_90_AX_AXI"},
              "plain_a", "plain_b", calibration_torsion=("sharp_d",)),
+    # one axial notch geometry each: r_c cannot be calibrated (skipped, with the reason)
+    ECPGroup("En8", "En8_FaruqSusmel2019", ("sharp_r1.5",), ("intermediate_r3", "blunt_r6"),
+             {"sharp_r1.5": "EN8_R150_AXI", "intermediate_r3": "EN8_R300_AXI",
+              "blunt_r6": "EN8_R600_AXI"}, "", ""),
+    ECPGroup("AM 316L L-PBF", "AM316L_WangWangSusmel2021", ("sharp_r0.07",),
+             ("intermediate_r2", "blunt_r5"),
+             {"sharp_r0.07": "AM316L_R007_AXI", "intermediate_r2": "AM316L_R200_AXI",
+              "blunt_r5": "AM316L_R500_AXI"}, "plain", "plain"),
 )  # fmt: skip
 
 
@@ -945,6 +1075,18 @@ def evaluate_ecp(
 
     ds = load_notched_dataset(NOTCHED_DIR / group.dataset)
     group_material(group, ds)  # one dataset, route and material, or MaterialMixError (d165)
+    if len(group.calibration) < 2:
+        why = (f"one axial notch geometry only ({group.name}): the calibration of r_c (and of k "
+               "for FS and Findley) needs the axial R = -1 failures of two notch geometries, the "
+               f"papers' calibration sets; {notched_series(ds)}")  # fmt: skip
+        if calibration_basis(ds) != "notched_only" and group.plain_axial:
+            ratio = plain_limits(ds, group)
+            ratio = ratio["Sigm1"] / ratio["Taum1"]
+            why += (f"; CAIM itself would be in its material scope (plain f_-1/t_-1 = "
+                    f"{ratio:.2f} >= 1)")  # fmt: skip
+        recs = [dict(group=group.name, dataset=group.dataset, method=f"ECP-{c}", skipped=why)
+                for c in ecp.CRITERIA]  # fmt: skip
+        return [], recs, []
     E, nu, Sy = ds.constant("E"), ds.constant("nu"), ds.constant("sigma_y")
     cand = {}
     for st, case in group.case.items():
@@ -1148,6 +1290,9 @@ def build() -> dict[str, str]:
         g_rows, rec = evaluate_mwcm(group, tensors)
         rows += g_rows
         records.append(rec)
+        if rec.get("skipped"):
+            skipped.append(dict(method="MWCM+TCD", dataset=group.dataset,
+                                specimen_types=", ".join(group.assessed), reason=rec["skipped"]))  # fmt: skip
     elements = load_axi_elements()
     for group in ECP_GROUPS:
         g_rows, recs, surf = evaluate_ecp(group, elements, geo, tensors)
