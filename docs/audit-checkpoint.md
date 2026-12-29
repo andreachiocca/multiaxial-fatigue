@@ -35,6 +35,8 @@
   outputs; additive table (`examples/data/additive/*`, `docs/additive-results.md`: GSA and LIU2021
   out of scope, MMCCM skipped, 16 methods scored) from its `pipeline/30_18Ni300_LPBF_Karolczuk`.
   Both `--check` pass; `tests/test_gallery_figures.py` and the additive/ranking tests pass.
+- **Full suite.** 5046 passed, 67 skipped, 251 xfailed, 0 failed (on the content of a757e0e);
+  black, ruff, `check_docs` pass.
 - **Exact next action.** Maintainer review; then PR.
 
 ## Notched FE v7 results: En8 and AM 316L (branch `feat/fe-notched-v7-results`, 28 December 2026)
