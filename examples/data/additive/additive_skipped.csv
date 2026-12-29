@@ -8,14 +8,16 @@ Material,Method,Status,Reason
 18Ni300_LPBF_Karolczuk,DANGVAN,skipped,"Missing required material params for DANGVAN: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,GAM,skipped,"Missing required material params for GAM: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,GOLOS,skipped,"Missing required material params for GOLOS: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,GSA,skipped,"uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170)"
 18Ni300_LPBF_Karolczuk,KAKUNO,skipped,"Missing required material params for KAKUNO: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,KHALIJ,skipped,"Missing required material params for KHALIJ: ['Sigm1', 'Taum1']"
+18Ni300_LPBF_Karolczuk,LIU2021,skipped,"uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170)"
 18Ni300_LPBF_Karolczuk,LIUMAHADEVAN,skipped,"Missing required material params for LIUMAHADEVAN: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,MATAKE,skipped,"Missing required material params for MATAKE: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,MATSUBARA,skipped,MATSUBARA: sigma_T = 1.84 Su holds for 400 <= Su <= 1000 MPa (Su = 2004 MPa); give sigma_T in the Summary
 18Ni300_LPBF_Karolczuk,MCD,skipped,Missing required material params for MCD: ['Taum1']
 18Ni300_LPBF_Karolczuk,MDC,skipped,MDC: mean normal stress on the critical plane; Eqs. (7)-(8) are derived and validated for fully reversed loading only
-18Ni300_LPBF_Karolczuk,MMCCM,not scored,no finite load error on any assessed test (native life 0 on every test)
+18Ni300_LPBF_Karolczuk,MMCCM,skipped,"Missing required material params for MMCCM: ['c0', 'c_fat', 'epsilon_f', 'gamma_f']; not identifiable: no estimate: uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170)"
 18Ni300_LPBF_Karolczuk,MMMH,skipped,"Missing required material params for MMMH: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,MMP,skipped,"Missing required material params for MMP: ['Sigm1', 'Taum1']"
 18Ni300_LPBF_Karolczuk,MOREL,skipped,"Missing required material params for MOREL: ['Sigm1', 'Taum1']"

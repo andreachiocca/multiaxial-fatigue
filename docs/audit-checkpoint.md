@@ -17,14 +17,25 @@
 - **Checks.** Focused tests 3672 passed, 0 failed (uniform material law, material class, method
   audit and guides, notation, calibration, overlays, `tests/methods`); black, ruff, both generators
   `--check`, `check_docs` pass.
-- **UNTESTED / NOT DONE.** Regression snapshot NOT run: the baseline run was interrupted before
-  writing its manifest. Additive outputs (`examples/data/additive/`, `docs/additive-results.md`) and
-  the homepage ranking NOT regenerated, so `build_additive_results.py --check` and the ranking check
-  are expected to fail until then. Full suite not run. Do not merge before these.
-- **Exact next action.** `regression_snapshot.py run` on the merge base f53b822 (worktree) and on this
-  branch; rebuild the additive table from the branch snapshot's
-  `pipeline/30_18Ni300_LPBF_Karolczuk`; rebuild the ranking (S65A cells); `compare`; full suite;
-  update this section.
+- **Regression snapshot (29 December 2026).** `regression_snapshot.py run` on the merge base f53b822
+  and on 45bdd64 (worktrees), then `compare`. The branch run was interrupted by a session restart
+  after its script stage; its 8 missing pipeline workbooks and the transfer were rerun with the same
+  arguments and the manifest rebuilt with the script's own hashing (`stable_bytes`); the exit codes of
+  the branch script stage were lost, so they are compared through the logs only. Result: 118 outputs
+  differ, all of `18Ni300_LPBF_Karolczuk` or `S65A` (GSA, GSA_ext, LIU2021, LIU2021_ext run CSVs and
+  their comparison data removed; GSA/LIU2021 FI files of S65A and GSA/LIU2021/MMCCM pipeline CSVs of
+  18Ni300 removed; their rows dropped from master curves, fatigue-index summary, run reports,
+  calibration and classification records), plus 5 cross-material aggregates
+  (`comparison/summary_error_stats*`, `comparison_capabilities.csv`, `polygon_path_results.csv`)
+  whose only changed rows are those two materials. Every other difference (35 pipeline logs,
+  calibration and classification JSONs) disappears once the worktree path (`base/` vs `new/`) is
+  masked. No number of any other material changed.
+- **Regenerated.** Homepage ranking (`examples/data/load_error_ranking.csv`: the two S65A rows GSA,
+  LIU2021 removed; manifest; `docs/images/load_error_ranking.png`) from the branch snapshot's pipeline
+  outputs; additive table (`examples/data/additive/*`, `docs/additive-results.md`: GSA and LIU2021
+  out of scope, MMCCM skipped, 16 methods scored) from its `pipeline/30_18Ni300_LPBF_Karolczuk`.
+  Both `--check` pass; `tests/test_gallery_figures.py` and the additive/ranking tests pass.
+- **Exact next action.** Maintainer review; then PR.
 
 ## Notched FE v7 results: En8 and AM 316L (branch `feat/fe-notched-v7-results`, 28 December 2026)
 
@@ -87,8 +98,8 @@
 - **Checks.** Full suite 5005 passed, 67 skipped, 247 xfailed, 0 failed; black, ruff, both
   generators `--check`, `check_docs`, `check_scientific_reviews`, `notched_evaluation.py --check`,
   `build_load_error_ranking.py --check`, `build_additive_results.py --check` pass.
-- **Exact next action.** Maintainer review; then push and PR. Open: the uniform-material-law range
-  (negative epsilon_f above Su/E = 0.011) and the papers' material sections for the three routes.
+- **Exact next action.** Maintainer review; then push and PR. Open: the papers' material sections for
+  the three routes (the uniform-material-law range is settled by d170).
 
 ## Plain datasets and the v16 ranking (branch `feat/plain-datasets-2026-12`, 28 December 2026)
 

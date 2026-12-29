@@ -1,8 +1,8 @@
 {
  "csv": "additive_load_error.csv",
- "csv_sha256": "2d9c16d77d528a43f262d1ddcb76e27d4f03439382a69fc8cb7d1aef544d131c",
- "created_utc": "2026-12-28T15:22:51+00:00",
- "git_commit": "2724a49733917e0943ac968d6b966ef9fbb41667",
+ "csv_sha256": "e84be7c016f9bb4fa51ed5191a6679576f28c6b96016db56a4ecf6dca44ef0f4",
+ "created_utc": "2026-12-29T13:20:11+00:00",
+ "git_commit": "45bdd643ed33af76755a3f38b0eb76d9824fa59e",
  "implementation_revision": "2026-12-28",
  "registered_models": [
   "BOLCHOUN",
@@ -70,11 +70,9 @@
   "EK",
   "FIN",
   "FS",
-  "GSA",
   "GSE",
   "KUJAWSKI2021",
   "LI",
-  "LIU2021",
   "LIU2025",
   "MGSE_YU",
   "MGSE_ZHU",

@@ -17,6 +17,10 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   reason, so MMCCM is skipped instead of returning a native life of 0.
 - **Affected.** `13_S65A` (Su/E 0.0122) and `30_18Ni300_LPBF_Karolczuk` (0.0111) only.
 - **Tests.** `tests/test_uniform_material_law.py`.
+- **Outputs.** Regression snapshot against the merge base: only `13_S65A` and
+  `30_18Ni300_LPBF_Karolczuk` outputs change. Homepage ranking: GSA and LIU2021 leave the S65A
+  column. Additive table: GSA and LIU2021 out of scope, MMCCM skipped for missing strain-life
+  constants (was "not scored"), 16 methods scored.
 
 ### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
 

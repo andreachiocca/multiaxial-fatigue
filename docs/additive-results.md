@@ -25,10 +25,11 @@ material.
 
 Methods with calibrated plane constants (FS, FIN, LI, MSWT, MGSE_ZHU) are scored on fewer
 tests: their calibration also uses the R = -1 torsion failures, which are then design
-tests, not assessed. The workbook gives no strain-life constants; the uniform material law
-estimate of the Manson-Coffin terms is negative here ($\psi = 1.375 - 125\,S_u/E < 0$ at
-$S_u/E = 0.011$), so the native life of MMCCM is zero on every test and it is not scored
-(an open issue of the estimate's range, not of the data).
+tests, not assessed. The workbook gives no strain-life constants, and the uniform material
+law is refused here: at $S_u/E = 0.0111 \ge 0.011$ it would give
+$\psi = 1.375 - 125\,S_u/E < 0$, hence $\varepsilon'_f < 0$ (decision d170). MMCCM is
+therefore skipped for missing strain-life constants, and GSA and LIU2021, which would take
+$\sigma'_f = 1.5\,S_u$ from the same law, are out of scope.
 
 ## 18Ni300_LPBF_Karolczuk
 
@@ -49,11 +50,9 @@ $S_u/E = 0.011$), so the native life of MMCCM is zero on every test and it is no
 | VSE | 277 | -0.136 | 0.218 | 0.256 | 62 % |
 | LI | 247 | +0.116 | 0.233 | 0.260 | 60 % |
 | MKBM | 277 | +0.059 | 0.254 | 0.260 | 68 % |
-| LIU2021 | 277 | +0.107 | 0.265 | 0.285 | 53 % |
 | MGSE_YU | 277 | +0.168 | 0.231 | 0.285 | 49 % |
-| GSA | 277 | +0.181 | 0.228 | 0.291 | 49 % |
 
-18 methods scored; 36 skipped, failed or not scored (a method without
+16 methods scored; 38 skipped, failed or not scored (a method without
 a finite load error on every assessed test has no cell, decision d125):
 
 | Method | Status | Reason |
@@ -67,14 +66,16 @@ a finite load error on every assessed test has no cell, decision d125):
 | DANGVAN | skipped | Missing required material params for DANGVAN: ['Sigm1', 'Taum1'] |
 | GAM | skipped | Missing required material params for GAM: ['Sigm1', 'Taum1'] |
 | GOLOS | skipped | Missing required material params for GOLOS: ['Sigm1', 'Taum1'] |
+| GSA | skipped | uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170) |
 | KAKUNO | skipped | Missing required material params for KAKUNO: ['Sigm1', 'Taum1'] |
 | KHALIJ | skipped | Missing required material params for KHALIJ: ['Sigm1', 'Taum1'] |
+| LIU2021 | skipped | uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170) |
 | LIUMAHADEVAN | skipped | Missing required material params for LIUMAHADEVAN: ['Sigm1', 'Taum1'] |
 | MATAKE | skipped | Missing required material params for MATAKE: ['Sigm1', 'Taum1'] |
 | MATSUBARA | skipped | MATSUBARA: sigma_T = 1.84 Su holds for 400 <= Su <= 1000 MPa (Su = 2004 MPa); give sigma_T in the Summary |
 | MCD | skipped | Missing required material params for MCD: ['Taum1'] |
 | MDC | skipped | MDC: mean normal stress on the critical plane; Eqs. (7)-(8) are derived and validated for fully reversed loading only |
-| MMCCM | not scored | no finite load error on any assessed test (native life 0 on every test) |
+| MMCCM | skipped | Missing required material params for MMCCM: ['c0', 'c_fat', 'epsilon_f', 'gamma_f']; not identifiable: no estimate: uniform material law (steel form) outside its range: Su/E = 0.01113 >= 0.011 gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 (Su = 2004 MPa, E = 180000 MPa; decision d170) |
 | MMMH | skipped | Missing required material params for MMMH: ['Sigm1', 'Taum1'] |
 | MMP | skipped | Missing required material params for MMP: ['Sigm1', 'Taum1'] |
 | MOREL | skipped | Missing required material params for MOREL: ['Sigm1', 'Taum1'] |
