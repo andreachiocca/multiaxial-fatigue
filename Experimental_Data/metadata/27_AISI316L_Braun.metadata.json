@@ -128,6 +128,19 @@
       "source": "S1: Fig. 13(i)"
     }
   },
+  "test_data": {
+    "basis": {
+      "value": "digitised",
+      "status": "digitised",
+      "source": "S1: Fig. 13(i) p.10",
+      "note": "per-test values read off the figure (PROVENANCE.md or the dataset header); extraction method and uncertainty not recorded"
+    },
+    "source_figure": {
+      "value": "Fig. 13(i)",
+      "status": "digitised",
+      "source": "S1: Fig. 13(i) p.10"
+    }
+  },
   "open_questions": [
     {
       "field": "conditions[C1]",

@@ -1,0 +1,9 @@
+# Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer, paywalled,
+# not committed; PDF sha256 76ca54316d07c9262ef1d193d3f088d23758dddc526747512b97fec1d1330125). Journal pages.
+# Table 1 p.14: CA fitted curves N_f = N_A (amplitude_A / amplitude)^k, P_S = 50 %, N_A = 1e6 (p.13), nominal net
+# amplitudes; T = T_sigma or T_tau (90 % / 10 % survival at N_A). Frequency 4 Hz (plain, p.13). 10 tests per curve.
+specimen_type,load,R,k,amplitude_A,N_A,T,n_data,source,note
+plain_axial,axial,-1,9.4,292.8,1000000,1.211,10,Table 1 p.14,
+plain_axial,axial,0,10.8,260.0,1000000,1.236,10,Table 1 p.14,zero-tension
+plain_torsion,torsion,-1,12.8,231.7,1000000,1.297,10,Table 1 p.14,
+sharp_r0.225,axial,-1,4.2,97.8,1000000,1.361,10,Table 1 p.14,net nominal stress (footnote b)

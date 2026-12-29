@@ -9,7 +9,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "11_GJS600": [
    "conditions[C1].cast.process",
@@ -20,7 +21,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "12_GGG60": [
    "conditions[C1].cast",
@@ -31,7 +33,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "13_S65A": [
    "conditions[C1].product_form",
@@ -41,7 +44,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "14_42CrMo4_Reis": [
    "specimen_types[all].kind",
@@ -60,7 +64,11 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data.extraction_method",
+   "test_data.uncertainty_stress",
+   "test_data.uncertainty_log10_N",
+   "test_data.runout_verification"
   ],
   "16_42CrMo4_FABEST": [
    "test_conditions.temperature",
@@ -83,7 +91,8 @@
    "test_conditions.temperature",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "19_42CrMo4_FABEST_bar": [
    "test_conditions.temperature",
@@ -100,7 +109,11 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data.extraction_method",
+   "test_data.uncertainty_stress",
+   "test_data.uncertainty_log10_N",
+   "test_data.runout_verification"
   ],
   "20_34CrNiMo6_Pallares": [
    "test_conditions.temperature",
@@ -150,7 +163,11 @@
    "test_conditions.temperature",
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
-   "test_conditions.life_unit"
+   "test_conditions.life_unit",
+   "test_data.extraction_method",
+   "test_data.uncertainty_stress",
+   "test_data.uncertainty_log10_N",
+   "test_data.runout_verification"
   ],
   "28_S355_Kluger": [
    "test_conditions.temperature",
@@ -171,7 +188,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "30_18Ni300_LPBF_Karolczuk": [
    "conditions[C1].additive.build.orientation",
@@ -201,7 +219,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "5_34Cr4": [
    "test_conditions.temperature",
@@ -217,7 +236,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "7_982FA": [
    "conditions[C1].product_form",
@@ -227,7 +247,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "8_AISI316L": [
    "specimen_types[all].kind",
@@ -245,7 +266,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "42CrMo4_FABEST_notched": [
    "conditions[C1].product_form",
@@ -276,11 +298,27 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "AM316L_WangWangSusmel2021": [
    "conditions[C1].additive.build.machining_allowance",
    "conditions[C1].additive.post.stress_relief",
+   "test_conditions.temperature",
+   "test_conditions.control_mode",
+   "test_conditions.failure_criterion",
+   "test_conditions.life_unit",
+   "test_conditions.stress_definition",
+   "test_data"
+  ],
+  "C40_Atzori2006": [
+   "test_conditions.temperature",
+   "test_conditions.control_mode",
+   "test_conditions.failure_criterion",
+   "test_conditions.life_unit",
+   "test_conditions.stress_definition"
+  ],
+  "C40_SusmelTaylor2012": [
    "test_conditions.temperature",
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
@@ -309,7 +347,11 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data.extraction_method",
+   "test_data.uncertainty_stress",
+   "test_data.uncertainty_log10_N",
+   "test_data.runout_verification"
   ],
   "En3B_SusmelTaylor2008": [
    "conditions[C1].product_form",
@@ -321,7 +363,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "En8_FaruqSusmel2019": [
    "specimen_types[sharp_r1.5].geometry",
@@ -332,6 +375,12 @@
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
    "test_conditions.stress_definition"
+  ],
+  "GJS400_BertoLazzarinTovo2014": [
+   "specimen_types[V_r0.095].surface.outer.finish",
+   "test_conditions.temperature",
+   "test_conditions.failure_criterion",
+   "test_conditions.life_unit"
   ],
   "GJS600_Pedranz2023": [
    "conditions[C1].cast.process",
@@ -357,7 +406,8 @@
    "test_conditions.control_mode",
    "test_conditions.failure_criterion",
    "test_conditions.life_unit",
-   "test_conditions.stress_definition"
+   "test_conditions.stress_definition",
+   "test_data"
   ],
   "Steels_Braun2022_weldlike": [
    "conditions[C1].monotonic.Su",

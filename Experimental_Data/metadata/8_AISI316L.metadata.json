@@ -103,6 +103,13 @@
     }
   ],
   "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 4 p.4"
+    }
+  },
   "open_questions": [
     {
       "field": "conditions[C1].product_form",

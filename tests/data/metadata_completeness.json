@@ -34,10 +34,13 @@
   "42CrMo4_FABEST_notched": 4,
   "AISI316L_Braun2024": 4,
   "AM316L_WangWangSusmel2021": 18,
+  "C40_Atzori2006": 3,
+  "C40_SusmelTaylor2012": 3,
   "CSN411523_Nesladek2024": 1,
   "En3B_SusmelTaylor2007": 3,
   "En3B_SusmelTaylor2008": 3,
   "En8_FaruqSusmel2019": 2,
+  "GJS400_BertoLazzarinTovo2014": 5,
   "GJS600_Pedranz2023": 5,
   "Steels_Braun2022_weldlike": 24
  }

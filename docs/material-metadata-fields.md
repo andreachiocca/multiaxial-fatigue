@@ -221,6 +221,14 @@ C optional. *Applies when* gates a field; *tier A when* raises it to tier A.
 | `test_conditions.limit_reference_life` | number | cycles | C |  |  |  | FatPy feedback: fat_lim_ref_life |
 | `test_conditions.stress_definition` | enum | `STRESS_DEFINITIONS` | A |  |  |  |  |
 | `test_conditions.standard` | text |  | C |  |  |  |  |
+| `test_data.basis` | enum | `DATA_BASIS` | A |  |  |  | how the per-test values were obtained; one basis per dataset (never mixed) |
+| `test_data.extraction_method` | enum | `EXTRACTION_METHODS` | A | digitised |  |  | vector: PDF drawing paths; raster: page image |
+| `test_data.source_figure` | text |  | A | digitised |  |  | figure(s) the points were read from |
+| `test_data.uncertainty_stress` | number | % | A | digitised |  |  | 1-sigma uncertainty of a digitised stress |
+| `test_data.uncertainty_log10_N` | number | - | A | digitised |  |  | 1-sigma uncertainty of a digitised log10 N_f |
+| `test_data.runout_verification` | text |  | A | digitised |  |  | how every run-out flag was checked by hand |
+| `test_data.tool` | text |  | C | digitised |  |  | extractor and version |
+| `test_data.validation` | text |  | C | digitised |  |  | cross-check of the extraction (printed fit, table, second extractor) |
 
 ## Rules
 
@@ -228,6 +236,7 @@ C optional. *Applies when* gates a field; *tier A when* raises it to tier A.
 - `route:welded`: the condition is welded.
 - `route:cast`: the condition is cast.
 - `hollow`: a specimen type (of the condition) is hollow.
+- `digitised`: the per-test values were read off figures (test_data.basis = digitised).
 - `wrought`: the condition is wrought.
 - `additive_or_cast`: the condition is additive or cast.
 - `am_as_built`: the additive surface condition of this surface is as-built.
@@ -237,7 +246,7 @@ C optional. *Applies when* gates a field; *tier A when* raises it to tier A.
 
 ## Vocabularies
 
-- `STATUS`: `published`, `derived`, `assumed`, `decision`, `not_reported`
+- `STATUS`: `published`, `derived`, `assumed`, `decision`, `not_reported`, `digitised`
 - `TIERS`: `A`, `B`, `C`
 - `SOURCE_KINDS`: `paper`, `thesis`, `deposit`, `database`, `report`, `book`, `personal communication`, `repository record`
 - `DATASET_KINDS`: `workbook`, `notched`
@@ -297,5 +306,8 @@ C optional. *Applies when* gates a field; *tier A when* raises it to tier A.
 - `LIFE_UNITS`: `cycles`, `reversals`
 - `STRESS_DEFINITIONS`: `nominal`, `nominal net section`, `nominal gross section`, `local elastic`, `structural hot spot`, `effective notch`
 - `CI_SITES`: `outer surface`, `inner surface`, `subsurface`, `internal`, `notch root`, `unknown`
-- `TEST_COLUMNS_OPTIONAL`: `ci_site`, `sqrt_area_um`
+- `TEST_COLUMNS_OPTIONAL`: `ci_site`, `sqrt_area_um`, `u_stress_pct`, `u_log10_N`
+- `DATA_BASIS`: `tabulated`, `digitised`, `fitted curves only`
+- `EXTRACTION_METHODS`: `vector`, `raster`
+- `TEST_COLUMNS_UNCERTAINTY`: `u_stress_pct`, `u_log10_N`
 - `UNITS`: `MPa`, `-`, `%`, `mm`, `um`, `cm`, `deg`, `degC`, `h`, `Hz`, `W`, `mm/s`, `m/min`, `A`, `V`, `J/mm^3`, `kJ/mm`, `MPa m^0.5`, `1/mm^2`, `mm^2`, `mm^3`, `ppm`, `cycles`

@@ -44,7 +44,7 @@ DEFAULT_DATA_FOLDER = _CHECKOUT_DATA if _CHECKOUT_DATA.is_dir() else Path("Exper
 
 TOP_KEYS = (
     "schema_version", "dataset", "sources", "curation", "batch", "conditions", "specimen_types",
-    "test_conditions", "open_questions",
+    "test_conditions", "test_data", "open_questions",
 )  # fmt: skip
 VALUE_KEYS = ("value", "unit", "status", "source", "note", "min", "max", "sd", "n")
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]*$")
@@ -142,14 +142,17 @@ def _hollow(specimen: dict) -> bool:
 class _Context:
     """What the ``when`` and ``tier_a_if`` predicates of one walk need to know."""
 
-    def __init__(self, condition: dict | None, hollow: bool, side: str = ""):
+    def __init__(
+        self, condition: dict | None, hollow: bool, side: str = "", digitised: bool = False
+    ):
         self.condition = condition or {}
         self.route = condition_route(self.condition)
         self.hollow = hollow
         self.side = side
+        self.digitised = digitised
 
     def with_side(self, side: str) -> "_Context":
-        return _Context(self.condition, self.hollow, side)
+        return _Context(self.condition, self.hollow, side, self.digitised)
 
     def when(self, rule: str) -> bool:
         if not rule:
@@ -158,6 +161,8 @@ class _Context:
             return self.route == rule.split(":", 1)[1]
         if rule == "hollow":
             return self.hollow
+        if rule == "digitised":
+            return self.digitised
         raise KeyError(f"unknown applicability rule {rule!r}")
 
     def tier_a(self, rule: str, parent) -> bool:
@@ -234,7 +239,7 @@ class _Checker:
                 self.add(path, "a not_reported value carries no value")
             if "source" not in data:
                 self.add(path, "not_reported needs the source that was checked")
-        elif status in ("published", "derived") and "source" not in data:
+        elif status in ("published", "derived", "digitised") and "source" not in data:
             self.add(path, f"a {status} value needs a source")
         if status == "derived" and not note:
             self.add(path, "a derived value needs the formula or the reasoning in note")
@@ -424,6 +429,34 @@ def _tier_report(doc: dict) -> dict:
         out["missing_a"].append("test_conditions")
     elif isinstance(tc, dict):
         _walk_tiers(vocab.TEST_CONDITIONS, tc, "test_conditions", _Context(None, False), out)
+    td = doc.get("test_data")
+    if td is None:
+        out["missing_a"].append("test_data")
+    elif isinstance(td, dict):
+        ctx = _Context(None, False, digitised=is_digitised(doc))
+        _walk_tiers(vocab.TEST_DATA, td, "test_data", ctx, out)
+    return out
+
+
+def is_digitised(doc: dict) -> bool:
+    """True when the per-test values of the dataset were read off figures (d170).
+
+    Digitised datasets are never used in paper-reproduction tests; an evaluation may use them,
+    and then reports its results with and without them.
+    """
+    return value_of(_get(doc, "test_data", "basis")) == "digitised"
+
+
+def digitised_datasets(data_folder: str | Path = DEFAULT_DATA_FOLDER) -> list[str]:
+    """Ids of the datasets of ``data_folder`` whose metadata declares digitised per-test values."""
+    folder = Path(data_folder)
+    paths = sorted((folder / METADATA_DIR).glob(f"*{WORKBOOK_SUFFIX}"))
+    paths += sorted((folder / "notched").glob(f"*/{NOTCHED_FILE}"))
+    out = []
+    for path in paths:
+        doc = load_metadata(path)
+        if is_digitised(doc):
+            out.append(_get(doc, "dataset", "id"))
     return out
 
 
@@ -578,6 +611,8 @@ def validate(doc: dict, *, allow_missing=()) -> list[str]:
 
     if "test_conditions" in doc:
         chk.node("test_conditions", vocab.TEST_CONDITIONS, doc["test_conditions"])
+    if "test_data" in doc:
+        chk.node("test_data", vocab.TEST_DATA, doc["test_data"])
     if "batch" in doc:
         batch = doc["batch"]
         if isinstance(batch, dict):
@@ -919,6 +954,7 @@ def json_schema() -> dict:
             "conditions": {"type": "array", "minItems": 1, "items": condition_schema},
             "specimen_types": {"type": "array", "minItems": 1, "items": specimen_schema},
             "test_conditions": _node_schema(vocab.TEST_CONDITIONS),
+            "test_data": _node_schema(vocab.TEST_DATA),
             "open_questions": {
                 "type": "array",
                 "items": {
@@ -979,7 +1015,7 @@ def field_rows() -> list[dict]:
             visit(node, path)
 
     for section, node in vocab.SECTIONS.items():
-        prefix = f"{section}[]" if section != "test_conditions" else section
+        prefix = f"{section}[]" if section in ("conditions", "specimen_types") else section
         for key, child in node.fields.items():
             visit(child, f"{prefix}.{key}")
     return rows

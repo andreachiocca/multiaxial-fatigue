@@ -83,6 +83,7 @@ Every leaf is a value object:
 | `assumed` | a value the repository declares | the reason in `note` |
 | `decision` | a maintainer ruling | its decision id (`dNNN`) in `note` |
 | `not_reported` | the source was read and does not give it | the `source` that was checked; no value |
+| `digitised` | read off a figure of the source | `source` naming the figure |
 
 - Units are canonical per field (MPa, `um` for micrometres, `degC`, `h`, `Hz`, `W`, `mm/s`,
   `J/mm^3`, `%`, ...); a value given in other units is converted, with status `derived`.
@@ -147,6 +148,53 @@ initiation site: `outer surface`, `inner surface`, `subsurface`, `internal`, `no
 `unknown`) and `sqrt_area_um` (Murakami sqrt(area) of the initiating defect, in um), validated by
 `multifat.imp.notched`. A workbook builder may add the same information to the Dataset sheet in
 columns the importer does not read.
+
+## Digitised data (maintainer, 29 December 2026)
+
+Per-test values read off figures are *digitised*, a provenance distinct from printed
+(`published`), computed (`derived`) and declared (`assumed`) values. The section `test_data`
+(tier A) says how the per-test values of a dataset were obtained:
+
+- `basis`: `tabulated` (tables, deposits, databases), `digitised`, or `fitted curves only`
+  (the source prints only fitted curves, kept in `curves.csv`). **One basis per dataset:
+  digitised and tabulated tests are never mixed in one dataset**; a paper with both gives two
+  datasets.
+- For a digitised dataset, tier A: `extraction_method` (`vector`: the PDF drawing paths;
+  `raster`: the page image), `source_figure`, the 1-sigma uncertainties `uncertainty_stress` (%)
+  and `uncertainty_log10_N`, and `runout_verification` (how every run-out flag was checked by
+  hand). Optional: `tool`, `validation` (the cross-check: a printed fit reproduced, a table, a
+  second extractor).
+- Per point, a notched `tests.csv` may carry `u_stress_pct` and `u_log10_N` (1-sigma); only a
+  digitised dataset may.
+
+Rules:
+
+- digitised datasets are **never used in paper-reproduction tests** (`tests/methods/`,
+  `tests/data/papers/`); `tests/test_material_metadata_data.py` checks it;
+- an evaluation may use them, but then reports its results **with and without** the digitised
+  datasets (`multifat.imp.metadata.digitised_datasets` lists them).
+
+Recommended uncertainties (1 sigma), from a blind validation of two extractors on 16 figures of 5
+papers whose data are also tabulated (vector: stress scatter 0.10-0.17 %, log10 N 0.0001-0.002,
+99-100 % of the points found; raster at 300 dpi: 0.13-0.27 %, 0.001-0.006, 88-100 %):
+
+| Extraction | u(S) | u(log10 N) | Note |
+|---|---|---|---|
+| vector, symmetric markers (circle, square, diamond) | 0.5 % | 0.005 | covers the measured anchor bias (<= 0.5 %) |
+| vector, triangles with unverified anchor convention | 2 % | 0.005 | bbox centre or centroid: offset h/6, 2.1 % measured |
+| raster, native image >= 300 dpi, isolated markers | 1 % | 0.01 | includes systematic offsets up to 1.4 % (1 panel of 9) |
+| raster, overlapping markers separated (k-means, template) | 1 % | 0.03 | |
+| raster, triangles with unverified anchor convention | 2.5 % | 0.01 | |
+
+Run-out flags are always verified by hand: vector extraction finds drawn arrows reliably (9 true,
+1 false, 6 missed, 5 of them without an arrow in the figure), raster extraction poorly (3 of 14).
+A figure-table comparison also reveals figure inconsistencies (swapped tests, missing arrows,
+series classified differently), which are recorded, not corrected silently.
+
+The migration marked four existing datasets digitised from their records (`27_AISI316L_Braun`,
+`1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto`, `En3B_SusmelTaylor2007`); their extraction method and
+uncertainties are not recorded (tier A baseline). `6_42CrMo4_Santus` mixes digitised (Santus 2018)
+and author-supplied (Benedetti 2022) tests: an open question for the maintainer.
 
 ## Pooling keys
 

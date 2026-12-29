@@ -153,5 +153,12 @@
       "source": "S1; S2",
       "threshold_pct": 20
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 1; S2: Table A1 and its deposit"
+    }
   }
 }

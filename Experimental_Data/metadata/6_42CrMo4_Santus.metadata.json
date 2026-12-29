@@ -117,5 +117,11 @@
       "geometry_ref": "all rows"
     }
   ],
-  "test_conditions": {}
+  "test_conditions": {},
+  "open_questions": [
+    {
+      "field": "test_data.basis",
+      "question": "the workbook mixes tests digitised from Santus et al. 2018 Fig. 5(a) with author-supplied Benedetti et al. 2022 tests; under d170 digitised and tabulated data are never mixed in one dataset: split the workbook (maintainer decision)"
+    }
+  ]
 }

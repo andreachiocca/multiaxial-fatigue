@@ -98,6 +98,19 @@
     }
   ],
   "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "digitised",
+      "status": "digitised",
+      "source": "S1: Fig. 10(a) p.17",
+      "note": "per-test values read off the figure (PROVENANCE.md or the dataset header); extraction method and uncertainty not recorded"
+    },
+    "source_figure": {
+      "value": "Fig. 10(a)",
+      "status": "digitised",
+      "source": "S1: Fig. 10(a) p.17"
+    }
+  },
   "open_questions": [
     {
       "field": "conditions[C1].product_form",

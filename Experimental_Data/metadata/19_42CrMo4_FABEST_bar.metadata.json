@@ -148,5 +148,12 @@
       }
     }
   ],
-  "test_conditions": {}
+  "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: FABEST database curves"
+    }
+  }
 }

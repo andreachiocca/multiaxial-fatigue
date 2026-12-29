@@ -133,5 +133,12 @@
       "source": "S1",
       "note": "nominal surface stresses as deposited"
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Mendeley deposit and Table A2"
+    }
   }
 }

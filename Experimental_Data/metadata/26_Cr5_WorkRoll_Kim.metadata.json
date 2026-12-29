@@ -160,5 +160,12 @@
       "status": "published",
       "source": "S1: Section 2"
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Tables 2-4"
+    }
   }
 }

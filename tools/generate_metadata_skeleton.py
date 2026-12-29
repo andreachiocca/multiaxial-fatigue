@@ -103,16 +103,33 @@ def _route_value(entry: dict, source: str) -> dict:
     return _value(entry["route"], None, "derived", source, f"production_routes.json: {evidence}")
 
 
+def _summary_rows(ws) -> list[dict]:
+    """Source rows of a Summary sheet: between the header (``Young's modulus``) and ``Average``."""
+    header = avg = None
+    for row in ws.iter_rows(min_row=1, max_row=300):
+        texts = [str(c.value).lower() for c in row if c.value is not None]
+        if header is None and any("young" in t for t in texts):
+            header = row[0].row
+        elif header is not None and any(t.strip() == "average" for t in texts):
+            avg = row[0].row
+            break
+    if header is None or avg is None:
+        return []
+    from multifat.imp.schema import is_nullish
+
+    heads = [str(c.value).strip() if c.value is not None else "" for c in ws[header]]
+    out = []
+    for values in ws.iter_rows(min_row=header + 1, max_row=avg - 1, values_only=True):
+        if any(not is_nullish(v) for v in values):
+            out.append({h: v for h, v in zip(heads, values) if h})
+    return out
+
+
 def workbook_skeleton(workbook: Path, data_folder: Path) -> tuple[dict, list[str]]:
     """Skeleton of a plain workbook and its to-do list."""
     from openpyxl import load_workbook
 
-    from multifat.imp.experimental_data import (
-        _find_header_row_and_col_indices,
-        _find_row_with_text,
-        _summary_sources,
-        load_material_workbook,
-    )
+    from multifat.imp.experimental_data import load_material_workbook
     from multifat.imp.overlays import apply_overlay_to_workbook
     from multifat.imp.schema import is_nullish
 
@@ -120,9 +137,7 @@ def workbook_skeleton(workbook: Path, data_folder: Path) -> tuple[dict, list[str
     material = block["material"]
     wb = load_workbook(workbook, data_only=True)
     apply_overlay_to_workbook(wb, workbook)
-    ws = wb["Summary"]
-    header = _find_header_row_and_col_indices(ws, "oung", search_rows=80)[0]
-    rows = _summary_sources(ws, header, _find_row_with_text(ws, "Average"))
+    rows = _summary_rows(wb["Summary"])
     sources, by_row = [], []
     for i, row in enumerate(rows, start=1):
         ref = str(row.get("Article DOI / Reference") or "").strip()

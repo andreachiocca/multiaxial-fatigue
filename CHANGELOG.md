@@ -23,18 +23,38 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   `calibration_key`, JSON Schema); `tools/generate_metadata_docs.py [--check]` (CI lint) and
   `tools/generate_metadata_skeleton.py` for new datasets. The notched reader accepts optional
   `tests.csv` columns `ci_site` and `sqrt_area_um`.
-- **Data.** Skeletons for the 30 workbooks and 9 notched datasets, the process notes split by hand
+- **Data.** Skeletons for the 30 workbooks and 12 notched datasets (GJS400 and C40 of #241 included), the process notes split by hand
   into structured fields with status and source. Tier A gaps frozen in
   `tests/data/metadata_tier_a_baseline.json` (only shrinks; new datasets, and any additive or welded
   import, must be complete at tier A); tier B counts in `tests/data/metadata_completeness.json`
   (only grow). `production_routes.json` and the notched route columns stay the source this step;
   `tests/test_material_metadata_data.py` requires agreement and equal copies of the imported
   values.
+- **Digitised data (29 December 2026).** New value status `digitised` and tier A section
+  `test_data` (basis `tabulated`, `digitised` or `fitted curves only`, one per dataset; for
+  digitised data the extraction method, source figure, stress and log10 N uncertainties and run-out
+  verification); optional notched columns `u_stress_pct`, `u_log10_N`; digitised datasets never
+  in paper-reproduction tests (test), evaluations report with and without them. Recommended
+  uncertainties in `docs/material-metadata.md`.
 - **FatPy.** Metadata fields mapped to the updated FatPy nomenclature (December 2026) in
   `docs/notation.md`; missing keys proposed in the FatPy feedback, section 6. The updated
   spreadsheet changes no existing mapping.
 - **No output changes.** Metadata is read by no importer, model or evaluation and does not enter
   `block["material"]`: fingerprints and outputs are unchanged (no regression snapshot needed).
+
+### Notched base and cast papers: EN-GJS400, two C40 batches, 2024-T3 (28 December 2026)
+
+- **`GJS400_BertoLazzarinTovo2014`** (cast): 78 V-notched tests (7 run-outs) of Berto, Lazzarin &
+  Tovo 2014, Appendix A: axial, torsion and tension-torsion (λ = 1 and 0.6, in phase and 90° out of
+  phase), R = -1 and 0; the Table 3 curves are reproduced from the transcribed tests
+  (`tests/test_notched_data.py`). E not printed (169 GPa assumed). No overlap with EN-GJS-600.
+- **`C40_Atzori2006`, `C40_SusmelTaylor2012`** (wrought, two batches): curves only (`curves.csv`),
+  because both papers plot their constant-amplitude tests instead of tabulating them.
+- **Variable-amplitude tests kept apart**: Susmel & Taylor 2012 Tables 2-4 (124 notched C40 tests,
+  block spectra) and Gates & Fatemi 2018 Table 1 (17 notched 2024-T3 tubes, service history) in
+  `Experimental_Data/sources/`; the notched format cannot represent them and no evaluation uses
+  them. Gates & Fatemi 2014 print no notched test table: no notched 2024-T3 dataset.
+- Data only: no FE case, not in the notch evaluation; routes in `production_routes.json`.
 
 ### Route decisions of 28 December 2026 (d169)
 

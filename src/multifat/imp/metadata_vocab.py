@@ -35,8 +35,9 @@ SCHEMA_VERSION = 1
 
 #: provenance of a value: printed in the source, computed from printed values (formula in
 #: ``note``), declared by the repository (reason in ``note``), a maintainer ruling (decision id in
-#: ``note``), or checked in the source and not given
-STATUS = ("published", "derived", "assumed", "decision", "not_reported")
+#: ``note``), checked in the source and not given, or read off a figure (``digitised``, the figure
+#: in ``source``)
+STATUS = ("published", "derived", "assumed", "decision", "not_reported", "digitised")
 TIERS = ("A", "B", "C")
 SOURCE_KINDS = (
     "paper", "thesis", "deposit", "database", "report", "book", "personal communication",
@@ -173,7 +174,15 @@ STRESS_DEFINITIONS = (
 
 #: optional per-test columns of a notched ``tests.csv``: initiation site and initiating defect size
 CI_SITES = ("outer surface", "inner surface", "subsurface", "internal", "notch root", "unknown")
-TEST_COLUMNS_OPTIONAL = ("ci_site", "sqrt_area_um")
+TEST_COLUMNS_OPTIONAL = ("ci_site", "sqrt_area_um", "u_stress_pct", "u_log10_N")
+
+#: how the per-test values of a dataset were obtained; one basis per dataset, so digitised and
+#: tabulated tests are never mixed (d170)
+DATA_BASIS = ("tabulated", "digitised", "fitted curves only")
+EXTRACTION_METHODS = ("vector", "raster")
+#: optional per-test columns of a notched ``tests.csv`` for digitised points: 1-sigma uncertainty
+#: of the stress (percent) and of log10 N_f
+TEST_COLUMNS_UNCERTAINTY = ("u_stress_pct", "u_log10_N")
 
 #: canonical units: a value in another unit is converted, with ``status: derived``
 UNITS = (
@@ -724,10 +733,49 @@ WHEN_RULES = {
     "route:welded": "the condition is welded",
     "route:cast": "the condition is cast",
     "hollow": "a specimen type (of the condition) is hollow",
+    "digitised": "the per-test values were read off figures (test_data.basis = digitised)",
 }
 
+TEST_DATA = Group(
+    {
+        "basis": _enum(
+            DATA_BASIS,
+            "A",
+            "how the per-test values were obtained; one basis per dataset (never mixed)",
+        ),
+        "extraction_method": _enum(
+            EXTRACTION_METHODS,
+            "A",
+            "vector: PDF drawing paths; raster: page image",
+            when="digitised",
+        ),
+        "source_figure": _text("A", "figure(s) the points were read from", when="digitised"),
+        "uncertainty_stress": _num(
+            "%", "A", "1-sigma uncertainty of a digitised stress", when="digitised"
+        ),
+        "uncertainty_log10_N": _num(
+            "-", "A", "1-sigma uncertainty of a digitised log10 N_f", when="digitised"
+        ),
+        "runout_verification": _text(
+            "A", "how every run-out flag was checked by hand", when="digitised"
+        ),
+        "tool": _text(doc="extractor and version", when="digitised"),
+        "validation": _text(
+            doc="cross-check of the extraction (printed fit, table, second extractor)",
+            when="digitised",
+        ),
+    },
+    "A",
+    "origin of the per-test values in the data files",
+)
+
 #: the per-dataset sections whose content is a field tree (the rest is structural)
-SECTIONS = {"conditions": CONDITION, "specimen_types": SPECIMEN, "test_conditions": TEST_CONDITIONS}
+SECTIONS = {
+    "conditions": CONDITION,
+    "specimen_types": SPECIMEN,
+    "test_conditions": TEST_CONDITIONS,
+    "test_data": TEST_DATA,
+}
 BATCH = Group(
     {
         "heat_or_lot": _text(),

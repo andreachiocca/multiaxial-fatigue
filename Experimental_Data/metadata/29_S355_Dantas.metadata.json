@@ -123,5 +123,12 @@
         "source": "S1: Table 3"
       }
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 3"
+    }
   }
 }

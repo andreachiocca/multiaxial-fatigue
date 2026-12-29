@@ -61,6 +61,7 @@ def wrought_doc() -> dict:
             }
         ],
         "test_conditions": copy.deepcopy(TC),
+        "test_data": {"basis": P("tabulated", source="S1: Table 2")},
     }
 
 
@@ -345,3 +346,35 @@ def test_vocabulary_trees_use_known_units_and_tiers():
 
     for node in vocab.SECTIONS.values():
         walk(node)
+
+
+def test_digitised_datasets_declare_extraction_and_uncertainty():
+    doc = wrought_doc()
+    doc["test_data"] = {"basis": P("digitised", source="S1: Fig. 5")}
+    assert md.is_digitised(doc)
+    assert set(md.missing_tier_a(doc)) == {
+        f"test_data.{k}"
+        for k in (
+            "extraction_method", "source_figure", "uncertainty_stress", "uncertainty_log10_N",
+            "runout_verification",
+        )
+    }  # fmt: skip
+    doc["test_data"].update(
+        extraction_method=P("vector"),
+        source_figure=P("Fig. 5", source="S1: Fig. 5"),
+        uncertainty_stress={"value": 0.5, "unit": "%", "status": "assumed", "note": "REPORT"},
+        uncertainty_log10_N={"value": 0.005, "unit": "-", "status": "assumed", "note": "REPORT"},
+        runout_verification={"value": "arrows checked by hand", "status": "assumed", "note": "x"},
+    )
+    assert md.validate(doc) == []
+    # the extraction fields do not apply to tabulated data
+    doc["test_data"]["basis"] = P("tabulated")
+    assert md.missing_tier_a(doc) == []
+
+
+def test_digitised_value_status_needs_its_figure():
+    doc = wrought_doc()
+    doc["conditions"][0]["monotonic"]["Su"] = {"value": 1100, "unit": "MPa", "status": "digitised"}
+    assert any("digitised value needs a source" in p for p in md.validate(doc))
+    doc["conditions"][0]["monotonic"]["Su"]["source"] = "S1: Fig. 3"
+    assert md.validate(doc) == []

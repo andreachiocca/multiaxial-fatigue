@@ -161,3 +161,27 @@ def test_metadata_never_enters_the_imported_block(tmp_path):
 def test_generated_schema_is_current():
     text = (ROOT / "docs/schemas/material-metadata-v1.schema.json").read_text("utf-8")
     assert json.loads(text) == md.json_schema()
+
+
+def test_digitised_datasets_are_never_used_in_paper_reproductions():
+    """d170: data read off figures may be evaluated, but never reproduce a paper's numbers."""
+    import re
+
+    digitised = md.digitised_datasets(DATA)
+    assert "27_AISI316L_Braun" in digitised
+    names = set(digitised) | {material_id(n) for n in digitised}
+    files = sorted((ROOT / "tests/methods").glob("*.py"))
+    files += sorted((ROOT / "tests/data/papers").glob("*"))
+    for path in files:
+        text = path.read_text("utf-8", errors="replace")
+        for name in names:
+            assert not re.search(rf"\b{re.escape(name)}\b", text), (path.name, name)
+
+
+@pytest.mark.parametrize("name", NOTCHED_SETS)
+def test_point_uncertainties_only_in_digitised_datasets(name):
+    ds = load_notched_dataset(NOTCHED / name, check_fe_cases=False)
+    header = (NOTCHED / name / "tests.csv").read_text("utf-8")
+    if "u_stress_pct" in header or "u_log10_N" in header:
+        assert md.is_digitised(_doc(name)), "per-point uncertainties need test_data.basis digitised"
+    assert ds.tests is not None

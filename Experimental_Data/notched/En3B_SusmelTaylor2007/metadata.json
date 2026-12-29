@@ -138,5 +138,18 @@
       }
     }
   ],
-  "test_conditions": {}
+  "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "digitised",
+      "status": "digitised",
+      "source": "S1: Figs. 6-7",
+      "note": "per-test values read off the figure (PROVENANCE.md or the dataset header); extraction method and uncertainty not recorded"
+    },
+    "source_figure": {
+      "value": "Figs. 6-7",
+      "status": "digitised",
+      "source": "S1: Figs. 6-7"
+    }
+  }
 }

@@ -119,5 +119,12 @@
       "geometry_ref": "all rows"
     }
   ],
-  "test_conditions": {}
+  "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 3 p.6; S2: Table 2 p.11"
+    }
+  }
 }

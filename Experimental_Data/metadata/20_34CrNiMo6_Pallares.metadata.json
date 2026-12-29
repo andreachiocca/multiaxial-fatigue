@@ -180,6 +180,13 @@
       "note": "nominal elastic"
     }
   },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 3; S2: Table 3"
+    }
+  },
   "open_questions": [
     {
       "field": "batch",

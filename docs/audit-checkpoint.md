@@ -7,26 +7,34 @@
   `missing_tier_a`, `completeness`, `ranking_stratum`, `calibration_key`, `json_schema`);
   generated `docs/schemas/material-metadata-v1.schema.json` and `docs/material-metadata-fields.md`
   (`tools/generate_metadata_docs.py --check`, added to the CI lint job); `docs/material-metadata.md`;
-  `tools/generate_metadata_skeleton.py`; 39 metadata files (30 workbooks in
-  `Experimental_Data/metadata/`, 9 notched `metadata.json`), process notes split by hand from
+  `tools/generate_metadata_skeleton.py`; 42 metadata files (30 workbooks in
+  `Experimental_Data/metadata/`, 12 notched `metadata.json`, GJS400 and C40 of #241 included), process notes split by hand from
   `production_routes.json` and `PROVENANCE.md` (not re-read from the papers). Notched reader:
   optional `tests.csv` columns `ci_site`, `sqrt_area_um`. Tests `tests/test_material_metadata.py`
   (validator) and `tests/test_material_metadata_data.py` (coverage, agreement with
   `production_routes.json` and the notched summary/geometry, copies equal to the imported values,
   baselines, fingerprint isolation). FatPy mapping in `docs/notation.md`, feedback section 6.
-- **Baselines.** 332 tier A gaps frozen in `tests/data/metadata_tier_a_baseline.json` (mostly test
+- **Digitised data (maintainer, 29 December 2026).** Status `digitised`, tier A `test_data`
+  (basis, never mixed; extraction method, figure, uncertainties, run-out verification), optional
+  notched columns `u_stress_pct`, `u_log10_N`, test that no digitised dataset appears in
+  `tests/methods/` or `tests/data/papers/`. Open: `6_42CrMo4_Santus` mixes digitised and
+  author-supplied tests (split needs a maintainer decision); the evaluation code does not yet
+  report "with and without digitised datasets" (no digitised dataset is in the homepage ranking
+  or the notched evaluation groups today).
+- **Baselines.** 376 tier A gaps frozen in `tests/data/metadata_tier_a_baseline.json` (mostly test
   temperature, control mode, failure criterion, life unit, stress definition, specimen geometry,
   welded misalignment); tier B counts in `tests/data/metadata_completeness.json`.
 - **Not changed.** `production_routes.json`, the notched route columns, the PROVENANCE route
   tables and every guard: they stay the source this step. CLAUDE.md and AGENTS.md (layout and CI
   lists) are not edited: an agent may not change them; the maintainer may add one line each.
-- **Checks.** Full suite before the merge of `main` (d169): 5071 passed, 67 skipped, 251
-  xfailed (includes `tests/test_dataset_overlays.py` and `tests/test_notation.py`); black, ruff,
-  the three generators `--check`, `check_docs`, `check_scientific_reviews` pass;
-  `examples/notched_evaluation.py --check` (5 files) and `examples/build_load_error_ranking.py
-  --check` current. After the merge: the metadata, notched, route and additive tests rerun. No
-  regression snapshot: no importer, model, workbook or overlay changed and no output path reads
-  the new files (the notched reader only gained two optional columns no dataset uses).
+- **Checks.** Full suite after merging `main` (#239, #240, #241) and the digitised-data addition:
+  5245 passed, 67 skipped, 251 xfailed, 1 failed (`test_fatpy` private-import guard on the
+  skeleton tool; fixed, and that file plus the metadata, notched, route, overlay and notation tests
+  rerun: 1179 passed). black, ruff, the three generators `--check`, `check_docs`,
+  `check_scientific_reviews` pass; `examples/notched_evaluation.py --check` and
+  `examples/build_load_error_ranking.py --check` current. No regression snapshot: no importer,
+  model, workbook or overlay changed and no output path reads the new files (the notched reader
+  only gained optional columns no dataset uses).
 - **Exact next action (step 3).** Make the metadata files the single source of the route:
   `production_route.py` reads them (same API), `production_routes.json` and the notched route
   columns are retired after an agreement release, `geometry.csv` gains a `condition` column, and
@@ -34,6 +42,26 @@
   welded, cast; step 5: base material), shrinking the baseline. Branches adding datasets (Molaei
   AM, base/cast notched papers, new workbooks) must add their metadata files with
   `tools/generate_metadata_skeleton.py`, complete at tier A.
+
+## Notched base and cast papers (branch `feat/notched-papers-base-cast`, 28 December 2026)
+
+- **Added** `Experimental_Data/notched/GJS400_BertoLazzarinTovo2014` (cast, 78 tests, 7 run-outs;
+  Appendix A; refit of the transcribed tests reproduces all ten Table 3 curves), `C40_Atzori2006`
+  and `C40_SusmelTaylor2012` (wrought, two batches, curves only: the CA tests are only plotted).
+  VA tests apart, used by nothing: `Experimental_Data/sources/SusmelTaylor2012/` (124) and
+  `sources/GatesFatemi2018/` (17). Gates & Fatemi 2014 print no notched test table: nothing
+  imported. Routes in `production_routes.json`; PROVENANCE section; `docs/notched-data-format.md`.
+- **Overlaps.** None: GJS400 is not the GJS600 of Pedranz; Susmel & Taylor 2012 is C40, not En3B;
+  the Gates notched tubes have no CA table (plain workbook `23_Al2024_T3_Gates` unchanged).
+- **Checks.** `tests/test_notched_data.py` (44 passed), `test_production_route`, `test_notation`,
+  `test_gallery_figures`, `test_check_docs`, black, ruff, `tools/check_docs.py`.
+  `examples/notched_evaluation.py --check` not run to completion (over 10 minutes); the new
+  datasets are in none of its explicit groups (test), so its outputs cannot change.
+- **Open for the maintainer.** E of EN-GJS400 assumed 169 GPa; nu assumed for Susmel & Taylor 2012;
+  digitise the vector figures of Atzori 2006 (113 tests) and Susmel & Taylor 2012 Fig. 3b (40)?;
+  a source of the Gates CA notched tests; FE cases (Berto V notch; Atzori V notch and shoulder;
+  Susmel & Taylor three notched bars; Gates holed tube, 3D only).
+- **Exact next action.** Maintainer review; then push and PR (not pushed).
 
 ## Route decisions of 28 December 2026 (branch `feat/route-decisions-2026-12-28`, d169)
 

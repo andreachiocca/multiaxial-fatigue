@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "C40_SusmelTaylor2012",
+    "kind": "notched",
+    "material_id": "C40_SusmelTaylor2012"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "paper",
+      "citation": "Susmel L., Taylor D. (2012), Int J Fatigue 38:7-24, doi:10.1016/j.ijfatigue.2011.11.015 (paper supplied by the maintainer, paywalled,",
+      "doi": "10.1016/j.ijfatigue.2011.11.015"
+    }
+  ],
+  "curation": {
+    "created": "2026-12-29",
+    "basis": "skeleton from the repository records (summary.csv, geometry.csv)",
+    "checked_against": []
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "designation": {
+        "name": {
+          "value": "C40",
+          "status": "published",
+          "source": "S1: p.13"
+        },
+        "standard": {
+          "value": "EN 10083",
+          "status": "derived",
+          "source": "S1: p.13",
+          "note": "C40 is an EN 10083 designation"
+        }
+      },
+      "production_route": {
+        "value": "wrought",
+        "status": "derived",
+        "source": "S1: p.13: C40 (EN 10083 unalloyed quality steel designation, a wrought steel); product form and heat treatment not stated",
+        "note": "p.13: C40 (EN 10083 unalloyed quality steel designation, a wrought steel); product form and heat treatment not stated"
+      },
+      "monotonic": {
+        "E": {
+          "value": 209000,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: p.13"
+        },
+        "nu": {
+          "value": 0.3,
+          "unit": "-",
+          "status": "assumed",
+          "note": "not printed"
+        },
+        "Su": {
+          "value": 852,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: p.13"
+        },
+        "Sy": {
+          "value": 672,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: p.13"
+        }
+      },
+      "material_family": {
+        "value": "steel",
+        "status": "derived",
+        "source": "S1: p.13",
+        "note": "medium-carbon steel"
+      },
+      "material_subfamily": {
+        "value": "carbon steel",
+        "status": "published",
+        "source": "S1: p.13",
+        "note": "medium-carbon steel"
+      },
+      "product_form": {
+        "status": "not_reported",
+        "source": "S1: p.13",
+        "note": "product form not stated"
+      },
+      "heat_treatment": {
+        "status": "not_reported",
+        "source": "S1: p.13",
+        "note": "heat treatment not stated"
+      }
+    }
+  ],
+  "specimen_types": [
+    {
+      "id": "plain_axial",
+      "condition": "C1",
+      "kind": {
+        "value": "plain",
+        "status": "published",
+        "source": "S1: Table 1 p.14"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Table 1 p.14; S1: Fig. 3a p.12"
+      }
+    },
+    {
+      "id": "plain_torsion",
+      "condition": "C1",
+      "kind": {
+        "value": "plain",
+        "status": "published",
+        "source": "S1: Table 1 p.14"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Table 1 p.14; S1: Fig. 3a p.12"
+      }
+    },
+    {
+      "id": "sharp_r0.225",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 3a p.12; Table 1 p.14"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Table 1 p.14; S1: Fig. 3a p.12"
+      }
+    },
+    {
+      "id": "intermediate_r1.2",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 3a p.12"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Table 1 p.14; S1: Fig. 3a p.12"
+      }
+    },
+    {
+      "id": "blunt_r3",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 3a p.12"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Table 1 p.14; S1: Fig. 3a p.12"
+      }
+    }
+  ],
+  "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "fitted curves only",
+      "status": "published",
+      "source": "S1: Table 1 p.14",
+      "note": "constant-amplitude tests only as fitted curves (Fig. 3b); the variable-amplitude Tables 2-4 are kept apart, unused"
+    }
+  }
+}

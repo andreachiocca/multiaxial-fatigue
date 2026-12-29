@@ -220,5 +220,12 @@
       "source": "S1",
       "note": "F/A and M/W_s at the outer surface"
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S3"
+    }
   }
 }

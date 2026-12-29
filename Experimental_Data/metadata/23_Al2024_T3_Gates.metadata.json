@@ -138,5 +138,12 @@
       "source": "S1",
       "note": "at the outer surface, midlife values"
     }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Table 2"
+    }
   }
 }

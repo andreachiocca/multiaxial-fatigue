@@ -112,3 +112,12 @@ because process, surface and defects decide where the cracks start.
   loading mode, the stress ratio and the reference life to be usable (see section 2).
 - `stress_concentration_factor` does not distinguish the loading mode (axial, torsion, bending).
 - "coeffecient" is still misspelt in the abbreviation list.
+
+### 6.3 Data read off figures
+
+Experimental points are often available only in figures. multifat marks them `digitised` (a
+value status distinct from published, derived and assumed) and records, per dataset, the
+extraction method (`vector` or `raster`), the source figure, the 1-sigma uncertainty of the
+stress (%) and of log10 N, and how the run-out flags were verified. Suggested keys:
+`data_basis` (`tabulated`, `digitised`, `fitted_curves_only`), `digitisation_method`,
+`source_figure`, `stress_uncert`, `log_life_uncert`, `runout_verification`.

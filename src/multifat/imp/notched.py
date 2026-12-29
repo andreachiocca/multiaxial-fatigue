@@ -24,7 +24,8 @@ and gives the route and the material of each specimen type in the optional geome
 (``MATERIAL_COLUMNS``). Additive material must state ``process``, ``build_orientation``,
 ``post_treatment`` and ``surface_state``; welded material ``weld_zone`` and ``process``.
 Optional trailing ``tests.csv`` columns ``ci_site`` and ``sqrt_area_um`` record, per test,
-the crack initiation site and the Murakami sqrt(area) of the initiating defect (d170).
+the crack initiation site and the Murakami sqrt(area) of the initiating defect; ``u_stress_pct``
+and ``u_log10_N`` the 1-sigma uncertainty of a digitised point (d170).
 ``require_one_material`` and ``require_one_route_family`` are the guards the evaluation calls before
 it pools specimen types or results.
 
@@ -297,6 +298,9 @@ def load_notched_dataset(path: Path | str, *, check_fe_cases: bool = True) -> No
             and not _float(r["sqrt_area_um"], f"{where} sqrt_area_um", problems) > 0
         ):
             problems.append(f"{where}: sqrt_area_um must be positive")
+        for col in ("u_stress_pct", "u_log10_N"):
+            if r.get(col, "") and not _float(r[col], f"{where} {col}", problems) >= 0:
+                problems.append(f"{where}: {col} must not be negative")
         if r["runout"] not in ("0", "1"):
             problems.append(f"{where}: runout {r['runout']!r} is not 0 or 1")
         if r["runout"] == "1" and not r["runout_basis"]:

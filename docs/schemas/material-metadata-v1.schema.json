@@ -151,7 +151,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -186,7 +187,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -221,7 +223,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -284,7 +287,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -335,7 +339,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -376,7 +381,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -413,7 +419,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -448,7 +455,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -487,7 +495,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -522,7 +531,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -570,7 +580,8 @@
                       "derived",
                       "assumed",
                       "decision",
-                      "not_reported"
+                      "not_reported",
+                      "digitised"
                     ]
                   },
                   "source": {
@@ -632,7 +643,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -684,7 +696,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -730,7 +743,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -794,7 +808,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -830,7 +845,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -883,7 +899,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -946,7 +963,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -987,7 +1005,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -1039,7 +1058,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1083,7 +1103,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -1154,7 +1175,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1189,7 +1211,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1243,7 +1266,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1293,7 +1317,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1348,7 +1373,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1403,7 +1429,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1458,7 +1485,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1521,7 +1549,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1574,7 +1603,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1627,7 +1657,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1680,7 +1711,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1734,7 +1766,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1788,7 +1821,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1841,7 +1875,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -1907,7 +1942,8 @@
                         "derived",
                         "assumed",
                         "decision",
-                        "not_reported"
+                        "not_reported",
+                        "digitised"
                       ]
                     },
                     "source": {
@@ -1985,7 +2021,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -2024,7 +2061,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -2068,7 +2106,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2108,7 +2147,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2148,7 +2188,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2183,7 +2224,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2236,7 +2278,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2289,7 +2332,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2342,7 +2386,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2378,7 +2423,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2428,7 +2474,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2463,7 +2510,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -2539,7 +2587,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2575,7 +2624,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2628,7 +2678,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2681,7 +2732,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2734,7 +2786,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2787,7 +2840,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2840,7 +2894,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2901,7 +2956,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -2943,7 +2999,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3002,7 +3059,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3041,7 +3099,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3094,7 +3153,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3147,7 +3207,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3200,7 +3261,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3253,7 +3315,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3306,7 +3369,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3378,7 +3442,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3422,7 +3487,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3461,7 +3527,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3496,7 +3563,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3550,7 +3618,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3600,7 +3669,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3641,7 +3711,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -3677,7 +3748,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -3730,7 +3802,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -3783,7 +3856,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -3850,7 +3924,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -3902,7 +3977,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -3967,7 +4043,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4012,7 +4089,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4063,7 +4141,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4123,7 +4202,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4183,7 +4263,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4253,7 +4334,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -4288,7 +4370,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -4341,7 +4424,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -4394,7 +4478,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -4447,7 +4532,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -4513,7 +4599,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4569,7 +4656,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -4631,7 +4719,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4706,7 +4795,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -4756,7 +4846,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4791,7 +4882,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4826,7 +4918,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4862,7 +4955,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4912,7 +5006,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -4953,7 +5048,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -4988,7 +5084,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5038,7 +5135,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5073,7 +5171,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5117,7 +5216,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5153,7 +5253,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5206,7 +5307,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5259,7 +5361,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5325,7 +5428,8 @@
                                 "derived",
                                 "assumed",
                                 "decision",
-                                "not_reported"
+                                "not_reported",
+                                "digitised"
                               ]
                             },
                             "source": {
@@ -5373,7 +5477,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5426,7 +5531,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5479,7 +5585,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5536,7 +5643,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5571,7 +5679,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5620,7 +5729,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5673,7 +5783,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5726,7 +5837,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5782,7 +5894,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -5830,7 +5943,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5872,7 +5986,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5907,7 +6022,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -5948,7 +6064,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6010,7 +6127,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6045,7 +6163,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6098,7 +6217,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6151,7 +6271,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6191,7 +6312,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6244,7 +6366,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6297,7 +6420,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6347,7 +6471,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6386,7 +6511,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -6445,7 +6571,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6505,7 +6632,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6570,7 +6698,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6616,7 +6745,8 @@
                                         "derived",
                                         "assumed",
                                         "decision",
-                                        "not_reported"
+                                        "not_reported",
+                                        "digitised"
                                       ]
                                     },
                                     "source": {
@@ -6672,7 +6802,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6708,7 +6839,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6761,7 +6893,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6814,7 +6947,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6886,7 +7020,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -6934,7 +7069,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7000,7 +7136,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -7042,7 +7179,8 @@
                   "derived",
                   "assumed",
                   "decision",
-                  "not_reported"
+                  "not_reported",
+                  "digitised"
                 ]
               },
               "source": {
@@ -7083,7 +7221,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7136,7 +7275,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7189,7 +7329,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7243,7 +7384,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7296,7 +7438,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7349,7 +7492,8 @@
                           "derived",
                           "assumed",
                           "decision",
-                          "not_reported"
+                          "not_reported",
+                          "digitised"
                         ]
                       },
                       "source": {
@@ -7436,7 +7580,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -7478,7 +7623,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7557,7 +7703,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7636,7 +7783,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7714,7 +7862,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7792,7 +7941,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7870,7 +8020,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -7948,7 +8099,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8066,7 +8218,8 @@
                                   "derived",
                                   "assumed",
                                   "decision",
-                                  "not_reported"
+                                  "not_reported",
+                                  "digitised"
                                 ]
                               },
                               "source": {
@@ -8108,7 +8261,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8187,7 +8341,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8266,7 +8421,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8344,7 +8500,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8422,7 +8579,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8500,7 +8658,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8578,7 +8737,8 @@
                                           "derived",
                                           "assumed",
                                           "decision",
-                                          "not_reported"
+                                          "not_reported",
+                                          "digitised"
                                         ]
                                       },
                                       "source": {
@@ -8682,7 +8842,8 @@
                                 "derived",
                                 "assumed",
                                 "decision",
-                                "not_reported"
+                                "not_reported",
+                                "digitised"
                               ]
                             },
                             "source": {
@@ -8823,7 +8984,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -8883,7 +9045,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -8924,7 +9087,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -8967,7 +9131,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9002,7 +9167,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9061,7 +9227,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9103,7 +9270,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9149,7 +9317,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9190,7 +9359,8 @@
                             "derived",
                             "assumed",
                             "decision",
-                            "not_reported"
+                            "not_reported",
+                            "digitised"
                           ]
                         },
                         "source": {
@@ -9243,7 +9413,8 @@
                             "derived",
                             "assumed",
                             "decision",
-                            "not_reported"
+                            "not_reported",
+                            "digitised"
                           ]
                         },
                         "source": {
@@ -9287,7 +9458,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9348,7 +9520,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9383,7 +9556,8 @@
                     "derived",
                     "assumed",
                     "decision",
-                    "not_reported"
+                    "not_reported",
+                    "digitised"
                   ]
                 },
                 "source": {
@@ -9408,6 +9582,360 @@
       ],
       "x-tier": "A",
       "description": "dataset defaults; per-test values stay in the data files"
+    },
+    "test_data": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "basis": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "tabulated",
+                        "digitised",
+                        "fitted curves only"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "how the per-test values were obtained; one basis per dataset (never mixed)"
+            },
+            "extraction_method": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "vector",
+                        "raster"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "vector: PDF drawing paths; raster: page image"
+            },
+            "source_figure": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "figure(s) the points were read from"
+            },
+            "uncertainty_stress": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "sd": {
+                  "type": "number"
+                },
+                "n": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "const": "%"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "1-sigma uncertainty of a digitised stress"
+            },
+            "uncertainty_log10_N": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "sd": {
+                  "type": "number"
+                },
+                "n": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "const": "-"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "1-sigma uncertainty of a digitised log10 N_f"
+            },
+            "runout_verification": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "A",
+              "description": "how every run-out flag was checked by hand"
+            },
+            "tool": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "C",
+              "description": "extractor and version"
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "derived",
+                    "assumed",
+                    "decision",
+                    "not_reported",
+                    "digitised"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false,
+              "x-tier": "C",
+              "description": "cross-check of the extraction (printed fit, table, second extractor)"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/not_reported"
+        }
+      ],
+      "x-tier": "A",
+      "description": "origin of the per-test values in the data files"
     },
     "open_questions": {
       "type": "array",
