@@ -73,10 +73,11 @@ MATERIAL_COLUMNS = (
 )  # fmt: skip
 STATUS = ("published", "derived", "assumed", "decision")
 REQUIRED_SUMMARY = ("material", "reference", "E", "nu", "production_route")
-#: production routees; never mixed in a calibration or a statistic (d165)
+#: production routes; never mixed in a calibration or a statistic (d165)
 PRODUCTION_ROUTES = ("wrought", "cast", "additive", "welded")
-#: route families: wrought and cast are both base material (maintainer, d165)
-ROUTE_FAMILY = {"wrought": "base", "cast": "base", "additive": "additive", "welded": "welded"}
+#: route families of pooled statistics: one per route; wrought and cast base material are
+#: calibrated and summarised apart, never in one row (maintainer, d165 and d169)
+ROUTE_FAMILY = {"wrought": "wrought", "cast": "cast", "additive": "additive", "welded": "welded"}
 #: process notes each route must state (summary quantity or geometry column)
 REQUIRED_NOTES = {
     "additive": ("process", "build_orientation", "post_treatment", "surface_state"),
@@ -94,7 +95,7 @@ class NotchedDataError(ValueError):
 
 
 class MaterialMixError(ValueError):
-    """A calibration or a statistic that would pool different production routees or materials."""
+    """A calibration or a statistic that would pool different production routes or materials."""
 
 
 @dataclass(frozen=True)
@@ -412,10 +413,11 @@ def require_one_material(ds: NotchedDataset, specimen_types, what: str) -> tuple
 
 
 def require_one_route_family(routes, what: str) -> str:
-    """Return the one route family (base, additive, welded) of the production routes, else raise.
+    """Return the one route family (wrought, cast, additive, welded) of the routes, else raise.
 
-    Wrought and cast material are both base material; additive and welded material are each a
-    family of their own and are never pooled with another (maintainer, d165).
+    Each production route is a family of its own and is never pooled with another: additive and
+    welded material never with base material (maintainer, d165), and wrought and cast base
+    material never in one statistic either (maintainer, "Righe separate", d169).
     """
     families = {ROUTE_FAMILY.get(c, f"unknown route {c!r}") for c in routes}
     if len(families) != 1:

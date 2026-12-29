@@ -399,8 +399,11 @@ def test_braun_2022_series_are_classified_by_zone_and_grade():
 
 
 def test_material_families_are_never_pooled():
-    assert require_one_route_family(["wrought", "cast"], "test") == "base"
-    for mix in (["wrought", "additive"], ["cast", "welded"], ["additive", "welded"]):
+    assert require_one_route_family(["wrought", "wrought"], "test") == "wrought"
+    assert require_one_route_family(["cast"], "test") == "cast"
+    # wrought and cast base material: separate rows (maintainer, "Righe separate", d169)
+    for mix in (["wrought", "cast"], ["wrought", "additive"], ["cast", "welded"],
+                ["additive", "welded"]):  # fmt: skip
         with pytest.raises(MaterialMixError, match="several route families"):
             require_one_route_family(mix, "test")
 
@@ -490,9 +493,11 @@ def test_summary_statistics_never_pool_material_families():
     am = [_row("AM 316L", "AM316L_WangWangSusmel2021", "blunt_r5", 0.5)]
     welded = [_row("Braun S355 HAZ", "Steels_Braun2022_weldlike", "S355r015w135_HAZ", 0.7)]
     out = {s["group"]: s for s in ne.summarise(base + am + welded)}
-    assert set(out) == {"En3B", "GJS", "AM 316L", "Braun S355 HAZ", "all", "all additive",
-                        "all welded"}  # fmt: skip
-    assert out["all"]["n"] == 2 and out["all"]["e_L_rms"] == pytest.approx((0.05) ** 0.5)
+    assert set(out) == {"En3B", "GJS", "AM 316L", "Braun S355 HAZ", "all wrought", "all cast",
+                        "all additive", "all welded"}  # fmt: skip
+    # wrought and cast are never pooled (d169): each cross-group row is one route
+    assert out["all wrought"]["n"] == 1 and out["all wrought"]["e_L_rms"] == pytest.approx(0.1)
+    assert out["all cast"]["n"] == 1 and out["all cast"]["e_L_rms"] == pytest.approx(0.3)
     assert out["all additive"]["n"] == 1 and out["all welded"]["n"] == 1
     with pytest.raises(MaterialMixError, match="pools several materials"):
         ne.summarise(base + [_row("En3B", "AM316L_WangWangSusmel2021", "blunt_r5")])

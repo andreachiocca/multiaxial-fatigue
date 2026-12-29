@@ -20,10 +20,13 @@
 - **Not changed.** `production_routes.json`, the notched route columns, the PROVENANCE route
   tables and every guard: they stay the source this step. CLAUDE.md and AGENTS.md (layout and CI
   lists) are not edited: an agent may not change them; the maintainer may add one line each.
-- **Checks.** See the commit: full suite, black, ruff, generators `--check`, `check_docs`,
-  `check_scientific_reviews`, `test_notation`, `examples/notched_evaluation.py --check`,
-  `examples/build_load_error_ranking.py --check`, `tests/test_dataset_overlays.py`. No regression
-  snapshot: no importer, model, workbook or overlay changed and no output path reads the new files.
+- **Checks.** Full suite before the merge of `main` (d169): 5071 passed, 67 skipped, 251
+  xfailed (includes `tests/test_dataset_overlays.py` and `tests/test_notation.py`); black, ruff,
+  the three generators `--check`, `check_docs`, `check_scientific_reviews` pass;
+  `examples/notched_evaluation.py --check` (5 files) and `examples/build_load_error_ranking.py
+  --check` current. After the merge: the metadata, notched, route and additive tests rerun. No
+  regression snapshot: no importer, model, workbook or overlay changed and no output path reads
+  the new files (the notched reader only gained two optional columns no dataset uses).
 - **Exact next action (step 3).** Make the metadata files the single source of the route:
   `production_route.py` reads them (same API), `production_routes.json` and the notched route
   columns are retired after an agreement release, `geometry.csv` gains a `condition` column, and
@@ -31,6 +34,32 @@
   welded, cast; step 5: base material), shrinking the baseline. Branches adding datasets (Molaei
   AM, base/cast notched papers, new workbooks) must add their metadata files with
   `tools/generate_metadata_skeleton.py`, complete at tier A.
+
+## Route decisions of 28 December 2026 (branch `feat/route-decisions-2026-12-28`, d169)
+
+- **Notched, "Righe separate".** `ROUTE_FAMILY` (`src/multifat/imp/notched.py`) has one family
+  per route; `summary.csv` rows `all wrought` and `all cast` replace the pooled `all`. Only those
+  rows change (per-group rows and the other four CSVs byte-identical, checked by diff): MWCM + TCD
+  0.454 (167) -> wrought 0.177 (91), cast 0.644 (76); ECP rows -> `all cast`, same numbers; TCD
+  and SED predicted rows unchanged, calibration rows split (wrought 37/37/19, cast 17). Figures:
+  comparison in a wrought and a cast panel; methods figure with per-route statistics and route
+  labels. README section, `docs/notched-data-format.md`, tests updated.
+- **Additive table.** `examples/build_additive_results.py` (route filter on the ranking code,
+  `build(route="additive")`, `homepage_data.in_route`) from a `--models all` pipeline run of
+  `30_18Ni300_LPBF_Karolczuk` alone (17 min, 4 cores): 18 methods scored (best RMS e_L: PDS_SWT
+  0.172, MSWT 0.172, FIN 0.192), 35 skipped (mostly Sigm1/Taum1 missing), MMCCM not scored (native
+  life 0: uniform-material-law epsilon_f, gamma_f negative at Su/E = 0.011, open). Outputs
+  `examples/data/additive/`, `docs/additive-results.md` (linked from the README ranking section);
+  `tests/test_additive_results.py`.
+- **Recorded, no data change.** d167 choices confirmed; Ti6Al4V Meneghetti/Berto and AISI316L
+  stay "to be confirmed" (PROVENANCE paragraph: titles and abstracts only, no product stated).
+- **Snapshot.** Not run: no workbook, overlay or model changed; the ranking builder gained a
+  `route` argument whose default is the ranking route (`--check` of the ranking unchanged).
+- **Checks.** Full suite 5005 passed, 67 skipped, 247 xfailed, 0 failed; black, ruff, both
+  generators `--check`, `check_docs`, `check_scientific_reviews`, `notched_evaluation.py --check`,
+  `build_load_error_ranking.py --check`, `build_additive_results.py --check` pass.
+- **Exact next action.** Maintainer review; then push and PR. Open: the uniform-material-law range
+  (negative epsilon_f above Su/E = 0.011) and the papers' material sections for the three routes.
 
 ## Notched FE v7 results: En8 and AM 316L (branch `feat/fe-notched-v7-results`, 28 December 2026)
 
@@ -94,10 +123,12 @@
   already on main since the convert_fabest fix of 27 December; `batch_comparison_42CrMo4_strength.png`
   redrawn.
 - **Snapshot.** Base = main (2ecc7f0), full snapshot. Branch: script stage in full; pipeline stage on 25, 28, 29 and the control 1_Ti6Al4V_Meneghetti (identical but for the workbook path string; src/ untouched apart from the new production_route module, not imported by the pipeline). Script stage: every output of the unchanged workbooks identical; 425 outputs of Al7075_T651_Karolczuk change and 27 disappear (4 out-of-scope methods); 933 new outputs (S355_Kluger 504, S355_Dantas 156, 18Ni300 273); cross-material comparison tables identical on the old materials except plot colour/marker columns, figures and a source-path column. The ranking CSV differs from main only in the Karolczuk cells and the new S355 rows (all other 779 cells identical). The 18Ni300 pipeline run was stopped (not in the ranking).
-- **Open for the maintainer.** nu = 0.3 declared (three workbooks); the 7 + 1 unconfirmed deposit
-  failures; Dantas Taum1 left empty (paper value from another batch); 18Ni300 out of the ranking
-  (additive, d166) and without Summary limits; the 8 inferred wrought routes and AISI316L pipe;
-  Sigm1/Taum1 of S355_Kluger at 2e6 from Table 5; an S355 family (Kluger -> Dantas) in the batch comparison; BaB01 header vs f-1 in FatLim.
+- **Resolved by the maintainer (d169, 28 December 2026).** nu = 0.3 accepted; the 7 + 1 deposit
+  failures stay excluded; Dantas Taum1 stays empty; 7075 stays one workbook; 18Ni300 stays out of
+  the ranking and has its own additive table. **Still open:** the inferred wrought routes (Ti6Al4V
+  Meneghetti and Berto checked: no source in the repository states the product) and AISI316L pipe;
+  Sigm1/Taum1 of S355_Kluger at 2e6 from Table 5; an S355 family (Kluger -> Dantas) in the batch
+  comparison; BaB01 header vs f-1 in FatLim.
 - **Checks.** Full suite after the revision bump and the route reconciliation: 4979 passed, 67 skipped,
   247 xfailed, 0 failed; black, ruff, generators, check_docs, scientific reviews pass.
 - **Exact next action.** Maintainer review of d166-d168 (d165 is used by the notched-data branch); then push and PR.
@@ -136,8 +167,8 @@
 - **Name.** `production_route`, not `material_class`: `material_class` keeps its d147 meaning
   (material family: steel, cast iron, aluminium alloy, ...) everywhere; the plain-workbook work
   uses the same `production_route` name and values (its decision d166).
-- **Open for the maintainer.** Whether wrought and cast may share the base-material cross-group
-  statistic (`all`), as now, or need separate rows.
+- **Resolved (d169).** Wrought and cast in separate rows ("Righe separate"): `all wrought`,
+  `all cast`.
 - **Exact next action.** Maintainer review; then push and PR.
 
 ## Open notched datasets, data only (branch `feat/notched-open-datasets`, 28 December 2026)
