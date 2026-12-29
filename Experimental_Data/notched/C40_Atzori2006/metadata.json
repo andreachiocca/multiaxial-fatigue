@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "C40_Atzori2006",
+    "kind": "notched",
+    "material_id": "C40_Atzori2006"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "paper",
+      "citation": "Atzori B., Berto F., Lazzarin P., Quaresimin M. (2006), Int J Fatigue 28:485-493, doi:10.1016/j.ijfatigue.2005.05.010 (paper supplied",
+      "doi": "10.1016/j.ijfatigue.2005.05.010"
+    }
+  ],
+  "curation": {
+    "created": "2026-12-29",
+    "basis": "skeleton from the repository records (summary.csv, geometry.csv)",
+    "checked_against": []
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "designation": {
+        "name": {
+          "value": "C40",
+          "status": "published",
+          "source": "S1: Abstract; p.487"
+        }
+      },
+      "production_route": {
+        "value": "wrought",
+        "status": "published",
+        "source": "S1: p.487: bars obtained by drawing (ferrite-pearlite bands along the bar axis), normalised (Fig. 2)"
+      },
+      "monotonic": {
+        "E": {
+          "value": 206000,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: Table 1 p.487"
+        },
+        "nu": {
+          "value": 0.3,
+          "unit": "-",
+          "status": "published",
+          "source": "S1: p.490: the value used for the SED parameters e1, e3 (nu = 0.3, plane strain)"
+        },
+        "Su": {
+          "value": 715,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: Table 1 p.487"
+        },
+        "Sy": {
+          "value": 537,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: Table 1 p.487 (sigma_p0.2)"
+        }
+      },
+      "material_family": {
+        "value": "steel",
+        "status": "derived",
+        "source": "S1: p.487",
+        "note": "C40 is a carbon steel"
+      },
+      "material_subfamily": {
+        "value": "carbon steel",
+        "status": "published",
+        "source": "S1: Abstract"
+      },
+      "product_form": {
+        "value": "bar",
+        "status": "published",
+        "source": "S1: p.487",
+        "note": "bars obtained by drawing"
+      },
+      "heat_treatment": {
+        "steps": [
+          {
+            "type": {
+              "value": "normalise",
+              "status": "published",
+              "source": "S1: p.487; S1: Fig. 2"
+            }
+          }
+        ]
+      },
+      "microstructure": {
+        "description": {
+          "value": "ferrite-pearlite bands along the bar axis",
+          "status": "published",
+          "source": "S1: p.487"
+        }
+      }
+    }
+  ],
+  "specimen_types": [
+    {
+      "id": "plain",
+      "condition": "C1",
+      "kind": {
+        "value": "plain",
+        "status": "published",
+        "source": "S1: Fig. 1a p.486"
+      },
+      "geometry": {
+        "value": "hourglass",
+        "status": "published",
+        "source": "S1: Fig. 1 p.486"
+      }
+    },
+    {
+      "id": "V_r0.5",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 1b p.486; p.487"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Fig. 1 p.486"
+      }
+    },
+    {
+      "id": "shoulder_r0.5",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 1c p.486; p.487"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Fig. 1 p.486"
+      }
+    }
+  ],
+  "test_conditions": {},
+  "test_data": {
+    "basis": {
+      "value": "fitted curves only",
+      "status": "published",
+      "source": "S1: Tables 2-4",
+      "note": "the tests are plotted in vector figures (Figs. 3, 4, 6-8); their digitisation awaits a maintainer decision"
+    }
+  }
+}

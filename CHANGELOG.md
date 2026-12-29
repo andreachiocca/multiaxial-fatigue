@@ -29,6 +29,68 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   the v7 results: FE 1.594, Peterson 1.53, published 1.72) in `cases.csv` and its four macros
   (comments only).
 
+### Material and specimen metadata, schema version 1 (d170, 28 December 2026)
+
+- **Model.** One JSON metadata file per dataset (`Experimental_Data/metadata/<stem>.metadata.json`,
+  `notched/<name>/metadata.json`): sources, material conditions (family, designation, route, product
+  form, heat treatment, hardness with scale, checked copies of E, nu, Su, Sy), route blocks for
+  additive (process, machine, parameter set, build orientation, HIP, stress relief, outer and inner
+  surface condition, defects, initiation site), welded (process, joint, zone, post-weld treatment,
+  misalignment, stress definition) and cast material, specimen types and test conditions (failure
+  criterion, life unit cycles or reversals, run-out criterion). Every value has a status
+  (`published`, `derived`, `assumed`, `decision`, new `not_reported`) and a source. Docs:
+  `docs/material-metadata.md`, generated `docs/material-metadata-fields.md` and
+  `docs/schemas/material-metadata-v1.schema.json`.
+- **Code.** `multifat.imp.metadata_vocab` (fields, vocabularies, units, tiers) and
+  `multifat.imp.metadata` (stdlib-only validator, completeness, `ranking_stratum`,
+  `calibration_key`, JSON Schema); `tools/generate_metadata_docs.py [--check]` (CI lint) and
+  `tools/generate_metadata_skeleton.py` for new datasets. The notched reader accepts optional
+  `tests.csv` columns `ci_site` and `sqrt_area_um`.
+- **Data.** Skeletons for the 30 workbooks and 12 notched datasets (GJS400 and C40 of #241 included), the process notes split by hand
+  into structured fields with status and source. Tier A gaps frozen in
+  `tests/data/metadata_tier_a_baseline.json` (only shrinks; new datasets, and any additive or welded
+  import, must be complete at tier A); tier B counts in `tests/data/metadata_completeness.json`
+  (only grow). `production_routes.json` and the notched route columns stay the source this step;
+  `tests/test_material_metadata_data.py` requires agreement and equal copies of the imported
+  values.
+- **Digitised data (29 December 2026).** New value status `digitised` and tier A section
+  `test_data` (basis `tabulated`, `digitised` or `fitted curves only`, one per dataset; for
+  digitised data the extraction method, source figure, stress and log10 N uncertainties and run-out
+  verification); optional notched columns `u_stress_pct`, `u_log10_N`; digitised datasets never
+  in paper-reproduction tests (test), evaluations report with and without them. Recommended
+  uncertainties in `docs/material-metadata.md`.
+- **FatPy.** Metadata fields mapped to the updated FatPy nomenclature (December 2026) in
+  `docs/notation.md`; missing keys proposed in the FatPy feedback, section 6. The updated
+  spreadsheet changes no existing mapping.
+- **No output changes.** Metadata is read by no importer, model or evaluation and does not enter
+  `block["material"]`: fingerprints and outputs are unchanged (no regression snapshot needed).
+
+### Plain datasets of Zhao & Jiang 2008 and Fatemi et al. 2017 (28 December 2026)
+
+- **Datasets (d171).** `40_Al7075_T651_ZhaoJiang_plate` (114 uniaxial tests, fully reversed and
+  tensile and compressive means), `41_Al7075_T651_ZhaoJiang_bar` (17) and
+  `42_Al7075_T651_ZhaoJiang_tube` (42 torsion, static-axial-plus-torsion, proportional and circular
+  axial-torsion tests): Zhao & Jiang 2008, Tables 2-5, one workbook per stock as the paper states
+  three batches. Signs read from the text layer's control character and checked on the page images;
+  the two-step (Table 3b) and two-frequency (Table 5 e, f) tests are listed, not imported. All three
+  classify `ambiguous` (the strain-controlled fully reversed tests carry their measured means, so no
+  R = -1 design set) and are not assessed. `43_Ti6Al4V_Fatemi`: the 27 wrought tests of Fatemi et
+  al. 2017, Table 1, lives converted from reversals to cycles, Basquin strengths at 1e6 cycles as
+  Sigm1 and Taum1 (as d143). Builders `tools/build_zhao_jiang_al7075.py` and
+  `tools/build_fatemi_ti6al4v.py` (`--check`), transcriptions under `Experimental_Data/sources/`
+  (the paywalled PDFs are not kept), tests `tests/test_zhao_jiang_al7075_dataset.py` and
+  `tests/test_fatemi_ti6al4v_dataset.py`; overlays, `MANIFEST.json`, `production_routes.json` and
+  `PROVENANCE.md` updated. The additive conditions of Fatemi et al. are held back (material-metadata
+  schema).
+- **Ranking (d171).** `Ti6Al4V_Fatemi` joins the homepage ranking (fatigue_life, 6 design tests
+  over 2.3 decades, every master curve identifiable; 40 method cells on its 20 assessed tests);
+  the Zhao & Jiang workbooks do not (ambiguous). Life block, 14 datasets: MSWT 13.1 (14/14), BP 13.4
+  (13), CAIM 14.0 (12), FIN 15.2 (13); before MSWT 11.8 (13/13), BP 13.4 (12), CAIM 13.9 (11), FIN
+  14.1 (12). Regenerated: ranking CSV and figure, NP errors (only the cells pooling over materials
+  and the new material change) the J2 amplitude comparison (Ti6Al4V_Fatemi added) and the eta_NP pair table (4 pairs added,
+  all skipped: too few tests per path; existing rows unchanged). The v16 cohort
+  (d168) stays frozen; batch comparison unchanged (Ti6Al4V_Fatemi is not in a material family).
+
 ### Notched base and cast papers: EN-GJS400, two C40 batches, 2024-T3 (28 December 2026)
 
 - **`GJS400_BertoLazzarinTovo2014`** (cast): 78 V-notched tests (7 run-outs) of Berto, Lazzarin &

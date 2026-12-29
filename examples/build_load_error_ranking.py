@@ -6,7 +6,7 @@ the load. Regenerate after any model or dataset change:
 
     uv run multifat-pipeline --material 42CrMo4_Santus --material 42CrMo4_Reis --material AISI316L \
         --material Al7075_T6 --material Al7075_T651_Wang --material Ti6Al4V_Meneghetti --material Ti6Al4V_Berto --material 42CrMo4_FABEST --material 42CrMo4_FABEST_bar --material Al2024_T3_Gates --material Al6082_T6_Susmel --material Al7075_T651_Karolczuk --material Cr5_WorkRoll_Kim \
-        --material S355_Kluger --material S355_Dantas \
+        --material S355_Kluger --material S355_Dantas --material Ti6Al4V_Fatemi \
         --models all \
         --jobs 4 --results-dir <tmp_dir>
     uv run python examples/build_load_error_ranking.py <tmp_dir>

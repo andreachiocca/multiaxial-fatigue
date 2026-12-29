@@ -631,3 +631,27 @@ def test_summary_statistics_never_pool_material_families():
     with pytest.raises(MaterialMixError, match="pools several materials"):  # BM and HAZ
         ne.summarise([_row("Braun", "Steels_Braun2022_weldlike", "S355r015w0_BM"),
                       _row("Braun", "Steels_Braun2022_weldlike", "S355r015w0_HAZ")])  # fmt: skip
+
+
+def _with_initiation_columns(tmp_path, site, size):
+    """En8 with the optional ci_site and sqrt_area_um columns on its first test (d170)."""
+    bad = tmp_path / "En8_FaruqSusmel2019"
+    shutil.copytree(NOTCHED_DIR / "En8_FaruqSusmel2019", bad)
+    lines = (bad / "tests.csv").read_text(encoding="utf-8").splitlines()
+    first = next(i for i, ln in enumerate(lines) if not ln.startswith("#"))
+    lines[first] += ",ci_site,sqrt_area_um"
+    lines[first + 1] += f",{site},{size}"
+    for i in range(first + 2, len(lines)):
+        lines[i] += ",,"
+    (bad / "tests.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return bad
+
+
+def test_optional_initiation_columns(tmp_path):
+    ds = load_notched_dataset(_with_initiation_columns(tmp_path, "subsurface", "85"))
+    assert (ds.tests[0].ci_site, ds.tests[0].sqrt_area_um) == ("subsurface", "85")
+    assert ds.tests[1].ci_site == ""
+    with pytest.raises(NotchedDataError, match="ci_site 'skin' not in"):
+        load_notched_dataset(_with_initiation_columns(tmp_path / "b", "skin", "85"))
+    with pytest.raises(NotchedDataError, match="sqrt_area_um must be positive"):
+        load_notched_dataset(_with_initiation_columns(tmp_path / "c", "internal", "-3"))

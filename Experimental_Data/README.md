@@ -12,6 +12,11 @@ importer does not read; see the [notched data format](../docs/notched-data-forma
 without FE models, CSN 41 1523 (Nesládek 2024), six weld-like notched steels (Braun 2022), En8
 (Faruq & Susmel 2019) and L-PBF 316L (Wang et al. 2021).
 
+Each dataset also has a metadata file, `metadata/<stem>.metadata.json` for a workbook and
+`notched/<dataset>/metadata.json` for a notched set: material conditions, specimen types and test
+conditions, each value with its status and source ([material metadata](../docs/material-metadata.md)).
+The importer does not read them.
+
 `Dataset` retains all original measurements, loading conditions, specimen IDs,
 references and geometry information. Current analyses use plain specimens only.
 The `Run out (Yes/No)` column determines observation status independently of the
@@ -59,6 +64,10 @@ Workbooks `28_S355_Kluger`, `29_S355_Dantas` and `30_18Ni300_LPBF_Karolczuk` (an
 tests of `25_Al7075_T651_Karolczuk`) are built by scripts in `tools/` from copies of their sources in
 `sources/` (d167); the FatLim S-N points of Baier and Simbürger are kept in `sources/FatLim2026/`
 but not imported (digitised, no fully reversed uniaxial series). See [PROVENANCE.md](PROVENANCE.md).
+Workbooks `40_Al7075_T651_ZhaoJiang_plate`, `41_..._bar` and `42_..._tube` (Zhao & Jiang 2008, three
+stocks, classified `ambiguous`: no R = -1 design set) and `43_Ti6Al4V_Fatemi` (wrought tubes of Fatemi et
+al. 2017, lives converted from reversals to cycles) are built by `tools/build_zhao_jiang_al7075.py` and
+`tools/build_fatemi_ti6al4v.py` from transcriptions in `sources/` (d171); the paywalled PDFs are not kept.
 
 Two batch workbooks were added after the merge, `14_42CrMo4_Reis.xlsx` and
 `15_Ti6Al4V_Berto.xlsx`, and some cells of the revised files were corrected; every change
