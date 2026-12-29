@@ -1,8 +1,8 @@
 {
  "csv": "np_errors.csv",
- "csv_sha256": "ddd2fcf13b0179172001e899eaa1ca86bafc913a43f44ea677061b83f85d90aa",
- "created_utc": "2026-12-28T09:58:08+00:00",
- "git_commit": "412e4c14848aaf81387acad20d3318dd5e331b43",
+ "csv_sha256": "cfe0fd4e0ae4adb7054297839333cf60772686066ec276613fca3184522f9b76",
+ "created_utc": "2026-12-28T18:05:45+00:00",
+ "git_commit": "4070f8909a68c4efae5fe9c668ba04dc328992e9",
  "implementation_revision": "2026-12-28",
  "registered_models": [
   "BOLCHOUN",
@@ -85,6 +85,7 @@
   "S65A",
   "Ti6Al4V_Berto",
   "Ti6Al4V_Delahay",
+  "Ti6Al4V_Fatemi",
   "Ti6Al4V_Meneghetti"
  ],
  "dataset_fingerprints": {
@@ -112,6 +113,7 @@
   "S65A": "c77d35804267a34a88f87f748f38b729db550150ad478c390526cf5156766742",
   "Ti6Al4V_Berto": "29cba110e6eefd29234d6cd3d2bb10d29d55cd3c8cdf5e84d95e74ee0605f82d",
   "Ti6Al4V_Delahay": "918b2720786dd91309f4c58bb24d10754c4803d434b5081d8c71f0502c4c4175",
+  "Ti6Al4V_Fatemi": "6d1a8fa0f53ab75df90c789243c47e2448fac98f218c0adfb7e7b6c198ed7e09",
   "Ti6Al4V_Meneghetti": "27b3555ef45f8ee1fb17a7b358491c3984f42b618dd32cea8a2bad97d595d4f2"
  },
  "methods_with_results": [

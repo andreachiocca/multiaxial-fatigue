@@ -1,5 +1,35 @@
 # Development continuation checkpoint
 
+## Plain datasets of Zhao & Jiang 2008 and Fatemi et al. 2017 (branch `feat/plain-zhao-jiang-fatemi`, 28 December 2026)
+
+- **Added (d171, number provisional: d169 is the route-decisions branch, the metadata-schema branch
+  expects d170).** `40/41/42_Al7075_T651_ZhaoJiang_{plate,bar,tube}` (114/17/42 tests; 5/3/6 run-outs;
+  three stocks, Section 2.1) and `43_Ti6Al4V_Fatemi` (27 wrought tests, lives from reversals).
+  Builders `tools/build_zhao_jiang_al7075.py`, `tools/build_fatemi_ti6al4v.py` (`--check`),
+  transcriptions `Experimental_Data/sources/{ZhaoJiang2008,Fatemi2017}`, tests, overlays, MANIFEST,
+  production routes, PROVENANCE.
+- **Classification.** Zhao & Jiang: all three `ambiguous` (measured midlife means of the strain-controlled
+  "fully reversed" tests: 1, 1 and 0 R = -1 design tests). Fatemi wrought: `fatigue_life`, every master
+  curve identifiable, enters `RANKING_MATERIALS`; ranking CSV and figure, NP errors and J2 comparison
+  regenerated from `ranking_run` (shown identical to the committed ranking) plus a pipeline run of the
+  new workbook, and from full CROSSLAND/SINES runs.
+- **Snapshot.** Base = main (bff2ab1) against the branch, data folder reduced to a control workbook
+  (`29_S355_Dantas`) plus the three Zhao & Jiang workbooks on the branch (the full snapshot did not fit
+  the shared CPU): the control outputs are identical except for the data-folder path, commit and time
+  stamps; the Zhao & Jiang workbooks are rejected by the pipeline (ambiguous, exit 1) and listed as
+  infeasible by the legacy calibration script (already exit 1 on main's full folder). No `src/` change
+  except four overlay files matched by SHA-256. Fatemi outputs: pipeline run in the ranking folder.
+- **Checks.** Full suite 5214 passed, 24 skipped, 251 xfailed, 1 failed (np_sensitivity table stale,
+  regenerated: 4 pairs added, all skipped); black, ruff, generators, check_docs, scientific reviews pass.
+  After merging main (#240, #241): 5222 passed, 24 skipped, 251 xfailed, 0 failed.
+- **AM (held back).** `44_Ti6Al4V_LPBF_AsBuilt_Fatemi`, `45_Ti6Al4V_LPBF_Machined_Fatemi` on local branch
+  `wip/am-fatemi-ti6al4v` and as a patch in the scratchpad; to merge after the material-metadata schema.
+- **Open for the maintainer.** Design set of the Zhao & Jiang batches (strain-controlled R_eps = -1 tests
+  with measured means; tubes without uniaxial tests); Wang 2018 Table 1 equal to Zhao & Jiang Table 1
+  (proposed provenance note); Sigm1/Taum1 of Ti6Al4V_Fatemi from the Basquin constants (as d143), ratio
+  0.567 < 1/sqrt(3); whether Ti6Al4V_Fatemi joins the Ti6Al4V material family of the batch comparison.
+- **Exact next action.** Maintainer review of d171; then push and PR; AM commit after the schema.
+
 ## Notched base and cast papers (branch `feat/notched-papers-base-cast`, 28 December 2026)
 
 - **Added** `Experimental_Data/notched/GJS400_BertoLazzarinTovo2014` (cast, 78 tests, 7 run-outs;
