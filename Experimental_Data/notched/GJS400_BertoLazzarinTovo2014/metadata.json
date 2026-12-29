@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "GJS400_BertoLazzarinTovo2014",
+    "kind": "notched",
+    "material_id": "GJS400_BertoLazzarinTovo2014"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "paper",
+      "citation": "Berto F., Lazzarin P., Tovo R. (2014), Int J Fatigue 67:15-27, doi:10.1016/j.ijfatigue.2014.01.013 (paper supplied by the maintainer,",
+      "doi": "10.1016/j.ijfatigue.2014.01.013"
+    }
+  ],
+  "curation": {
+    "created": "2026-12-29",
+    "basis": "skeleton from the repository records (summary.csv, geometry.csv)",
+    "checked_against": []
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "designation": {
+        "name": {
+          "value": "EN-GJS400",
+          "status": "published",
+          "source": "S1: p.17"
+        }
+      },
+      "production_route": {
+        "value": "cast",
+        "status": "published",
+        "source": "S1: p.15 and p.17: EN-GJS400 cast iron, spheroidal graphite (Fig. 1 micrographs); casting route, section size and heat treatment not stated"
+      },
+      "monotonic": {
+        "E": {
+          "value": 169000,
+          "unit": "MPa",
+          "status": "assumed",
+          "note": "not printed; typical value of EN-GJS-400 (EN 1563 informative data, 169 GPa); to be confirmed"
+        },
+        "nu": {
+          "value": 0.3,
+          "unit": "-",
+          "status": "published",
+          "source": "S1: Table 4 p.23 and p.23 text (the value used for the SED parameters e1 and e3)"
+        },
+        "Su": {
+          "value": 378,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: Table 1 p.17"
+        },
+        "Sy": {
+          "value": 267,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1: Table 1 p.17"
+        },
+        "elongation_A": {
+          "value": 11.5,
+          "unit": "%",
+          "status": "published",
+          "source": "S1: Table 1 p.17"
+        }
+      },
+      "material_family": {
+        "value": "cast iron",
+        "status": "derived",
+        "source": "S1: p.17",
+        "note": "spheroidal graphite cast iron"
+      },
+      "material_subfamily": {
+        "value": "ductile cast iron",
+        "status": "published",
+        "source": "S1: p.17"
+      },
+      "product_form": {
+        "value": "casting",
+        "status": "published",
+        "source": "S1: p.15; S1: p.17"
+      },
+      "cast": {
+        "process": {
+          "status": "not_reported",
+          "source": "S1: p.15; S1: p.17",
+          "note": "casting route not stated"
+        },
+        "section_thickness": {
+          "status": "not_reported",
+          "source": "S1: p.15; S1: p.17",
+          "note": "section size not stated"
+        }
+      }
+    }
+  ],
+  "specimen_types": [
+    {
+      "id": "V_r0.095",
+      "condition": "C1",
+      "kind": {
+        "value": "notched",
+        "status": "published",
+        "source": "S1: Fig. 2 p.18; p.17"
+      },
+      "geometry": {
+        "value": "solid round",
+        "status": "published",
+        "source": "S1: Fig. 2 p.18",
+        "note": "V-notched round bar"
+      }
+    }
+  ],
+  "test_conditions": {
+    "control_mode": {
+      "value": "load",
+      "status": "published",
+      "source": "S1: p.17"
+    },
+    "frequency": {
+      "min": 3,
+      "max": 10,
+      "unit": "Hz",
+      "status": "published",
+      "source": "S1: p.17"
+    },
+    "runout_criterion": {
+      "cycles": {
+        "value": 5000000,
+        "unit": "cycles",
+        "status": "published",
+        "source": "S1: Tables A1-A5 p.26"
+      }
+    },
+    "stress_definition": {
+      "value": "nominal net section",
+      "status": "published",
+      "source": "S1: p.17",
+      "note": "net section d_n = 12 mm"
+    }
+  },
+  "test_data": {
+    "basis": {
+      "value": "tabulated",
+      "status": "published",
+      "source": "S1: Tables A1-A5 p.26"
+    }
+  }
+}

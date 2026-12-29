@@ -16,7 +16,8 @@ and pages, how the values were read and every inference. At least one header lin
 | --- | --- | --- |
 | `summary.csv` | material quantity | `quantity, value, unit, source, status` |
 | `geometry.csv` | specimen type | `specimen_type, description, fe_case, fe_case_axi, notch_radius, opening_angle, kt_axial, kt_torsion, kt_basis, nominal_section, source, status, note`, then optionally any of `production_route, material, process, weld_zone, build_orientation, post_treatment, surface_state` |
-| `tests.csv` | test | `test_id, specimen_type, load, R, sigma_a, tau_a, sigma_b_a, sigma_m, tau_m, sigma_b_m, phase_deg, frequency_Hz, N_f, runout, runout_basis, source, note` |
+| `tests.csv` | test | `test_id, specimen_type, load, R, sigma_a, tau_a, sigma_b_a, sigma_m, tau_m, sigma_b_m, phase_deg, frequency_Hz, N_f, runout, runout_basis, source, note`, then optionally `ci_site, sqrt_area_um` (initiation site and initiating defect size) and `u_stress_pct, u_log10_N` (1-sigma uncertainty of a digitised point; digitised datasets only), d170 |
+| `metadata.json` | dataset | material conditions, specimen types and test conditions with status and source ([material metadata](material-metadata.md), d170) |
 | `curves.csv` (optional) | published fitted curve | `specimen_type, load, R, k, amplitude_A, N_A, T, n_data, source, note` |
 
 Rules:

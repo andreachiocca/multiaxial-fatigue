@@ -1,5 +1,48 @@
 # Development continuation checkpoint
 
+## Material and specimen metadata, schema version 1 (branch `feat/material-metadata-schema`, 28 December 2026, d170)
+
+- **Done (migration steps 1 and 2 of the approved design).** `src/multifat/imp/metadata_vocab.py`
+  (fields, vocabularies, units, tiers) and `src/multifat/imp/metadata.py` (stdlib validator,
+  `missing_tier_a`, `completeness`, `ranking_stratum`, `calibration_key`, `json_schema`);
+  generated `docs/schemas/material-metadata-v1.schema.json` and `docs/material-metadata-fields.md`
+  (`tools/generate_metadata_docs.py --check`, added to the CI lint job); `docs/material-metadata.md`;
+  `tools/generate_metadata_skeleton.py`; 42 metadata files (30 workbooks in
+  `Experimental_Data/metadata/`, 12 notched `metadata.json`, GJS400 and C40 of #241 included), process notes split by hand from
+  `production_routes.json` and `PROVENANCE.md` (not re-read from the papers). Notched reader:
+  optional `tests.csv` columns `ci_site`, `sqrt_area_um`. Tests `tests/test_material_metadata.py`
+  (validator) and `tests/test_material_metadata_data.py` (coverage, agreement with
+  `production_routes.json` and the notched summary/geometry, copies equal to the imported values,
+  baselines, fingerprint isolation). FatPy mapping in `docs/notation.md`, feedback section 6.
+- **Digitised data (maintainer, 29 December 2026).** Status `digitised`, tier A `test_data`
+  (basis, never mixed; extraction method, figure, uncertainties, run-out verification), optional
+  notched columns `u_stress_pct`, `u_log10_N`, test that no digitised dataset appears in
+  `tests/methods/` or `tests/data/papers/`. Open: `6_42CrMo4_Santus` mixes digitised and
+  author-supplied tests (split needs a maintainer decision); the evaluation code does not yet
+  report "with and without digitised datasets" (no digitised dataset is in the homepage ranking
+  or the notched evaluation groups today).
+- **Baselines.** 376 tier A gaps frozen in `tests/data/metadata_tier_a_baseline.json` (mostly test
+  temperature, control mode, failure criterion, life unit, stress definition, specimen geometry,
+  welded misalignment); tier B counts in `tests/data/metadata_completeness.json`.
+- **Not changed.** `production_routes.json`, the notched route columns, the PROVENANCE route
+  tables and every guard: they stay the source this step. CLAUDE.md and AGENTS.md (layout and CI
+  lists) are not edited: an agent may not change them; the maintainer may add one line each.
+- **Checks.** Full suite after merging `main` (#239, #240, #241) and the digitised-data addition:
+  5245 passed, 67 skipped, 251 xfailed, 1 failed (`test_fatpy` private-import guard on the
+  skeleton tool; fixed, and that file plus the metadata, notched, route, overlay and notation tests
+  rerun: 1179 passed). black, ruff, the three generators `--check`, `check_docs`,
+  `check_scientific_reviews` pass; `examples/notched_evaluation.py --check` and
+  `examples/build_load_error_ranking.py --check` current. No regression snapshot: no importer,
+  model, workbook or overlay changed and no output path reads the new files (the notched reader
+  only gained optional columns no dataset uses).
+- **Exact next action (step 3).** Make the metadata files the single source of the route:
+  `production_route.py` reads them (same API), `production_routes.json` and the notched route
+  columns are retired after an agreement release, `geometry.csv` gains a `condition` column, and
+  the PROVENANCE route tables are generated. Then fill the tier A gaps from the papers (step 4: AM,
+  welded, cast; step 5: base material), shrinking the baseline. Branches adding datasets (Molaei
+  AM, base/cast notched papers, new workbooks) must add their metadata files with
+  `tools/generate_metadata_skeleton.py`, complete at tier A.
+
 ## Plain datasets of Zhao & Jiang 2008 and Fatemi et al. 2017 (branch `feat/plain-zhao-jiang-fatemi`, 28 December 2026)
 
 - **Added (d171, number provisional: d169 is the route-decisions branch, the metadata-schema branch
