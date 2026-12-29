@@ -9,7 +9,8 @@ One figure shows base material (d165) and keeps its two routes apart (maintainer
 separate", d169): every dataset is its own labelled series with its route, and the statistics in
 each panel are given for wrought and for cast material separately, never pooled. Additively
 manufactured and welded results, calibrated within their own route, get figures of their own and
-are never drawn with base material.
+are never drawn with base material: ``plot_notched_methods_additive`` draws the additive groups
+(AM 316L, L-PBF, Wang et al. 2021) in ``docs/images/notched_methods_additive.png``.
 """
 
 from __future__ import annotations
@@ -60,6 +61,15 @@ DATASETS = {  # dataset -> (label, colour, marker)
     "42CrMo4_FABEST_notched": ("wrought 42CrMo4 round bars, axial (FABEST)", SERIES[2], "D"),
     "GJS600_Pedranz2023": ("cast EN-GJS-600 round bars (Pedranz et al. 2023)", SERIES[3], "^"),
 }  # fmt: skip
+
+
+#: additive figure: specimen type -> (label, colour, marker), AM 316L (Wang et al. 2021, d170)
+ADDITIVE_TYPES = {
+    "sharp_r0.07": ("V notch r = 0.07 mm", SERIES[0], "o"),
+    "intermediate_r2": ("U notch r = 2 mm", SERIES[1], "s"),
+    "blunt_r5": ("groove r = 5 mm", SERIES[2], "D"),
+}
+ADDITIVE_PANELS = PANELS[:4]  # TCD-PM, TCD-LM, SED, MWCM + TCD (ECP: one axial notch, skipped)
 
 
 def route_family_rows(route_family: str = "wrought") -> list[dict]:
@@ -175,8 +185,96 @@ def plot_notched_methods(out_path: Path = DOCS_IMG_DIR / "notched_methods.png") 
     return out_path
 
 
+def plot_notched_methods_additive(
+    out_path: Path = DOCS_IMG_DIR / "notched_methods_additive.png",
+) -> Path:
+    """Predicted against observed life of the additive groups only (never with base material)."""
+    import matplotlib.pyplot as plt
+
+    apply_homepage_style()
+    rows = route_family_rows("additive")
+    unknown = {r["specimen_type"] for r in rows} - set(ADDITIVE_TYPES)
+    if unknown:
+        raise KeyError(f"additive specimen types without a label: {sorted(unknown)}")
+    stats = headline("additive")
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 9.6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.83, bottom=0.15, wspace=0.08, hspace=0.14)
+    lo, hi = 1e3, 1e8
+    for ax, (title, methods) in zip(axes.flat, ADDITIVE_PANELS):
+        x = np.array([lo, hi])
+        ax.plot(x, x, color=INK["secondary"], lw=1.0)
+        for f in (3.0, 1 / 3.0):
+            ax.plot(x, x * f, color=INK["muted"], lw=0.9, ls="--")
+        for st, (_, colour, marker) in ADDITIVE_TYPES.items():
+            for role in ("design", "assessed"):
+                sel = [
+                    r for r in rows
+                    if r["method"] in methods and r["specimen_type"] == st and r["role"] == role
+                    and r["N_pred"]
+                ]  # fmt: skip
+                if not sel:
+                    continue
+                N_exp = np.array([float(r["N_exp"]) for r in sel])
+                N_pred = np.clip([float(r["N_pred"]) for r in sel], lo, hi)
+                ax.scatter(N_exp, N_pred, s=24, marker=marker, linewidths=1.1,
+                           facecolors=colour if role == "assessed" else "white",
+                           edgecolors=colour, alpha=0.85, zorder=6, clip_on=False)  # fmt: skip
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        ax.set_aspect("equal")
+        ax.set_title(title, loc="left", fontsize=11.5, fontweight="bold", color=INK["primary"])
+        lines = []
+        for method in methods:
+            roles = stats.get(method, {})
+            for role, label in (("assessed", "predicted"), ("design", "calibration")):
+                st = roles.get(role)
+                if st:
+                    lines.append(f"additive, {label} (n = {st['n']}): RMS $e_L$ = {st['rms']:.2f}")
+                    lines.append(f"    mean {st['mean']:+.2f}, {100 * st['f3']:.0f} % within ×3")
+            if roles and "assessed" not in roles:
+                lines.append("no other axial notch to predict")
+        # predicted panels: the statistics at the lower right (points drawn above the box)
+        where = (
+            (0.97, 0.03, "right", "bottom")
+            if any("assessed" in stats.get(m, {}) for m in methods)
+            else (0.03, 0.97, "left", "top")
+        )
+        ax.text(where[0], where[1], "\n".join(lines), transform=ax.transAxes, ha=where[2],
+                va=where[3], fontsize=8.6, zorder=5, color=INK["secondary"],
+                bbox=dict(boxstyle="square,pad=0.25", fc="white", ec="none", alpha=0.9))  # fmt: skip
+    for ax in axes[-1]:
+        ax.set_xlabel("observed life $N_f$ (cycles)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("predicted life (cycles)")
+    handles = [
+        plt.Line2D([], [], ls="", marker=m, color=c, markersize=6.5, label=label)
+        for label, c, m in ADDITIVE_TYPES.values()
+    ]
+    handles += [
+        plt.Line2D([], [], ls="", marker="o", markerfacecolor="white", markeredgecolor=INK["muted"],
+                   markersize=6.5, label="calibration notch, axial (fit)"),
+        plt.Line2D([], [], ls="", marker="o", color=INK["muted"], markersize=6.5,
+                   label="tension-torsion, R = -1 and 0 (prediction)"),
+        plt.Line2D([], [], color=INK["muted"], ls="--", label="factor 3 on life"),
+    ]  # fmt: skip
+    fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8.5, bbox_to_anchor=(0.5, 0.0))
+    homepage_title(
+        fig,
+        "Notched specimens, additive: AISI 316L L-PBF",
+        "Additively manufactured round bars (Wang et al. 2021), calibrated on their own plain and\n"
+        "V-notch tests, never pooled with base material. TCD and SED see the axial V notch only;\n"
+        "ECP is not evaluated (one axial notch geometry). Frame points lie beyond it.",
+    )
+    fig.savefig(out_path, dpi=220)
+    plt.close(fig)
+    return out_path
+
+
 if __name__ == "__main__":
     print(plot_notched_methods())
+    print(plot_notched_methods_additive())
     for route in BASE_ROUTES:
         for m, s in headline(route).items():
             print(route, m, s)

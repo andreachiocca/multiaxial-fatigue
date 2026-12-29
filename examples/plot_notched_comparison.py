@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import math
 import sys
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -134,6 +135,7 @@ def _panel(ax, route: str, table: dict, xmax: float) -> None:
                     "outside the CAIM scope" if ratio else
                     t["reason"] if t.get("calibration_only") else
                     f"not evaluated: {t['short'] or t['reason']}")  # fmt: skip
+            text = textwrap.fill(text, 100)  # long reasons on two lines, inside the figure
             ax.text(0.01, y, text, va="center", fontsize=8.6, color=INK["muted"], style="italic")
             continue
         ax.plot([0, min(t["rms"], xmax)], [y, y], color="#d9d8d4", lw=1.2, zorder=1)

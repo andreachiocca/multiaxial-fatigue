@@ -195,9 +195,11 @@ drivers (defects, residual stresses, process parameters) differ, so each dataset
 within one production route and one material ([decision d165](docs/decision-log.md#d165)). The results
 below are all **base materials**, and wrought (En3B, 42CrMo4) and cast (EN-GJS-600) material are
 always reported **separately**, never in one statistic
-([decision d169](docs/decision-log.md#d169)). Additive (L-PBF AISI 316L) and welded (HAZ and
-weld-metal series of Braun et al. 2022) results will be calibrated and reported separately, in
-panels and tables of their own, once their FE cases exist; none is evaluated yet:
+([decision d169](docs/decision-log.md#d169)). Additive results (L-PBF AISI 316L) are calibrated
+and reported separately, in a figure of their own below; welded results (HAZ and weld-metal
+series of Braun et al. 2022) will be once their FE cases exist. En8 (Faruq & Susmel 2019) has
+no plain stress-life tests and a single axial notch series, so no notch method can be
+calibrated on it and it is listed as skipped ([decision d170](docs/decision-log.md#d170)):
 
 - **TCD, Line Method**: wrought: RMS $e_L$ = 0.10 on 57 predicted failures (mean +0.05, 95 % within a factor 3 on life); cast: calibration tests only (both EN-GJS-600 axial notches calibrate it);
 - **TCD, Point Method**: wrought: RMS $e_L$ = 0.21 on 57 predicted failures (mean +0.18, 63 % within a factor 3 on life), conservative as Susmel & Taylor found; cast: calibration tests only;
@@ -227,6 +229,17 @@ of the panel's route (large dot), per dataset (small markers) and on each method
 tests (open marker, a fit, not a prediction).
 
 ![Notched specimens: comparison of the notch methods](docs/images/notched_methods_comparison.png)
+
+**Additive, never pooled with base material** (AISI 316L made by L-PBF, Wang et al. 2021,
+calibrated on its own plain axial and torsion curves and its sharp V notch, [d170](docs/decision-log.md#d170)):
+TCD and SED have no other axial notch to predict (calibration RMS $e_L$ 0.07 for both TCD
+variants, 0.08 for SED); MWCM + TCD predicts the 75 tension-torsion failures of the three
+notches with RMS $e_L$ = 0.27 (mean -0.04, 31 % within a factor 3 on life), non-conservative on
+the 0.07 mm V notch (above all at R = 0) and conservative on the 2 and 5 mm notches at R = -1; it
+misses its own axial calibration tests (mean -0.58), as on EN-GJS-600. ECP is not evaluated:
+one axial notch geometry cannot calibrate $r_c$.
+
+![Notched specimens, additive: AISI 316L L-PBF](docs/images/notched_methods_additive.png)
 
 ## Method coverage
 

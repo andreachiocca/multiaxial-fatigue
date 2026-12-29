@@ -200,7 +200,11 @@ def test_readme_notched_comparison_follows_the_data():
                 assert t["rms"] == pytest.approx(s[method]["assessed"]["rms"], rel=1e-4)
             else:
                 assert "assessed" not in s.get(method, {})
-    (reason,) = [r["reason"] for r in read_csv("skipped.csv") if r["method"] == "ECP-CAIM"]
+    (reason,) = [
+        r["reason"]
+        for r in read_csv("skipped.csv")
+        if r["method"] == "ECP-CAIM" and r["dataset"] == "GJS600_Pedranz2023"
+    ]
     ratio = float(re.search(r"f_-1/t_-1 = ([0-9.]+)", reason).group(1))
     assert f"$f_{{-1}}/t_{{-1}}$ = {ratio:.2f} < 1" in readme
 

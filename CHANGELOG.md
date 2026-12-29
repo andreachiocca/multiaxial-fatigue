@@ -6,6 +6,29 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Notched groups: En8 and AM 316L (d170)
+
+- **En8 (wrought).** `calibration_basis = notched_only` (plain tests strain-controlled, not
+  imported). One axial notch series (sharp R1.5, 6 tests) and no torsion test: the notched-only
+  calibration of TCD, SED, MWCM + TCD and ECP cannot be done, so every method is listed as skipped
+  with that reason. `all wrought` is unchanged.
+- **AM 316L (additive, own calibration, row `all additive`).** Plain axial and torsion curves and
+  the R0.07 axial notch calibrate TCD, SED and MWCM + TCD (`m` = 0.53 by Eq. 10 from the plain
+  R = 0 curve, now also for fitted curves). Calibration RMS e_L: TCD-PM 0.065, TCD-LM 0.072, SED
+  0.083 (n = 8; no other axial notch to predict). MWCM + TCD predicts 75 tension-torsion failures
+  with RMS 0.275 (mean -0.04, 31 % within a factor 3), non-conservative on the 0.07 mm notch; it
+  misses its own calibration tests (mean -0.58). ECP skipped (one axial notch geometry). R0.07 on
+  the axisymmetric fields: bisector beyond 0.1 mm (`PROFILE_MIN_DISTANCE`), SED nodes in the new
+  `tests/data/notch/am316l_axi_sed_nodes.csv` (`extract_sed_nodes.py`: `notched_bar_axi`,
+  `--steps`, `--check-rtol`).
+- **Outputs.** Existing lines of `examples/data/notched/` byte-identical; new figure
+  `docs/images/notched_methods_additive.png` (in `generate_gallery.py`); comparison figure: long
+  skip reasons wrapped. README section, `docs/notched-data-format.md`, FE README updated; tests
+  `tests/test_notched_groups_v7.py`.
+- **FE package comment.** The EN8_R600 note "the published Kt checks it" is reworded (refuted by
+  the v7 results: FE 1.594, Peterson 1.53, published 1.72) in `cases.csv` and its four macros
+  (comments only).
+
 ### Route decisions of 28 December 2026 (d169)
 
 - **Notched summary: wrought and cast in separate rows** (maintainer, "Righe separate"). Each
