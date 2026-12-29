@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "40_Al7075_T651_ZhaoJiang_plate",
+    "kind": "workbook",
+    "material_id": "Al7075_T651_ZhaoJiang_plate"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "paper",
+      "citation": "Zhao T, Jiang Y. (2008). doi:10.1016/j.ijfatigue.2007.07.005",
+      "doi": "10.1016/j.ijfatigue.2007.07.005"
+    }
+  ],
+  "curation": {
+    "created": "2026-12-29",
+    "basis": "skeleton from the repository records (Summary, production_routes.json); statuses of the Summary values as the supplied Summary attributes them",
+    "checked_against": []
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "material_family": {
+        "value": "aluminium alloy",
+        "status": "decision",
+        "note": "d147: Summary Material class"
+      },
+      "production_route": {
+        "value": "wrought",
+        "status": "published",
+        "source": "S1: Zhao & Jiang 2008, Section 2.1 and Fig. 2"
+      },
+      "monotonic": {
+        "E": {
+          "value": 71700,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        },
+        "nu": {
+          "value": 0.306,
+          "unit": "-",
+          "status": "published",
+          "source": "S1"
+        },
+        "Su": {
+          "value": 561,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        },
+        "Sy": {
+          "value": 501,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        }
+      }
+    }
+  ],
+  "specimen_types": [
+    {
+      "id": "all",
+      "condition": "C1",
+      "geometry_ref": "all rows"
+    }
+  ],
+  "test_conditions": {}
+}

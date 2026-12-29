@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "43_Ti6Al4V_Fatemi",
+    "kind": "workbook",
+    "material_id": "Ti6Al4V_Fatemi"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "paper",
+      "citation": "Fatemi A, Molaei R, Sharifimehr S, Phan N, Shamsaei N. (2017). doi:10.1016/j.ijfatigue.2017.03.044",
+      "doi": "10.1016/j.ijfatigue.2017.03.044"
+    }
+  ],
+  "curation": {
+    "created": "2026-12-29",
+    "basis": "skeleton from the repository records (Summary, production_routes.json); statuses of the Summary values as the supplied Summary attributes them",
+    "checked_against": []
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "material_family": {
+        "value": "titanium alloy",
+        "status": "decision",
+        "note": "d147: Summary Material class"
+      },
+      "production_route": {
+        "value": "wrought",
+        "status": "published",
+        "source": "S1: Fatemi et al. 2017, Section 2.1"
+      },
+      "monotonic": {
+        "E": {
+          "value": 108200,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        },
+        "nu": {
+          "value": 0.29,
+          "unit": "-",
+          "status": "published",
+          "source": "S1"
+        },
+        "Su": {
+          "value": 1045,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        },
+        "Sy": {
+          "value": 944,
+          "unit": "MPa",
+          "status": "published",
+          "source": "S1"
+        }
+      }
+    }
+  ],
+  "specimen_types": [
+    {
+      "id": "all",
+      "condition": "C1",
+      "geometry_ref": "all rows"
+    }
+  ],
+  "test_conditions": {}
+}
