@@ -41,7 +41,7 @@ dimensionless. The plane rule is the DP itself, so the `_ext` value is identical
 
 - *Fatigue strength coefficients.* If `sigma_f` is missing from the workbook, it is estimated with
   the uniform material law $\sigma_f' = 1.5\,S_u$ (Bäumel & Seeger, as summarised by Zhao et al.,
-  2020). This estimate was developed for steels, and a warning is printed. If `tau_f` is missing,
+  2020). This estimate was developed for steels, and a warning is printed. Outside $S_u/E < 0.011$ (where $\psi = 1.375 - 125\,S_u/E \le 0$ gives $\varepsilon'_f \le 0$) the whole law is refused with `MaterialScopeError` and the model is skipped as out of scope (decision d170): `13_S65A` and `30_18Ni300_LPBF_Karolczuk`. If `tau_f` is missing,
   $\tau_f' = \sigma_f'/\sqrt3$ (von Mises); the paper gives no value.
 - *Elastic strains on imported workbooks.* The plastic terms vanish, so
 

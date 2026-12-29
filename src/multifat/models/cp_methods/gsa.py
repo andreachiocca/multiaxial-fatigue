@@ -13,7 +13,8 @@ Repository choices:
   - plastic strain = total strain - isotropic elastic strain of the stresses (E, nu); workbook
     strains are elastic, so the plastic terms vanish for imported histories;
   - missing sigma'_f is estimated as 1.5 Su (uniform material law, Zhao et al. 2020; a steel
-    relation, with a warning); missing tau'_f = sigma'_f / sqrt(3) (the paper gives no value);
+    relation, with a warning; refused with MaterialScopeError at Su/E >= 0.011, d170); missing
+    tau'_f = sigma'_f / sqrt(3) (the paper gives no value);
   - life from the shared master curve DP = A N^b instead of the strain-life curve.
 
 User guide: docs/method-guides/GSA.md.

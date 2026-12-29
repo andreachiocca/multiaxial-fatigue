@@ -1,5 +1,31 @@
 # Development continuation checkpoint
 
+## Uniform material law bound psi > 0 (branch `claude/loving-albattani-wmjkek`, d170, 29 December 2026)
+
+- **Decision (maintainer).** Bäumel & Seeger (1990) not available: bound psi > 0, i.e. Su/E < 0.011
+  (repository choice); whole law refused (sigma'_f = 1.5 Su included) with `MaterialScopeError`;
+  branch based on `origin/main` + `origin/feat/route-decisions-2026-12-28` (d169), merged.
+- **Changed.** `models/utils/fatigue_estimation.py` (bound, `UML_STEEL_SU_E_MAX`, `Repository
+  choices:`), `cli/calibrate.py` (records epsilon_f, c_fat, gamma_f, c0 as unidentified with the
+  reason), `eval/material_fits.py`, GSA/LIU2021 docstrings, guides GSA/LIU2021/MMCCM,
+  `docs/method-audit.md`, d170, CHANGELOG, `tools/generate_workbook_docs.py` (+ regenerated
+  `docs/workbook-format.md`), additive-page text in `examples/build_additive_results.py`; test
+  `tests/test_uniform_material_law.py`.
+- **Affected.** `13_S65A` (Su/E 0.0122; GSA and LIU2021 leave its limit block of the homepage
+  ranking) and `30_18Ni300_LPBF_Karolczuk` (0.0111; GSA, LIU2021 leave the additive table, MMCCM
+  skipped for missing constants).
+- **Checks.** Focused tests 3672 passed, 0 failed (uniform material law, material class, method
+  audit and guides, notation, calibration, overlays, `tests/methods`); black, ruff, both generators
+  `--check`, `check_docs` pass.
+- **UNTESTED / NOT DONE.** Regression snapshot NOT run: the baseline run was interrupted before
+  writing its manifest. Additive outputs (`examples/data/additive/`, `docs/additive-results.md`) and
+  the homepage ranking NOT regenerated, so `build_additive_results.py --check` and the ranking check
+  are expected to fail until then. Full suite not run. Do not merge before these.
+- **Exact next action.** `regression_snapshot.py run` on the merge base f53b822 (worktree) and on this
+  branch; rebuild the additive table from the branch snapshot's
+  `pipeline/30_18Ni300_LPBF_Karolczuk`; rebuild the ranking (S65A cells); `compare`; full suite;
+  update this section.
+
 ## Notched FE v7 results: En8 and AM 316L (branch `feat/fe-notched-v7-results`, 28 December 2026)
 
 - **Runs.** The maintainer ran the 24 jobs; their zips were extracted under the scratchpad, not

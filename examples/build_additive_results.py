@@ -140,10 +140,11 @@ def markdown(table: pd.DataFrame, skipped: list[dict]) -> str:
         "",
         "Methods with calibrated plane constants (FS, FIN, LI, MSWT, MGSE_ZHU) are scored on fewer",
         "tests: their calibration also uses the R = -1 torsion failures, which are then design",
-        "tests, not assessed. The workbook gives no strain-life constants; the uniform material law",
-        "estimate of the Manson-Coffin terms is negative here ($\\psi = 1.375 - 125\\,S_u/E < 0$ at",
-        "$S_u/E = 0.011$), so the native life of MMCCM is zero on every test and it is not scored",
-        "(an open issue of the estimate's range, not of the data).",
+        "tests, not assessed. The workbook gives no strain-life constants, and the uniform material",
+        "law is refused here: at $S_u/E = 0.0111 \\ge 0.011$ it would give",
+        "$\\psi = 1.375 - 125\\,S_u/E < 0$, hence $\\varepsilon'_f < 0$ (decision d170). MMCCM is",
+        "therefore skipped for missing strain-life constants, and GSA and LIU2021, which would take",
+        "$\\sigma'_f = 1.5\\,S_u$ from the same law, are out of scope.",
         "",
     ]
     for material in MATERIALS:

@@ -6,6 +6,18 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
 
 ## [Unreleased] (carry-forward of October 2026)
 
+### Uniform material law refused at Su/E >= 0.011 (28 December 2026, d170)
+
+- **Bound.** `estimate_axial_fatigue_props_uniform_material_law` raises `MaterialScopeError` at
+  Su/E >= 1.375/125 = 0.011, where psi = 1.375 - 125 Su/E <= 0 gives epsilon'_f <= 0. The original
+  Bäumel & Seeger (1990) range could not be checked (source not available), so the bound psi > 0
+  is a repository choice (`Repository choices:` of `fatigue_estimation.py`, `docs/method-audit.md`).
+- **Whole law.** sigma'_f = 1.5 Su is refused too: GSA and LIU2021 are out of scope where they would
+  need the estimate; the calibration records epsilon_f, c_fat, gamma_f, c0 as unidentified with the
+  reason, so MMCCM is skipped instead of returning a native life of 0.
+- **Affected.** `13_S65A` (Su/E 0.0122) and `30_18Ni300_LPBF_Karolczuk` (0.0111) only.
+- **Tests.** `tests/test_uniform_material_law.py`.
+
 ### Notched FE package v7 results: En8 and AM 316L (28 December 2026)
 
 - **Runs.** The maintainer ran the 24 jobs of package v7 (ANSYS 2025 R2). All completed without

@@ -27,7 +27,8 @@ An optional column `Material class` declares the material family: `steel`, `cast
 `aluminium alloy`, `titanium alloy` or `other` (one value for the whole Summary). The
 uniform material law, implemented in its steel form, estimates missing strain-life
 constants only for `steel` or an undeclared class; for another class no estimate is made
-and the models that need it are skipped (issue #176).
+and the models that need it are skipped (issue #176). Nor is it used at Su/E >= 0.011, where
+it would give epsilon_f <= 0: the models that need it are then out of scope (d170).
 
 | Parameter | Header contains | Required at load |
 |---|---|---|

@@ -1087,3 +1087,27 @@ ledgers.
   4. Production-route audit, open question: no source in the repository states the product of `1_Ti6Al4V_Meneghetti`, `15_Ti6Al4V_Berto` or `8_AISI316L` (titles and abstracts name Ti-6Al-4V grade 5 bars and specimens, no additive process; Janssens: SA-312 tube only). Their entries stay "to be confirmed"; `production_routes.json` is unchanged.
 * **Rationale:** cast iron fails from casting defects and wrought steel from the matrix, so a statistic over both mixes failure mechanisms as the additive and welded rule (d165, d166) does; an additive table evaluated on itself measures how each criterion fits that material without borrowing constants from another route.
 * **Effect:** notched: only the cross-group rows change; every per-group row, `predictions.csv`, `calibration.csv`, `skipped.csv` and `ecp_scatter_surface.csv` are byte-identical. The former `all` rows split as follows (assessed RMS e_L, n): TCD-LM, TCD-PM and SED unchanged (all predicted tests are wrought; 0.103/57, 0.209/57, 0.098/18), their calibration rows split into wrought (n 37, 37, 19) and cast (n 17 each); MWCM + TCD 0.454 (167) becomes wrought 0.177 (91) and cast 0.644 (76), its calibration row is cast only (29); ECP-SWT, ECP-FIN and ECP-FS become `all cast` with the same numbers (EN-GJS-600 only). Plain workbooks: no output changes (the ranking code gained a route argument whose default is the ranking route; no workbook, overlay or model changed; no regression snapshot needed). The additive table is new.
+
+### d170
+* **Date:** 2026-12-28
+* **Topic:** validity bound of the uniform material law (steel form): psi > 0
+* **Status:** Active
+* **Decision (maintainer, 28 December 2026):** the steel form of the uniform material law
+  (`multifat.models.utils.fatigue_estimation`: sigma'_f = 1.5 Su, b = -0.087,
+  epsilon'_f = 0.59 psi, c = -0.58, psi = 1.375 - 125 Su/E for Su/E > 0.003) is refused at
+  Su/E >= 1.375/125 = 0.011, where psi <= 0 gives epsilon'_f <= 0 and gamma'_f = sqrt(3) epsilon'_f <= 0.
+  1. Source: the original (Bäumel & Seeger 1990, Materials Data for Cyclic Loading, Supplement 1)
+     is not available to the repository ("Unavailable: use psi > 0"), so a validity range stated
+     there could not be checked; the bound is mathematical, a repository choice.
+  2. Scope: the whole law is refused ("Whole law"), sigma'_f = 1.5 Su included, so GSA (sigma'_f) and
+     LIU2021 (tau'_f = sigma'_f/sqrt(3)) are skipped where they would need it, not only the
+     psi-dependent epsilon'_f, gamma'_f.
+  3. Error: `MaterialScopeError` (eligibility `out_of_scope`). The calibration
+     (`cli/calibrate.py`) catches it and records epsilon_f, c_fat, gamma_f, c0 under `unidentified`
+     with the reason, so MMCCM is skipped for missing constants instead of returning Nf_native = 0.
+* **Rationale:** a negative epsilon'_f has no strain-life meaning; running criteria on it produced
+  plausible-looking but invalid results (MMCCM native life 0 on every 18Ni300 test).
+* **Affected workbooks:** `13_S65A` (Su/E = 2467/202000 = 0.0122, fatigue-limit dataset of the
+  homepage ranking: GSA and LIU2021 leave its limit block) and `30_18Ni300_LPBF_Karolczuk`
+  (2004/180000 = 0.0111, additive table of d169). Every other workbook has Su/E <= 0.0099 or gives
+  sigma_f and epsilon_f itself.

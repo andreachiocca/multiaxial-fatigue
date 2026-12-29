@@ -55,7 +55,7 @@ At $\rho = 1$ (reversed uniaxial loading) and $\rho = 0$ (reversed torsion), Eqs
 No MMCCM-specific constant is calibrated (`CALIBRATED_OPTIONAL` has no `MMCCM` entries), and `multifat-run` uses the constants of the workbook (or of `--constants`) only. `multifat-pipeline` fills the required constants the workbook lacks, writing them to `<MATERIAL>_calibration.json` (`eval/material_fits.py`, called by `cli/calibrate.py`):
 
 - $\sigma'_f$, $b$ and $\tau'_f$, $b_0$ from Basquin fits on the workbook's fully reversed tension and torsion tests, each kept only if identifiable (at least 5 tests, at least one decade of life, slope beyond two standard errors); the tests behind a fitted constant become design points (Flag = 0);
-- $\varepsilon'_f$, $c$, $\gamma'_f = \sqrt{3}\,\varepsilon'_f$, $c_0 = c$ as Uniform Material Law estimates (steel form, from the tensile strength and $E$), always recorded as estimates because elastic high-cycle data cannot identify them.
+- $\varepsilon'_f$, $c$, $\gamma'_f = \sqrt{3}\,\varepsilon'_f$, $c_0 = c$ as Uniform Material Law estimates (steel form, from the tensile strength and $E$), always recorded as estimates because elastic high-cycle data cannot identify them. At $S_u/E \ge 0.011$ the law would give $\varepsilon'_f \le 0$, so no estimate is made and the reason is recorded under `unidentified` (decision d170); MMCCM is then skipped for the missing constants (`13_S65A`, `30_18Ni300_LPBF_Karolczuk`, where it previously returned a native life of 0 on every test).
 
 If a constant is still missing, the model is skipped with the reason.
 

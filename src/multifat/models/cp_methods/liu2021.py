@@ -12,7 +12,8 @@ Repository choices:
   - Δγ_max is the shear strain range on the candidate plane.
   - Δε is taken here as the normal strain range on the same plane.
   - τ'_f is the shear fatigue strength coefficient. If not provided, it is
-    derived from axial fatigue properties using von Mises relations.
+    derived from axial fatigue properties using von Mises relations; the uniform
+    material law behind them is refused with MaterialScopeError at Su/E >= 0.011 (d170).
   - Plane selection follows the paper's definition: maximum shear strain plane.
 """
 

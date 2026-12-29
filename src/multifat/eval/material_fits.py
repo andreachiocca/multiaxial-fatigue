@@ -192,7 +192,8 @@ def strain_life_fill(Su: float | None, E: float | None, material_class: str | No
 
     Empty for a material declared as another class than steel (issue #176): the steel form
     does not apply there and no other form is implemented. An undeclared class keeps the
-    steel form.
+    steel form. Raises ``MaterialScopeError`` at Su/E >= 0.011, where the law gives
+    epsilon'_f <= 0 (decision d170).
     """
     if Su is None or E is None or material_class not in (None, "steel"):
         return {}

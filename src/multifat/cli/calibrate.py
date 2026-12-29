@@ -54,6 +54,7 @@ import numpy as np
 from multifat.imp import experimental_data as exp
 from multifat.imp.experimental_data import DESIGN_RTOL_R, design_test_ratio, is_design_test
 from multifat.planes.sampling import dcmesh_xyz, gentang
+from multifat.models.errors import MaterialScopeError
 from multifat.eval.evaluator import (
     NEEDS_TAU_MAX,
     PlaneSet,
@@ -938,7 +939,13 @@ def calibrate_workbook(
             )
         su, E = props["Tensile_strength_MPa"], props["E_MPa"]
         material_class = props.get("material_class")
-        for name, value in (strain_life_fill(su, E, material_class) if has_elastic else {}).items():
+        try:
+            fill = strain_life_fill(su, E, material_class) if has_elastic else {}
+        except MaterialScopeError as exc:  # Su/E >= 0.011: epsilon'_f <= 0 (decision d170)
+            fill = {}
+            for name in ("epsilon_f", "c_fat", "gamma_f", "c0"):
+                out.setdefault("unidentified", {})[name] = f"no estimate: {exc}"
+        for name, value in fill.items():
             out["params"][name] = value
             out["source"][name] = "uniform material law estimate (steel), not identifiable"
         if has_elastic and material_class not in (None, "steel"):

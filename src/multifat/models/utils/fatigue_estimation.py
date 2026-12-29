@@ -21,6 +21,16 @@ These relations were developed for steels. They are the fallback when the workbo
 does not provide fatigue properties, with a warning, for a material declared as steel
 or whose class is not declared (Summary column "Material class"); a material declared
 as another class gets no estimate (issue #176).
+
+Repository choices:
+  - Validity bound psi > 0, i.e. sigma_u/E < 1.375/125 = 0.011 (decision d170). The original
+    source (Baumel & Seeger 1990, Materials Data for Cyclic Loading, Supplement 1) is not
+    available to the repository, so no validity range stated there could be checked; the bound
+    is mathematical: at sigma_u/E >= 0.011 the psi line gives epsilon'_f <= 0 (and gamma'_f <= 0),
+    which no strain-life curve admits. Outside it the whole law is refused, sigma'_f = 1.5 sigma_u
+    included, with ``MaterialScopeError``: the models that would run on the estimate are reported
+    as out of scope instead of running on invalid constants. Affected workbooks (sigma_u/E):
+    13_S65A (0.0122) and 30_18Ni300_LPBF_Karolczuk (0.0111).
 """
 
 from __future__ import annotations
@@ -29,6 +39,11 @@ from dataclasses import dataclass
 from typing import Mapping
 import math
 import warnings
+
+from multifat.models.errors import MaterialScopeError
+
+# psi = 1.375 - 125 sigma_u/E reaches 0 here: epsilon'_f <= 0 at and above (decision d170).
+UML_STEEL_SU_E_MAX = 1.375 / 125.0
 
 
 @dataclass(frozen=True)
@@ -48,11 +63,23 @@ class ShearFatigueProps:
 
 
 def estimate_axial_fatigue_props_uniform_material_law(*, Su: float, E: float) -> AxialFatigueProps:
-    """Estimate (σ'_f, ε'_f, b, c) from Su and E (no hardness)."""
+    """Estimate (σ'_f, ε'_f, b, c) from Su and E (no hardness).
+
+    Raises
+    ------
+    MaterialScopeError
+        If Su/E >= 1.375/125 = 0.011, where psi <= 0 would give epsilon'_f <= 0 (decision d170).
+    """
     Su = float(Su)
     E = float(E)
     if Su <= 0 or E <= 0:
         raise ValueError(f"Su and E must be > 0. Got Su={Su}, E={E}")
+    if Su / E >= UML_STEEL_SU_E_MAX:
+        raise MaterialScopeError(
+            f"uniform material law (steel form) outside its range: Su/E = {Su / E:.5f} >= "
+            f"{UML_STEEL_SU_E_MAX:.3f} gives psi = 1.375 - 125 Su/E <= 0, so epsilon'_f <= 0 "
+            f"(Su = {Su:g} MPa, E = {E:g} MPa; decision d170)"
+        )
 
     sigma_f = 1.5 * Su
     b = -0.087
