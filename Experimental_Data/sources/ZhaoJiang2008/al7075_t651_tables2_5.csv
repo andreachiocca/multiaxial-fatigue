@@ -1,0 +1,211 @@
+# Zhao T, Jiang Y. Fatigue of 7075-T651 aluminum alloy. Int J Fatigue 30 (2008) 834-849, doi:10.1016/j.ijfatigue.2007.07.005 (paywalled: the PDF is not in the repository; SHA-256 of the copy supplied by the maintainer deddd7c58da77a675cb15b02ad6b7e019299050d73b42f270ca1649d4a7e5f9e, 16 pages).
+# Tables 2-5 (pp. 838-840), every row. The text layer prints the minus sign as a control character (0x02); every sign was read from it and checked on the page images (300 dpi).
+# Section 2.1 (pp. 835-836): "the cold-rolled materials were acquired commercially in different stocks"; Fig. 2 shows "the three batches": plate (dog-bone plate specimens, 4.8 mm thick, 0 and 90 deg to the rolling direction), 25.4 mm bar (solid cylindrical specimens TorSxx, Fig. 1b-c) and 38 mm bar (thin-walled tubes Tuxx, Fig. 1d; microstructure "practically identical" to the 25.4 mm bar). batch: plate_0deg, plate_90deg, bar25, tube38.
+# Table 1 (p. 837): E 71.7 GPa, G 27.5 GPa, nu 0.306, sigma_0.2 501 MPa, Su 561 MPa, elongation 9.7 %, RA 29.1 %, true shear fracture stress 379 MPa and strain 0.384 (monotonic tests; the batch is not stated; the torsion values on the solid shaft of Fig. 1c).
+# Stresses in MPa; strain_a_pct and gamma_a_pct in %; stress and strain values taken at about 50 % of the life (p. 837). sigma_m of Table 4 is the static axial stress. Table 5 has no mean (fully reversed); path c proportional, d circular (90 deg) in the epsilon - gamma/sqrt(3) plane, e and f with the torsion frequency 2 and 4 times the axial one (Fig. 4).
+# Life: uniaxial specimens to complete failure; tubes at a 10 % drop of the stress amplitude or a visible crack (p. 837). N with '>' = run-out. Specimen _1 = run-out, _2 = the same specimen re-tested at a much higher amplitude (notes of Tables 2, 4 and 5).
+# Table 2 prints 0-55 twice (b, left: 3.92 %, 7 cycles; b, right: run-out at sigma_m 435.8 MPa): two tests, label kept, told apart by their row.
+# Table 3b: two-step compression-compression then R = 0 at 100 MPa (p. 841); step II follows step I on the same specimen.
+# crack_deg: observed cracking direction theta (Tables 4-5; empty for run-outs and uniaxial tests). imported: the workbook that holds the row (empty: not imported, reason in 'note'). Transcribed 28 December 2026 (multifat).
+table,batch,spec,step,path,strain_a_pct,gamma_a_pct,sigma_a,sigma_m,tau_a,tau_m,f_axial,f_torsion,N,runout,crack_deg,imported,note
+2,bar25,TorS43,,uniaxial,3.09,,630.8,-0.2,0,0,0.125,,25,no,,bar,
+2,bar25,TorS37,,uniaxial,0.51,,361.6,-3.6,0,0,1,,9112,no,,bar,
+2,bar25,TorS45_2,,uniaxial,2.55,,614.0,-2.3,0,0,0.125,,58,no,,bar,re-tested specimen: second step after the run-out _1 of the same specimen
+2,bar25,TorS32,,uniaxial,0.42,,299.6,1.5,0,0,1,,27011,no,,bar,
+2,bar25,TorS41,,uniaxial,2.02,,592.9,-3.3,0,0,0.125,,73,no,,bar,
+2,bar25,TorS33,,uniaxial,0.34,,240.0,1.1,0,0,2,,99287,no,,bar,
+2,bar25,TorS44,,uniaxial,1.53,,567.5,-5.2,0,0,0.25,,125,no,,bar,
+2,bar25,TorS38,,uniaxial,0.28,,200.2,0.6,0,0,6,,919687,no,,bar,
+2,bar25,TorS39_2,,uniaxial,1.23,,555.2,-7.8,0,0,0.25,,194,no,,bar,re-tested specimen: second step after the run-out _1 of the same specimen
+2,bar25,TorS34_1,,uniaxial,0.21,,150.0,0.4,0,0,10,,1063477,yes,,bar,
+2,bar25,TorS40,,uniaxial,1.02,,533.8,-7.2,0,0,0.25,,390,no,,bar,
+2,bar25,TorS45_1,,uniaxial,0.30,,214.9,1.0,0,0,10,,1090639,yes,,bar,
+2,bar25,TorS34_2,,uniaxial,0.81,,512.2,-7.3,0,0,0.25,,794,no,,bar,re-tested specimen: second step after the run-out _1 of the same specimen
+2,bar25,TorS39_1,,uniaxial,0.29,,210.1,1.4,0,0,10,,1108763,yes,,bar,
+2,bar25,TorS36,,uniaxial,0.72,,485.5,8.9,0,0,0.5,,917,no,,bar,
+2,bar25,TorS35,,uniaxial,0.56,,400.1,2.8,0,0,0.5,,3073,no,,bar,
+2,bar25,TorS42,,uniaxial,0.49,,349.7,2.1,0,0,1,,7144,no,,bar,
+2,plate_0deg,0-56,,uniaxial,4.00,,627.5,3.5,0,0,0.075,,5,no,,plate,
+2,plate_0deg,0-17,,uniaxial,0.29,,210.2,15.5,0,0,10,,109557,no,,plate,
+2,plate_0deg,0-55,,uniaxial,3.92,,625.2,5.7,0,0,0.1,,7,no,,plate,label printed twice in Table 2b: left column
+2,plate_0deg,0-12,,uniaxial,0.27,,191.4,0.7,0,0,10,,116333,no,,plate,
+2,plate_0deg,0-53,,uniaxial,2.92,,600.1,-1.3,0,0,0.1,,14,no,,plate,
+2,plate_0deg,0-41,,uniaxial,0.22,,157.0,0.7,0,0,5,,182900,no,,plate,
+2,plate_0deg,0-52,,uniaxial,2.43,,584.5,-2.9,0,0,0.125,,15,no,,plate,
+2,plate_0deg,0-28,,uniaxial,0.24,,167.4,0.6,0,0,10,,624994,no,,plate,
+2,plate_0deg,0-51,,uniaxial,2.44,,583.8,-1.8,0,0,0.25,,34,no,,plate,
+2,plate_0deg,0-29,,uniaxial,0.21,,154.1,-0.1,0,0,10,,1079668,no,,plate,
+2,plate_0deg,0-34,,uniaxial,1.53,,537.9,-4.3,0,0,0.25,,45,no,,plate,
+2,plate_0deg,0-25,,uniaxial,0.40,,268.1,268.2,0,0,2,,5275,no,,plate,
+2,plate_0deg,0-39,,uniaxial,1.23,,528.4,-8.7,0,0,0.25,,112,no,,plate,
+2,plate_0deg,0-19,,uniaxial,0.41,,284.7,221.3,0,0,2,,6144,no,,plate,
+2,plate_0deg,0-32,,uniaxial,1.02,,511.5,-9.3,0,0,0.25,,200,no,,plate,
+2,plate_0deg,0-23,,uniaxial,0.40,,280.1,159.9,0,0,2,,12288,no,,plate,
+2,plate_0deg,0-57,,uniaxial,0.91,,509.5,-13.2,0,0,0.5,,415,no,,plate,
+2,plate_0deg,0-22,,uniaxial,0.32,,220.1,220.0,0,0,2,,17885,no,,plate,
+2,plate_0deg,0-33,,uniaxial,0.82,,493.2,-7.4,0,0,0.5,,512,no,,plate,
+2,plate_0deg,0-21,,uniaxial,0.29,,200.5,200.5,0,0,5,,34956,no,,plate,
+2,plate_0deg,0-10,,uniaxial,0.71,,489.3,0.2,0,0,0.5,,945,no,,plate,
+2,plate_0deg,0-24,,uniaxial,0.25,,177.6,177.7,0,0,5,,54680,no,,plate,
+2,plate_0deg,0-18,,uniaxial,0.65,,488.4,-39.0,0,0,0.5,,713,no,,plate,
+2,plate_0deg,0-20,,uniaxial,0.21,,146.6,146.6,0,0,10,,209237,no,,plate,
+2,plate_0deg,0-03,,uniaxial,0.60,,434.5,-36.0,0,0,1,,3357,no,,plate,
+2,plate_0deg,0-27,,uniaxial,0.19,,133.0,133.1,0,0,10,,1075867,no,,plate,
+2,plate_0deg,0-16,,uniaxial,0.61,,435.7,73.0,0,0,1,,2055,no,,plate,
+2,plate_0deg,0-26,,uniaxial,0.17,,118.7,118.7,0,0,10,,1283726,yes,,plate,
+2,plate_0deg,0-36,,uniaxial,0.64,,455.5,-5.8,0,0,1,,2635,no,,plate,
+2,plate_0deg,0-67,,uniaxial,0.19,,143.9,240.4,0,0,10,,79324,no,,plate,
+2,plate_0deg,0-05,,uniaxial,0.46,,333.2,-22.2,0,0,2,,9010,no,,plate,
+2,plate_0deg,0-69,,uniaxial,0.67,,455.5,54.2,0,0,1,,871,no,,plate,
+2,plate_0deg,0-01,,uniaxial,0.51,,368.8,-54.4,0,0,1,,11504,no,,plate,
+2,plate_0deg,0-68,,uniaxial,0.58,,404.0,103.8,0,0,1,,1045,no,,plate,
+2,plate_0deg,0-15,,uniaxial,0.41,,301.8,39.1,0,0,5,,22121,no,,plate,
+2,plate_0deg,0-70,,uniaxial,0.50,,353.7,152.5,0,0,2,,2862,no,,plate,
+2,plate_0deg,0-38,,uniaxial,0.42,,299.3,1.3,0,0,4,,27788,no,,plate,
+2,plate_0deg,0-71,,uniaxial,0.29,,203.2,303.5,0,0,5,,7315,no,,plate,
+2,plate_0deg,0-04,,uniaxial,0.42,,299.3,-34.4,0,0,5,,40930,no,,plate,
+2,plate_0deg,0-73,,uniaxial,0.22,,153.0,354.8,0,0,10,,14782,no,,plate,
+2,plate_0deg,0-31,,uniaxial,0.37,,262.4,1.2,0,0,5,,47740,no,,plate,
+2,plate_0deg,0-72,,uniaxial,0.17,,121.7,384.6,0,0,10,,24979,no,,plate,
+2,plate_0deg,0-06,,uniaxial,0.36,,258.1,1.2,0,0,10,,55470,no,,plate,
+2,plate_0deg,0-54,,uniaxial,0.16,,108.4,497.5,0,0,5,,11639,no,,plate,
+2,plate_0deg,0-07,,uniaxial,0.31,,222.1,1.0,0,0,10,,51717,no,,plate,
+2,plate_0deg,0-59,,uniaxial,0.11,,75.7,432.1,0,0,10,,245801,no,,plate,
+2,plate_0deg,0-35,,uniaxial,0.31,,222.0,1.1,0,0,5,,58666,no,,plate,
+2,plate_0deg,0-55,,uniaxial,0.10,,70.7,435.8,0,0,10,,1608028,yes,,plate,label printed twice in Table 2b: right column
+2,plate_90deg,90-69,,uniaxial,3.51,,633.7,-5.3,0,0,0.125,,4,no,,plate,
+2,plate_90deg,90-31,,uniaxial,0.23,,161.9,0.5,0,0,10,,1450963,yes,,plate,
+2,plate_90deg,90-41,,uniaxial,0.97,,515.9,-15.2,0,0,0.5,,175,no,,plate,
+2,plate_90deg,90-30,,uniaxial,0.22,,155.3,0.4,0,0,10,,1117723,yes,,plate,
+2,plate_90deg,90-37,,uniaxial,1.07,,522.1,-14.3,0,0,0.25,,232,no,,plate,
+2,plate_90deg,90-24,,uniaxial,0.40,,268.1,268.0,0,0,2,,4012,no,,plate,
+2,plate_90deg,90-39,,uniaxial,0.72,,478.8,-14.6,0,0,1,,759,no,,plate,
+2,plate_90deg,90-19,,uniaxial,0.42,,293.1,92.4,0,0,2,,20691,no,,plate,
+2,plate_90deg,90-09,,uniaxial,0.77,,497.2,-21.7,0,0,0.5,,788,no,,plate,
+2,plate_90deg,90-21,,uniaxial,0.32,,222.2,221.9,0,0,2,,20306,no,,plate,
+2,plate_90deg,90-13,,uniaxial,0.70,,486.0,-7.4,0,0,0.5,,884,no,,plate,
+2,plate_90deg,90-22,,uniaxial,0.29,,200.5,200.4,0,0,5,,25645,no,,plate,
+2,plate_90deg,90-17,,uniaxial,0.73,,492.7,11.5,0,0,0.5,,1212,no,,plate,
+2,plate_90deg,90-23,,uniaxial,0.25,,175.9,175.9,0,0,5,,45294,no,,plate,
+2,plate_90deg,90-40,,uniaxial,0.62,,439.9,3.2,0,0,2,,1265,no,,plate,
+2,plate_90deg,90-25,,uniaxial,0.25,,175.7,175.8,0,0,5,,45967,no,,plate,
+2,plate_90deg,90-06,,uniaxial,0.62,,444.0,-9.9,0,0,2,,1880,no,,plate,
+2,plate_90deg,90-26,,uniaxial,0.19,,133.0,133.0,0,0,10,,196177,no,,plate,
+2,plate_90deg,90-15,,uniaxial,0.67,,473.7,-17.6,0,0,1,,2268,no,,plate,
+2,plate_90deg,90-28,,uniaxial,0.18,,127.2,127.3,0,0,10,,210014,no,,plate,
+2,plate_90deg,90-18,,uniaxial,0.47,,395.9,-44.7,0,0,1,,2299,no,,plate,
+2,plate_90deg,90-20,,uniaxial,0.21,,147.7,147.6,0,0,10,,227619,no,,plate,
+2,plate_90deg,90-02,,uniaxial,0.53,,378.3,-31.3,0,0,2,,4429,no,,plate,
+2,plate_90deg,90-34,,uniaxial,0.18,,122.8,122.8,0,0,10,,716425,no,,plate,
+2,plate_90deg,90-42,,uniaxial,0.52,,370.2,2.7,0,0,4,,9035,no,,plate,
+2,plate_90deg,90-29,,uniaxial,0.18,,124.8,124.8,0,0,10,,932194,no,,plate,
+2,plate_90deg,90-07,,uniaxial,0.42,,300.1,-19.6,0,0,5,,18120,no,,plate,
+2,plate_90deg,90-27,,uniaxial,0.17,,120.1,120.1,0,0,10,,1271590,yes,,plate,
+2,plate_90deg,90-14,,uniaxial,0.48,,349.3,-16.9,0,0,5,,21053,no,,plate,
+2,plate_90deg,90-35,,uniaxial,0.17,,121.2,121.3,0,0,10,,1415524,no,,plate,
+2,plate_90deg,90-08,,uniaxial,0.36,,259.9,1.3,0,0,10,,40443,no,,plate,
+2,plate_90deg,90-58,,uniaxial,1.12,,557.7,69.0,0,0,0.25,,17,no,,plate,
+2,plate_90deg,90-03,,uniaxial,0.35,,250.0,1.2,0,0,10,,42650,no,,plate,
+2,plate_90deg,90-59,,uniaxial,0.96,,549.2,95.5,0,0,0.25,,22,no,,plate,
+2,plate_90deg,90-10,,uniaxial,0.32,,222.6,1.0,0,0,10,,104240,no,,plate,
+2,plate_90deg,90-60,,uniaxial,0.72,,507.3,129.4,0,0,0.25,,405,no,,plate,
+2,plate_90deg,90-16,,uniaxial,0.32,,228.3,-12.5,0,0,10,,164041,no,,plate,
+2,plate_90deg,90-61,,uniaxial,0.46,,323.5,282.9,0,0,2,,1674,no,,plate,
+2,plate_90deg,90-12,,uniaxial,0.28,,190.6,0.7,0,0,10,,131072,no,,plate,
+2,plate_90deg,90-62,,uniaxial,0.31,,218.1,390.0,0,0,5,,3649,no,,plate,
+2,plate_90deg,90-38,,uniaxial,0.22,,161.6,0.1,0,0,5,,394116,no,,plate,
+2,plate_90deg,90-53,,uniaxial,0.15,,101.8,405.8,0,0,10,,28813,no,,plate,
+2,plate_90deg,90-32,,uniaxial,0.24,,173.7,0.4,0,0,10,,625893,no,,plate,
+2,plate_90deg,90-52,,uniaxial,0.12,,82.0,425.5,0,0,10,,141596,no,,plate,
+2,plate_90deg,90-66,,uniaxial,0.21,,144.8,-0.8,0,0,10,,865205,no,,plate,
+2,plate_90deg,90-55,,uniaxial,0.13,,91.9,413.7,0,0,10,,233252,no,,plate,
+2,plate_90deg,90-33,,uniaxial,0.23,,168.4,0.6,0,0,10,,1091584,no,,plate,
+3a,plate_0deg,0-74,,uniaxial,0.55,,397.0,-96.9,0,0,2,,6513,no,,plate,
+3a,plate_0deg,0-66,,uniaxial,0.35,,313.1,-278.8,0,0,10,,464808,no,,plate,
+3a,plate_0deg,0-76,,uniaxial,0.48,,347.4,-147.0,0,0,5,,18217,no,,plate,
+3a,plate_90deg,90-51,,uniaxial,0.27,,198.7,-99.9,0,0,10,,368183,no,,plate,
+3a,plate_0deg,0-75,,uniaxial,0.41,,297.1,-197.0,0,0,5,,115601,no,,plate,
+3a,plate_90deg,90-56,,uniaxial,0.40,,295.5,-246.4,0,0,10,,405747,no,,plate,
+3a,plate_0deg,0-58,,uniaxial,0.40,,310.2,-262.6,0,0,10,,212001,no,,plate,
+3a,plate_90deg,90-63,,uniaxial,0.38,,316.3,-285.6,0,0,10,,429914,no,,plate,
+3a,plate_0deg,0-77,,uniaxial,0.34,,249.2,-148.2,0,0,10,,222563,no,,plate,
+3a,plate_90deg,90-64,,uniaxial,0.40,,315.0,-292.1,0,0,10,,565104,no,,plate,
+3a,plate_0deg,0-60,,uniaxial,0.38,,278.6,-215.0,0,0,10,,226682,no,,plate,
+3a,plate_90deg,90-57,,uniaxial,0.37,,273.3,-223.5,0,0,10,,603299,no,,plate,
+3a,plate_0deg,0-61,,uniaxial,0.32,,237.5,-161.6,0,0,10,,288283,no,,plate,
+3a,plate_90deg,90-65,,uniaxial,0.38,,315.3,-297.6,0,0,10,,696820,no,,plate,
+3a,plate_0deg,0-64,,uniaxial,0.31,,228.3,-169.1,0,0,10,,291220,no,,plate,
+3a,plate_90deg,90-72,,uniaxial,0.39,,300.9,-302.1,0,0,10,,750172,no,,plate,
+3a,plate_0deg,0-65,,uniaxial,0.41,,305.0,-268.1,0,0,10,,383667,no,,plate,
+3a,plate_90deg,90-68,,uniaxial,0.39,,307.0,-298.2,0,0,10,,1098940,no,,plate,
+3a,plate_0deg,0-63,,uniaxial,0.37,,274.0,-221.5,0,0,10,,406747,no,,plate,
+3b,plate_90deg,90-67,I,uniaxial,0.41,,305.3,-291.1,0,0,10,,498374,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-67,II,uniaxial,,,100.0,100.0,0,0,10,,62,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-71,I,uniaxial,0.42,,301.4,-292.6,0,0,10,,472623,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-71,II,uniaxial,,,100.0,100.0,0,0,10,,52,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-73,I,uniaxial,0.38,,300.8,-310.3,0,0,10,,802796,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-73,II,uniaxial,,,100.0,100.0,0,0,1,,419,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-74,I,uniaxial,0.38,,292.2,-311.8,0,0,10,,880885,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-74,II,uniaxial,,,100.0,100.0,0,0,10,,1926,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-75,I,uniaxial,0.44,,289.3,-300.3,0,0,10,,397716,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-75,II,uniaxial,,,100.0,100.0,0,0,10,,15473,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-77,I,uniaxial,0.40,,298.3,-299.2,0,0,10,,375132,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-77,II,uniaxial,,,100.0,100.0,0,0,10,,3198,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-78,I,uniaxial,0.36,,274.4,-322.1,0,0,10,,982635,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,plate_90deg,90-78,II,uniaxial,,,100.0,100.0,0,0,1,,19335,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS21,I,uniaxial,0.41,,308.1,-318.4,0,0,10,,1000000,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS21,II,uniaxial,,,100.0,100.0,0,0,10,,29831,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS22,I,uniaxial,0.42,,307.4,-317.2,0,0,10,,2000000,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS22,II,uniaxial,,,100.0,100.0,0,0,10,,23867,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS23,I,uniaxial,0.39,,285.8,-290.4,0,0,10,,1371663,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS23,II,uniaxial,,,100.0,100.0,0,0,10,,15353,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS24,I,uniaxial,0.39,,288.9,-283.5,0,0,10,,2781162,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+3b,bar25,TorS24,II,uniaxial,,,100.0,100.0,0,0,10,,49221,no,,,two-step test: step II follows step I on the same specimen (not a single load history); step I ended with damage revealed by step II
+4,tube38,Tu31_2,,a,,1.97,0,0,335.2,0,,0.25,152,no,90,tube,re-tested specimen: second step after the run-out _1 of the same specimen
+4,tube38,Tu18,,a,,1.73,0,0,340.0,0,,0.25,209,no,90,tube,
+4,tube38,Tu17,,a,,1.21,0,0,315.7,0,,0.5,670,no,5,tube,
+4,tube38,Tu42_2,,a,,1.07,0,0,286.6,0,,0.5,1807,no,90,tube,"re-tested specimen: second step after the run-out Tu42_1 (Table 4b, static axial stress -296.4 MPa)"
+4,tube38,Tu35,,a,,0.93,0,0,251.0,0,,2,3537,no,90,tube,
+4,tube38,Tu16,,a,,0.93,0,0,254.2,0,,1,4291,no,90,tube,
+4,tube38,Tu36,,a,,0.75,0,0,203.3,0,,7,18842,no,90,tube,
+4,tube38,Tu30,,a,,0.80,0,0,219.0,0,,1,20271,no,90,tube,
+4,tube38,Tu15,,a,,0.69,0,0,190.3,0,,2,178065,no,2,tube,
+4,tube38,Tu27,,a,,0.60,0,0,167.8,0,,5,308144,no,-42,tube,
+4,tube38,Tu24,,a,,0.69,0,0,192.0,0,,2,328816,no,-3,tube,
+4,tube38,Tu10,,a,,0.50,0,0,136.5,0,,2,403731,no,45,tube,
+4,tube38,Tu34,,a,,0.55,0,0,146.9,0,,6,428510,no,-43,tube,
+4,tube38,Tu28,,a,,0.40,0,0,110.8,0,,5,805783,no,46,tube,
+4,tube38,Tu37,,a,,0.46,0,0,124.5,0,,2,913545,no,-48,tube,
+4,tube38,Tu31_1,,a,,0.45,0,0,125.8,0,,5,1005181,yes,,tube,
+4,tube38,Tu39,,a,,0.36,0,0,101.0,0,,7,3867638,no,45,tube,
+4,tube38,Tu22,,b,,0.69,0,200.0,188.5,0,,2,12739,no,0,tube,
+4,tube38,Tu23,,b,,0.69,0,-200.0,192.0,0,,2,52986,no,90,tube,
+4,tube38,Tu25,,b,,0.69,0,293.1,189.8,0,,1,4394,no,0,tube,
+4,tube38,Tu26,,b,,0.69,0,-293.1,196.7,0,,2,84946,no,90,tube,
+4,tube38,Tu40,,b,,0.50,0,289.8,134.2,0,,1,30192,no,0,tube,
+4,tube38,Tu41,,b,,0.50,0,288.7,135.4,0,,2,25167,no,0,tube,
+4,tube38,Tu42_1,,b,,0.51,0,-296.4,138.8,0,,4,2609732,yes,,tube,
+4,tube38,Tu44_1,,b,,0.50,0,-389.1,135.6,0,,4,2216739,yes,,tube,
+4,tube38,Tu44_2,,b,,0.50,0,391.6,131.6,0,,0.5,14489,no,0,tube,re-tested specimen: second step after the run-out _1 of the same specimen
+5,tube38,Tu06_2,,c,0.64,1.1,370.0,0,222.9,0,0.2,0.2,147,no,90,tube,re-tested specimen: second step after the run-out _1 of the same specimen
+5,tube38,Tu04,,c,0.50,0.86,351.3,0,222.0,0,0.25,0.25,1967,no,23,tube,
+5,tube38,Tu19,,c,0.22,0.78,165.6,0,216.2,0,1,1,9174,no,90,tube,
+5,tube38,Tu20,,c,0.17,0.6,127.2,0,170.5,0,2,2,59194,no,87,tube,
+5,tube38,Tu33,,c,0.23,0.4,166.1,0,110.4,0,5,5,136646,no,-30,tube,
+5,tube38,Tu05,,c,0.28,0.49,201.3,0,130.0,0,0.5,0.5,45500,no,-32,tube,
+5,tube38,Tu32,,c,0.21,0.37,153.5,0,100.3,0,2,2,662627,no,-23,tube,
+5,tube38,Tu06_1,,c,0.19,0.29,137.4,0,79.7,0,2,2,1018000,yes,,tube,
+5,tube38,Tu29_1,,c,0.18,0.36,132.4,0,96.8,0,4,4,1031190,yes,,tube,
+5,tube38,Tu29_2,,d,0.85,1.45,543.7,0,329.4,0,0.25,0.25,146,no,5,tube,re-tested specimen: second step after the run-out _1 of the same specimen
+5,tube38,Tu02_2,,d,0.75,1.30,497.7,0,319.1,0,0.25,0.25,424,no,-3,tube,re-tested specimen: second step after the run-out _1 of the same specimen
+5,tube38,Tu01,,d,0.51,0.87,377.6,0,241.8,0,0.5,0.5,2487,no,-2,tube,
+5,tube38,Tu21,,d,0.38,0.66,280.4,0,181.8,0,1,1,10191,no,0,tube,
+5,tube38,Tu11,,d,0.28,0.49,200.9,0,131.6,0,1,1,29439,no,-27,tube,
+5,tube38,Tu03,,d,0.27,0.41,200.6,0,115.8,0,1,1,41747,no,7,tube,
+5,tube38,Tu02_1,,d,0.19,0.27,143.1,0,76.4,0,2,2,632258,yes,,tube,
+5,tube38,Tu09,,e,0.49,0.86,352.0,0,232.0,0,0.25,0.5,755,no,7,,axial and torsion at different frequencies (path e/f): not one harmonic
+5,tube38,Tu07,,e,0.28,0.49,205.8,0,137.5,0,0.5,1,35804,no,16,,axial and torsion at different frequencies (path e/f): not one harmonic
+5,tube38,Tu08,,e,0.20,0.32,147.5,0,86.9,0,1,2,225000,no,-22,,axial and torsion at different frequencies (path e/f): not one harmonic
+5,tube38,Tu13,,f,0.36,0.63,258.2,0,175.6,0,0.25,1,1145,no,-34,,axial and torsion at different frequencies (path e/f): not one harmonic
+5,tube38,Tu14,,f,0.40,0.70,295.0,0,197.2,0,0.25,1,2301,no,-4,,axial and torsion at different frequencies (path e/f): not one harmonic
+5,tube38,Tu12,,f,0.28,0.49,203.8,0,136.3,0,0.5,2,12708,no,23,,axial and torsion at different frequencies (path e/f): not one harmonic

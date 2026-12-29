@@ -1,8 +1,8 @@
 {
  "csv": "j2_amplitude.csv",
- "csv_sha256": "be5781650dc449f74160ad7e505d788c3a3fbf4919b32b25f2b0c4391f8b540d",
- "created_utc": "2026-12-28T09:58:33+00:00",
- "git_commit": "412e4c14848aaf81387acad20d3318dd5e331b43",
+ "csv_sha256": "280882b577df6931de76d9135faf50f1f12e4ebc06e53624b83f1d727a66348a",
+ "created_utc": "2026-12-28T18:09:18+00:00",
+ "git_commit": "4070f8909a68c4efae5fe9c668ba04dc328992e9",
  "implementation_revision": "2026-12-28",
  "registered_models": [
   "BOLCHOUN",
@@ -82,7 +82,8 @@
   "S355_Kluger",
   "S65A",
   "Ti6Al4V_Berto",
-  "Ti6Al4V_Delahay"
+  "Ti6Al4V_Delahay",
+  "Ti6Al4V_Fatemi"
  ],
  "dataset_fingerprints": {
   "25CrMo4": "05acefd21d29c947fc0aef019c7fd506accfeb1c744f8b390f4658d94d427bc6",
@@ -106,7 +107,8 @@
   "S355_Kluger": "0595ac0a19136caf71e1e01df8e3c2ceb57b547ac6f7ca3b34e99c92529d174b",
   "S65A": "c77d35804267a34a88f87f748f38b729db550150ad478c390526cf5156766742",
   "Ti6Al4V_Berto": "29cba110e6eefd29234d6cd3d2bb10d29d55cd3c8cdf5e84d95e74ee0605f82d",
-  "Ti6Al4V_Delahay": "918b2720786dd91309f4c58bb24d10754c4803d434b5081d8c71f0502c4c4175"
+  "Ti6Al4V_Delahay": "918b2720786dd91309f4c58bb24d10754c4803d434b5081d8c71f0502c4c4175",
+  "Ti6Al4V_Fatemi": "6d1a8fa0f53ab75df90c789243c47e2448fac98f218c0adfb7e7b6c198ed7e09"
  },
  "methods_with_results": [
   "CROSSLAND",
