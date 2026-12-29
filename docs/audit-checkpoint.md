@@ -13,6 +13,14 @@
   curve identifiable, enters `RANKING_MATERIALS`; ranking CSV and figure, NP errors and J2 comparison
   regenerated from `ranking_run` (shown identical to the committed ranking) plus a pipeline run of the
   new workbook, and from full CROSSLAND/SINES runs.
+- **Snapshot.** Base = main (bff2ab1) against the branch, data folder reduced to a control workbook
+  (`29_S355_Dantas`) plus the three Zhao & Jiang workbooks on the branch (the full snapshot did not fit
+  the shared CPU): the control outputs are identical except for the data-folder path, commit and time
+  stamps; the Zhao & Jiang workbooks are rejected by the pipeline (ambiguous, exit 1) and listed as
+  infeasible by the legacy calibration script (already exit 1 on main's full folder). No `src/` change
+  except four overlay files matched by SHA-256. Fatemi outputs: pipeline run in the ranking folder.
+- **Checks.** Full suite 5214 passed, 24 skipped, 251 xfailed, 1 failed (np_sensitivity table stale,
+  regenerated: 4 pairs added, all skipped); black, ruff, generators, check_docs, scientific reviews pass.
 - **AM (held back).** `44_Ti6Al4V_LPBF_AsBuilt_Fatemi`, `45_Ti6Al4V_LPBF_Machined_Fatemi` on local branch
   `wip/am-fatemi-ti6al4v` and as a patch in the scratchpad; to merge after the material-metadata schema.
 - **Open for the maintainer.** Design set of the Zhao & Jiang batches (strain-controlled R_eps = -1 tests

@@ -28,7 +28,8 @@ Finding IDs (F, U, P, N) refer to the audit ledgers kept with the carry-forward 
   the Zhao & Jiang workbooks do not (ambiguous). Life block, 14 datasets: MSWT 13.1 (14/14), BP 13.4
   (13), CAIM 14.0 (12), FIN 15.2 (13); before MSWT 11.8 (13/13), BP 13.4 (12), CAIM 13.9 (11), FIN
   14.1 (12). Regenerated: ranking CSV and figure, NP errors (only the cells pooling over materials
-  and the new material change) and the J2 amplitude comparison (Ti6Al4V_Fatemi added). The v16 cohort
+  and the new material change) the J2 amplitude comparison (Ti6Al4V_Fatemi added) and the eta_NP pair table (4 pairs added,
+  all skipped: too few tests per path; existing rows unchanged). The v16 cohort
   (d168) stays frozen; batch comparison unchanged (Ti6Al4V_Fatemi is not in a material family).
 
 ### Route decisions of 28 December 2026 (d169)
